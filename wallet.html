@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My wallet | TravelDeals</title>
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/themes.css" rel="stylesheet">
+<link href="components/header.css?v=20261112-31" rel="stylesheet">
+<link href="css/account.css" rel="stylesheet">
+<link href="components/footer.css?v=20261112-31" rel="stylesheet">
+</head>
+<body class="wallet-page">
+
+<div data-component="header"></div>
+
+<main class="acct">
+<nav class="acct-pages-nav d-none" aria-label="Account pages">
+  <a href="account-overview.html">Overview</a><a href="my-bookings.html">Bookings</a><a href="wallet.html" aria-current="page">Wallet</a><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a><a href="saved-travellers.html">Travelers</a><a href="payment-methods.html">Payment methods</a><a href="preferences-notifications.html">Preferences</a><a href="help-support.html">Help &amp; support</a><a href="search-popups.html">Search tools</a>
+</nav>
+
+<div class="container acct-wrap">
+<div class="hero pg-h">
+  <span class="eyebrow">MY ACCOUNT</span>
+  <h1>My Wallet</h1>
+  <p>Manage your TravelDeals balance, add funds, track transactions, and view refunds.</p>
+</div>
+
+<ul class="tabs tabs-card mb-4">
+  <li><a href="account-overview.html"><i class="bi bi-house"></i><span>Overview</span></a></li>
+  <li><a href="my-bookings.html"><i class="bi bi-calendar3"></i><span>My Bookings</span></a></li>
+  <li><a class="on" href="wallet.html"><i class="bi bi-wallet2"></i><span>Wallet</span></a></li>
+  <li><a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a></li>
+  <li><a href="saved-travellers.html"><i class="bi bi-people"></i><span>Travelers</span></a></li>
+  <li><a href="preferences-notifications.html"><i class="bi bi-gear"></i><span>Settings</span></a></li>
+</ul>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-7">
+    <section class="cx wal h-100">
+      <div class="lbl"><span class="ib ib-r bg-white bg-opacity-25 text-white"><i class="bi bi-wallet2"></i></span>Wallet balance <i class="bi bi-info-circle"></i></div>
+      <strong>PKR 12,500</strong>
+      <p>Available to book flights, hotels, and visa services</p>
+      <button class="bw2" type="button" data-bs-toggle="modal" data-bs-target="#fundsModal">Add funds <i class="bi bi-plus-lg"></i></button>
+      <i class="bi bi-airplane"></i>
+    </section>
+  </div>
+  <div class="col-12 col-lg-5">
+    <section class="cx cx-t refund h-100">
+      <div class="ic-row">
+        <span class="ib ib-r"><i class="bi bi-arrow-repeat"></i></span>
+        <div>
+          <small class="text-body">Pending refund <i class="bi bi-info-circle"></i></small>
+          <strong>PKR 4,000</strong>
+          <small>1 refund in progress</small>
+        </div>
+        <i class="bi bi-chevron-right ms-auto d-lg-none"></i>
+      </div>
+      <a href="#" class="bo bsm mt-2 d-none d-lg-inline-flex">View details <i class="bi bi-chevron-right"></i></a>
+    </section>
+  </div>
+</div>
+
+<section class="cx sec">
+  <h2 class="st">Transactions</h2>
+  <p class="ss mb-2">Track your wallet activity, including credits, payments, and refunds.</p>
+  <div class="pills mb-3">
+    <a href="#" class="pill on">All</a>
+    <a href="#" class="pill">Credits</a>
+    <a href="#" class="pill">Payments</a>
+    <a href="#" class="pill">Refunds</a>
+  </div>
+  <ul class="tx">
+    <li data-bs-toggle="offcanvas" data-bs-target="#txPanel" role="button" tabindex="0">
+      <span class="d">Nov 21, 2025<small>10:34 AM</small></span>
+      <span class="ib ib-r"><i class="bi bi-airplane"></i></span>
+      <span class="dm"><strong>Flight booking</strong><small>Karachi &rarr; Istanbul (TK-709)</small></span>
+      <span class="t"><span class="bdg bdg-b">Payment</span></span>
+      <span class="am">&minus; PKR 58,900<span class="bdg">Completed</span></span>
+      <span class="s"><span class="bdg">Completed</span></span>
+      <i class="bi bi-three-dots x"></i>
+    </li>
+    <li data-bs-toggle="offcanvas" data-bs-target="#txPanel" role="button" tabindex="0">
+      <span class="d">Nov 19, 2025<small>03:18 PM</small></span>
+      <span class="ib ib-r"><i class="bi bi-plus-lg"></i></span>
+      <span class="dm"><strong>Wallet top-up</strong><small>Added via card &bull; Visa **** 4467</small></span>
+      <span class="t"><span class="bdg">Credit</span></span>
+      <span class="am">+ PKR 10,000<span class="bdg">Completed</span></span>
+      <span class="s"><span class="bdg">Completed</span></span>
+      <i class="bi bi-three-dots x"></i>
+    </li>
+    <li data-bs-toggle="offcanvas" data-bs-target="#txPanel" role="button" tabindex="0">
+      <span class="d">Nov 17, 2025<small>11:27 AM</small></span>
+      <span class="ib ib-r"><i class="bi bi-arrow-repeat"></i></span>
+      <span class="dm"><strong>Refund (Flight cancellation)</strong><small>Order #TDS82731</small></span>
+      <span class="t"><span class="bdg bdg-a">Refund</span></span>
+      <span class="am">+ PKR 4,000<span class="bdg bdg-a">Pending</span></span>
+      <span class="s"><span class="bdg bdg-a">Pending</span></span>
+      <i class="bi bi-three-dots x"></i>
+    </li>
+    <li data-bs-toggle="offcanvas" data-bs-target="#txPanel" role="button" tabindex="0">
+      <span class="d">Nov 12, 2025<small>04:52 PM</small></span>
+      <span class="ib ib-r"><i class="bi bi-building"></i></span>
+      <span class="dm"><strong>Hotel booking</strong><small>Dubai &bull; 3 nights</small></span>
+      <span class="t"><span class="bdg bdg-b">Payment</span></span>
+      <span class="am">&minus; PKR 42,000<span class="bdg">Completed</span></span>
+      <span class="s"><span class="bdg">Completed</span></span>
+      <i class="bi bi-three-dots x"></i>
+    </li>
+    <li data-bs-toggle="offcanvas" data-bs-target="#txPanel" role="button" tabindex="0">
+      <span class="d">Nov 10, 2025<small>09:10 AM</small></span>
+      <span class="ib ib-r"><i class="bi bi-plus-lg"></i></span>
+      <span class="dm"><strong>Wallet top-up</strong><small>Added via bank transfer</small></span>
+      <span class="t"><span class="bdg">Credit</span></span>
+      <span class="am">+ PKR 15,000<span class="bdg">Completed</span></span>
+      <span class="s"><span class="bdg">Completed</span></span>
+      <i class="bi bi-three-dots x"></i>
+    </li>
+  </ul>
+</section>
+
+<!-- Add Funds Modal -->
+<div class="modal fade sheet" id="fundsModal" tabindex="-1" aria-labelledby="fundsTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="st fs-5 mb-1" id="fundsTitle">Add funds</h2>
+            <p class="ss mb-0">Add balance to your TravelDeals wallet for faster, easier bookings.</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <p class="lb fw-semibold mb-2">Add amount</p>
+        <div class="chipset mb-3">
+          <label><input type="radio" name="amt"><span>PKR 2,000</span></label>
+          <label><input type="radio" name="amt" checked><span>PKR 5,000</span></label>
+          <label><input type="radio" name="amt"><span>PKR 10,000</span></label>
+          <label><input type="radio" name="amt"><span>Other</span></label>
+        </div>
+        <div class="sheetamt mb-3 p-2 border rounded-3 fw-bold fs-5"><span class="mt text-muted fs-6">PKR</span> 5,000</div>
+        <p class="lb fw-semibold mb-2">Pay with</p>
+        <label class="opt mb-2 p-2 border rounded-3 d-flex align-items-center gap-2">
+          <input type="radio" name="pw" checked>
+          <i class="bi bi-credit-card text-primary fs-5"></i>
+          <div>
+            <strong>Card (Visa, Mastercard)</strong>
+            <small class="d-block text-muted">Add funds instantly and start booking right away.</small>
+          </div>
+        </label>
+        <label class="opt mb-4 p-2 border rounded-3 d-flex align-items-center gap-2">
+          <input type="radio" name="pw">
+          <i class="bi bi-bank text-primary fs-5"></i>
+          <div>
+            <strong>Bank transfer</strong>
+            <small class="d-block text-muted">Transfer from your bank account.</small>
+          </div>
+        </label>
+        <button class="bb bw w-100 rounded-pill py-2 fw-semibold" type="button" data-bs-dismiss="modal">Add PKR 5,000</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Transaction Details Offcanvas -->
+<div class="offcanvas offcanvas-end off" tabindex="-1" id="txPanel" aria-labelledby="txTitle">
+  <div class="offcanvas-header border-bottom">
+    <h2 class="st fs-5 mb-0" id="txTitle">Transaction details</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="cx-t cx ic-row mb-3 p-3 rounded-3 bg-light">
+      <span class="ib ib-r"><i class="bi bi-airplane text-primary"></i></span>
+      <div>
+        <strong>Flight booking</strong>
+        <small class="d-block text-muted">Karachi &rarr; Istanbul (TK-709)</small>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <div>
+        <small class="text-muted">Amount</small>
+        <div class="amt fw-bold fs-4">&minus; PKR 58,900</div>
+      </div>
+      <span class="bdg bg-success-subtle text-success fw-semibold px-2 py-1 rounded-pill">Completed</span>
+    </div>
+    <ul class="kv mb-3 list-unstyled">
+      <li class="d-flex justify-content-between py-1 border-bottom"><span>Transaction ID</span><strong class="d-inline-flex align-items-center gap-1">TD98437621 <i class="bi bi-copy text-primary" style="cursor: pointer;"></i></strong></li>
+      <li class="d-flex justify-content-between py-1 border-bottom"><span>Order ID</span><strong>TD582840</strong></li>
+      <li class="d-flex justify-content-between py-1 border-bottom"><span>Date &amp; time</span><strong>Nov 21, 2025, 10:34 AM</strong></li>
+      <li class="d-flex justify-content-between py-1"><span>Payment method</span><strong>Visa **** 4467</strong></li>
+    </ul>
+    <h3 class="st fs-6 mb-2 fw-bold">Booking details</h3>
+    <ul class="kv mb-4 list-unstyled">
+      <li class="d-flex justify-content-between py-1 border-bottom"><span>Route</span><strong>Karachi (KHI) &rarr; Istanbul (IST)</strong></li>
+      <li class="d-flex justify-content-between py-1 border-bottom"><span>Airline</span><strong>Turkish Airlines</strong></li>
+      <li class="d-flex justify-content-between py-1 border-bottom"><span>Travelers</span><strong>1 Adult</strong></li>
+      <li class="d-flex justify-content-between py-1"><span>Order total</span><strong>PKR 58,900</strong></li>
+    </ul>
+    <a href="#" class="bo bw w-100 rounded-pill py-2 d-inline-flex justify-content-center align-items-center gap-2"><i class="bi bi-download"></i> Download receipt</a>
+  </div>
+</div>
+
+</div>
+</main>
+
+<nav class="td-mobile-navigation" aria-label="Quick navigation">
+  <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
+  <a href="search-flight.html"><i class="bi bi-airplane"></i><span>Flights</span></a>
+  <a href="index.html#flight-deals"><i class="bi bi-building"></i><span>Hotels</span></a>
+  <a href="index.html#help"><i class="bi bi-passport"></i><span>Visa</span></a>
+  <a href="account-overview.html" aria-current="page" class="active"><i class="bi bi-person-fill"></i><span>Account</span></a>
+</nav>
+
+<div data-component="footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="components/include.js" defer></script>
+</body>
+</html>

@@ -46,6 +46,7 @@
     <!-- ===== Hero section ===== -->
     <section class="td-hero confirm-hero" aria-labelledby="confirmTitle">
       <div class="td-hero-text">
+        <span class="confirm-eyebrow">Flight booking</span>
         <h1 id="confirmTitle" tabindex="-1">Booking confirmed</h1>
         <p>Your flight to Dubai is all set.</p>
       </div>
@@ -93,8 +94,11 @@
         </div>
 
         <div class="confirm-actions">
-          <a href="#" class="btn-main" id="downloadTicket"><svg class="icon"><use href="#i-download"/></svg><span>Download ticket</span></a>
-          <a href="#" class="btn-outline"><svg class="icon"><use href="#i-calendar"/></svg><span>My bookings</span></a>
+          <a href="#" class="td-btn td-btn-primary" id="downloadTicket">
+            <span class="td-search-label td-search-label--out"><svg class="icon"><use href="#i-download"/></svg>Download ticket</span>
+            <span class="td-search-label td-search-label--in" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg>Download ticket</span>
+          </a>
+          <a href="my-bookings.html" class="td-btn td-btn-outline"><svg class="icon"><use href="#i-calendar"/></svg><span>My bookings</span></a>
         </div>
       </section>
 
@@ -127,7 +131,10 @@
             <li><a href="#"><svg class="icon"><use href="#i-car"/></svg><span class="d-none d-lg-inline">Airport&nbsp;</span>Transfers</a></li>
           </ul>
         </div>
-        <a href="#" class="btn-main stay-cta"><span>Explore Dubai</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a href="#" class="td-btn td-btn-primary stay-cta">
+          <span class="td-search-label td-search-label--out">Explore Dubai <svg class="icon"><use href="#i-arrow"/></svg></span>
+          <span class="td-search-label td-search-label--in" aria-hidden="true">Explore Dubai <svg class="icon"><use href="#i-arrow"/></svg></span>
+        </a>
       </section>
 
     </div>
