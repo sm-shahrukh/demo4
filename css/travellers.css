@@ -43,7 +43,7 @@
 .confirm-flight-page .td-page .td-hero h1 { color: var(--td-brand-yellow); }
 .flight-booking-page .td-inner > nav,
 .travellers-page .td-inner > nav,
-.payment-page .td-inner > nav { display: flex; align-items: center; padding: 20px 28px; border: 1px solid var(--td-border); border-radius: var(--td-radius-card); background: var(--td-white); box-shadow: var(--td-shadow); }
+.payment-page .td-inner > nav { display: flex; align-items: center; padding: 20px 28px; border: 1px solid var(--td-border); border-radius: 999px; background: var(--td-white); box-shadow: var(--td-shadow); }
 .flight-booking-page .td-inner > nav .td-steps,
 .travellers-page .td-inner > nav .td-steps,
 .payment-page .td-inner > nav .td-steps { width: 100%; margin: 0; padding: 0; align-items: center; justify-content: space-between; background: transparent; border: 0; box-shadow: none; }

@@ -1863,7 +1863,7 @@
   .tabs-card {
     margin: -24px 24px 24px;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 999px;
     box-shadow: 0 8px 28px rgba(19, 71, 214, 0.08);
     position: relative;
     padding: 0 8px;
@@ -2039,12 +2039,58 @@
 }
 
 /* Shared fixes */
+.account-overview-page .acct-wrap > .hero.pg-h {
+  position: relative;
+  left: 50%;
+  width: calc(100vw - 2 * var(--td-hero-banner-horizontal-inset));
+  min-height: 182px;
+  padding: 28px max(0px, calc((100vw - min(calc(var(--td-content-max-width) - 24px), calc(100vw - 2 * var(--td-content-gutter)))) / 2 - var(--td-hero-banner-horizontal-inset)));
+  transform: translateX(-50%);
+  border-radius: 22px;
+  background: linear-gradient(90deg, rgba(var(--td-brand-navy-rgb), .8), rgba(var(--td-brand-navy-rgb), .35)), url('../images/seats-meals-baggage-hero.jpg') center / cover no-repeat;
+}
+.account-overview-page .hero.pg-h h1 { color: var(--td-brand-yellow) !important; }
+.account-overview-page .hero.pg-h p { color: #fff; }
+.account-overview-page .acct-wrap > .row {
+  margin-right: 0;
+  margin-left: 0;
+}
+.account-overview-page .acct-wrap > :not(.hero.pg-h) {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.account-overview-page .acct-wrap > .row > :first-child { padding-left: 0; }
+.account-overview-page .acct-wrap > .row > :last-child { padding-right: 0; }
+@media (max-width: 991.98px) {
+  .account-overview-page .acct-wrap > .row > * { padding-left: 0; padding-right: 0; }
+}
+.account-overview-page .trip-i {
+  background-image: linear-gradient(rgba(8, 28, 60, 0.18), rgba(8, 28, 60, 0.18)), url("../images/city.jpg");
+}
+.account-overview-page .acct-nav {
+  position: relative;
+  z-index: 1;
+  margin-top: -39px;
+  margin-bottom: 24px;
+  padding: 4px 16px;
+  border-radius: 999px;
+}
+.account-overview-page .acct-nav .tabs a { flex-direction: row; justify-content: center; gap: 8px; padding: 12px 8px; }
+@media (max-width: 767.98px) {
+  .account-overview-page .acct-wrap > .hero.pg-h {
+    width: calc(100vw - 2 * var(--td-space-2));
+    min-height: 150px;
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+  .account-overview-page .acct-nav { margin-top: -34px; }
+}
 @media (max-width: 767.98px) {
   .account-overview-page .acct-pages-nav { display: none; }
   .account-overview-page .acct { padding-top: 8px; font-size: 12px; }
-  .account-overview-page .acct-nav { padding: 0; border: 0; box-shadow: none; background: transparent; }
-  .account-overview-page .who { padding: 10px 14px; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--td-shadow); margin-bottom: 6px; }
-  .account-overview-page .tabs a { padding: 8px 3px; font-size: 10px; min-width: 0; }
+  .account-overview-page .acct-nav { padding: 6px 10px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--td-shadow); }
+  .account-overview-page .who { padding: 4px 6px; margin-bottom: 2px; }
+  .account-overview-page .acct-nav .tabs a { flex-direction: column; gap: 2px; padding: 5px 3px; font-size: 10px; min-width: 0; }
   .account-overview-page .tabs li { flex: 1 1 0; }
   .account-overview-page .pg-h h1 { font-size: 22px; line-height: 1.25; }
   .account-overview-page .pg-h p { font-size: 12px; line-height: 1.35; margin: 0; }
