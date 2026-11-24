@@ -1,4 +1,38 @@
 (() => {
+  const accountLinks = [
+    ['account-overview.html', 'Overview'], ['my-bookings.html', 'My Bookings'],
+    ['wallet.html', 'Wallet'], ['rewards.html', 'Rewards'], ['profile.html', 'Profile'],
+    ['saved-travellers.html', 'Saved Travellers'], ['payment-methods.html', 'Payment Methods'],
+    ['preferences-notifications.html', 'Preferences & Notifications'], ['help-support.html', 'Help & Support']
+  ];
+  function makeAccountMenu() {
+    const menu = document.createElement('nav');
+    menu.className = 'td-account-dropdown-menu';
+    menu.setAttribute('aria-label', 'My account pages');
+    const icons = ['house', 'calendar3', 'wallet2', 'gift', 'person', 'people', 'credit-card', 'bell', 'question-circle'];
+    accountLinks.forEach(([href, label], index) => {
+      const link = document.createElement('a');
+      link.href = href;
+      const icon = document.createElement('i');
+      icon.className = `bi bi-${icons[index]}`;
+      icon.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span');
+      text.textContent = label;
+      link.append(icon, text);
+      if (location.pathname.split('/').pop() === href) link.setAttribute('aria-current', 'page');
+      menu.appendChild(link);
+    });
+    return menu;
+  }
+  document.querySelectorAll('.acct-nav .who').forEach((who) => {
+    const details = document.createElement('details');
+    details.className = 'td-account-dropdown td-account-card-dropdown';
+    const summary = document.createElement('summary');
+    summary.className = who.className;
+    while (who.firstChild) summary.appendChild(who.firstChild);
+    who.replaceWith(details);
+    details.append(summary, makeAccountMenu());
+  });
   const components = ["header", "mobile-navigation", "footer"];
 
   components.forEach((name) => {
@@ -15,6 +49,16 @@
         template.innerHTML = markup;
         target.replaceWith(template.content);
         if (name === "header") {
+          const actions = document.querySelector('.td-header-actions');
+          if (actions) {
+            const details = document.createElement('details');
+            details.className = 'td-account-dropdown td-header-account';
+            const summary = document.createElement('summary');
+            summary.setAttribute('aria-label', 'My account');
+            summary.innerHTML = '<i class="bi bi-person-circle" aria-hidden="true"></i><span>My Account</span><i class="bi bi-chevron-down" aria-hidden="true"></i>';
+            details.append(summary, makeAccountMenu());
+            actions.appendChild(details);
+          }
           const header = document.querySelector(".td-site-header");
           const updateHeaderShadow = () => {
             header.classList.toggle("td-is-scrolled", window.scrollY > 0);

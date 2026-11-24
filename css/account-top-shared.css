@@ -147,6 +147,14 @@
   color: var(--td-brand-blue, #0d6efd);
 }
 
+.acct-nav .tabs a {
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.acct-nav .tabs a:focus-visible:not(.on) {
+  background: #f4f7fc;
+  color: var(--td-brand-blue, #0d6efd);
+}
+
 .acct-nav .tabs a:hover:not(.on) i {
   color: var(--td-brand-blue, #0d6efd);
 }

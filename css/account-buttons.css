@@ -1,0 +1,42 @@
+.acct :is(.bb, .wal-btn-submit):not(:disabled):not(.btn-danger) {
+  background: var(--td-search-gradient);
+  color: #fff !important;
+  border-color: var(--td-border);
+  transition: background 300ms ease, color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+.acct :is(.bb, .wal-btn-submit):not(:disabled):not(.btn-danger):is(:hover, :focus-visible) {
+  background: var(--td-brand-yellow);
+  color: var(--td-text) !important;
+  box-shadow: var(--td-brand-glow);
+  transform: translateY(var(--td-hover-lift));
+}
+.acct .bb:not(.btn-danger)::before { background: var(--td-brand-yellow); }
+.acct :is(.bo, .bk-btn-manage, .bk-help-btn, .bk-modal-btn-keep, .wal-btn-add, .wal-btn-details, .wal-btn-receipt, .btn-outline-secondary, .pill):not(:disabled) {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.acct :is(.bo, .bk-btn-manage, .bk-help-btn, .bk-modal-btn-keep, .wal-btn-add, .wal-btn-details, .wal-btn-receipt, .btn-outline-secondary, .pill):not(:disabled):is(:hover, :focus-visible) {
+  border-color: var(--td-brand-blue) !important;
+  background: #eaf1ff !important;
+  color: var(--td-brand-blue) !important;
+  box-shadow: var(--td-shadow) !important;
+  transform: translateY(var(--td-hover-lift-large));
+}
+.acct .hs .help-search-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 100px;
+  min-width: 100px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid var(--td-border);
+  border-radius: 999px;
+  transform: translateY(-50%);
+}
+.acct .hs .help-search-btn:hover,
+.acct .hs .help-search-btn:focus-visible { transform: translateY(calc(-50% + var(--td-hover-lift))); }
+.acct .help-request-btn { width: 100%; min-height: 44px; border: 1px solid var(--td-border); border-radius: 999px; }
+.acct .account-add-card-btn { min-width: 140px; min-height: 44px; border: 1px solid var(--td-border); border-radius: 999px; }
+.acct .account-traveller-btn { min-width: 150px; min-height: 44px; border: 1px solid var(--td-border); border-radius: 999px; }
+.acct .account-preferences-btn { min-width: 180px; min-height: 44px; border: 1px solid var(--td-border); border-radius: 999px; }

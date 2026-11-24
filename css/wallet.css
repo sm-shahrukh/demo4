@@ -1,11 +1,11 @@
 /* ==========================================================================
    TravelDeals - 16 My Wallet Page Stylesheet
-   Matches images/demo/16-Wallet.png (Desktop & Mobile)
+   Wallet desktop and mobile design
    ========================================================================== */
 
 .wallet-page {
   background-color: #f8fafc;
-  font-family: 'Plus Jakarta Sans', var(--font-body, system-ui, sans-serif);
+  font-family: "Plus Jakarta Sans", var(--font-body, system-ui, sans-serif);
   color: #1e293b;
   -webkit-font-smoothing: antialiased;
 }
@@ -20,7 +20,10 @@
 }
 
 .wallet-page .acct-wrap {
-  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  width: min(
+    calc(var(--td-content-max-width) - 24px),
+    calc(100% - 2 * var(--td-content-gutter))
+  );
   max-width: none;
   margin-inline: auto;
   padding-inline: 0;
@@ -31,11 +34,30 @@
   width: calc(100vw - 2 * var(--td-hero-banner-horizontal-inset));
   height: auto;
   min-height: 182px;
-  padding: 28px max(0px, calc((100vw - min(calc(var(--td-content-max-width) - 24px), calc(100vw - 2 * var(--td-content-gutter)))) / 2 - var(--td-hero-banner-horizontal-inset)));
+  padding: 28px
+    max(
+      0px,
+      calc(
+        (
+            100vw -
+              min(
+                calc(var(--td-content-max-width) - 24px),
+                calc(100vw - 2 * var(--td-content-gutter))
+              )
+          ) /
+          2 - var(--td-hero-banner-horizontal-inset)
+      )
+    );
   transform: translateX(-50%);
   border-radius: 22px;
   box-sizing: border-box;
-  background: linear-gradient(90deg, rgba(var(--td-brand-navy-rgb), .8), rgba(var(--td-brand-navy-rgb), .35)), url('../images/seats-meals-baggage-hero.jpg') center / cover no-repeat;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--td-brand-navy-rgb), 0.8),
+      rgba(var(--td-brand-navy-rgb), 0.35)
+    ),
+    url("../images/seats-meals-baggage-hero.jpg") center / cover no-repeat;
 }
 .wallet-page .acct-nav {
   position: relative;
@@ -45,14 +67,37 @@
   padding: 4px 16px;
   border-radius: 999px;
 }
-.wallet-page .acct-nav .tabs a { flex-direction: row; justify-content: center; gap: 8px; padding: 12px 8px; }
-@media (max-width: 767.98px) {
-  .wallet-page .acct-wrap > .hero.pg-h { width: calc(100vw - 2 * var(--td-space-2)); min-height: 150px; padding: 22px 20px; border-radius: 18px; }
-  .wallet-page .acct-nav { margin-top: -34px !important; padding: 6px 10px; border-radius: 18px; }
-  .wallet-page .acct-nav .tabs a { flex-direction: column; gap: 2px; padding: 5px 3px; font-size: 10px; }
+.wallet-page .acct-nav .tabs a {
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
 }
-.wallet-page .acct-wrap > .hero.pg-h h1 { color: var(--td-brand-yellow) !important; }
-.wallet-page .acct-wrap > .hero.pg-h p { color: #fff; }
+@media (max-width: 767.98px) {
+  .wallet-page .acct-wrap > .hero.pg-h {
+    width: calc(100vw - 2 * var(--td-space-2));
+    min-height: 150px;
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+  .wallet-page .acct-nav {
+    margin-top: -34px !important;
+    padding: 6px 10px;
+    border-radius: 18px;
+  }
+  .wallet-page .acct-nav .tabs a {
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 3px;
+    font-size: 10px;
+  }
+}
+.wallet-page .acct-wrap > .hero.pg-h h1 {
+  color: var(--td-brand-yellow) !important;
+}
+.wallet-page .acct-wrap > .hero.pg-h p {
+  color: #fff;
+}
 
 /* 1. Page Header */
 .wallet-page .wal-header {
@@ -60,7 +105,7 @@
 }
 
 .wallet-page .wal-header h1 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 30px;
   font-weight: 800;
   color: #0f172a;
@@ -128,7 +173,7 @@
 }
 
 .wallet-page .wal-tabs-bar a.on::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -1px;
   left: 0;
@@ -184,7 +229,7 @@
 }
 
 .wallet-page .wal-balance-amount {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 32px;
   font-weight: 800;
   color: #ffffff;
@@ -210,7 +255,9 @@
   align-items: center;
   gap: 6px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
   align-self: flex-start;
   text-decoration: none;
   cursor: pointer;
@@ -264,7 +311,7 @@
 }
 
 .wallet-page .wal-refund-amount {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 26px;
   font-weight: 800;
   color: #0f172a;
@@ -312,7 +359,7 @@
 }
 
 .wallet-page .wal-tx-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: #0f172a;
@@ -509,7 +556,7 @@
 }
 
 .wallet-page .wal-details-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 17px;
   font-weight: 700;
   color: #0f172a;
@@ -613,7 +660,7 @@
 }
 
 .wallet-page .wal-modal-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 19px;
   font-weight: 700;
   color: #0f172a;

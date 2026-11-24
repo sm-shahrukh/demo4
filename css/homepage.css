@@ -103,6 +103,11 @@
   width: var(--td-tab-service-icon-size);
   height: var(--td-tab-service-icon-size);
   object-fit: contain;
+  display: grid;
+  place-items: center;
+  color: var(--td-active-color);
+  font-size: 24px;
+  line-height: 1;
 }
 .td-tabs label:hover {
   background: var(--td-hover);
@@ -124,6 +129,9 @@
 }
 .td-tabs label:hover::after {
   transform: scaleX(1);
+}
+.td-tabs:has(label:hover) label:not(:hover)::after {
+  transform: scaleX(0) !important;
 }
 .td-tabs label[for="st-v"]:hover::after {
   transform-origin: right center;

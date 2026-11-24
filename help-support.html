@@ -13,7 +13,9 @@
 <link href="css/themes.css" rel="stylesheet">
 <link href="components/header.css?v=20261112-31" rel="stylesheet">
 <link href="css/account.css" rel="stylesheet">
+<link href="css/account-top-shared.css" rel="stylesheet">
 <link href="components/footer.css?v=20261112-31" rel="stylesheet">
+<link href="css/account-buttons.css" rel="stylesheet">
 </head>
 <body class="help-support-page account-shared-top">
 
@@ -32,10 +34,10 @@
 </div>
 
 <!-- Floating Navigation Tabs Card -->
-<div class="cx acct-nav"><div class="who"><img class="av who-profile-img" src="images/profile-img.avif" alt="Ali Khan"><div><strong>Ali Khan</strong><span>My Account <i class="bi bi-chevron-down"></i></span></div></div><ul class="tabs"><li><a href="account-overview.html"><i class="bi bi-house"></i><span>Overview</span></a></li><li><a href="my-bookings.html"><i class="bi bi-calendar3"></i><span>Bookings</span></a></li><li><a href="wallet.html"><i class="bi bi-wallet2"></i><span>Wallet</span></a></li><li><a href="rewards.html"><i class="bi bi-gift"></i><span>Rewards</span></a></li><li><a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a></li></ul></div>
+<div class="cx acct-nav"><div class="who"><img class="av who-profile-img" src="images/profile-img.avif" alt="Ali Khan"><div><strong>Ali Khan</strong><span>My Account <i class="bi bi-chevron-down"></i></span></div></div><ul class="tabs"><li><a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a></li><li><a href="saved-travellers.html"><i class="bi bi-people"></i><span>Saved Travellers</span></a></li><li><a href="payment-methods.html"><i class="bi bi-credit-card"></i><span>Payment Methods</span></a></li><li><a href="preferences-notifications.html"><i class="bi bi-bell"></i><span>Preferences &amp; Notifications</span></a></li><li><a href="help-support.html" class="on" aria-current="page"><i class="bi bi-question-circle"></i><span>Help &amp; Support</span></a></li></ul></div>
 
 <div class="mb-4">
-  <form class="hs" role="search" action="#" style="max-width: 540px; margin: 0 auto;"><i class="bi bi-search"></i><label class="visually-hidden" for="q">How can we help?</label><input id="q" type="search" class="form-control in rounded-pill" placeholder="How can we help?"><button class="bb rounded-pill" type="submit">Search</button></form>
+  <form class="hs" role="search" action="#" style="max-width: 540px; margin: 0 auto;"><i class="bi bi-search"></i><label class="visually-hidden" for="q">How can we help?</label><input id="q" type="search" class="form-control in rounded-pill" placeholder="How can we help?"><button class="btn-search help-search-btn" type="submit"><span class="td-search-label td-search-label--out">Search</span><span class="td-search-label td-search-label--in" aria-hidden="true">Search</span></button></form>
 </div>
 
 <div class="row g-2 g-lg-3 mt-1 mb-3">
@@ -68,7 +70,7 @@
       <div class="fg"><label class="lb" for="ref">Reference <span class="mt">(optional)</span></label><input id="ref" class="form-control in" value="TD-7845213"></div>
       <div class="fg"><label class="lb" for="msg">Message</label><textarea id="msg" class="form-control in" rows="4">I need to change the travel date for my Dubai flight (Booking TD-7845213) from Nov 21 to Nov 24.</textarea><small class="text-end">85 / 500</small></div>
       <div class="fg"><span class="lb">Upload a file <span class="mt">(optional)</span></span><span class="file"><i class="bi bi-paperclip text-primary"></i>Booking_Details.pdf (412 KB) <button type="button" class="btn-close ms-2" aria-label="Remove file"></button></span></div>
-      <button class="bb bw" type="button">Send request</button>
+      <button class="btn-search help-request-btn" type="button"><span class="td-search-label td-search-label--out">Send request</span><span class="td-search-label td-search-label--in" aria-hidden="true">Send request</span></button>
     </section>
     <section class="cx cx-t">
       <h2 class="st fs-6 mb-2">Other ways to reach us</h2>
