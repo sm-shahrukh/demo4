@@ -664,7 +664,7 @@
 }
 .td-cal-g b.on {
   background: var(--td-active-color);
-  color: var(--td-active-text);
+  color: #fff;
 }
 .td-fld .td-cnt {
   display: flex;

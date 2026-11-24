@@ -24,6 +24,18 @@
     });
     return menu;
   }
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('.td-account-dropdown[open]').forEach((dropdown) => {
+      if (!dropdown.contains(event.target)) dropdown.open = false;
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.td-account-dropdown[open]').forEach((dropdown) => {
+      dropdown.open = false;
+      dropdown.querySelector('summary')?.focus();
+    });
+  });
   document.querySelectorAll('.acct-nav .who').forEach((who) => {
     const details = document.createElement('details');
     details.className = 'td-account-dropdown td-account-card-dropdown';

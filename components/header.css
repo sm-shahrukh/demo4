@@ -38,7 +38,7 @@
 .td-account-dropdown { position: relative; }
 .td-account-dropdown summary { cursor: pointer; list-style: none; }
 .td-account-dropdown summary::-webkit-details-marker { display: none; }
-.td-header-account > summary { box-sizing: border-box; height: 37px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--td-border); border-radius: 999px; color: var(--td-text); font-size: 13px; white-space: nowrap; }
+.td-header-account > summary { box-sizing: border-box; height: 37px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--td-border); border-radius: 999px; color: var(--td-text); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .td-header-account > summary { transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform var(--td-transition), box-shadow var(--td-transition); }
 .td-header-account > summary:hover, .td-header-account > summary:focus-visible { border-color: var(--td-brand-blue); background: #eaf1ff; color: var(--td-brand-blue); box-shadow: var(--td-shadow); transform: translateY(var(--td-hover-lift-large)); }
 .td-header-account > summary .bi-person-circle { font-size: 19px; }
