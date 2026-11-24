@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Shared Hero & Navigation across all My Account pages
+   Matches media_1795504369825_5e020fe7.jpg
+   ========================================================================== */
+
+.acct-wrap > .hero.pg-h,
+.account-overview-page .acct-wrap > .hero.pg-h,
+.account-shared-top .acct-wrap > .hero.pg-h {
+  position: relative;
+  left: 50%;
+  width: calc(100vw - 2 * var(--td-hero-banner-horizontal-inset, 24px));
+  min-height: 182px;
+  padding: 28px max(0px, calc((100vw - min(calc(var(--td-content-max-width, 1200px) - 24px), calc(100vw - 2 * var(--td-content-gutter, 20px)))) / 2 - var(--td-hero-banner-horizontal-inset, 24px)));
+  transform: translateX(-50%);
+  border-radius: 22px;
+  background: linear-gradient(90deg, rgba(8, 28, 60, 0.8) 0%, rgba(8, 28, 60, 0.35) 100%), url('../images/seats-meals-baggage-hero.jpg') center / cover no-repeat;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.acct-wrap > .hero.pg-h .eyebrow,
+.account-overview-page .hero.pg-h .eyebrow,
+.account-shared-top .hero.pg-h .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.acct-wrap > .hero.pg-h h1,
+.account-overview-page .hero.pg-h h1,
+.account-shared-top .hero.pg-h h1 {
+  color: var(--td-brand-yellow, #ffc21c) !important;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+
+.acct-wrap > .hero.pg-h p,
+.account-overview-page .hero.pg-h p,
+.account-shared-top .hero.pg-h p {
+  color: #ffffff;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  max-width: 520px;
+  margin: 0;
+  opacity: 0.95;
+}
+
+/* Floating Navigation Bar overlapping the banner */
+.acct-nav,
+.account-overview-page .acct-nav,
+.account-shared-top .acct-nav {
+  position: relative;
+  z-index: 2;
+  margin-top: -39px;
+  margin-bottom: 24px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--line, #e2e8f0);
+  display: flex;
+  align-items: center;
+}
+
+.acct-nav .who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 220px;
+  padding: 6px 14px 6px 4px;
+  border-right: 1px solid var(--line, #e2e8f0);
+}
+
+.acct-nav .who strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.acct-nav .who span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.acct-nav .who .av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.acct-nav .tabs {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  flex: 1;
+}
+
+.acct-nav .tabs li {
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.acct-nav .tabs a {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: all 180ms ease;
+  white-space: nowrap;
+}
+
+.acct-nav .tabs a.on,
+.acct-nav .tabs a[aria-current="page"],
+.account-overview-page .acct-nav .tabs a.on,
+.account-overview-page .acct-nav .tabs a[aria-current="page"],
+.account-shared-top .acct-nav .tabs a.on,
+.account-shared-top .acct-nav .tabs a[aria-current="page"] {
+  border-radius: 12px;
+  border: 1.5px solid #bfdbfe;
+  background: linear-gradient(145deg, rgba(30, 80, 210, 0.1), #ffffff 72%);
+  color: var(--td-brand-blue, #0d6efd);
+  box-shadow: 0 2px 6px rgba(13, 110, 253, 0.12);
+}
+
+.acct-nav .tabs a:hover:not(.on) {
+  background: #f4f7fc;
+  color: var(--td-brand-blue, #0d6efd);
+}
+
+.acct-nav .tabs a:hover:not(.on) i {
+  color: var(--td-brand-blue, #0d6efd);
+}
+
+/* Mobile Breakpoints */
+@media (max-width: 767.98px) {
+  .acct-wrap > .hero.pg-h,
+  .account-overview-page .acct-wrap > .hero.pg-h,
+  .account-shared-top .acct-wrap > .hero.pg-h {
+    width: calc(100vw - 2 * var(--td-space-2, 12px));
+    min-height: 150px;
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+  .acct-nav,
+  .account-overview-page .acct-nav,
+  .account-shared-top .acct-nav {
+    margin-top: -34px;
+    padding: 8px 10px;
+    border-radius: 18px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .acct-nav .who {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 4px 6px 8px;
+    margin-bottom: 6px;
+  }
+  .acct-nav .tabs {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .acct-nav .tabs li {
+    flex: 1 1 0;
+  }
+  .acct-nav .tabs a {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 10px;
+    min-width: 0;
+  }
+  .pg-h h1 {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .pg-h p {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0;
+  }
+}

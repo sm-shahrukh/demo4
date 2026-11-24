@@ -1,0 +1,924 @@
+/* ==========================================================================
+   TravelDeals - 16 My Wallet Page Stylesheet
+   Matches images/demo/16-Wallet.png (Desktop & Mobile)
+   ========================================================================== */
+
+.wallet-page {
+  background-color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', var(--font-body, system-ui, sans-serif);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wallet-page .acct-pages-nav {
+  display: none !important;
+}
+
+.wallet-page .acct {
+  padding-top: 24px;
+  padding-bottom: 60px;
+}
+
+.wallet-page .acct-wrap {
+  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.wallet-page .acct-wrap > .hero.pg-h {
+  position: relative;
+  left: 50%;
+  width: calc(100vw - 2 * var(--td-hero-banner-horizontal-inset));
+  height: auto;
+  min-height: 182px;
+  padding: 28px max(0px, calc((100vw - min(calc(var(--td-content-max-width) - 24px), calc(100vw - 2 * var(--td-content-gutter)))) / 2 - var(--td-hero-banner-horizontal-inset)));
+  transform: translateX(-50%);
+  border-radius: 22px;
+  box-sizing: border-box;
+  background: linear-gradient(90deg, rgba(var(--td-brand-navy-rgb), .8), rgba(var(--td-brand-navy-rgb), .35)), url('../images/seats-meals-baggage-hero.jpg') center / cover no-repeat;
+}
+.wallet-page .acct-nav {
+  position: relative;
+  z-index: 1;
+  margin-top: -39px !important;
+  margin-bottom: 24px;
+  padding: 4px 16px;
+  border-radius: 999px;
+}
+.wallet-page .acct-nav .tabs a { flex-direction: row; justify-content: center; gap: 8px; padding: 12px 8px; }
+@media (max-width: 767.98px) {
+  .wallet-page .acct-wrap > .hero.pg-h { width: calc(100vw - 2 * var(--td-space-2)); min-height: 150px; padding: 22px 20px; border-radius: 18px; }
+  .wallet-page .acct-nav { margin-top: -34px !important; padding: 6px 10px; border-radius: 18px; }
+  .wallet-page .acct-nav .tabs a { flex-direction: column; gap: 2px; padding: 5px 3px; font-size: 10px; }
+}
+.wallet-page .acct-wrap > .hero.pg-h h1 { color: var(--td-brand-yellow) !important; }
+.wallet-page .acct-wrap > .hero.pg-h p { color: #fff; }
+
+/* 1. Page Header */
+.wallet-page .wal-header {
+  margin-bottom: 16px;
+}
+
+.wallet-page .wal-header h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.wallet-page .wal-header p {
+  font-size: 13.5px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 2. Horizontal Navigation Tabs Bar */
+.wallet-page .wal-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 24px;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.wallet-page .wal-tabs-bar li {
+  margin: 0;
+  padding: 0;
+}
+
+.wallet-page .wal-tabs-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0 14px;
+  color: #64748b;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+
+.wallet-page .wal-tabs-bar a i {
+  font-size: 16px;
+  color: #64748b;
+  transition: color 0.18s ease;
+}
+
+.wallet-page .wal-tabs-bar a:hover {
+  color: #0f172a;
+}
+
+.wallet-page .wal-tabs-bar a:hover i {
+  color: #0f172a;
+}
+
+.wallet-page .wal-tabs-bar a.on {
+  color: #0d6efd;
+}
+
+.wallet-page .wal-tabs-bar a.on i {
+  color: #0d6efd;
+}
+
+.wallet-page .wal-tabs-bar a.on::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0d6efd;
+  border-radius: 3px 3px 0 0;
+}
+
+/* 3. Top Balance Card (Deep Blue) */
+.wallet-page .wal-card-balance {
+  background: linear-gradient(135deg, #0d52d6 0%, #114bb8 100%);
+  border-radius: 16px;
+  padding: 24px 26px;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -4px rgba(13, 82, 214, 0.28);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wallet-page .wal-card-balance .bg-plane-trail {
+  position: absolute;
+  right: 18px;
+  top: 30px;
+  width: 190px;
+  height: 95px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.wallet-page .wal-balance-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.wallet-page .wal-balance-top .wal-icon-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.wallet-page .wal-balance-amount {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 10px 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.wallet-page .wal-balance-sub {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 20px;
+}
+
+.wallet-page .wal-btn-add {
+  background: #ffffff;
+  color: #0d47a1;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 8px 22px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  align-self: flex-start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wallet-page .wal-btn-add:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: #082d68;
+}
+
+/* 4. Top Pending Refund Card */
+.wallet-page .wal-card-refund {
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wallet-page .wal-refund-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wallet-page .wal-refund-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #0d6efd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.wallet-page .wal-refund-label {
+  font-size: 13px;
+  color: #334155;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wallet-page .wal-refund-amount {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 10px 0 2px;
+  letter-spacing: -0.01em;
+}
+
+.wallet-page .wal-refund-sub {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.wallet-page .wal-btn-details {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0d6efd;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 6px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.wallet-page .wal-btn-details:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #0b5ed7;
+}
+
+/* 5. Transactions Section */
+.wallet-page .wal-card-tx {
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  margin-top: 20px;
+}
+
+.wallet-page .wal-tx-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.wallet-page .wal-tx-sub {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.wallet-page .wal-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.wallet-page .wal-pills .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.wallet-page .wal-pills .pill.on {
+  background: #0f294d;
+  color: #ffffff;
+  border: 1px solid #0f294d;
+  box-shadow: 0 2px 6px rgba(15, 41, 77, 0.15);
+}
+
+.wallet-page .wal-pills .pill:not(.on) {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.wallet-page .wal-pills .pill:not(.on):hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* Transactions Table */
+.wallet-page .wal-tx-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wallet-page .wal-tx-table th {
+  padding: 10px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.wallet-page .wal-tx-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  font-size: 13px;
+}
+
+.wallet-page .wal-tx-table tr:last-child td {
+  border-bottom: none;
+}
+
+.wallet-page .wal-tx-row {
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.wallet-page .wal-tx-row:hover {
+  background-color: #f8fafc;
+}
+
+.wallet-page .wal-tx-date {
+  font-size: 12.5px;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.wallet-page .wal-tx-date small {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.wallet-page .wal-tx-desc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wallet-page .wal-tx-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #0d6efd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.wallet-page .wal-tx-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1px;
+}
+
+.wallet-page .wal-tx-info small {
+  display: block;
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.wallet-page .wal-tx-amount {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.wallet-page .wal-badge-completed {
+  background: #ebfbf2;
+  color: #16a34a;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.wallet-page .wal-badge-pending {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.wallet-page .wal-badge-credit {
+  background: #ebfbf2;
+  color: #16a34a;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.wallet-page .wal-btn-dots {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* 6. Transaction Details Card (Right Column) */
+.wallet-page .wal-card-details {
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.wallet-page .wal-details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.wallet-page .wal-details-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.wallet-page .wal-tx-summary-box {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.wallet-page .wal-tx-summary-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0d6efd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.wallet-page .wal-kv-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+.wallet-page .wal-kv-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 12.5px;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.wallet-page .wal-kv-list li:last-child {
+  border-bottom: none;
+}
+
+.wallet-page .wal-kv-list li strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.wallet-page .wal-btn-receipt {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  height: 40px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.wallet-page .wal-btn-receipt:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* 7. Add Funds Modal */
+.wallet-page .wal-modal-dialog {
+  max-width: 440px;
+  margin: 1.75rem auto;
+}
+
+.wallet-page .wal-modal-content {
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.wallet-page .wal-modal-body {
+  padding: 24px 26px;
+  position: relative;
+}
+
+.wallet-page .wal-modal-close {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  z-index: 2;
+}
+
+.wallet-page .wal-modal-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.wallet-page .wal-modal-sub {
+  font-size: 12.5px;
+  color: #64748b;
+  margin: 0 0 18px;
+}
+
+.wallet-page .wal-chipset {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.wallet-page .wal-chipset label {
+  cursor: pointer;
+  margin: 0;
+}
+
+.wallet-page .wal-chipset input[type="radio"] {
+  display: none;
+}
+
+.wallet-page .wal-chipset span {
+  display: block;
+  text-align: center;
+  padding: 7px 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  background: #ffffff;
+  transition: all 0.18s ease;
+}
+
+.wallet-page .wal-chipset input[type="radio"]:checked + span {
+  background: #0d47a1;
+  color: #ffffff;
+  border-color: #0d47a1;
+}
+
+.wallet-page .wal-amount-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 18px;
+}
+
+.wallet-page .wal-pay-opt {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: all 0.18s ease;
+}
+
+.wallet-page .wal-pay-opt.selected {
+  border-color: #0d6efd;
+  background: #f8fafc;
+}
+
+.wallet-page .wal-pay-opt input[type="radio"] {
+  accent-color: #0d6efd;
+  width: 16px;
+  height: 16px;
+}
+
+.wallet-page .wal-pay-opt-icon {
+  font-size: 18px;
+  color: #0d6efd;
+}
+
+.wallet-page .wal-pay-opt-text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1px;
+}
+
+.wallet-page .wal-pay-opt-text small {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.wallet-page .wal-btn-submit {
+  width: 100%;
+  background: #0d47a1;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 999px;
+  height: 42px;
+  border: none;
+  margin-top: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.wallet-page .wal-btn-submit:hover {
+  background: #092c68;
+}
+
+/* 8. Mobile Navigation */
+.wallet-page .td-mobile-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 1030;
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.wallet-page .td-mobile-navigation a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.wallet-page .td-mobile-navigation a i {
+  font-size: 18px;
+}
+
+.wallet-page .td-mobile-navigation a.active,
+.wallet-page .td-mobile-navigation a[aria-current="page"] {
+  color: #0d6efd;
+}
+
+@media (min-width: 992px) {
+  .wallet-page .td-mobile-navigation {
+    display: none;
+  }
+}
+
+/* 9. Mobile Breakpoints */
+@media (max-width: 991.98px) {
+  .wallet-page {
+    padding-bottom: 74px;
+  }
+
+  .wallet-page .acct {
+    padding-top: 12px;
+    padding-bottom: 24px;
+  }
+
+  .wallet-page .wal-header h1 {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .wallet-page .wal-header p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* Mobile Tabs */
+  .wallet-page .wal-tabs-bar {
+    gap: 0;
+    justify-content: space-around;
+    padding: 0;
+    margin-bottom: 16px;
+  }
+
+  .wallet-page .wal-tabs-bar li {
+    flex: 1;
+    text-align: center;
+  }
+
+  .wallet-page .wal-tabs-bar a {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 2px 8px;
+    font-size: 11px;
+  }
+
+  .wallet-page .wal-tabs-bar a i {
+    font-size: 18px;
+  }
+
+  .wallet-page .wal-tabs-bar a.on::after {
+    bottom: -1px;
+    left: 20%;
+    right: 20%;
+    height: 2.5px;
+  }
+
+  .wallet-page .wal-card-balance {
+    padding: 20px 22px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+
+  .wallet-page .wal-balance-amount {
+    font-size: 26px;
+  }
+
+  .wallet-page .wal-card-refund {
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+
+  .wallet-page .wal-refund-amount {
+    font-size: 22px;
+  }
+
+  .wallet-page .wal-card-tx {
+    padding: 16px;
+    border-radius: 16px;
+    margin-top: 16px;
+  }
+
+  /* Mobile Tx List */
+  .wallet-page .wal-tx-table {
+    display: block;
+  }
+
+  .wallet-page .wal-tx-table thead {
+    display: none;
+  }
+
+  .wallet-page .wal-tx-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wallet-page .wal-tx-table tr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .wallet-page .wal-tx-table td {
+    padding: 0;
+    border: none;
+  }
+
+  .wallet-page .wal-tx-table td:first-child {
+    display: none;
+  }
+
+  .wallet-page .wal-tx-table td:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .wallet-page .wal-tx-table td:nth-child(3) {
+    display: none;
+  }
+
+  .wallet-page .wal-tx-table td:nth-child(4) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    text-align: right;
+  }
+
+  .wallet-page .wal-tx-table td:nth-child(5) {
+    display: none;
+  }
+
+  .wallet-page .wal-tx-table td:nth-child(6) {
+    display: none;
+  }
+
+  /* Sheet modal */
+  .wallet-page .modal.sheet .wal-modal-dialog {
+    max-width: none;
+    margin: 0;
+    position: fixed;
+    bottom: 58px;
+    left: 0;
+    right: 0;
+  }
+
+  .wallet-page .modal.sheet .wal-modal-content {
+    border-radius: 20px 20px 0 0;
+  }
+}

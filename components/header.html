@@ -26,8 +26,8 @@
       <a href="about-us.html">About us</a>
     </nav>
     <div class="td-header-actions">
-      <a class="td-sign-in" href="index.html#help">Sign In</a>
-      <a class="td-get-started" href="search-flight.html"><span class="td-search-label td-search-label--out">Get Started</span><span class="td-search-label td-search-label--in" aria-hidden="true">Sign Up</span></a>
+      <a class="td-sign-in" href="#td-auth-login" data-auth-open="login">Sign In</a>
+      <a class="td-get-started" href="#td-auth-create" data-auth-open="create"><span class="td-search-label td-search-label--out">Get Started</span><span class="td-search-label td-search-label--in" aria-hidden="true">Sign Up</span></a>
     </div>
     <details class="td-mobile-menu">
       <summary aria-label="Toggle navigation menu"><i class="bi bi-list td-mobile-menu-open" aria-hidden="true"></i><i class="bi bi-x-lg td-mobile-menu-close" aria-hidden="true"></i></summary>
@@ -41,10 +41,125 @@
         <a href="about-us.html">About us</a>
       </nav>
         <div class="td-mobile-menu-actions">
-          <a class="td-mobile-sign-in" href="index.html#help">Sign In</a>
-          <a class="td-mobile-get-started" href="search-flight.html">Get Started</a>
+        <a class="td-mobile-sign-in" href="#td-auth-login" data-auth-open="login">Sign In</a>
+        <a class="td-mobile-get-started" href="#td-auth-create" data-auth-open="create">Get Started</a>
         </div>
       </div>
     </details>
   </div>
 </header>
+<div class="td-auth-modal" id="td-auth-modal" hidden aria-hidden="true">
+  <div class="td-auth-backdrop" data-auth-close></div>
+  <section class="td-auth-dialog" role="dialog" aria-modal="true" aria-labelledby="td-auth-login-title" tabindex="-1">
+    <div class="td-auth-mobile-handle" aria-hidden="true"></div>
+    <div class="td-auth-visual" data-state="login">
+      <span class="td-auth-visual-copy" data-auth-visual="login">
+      <strong>Welcome back<br />to TravelDeals</strong>
+      <small>Log in to manage your bookings, trips and saved plans.</small>
+      </span>
+      <span class="td-auth-visual-copy" data-auth-visual="create" hidden>
+      <strong>Join TravelDeals</strong>
+      <small>Create an account and start planning your next journey.</small>
+      </span>
+      <span class="td-auth-visual-copy" data-auth-visual="forgot" hidden>
+      <strong>Reset your<br />password</strong>
+      <small>Get back to planning your next trip in no time.</small>
+      </span>
+    </div>
+    <div class="td-auth-content">
+      <button class="td-auth-close" type="button" aria-label="Close dialog" data-auth-close><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+
+      <form class="td-auth-view" data-auth-view="login" data-auth-form="login">
+      <h2 id="td-auth-login-title">Log in</h2>
+      <p class="td-auth-subtitle">Access your TravelDeals account.</p>
+      <label class="td-auth-field">
+        <i class="bi bi-envelope" aria-hidden="true"></i>
+        <span class="visually-hidden">Email address</span>
+        <input type="email" name="email" placeholder="Email address" autocomplete="email" required />
+      </label>
+      <label class="td-auth-field">
+        <i class="bi bi-lock" aria-hidden="true"></i>
+        <span class="visually-hidden">Password</span>
+        <input type="password" name="password" placeholder="Password" autocomplete="current-password" required />
+        <button class="td-auth-password-toggle" type="button" aria-label="Show password" data-auth-password-toggle><i class="bi bi-eye" aria-hidden="true"></i></button>
+      </label>
+      <div class="td-auth-options">
+        <label><input type="checkbox" name="remember" /> <span>Remember me</span></label>
+        <button type="button" class="td-auth-text-button" data-auth-open="forgot">Forgot password?</button>
+      </div>
+      <button class="td-auth-primary" type="submit">Log in</button>
+      <div class="td-auth-divider"><span>or continue with</span></div>
+      <div class="td-auth-social-row">
+        <button class="td-auth-social" type="button" data-auth-provider="Google"><span class="td-auth-social-icon td-auth-social-icon--google" aria-hidden="true">G</span>Continue with Google</button>
+        <button class="td-auth-social" type="button" data-auth-provider="Facebook"><i class="bi bi-facebook td-auth-social-icon td-auth-social-icon--facebook" aria-hidden="true"></i>Continue with Facebook</button>
+      </div>
+      <p class="td-auth-switch">Don't have an account? <button type="button" class="td-auth-text-button" data-auth-open="create">Create account</button></p>
+      <p class="td-auth-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <form class="td-auth-view" data-auth-view="create" data-auth-form="create" hidden>
+      <h2 id="td-auth-create-title">Create account</h2>
+      <p class="td-auth-subtitle">It's free and takes less than a minute.</p>
+      <div class="td-auth-form-group">
+        <label class="td-auth-label" for="td-auth-name">Full name <span aria-hidden="true">*</span></label>
+        <div class="td-auth-field">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <input id="td-auth-name" type="text" name="name" placeholder="Full name" autocomplete="name" required />
+        </div>
+      </div>
+      <div class="td-auth-form-group">
+        <label class="td-auth-label" for="td-auth-create-email">Email address <span aria-hidden="true">*</span></label>
+        <div class="td-auth-field">
+          <i class="bi bi-envelope" aria-hidden="true"></i>
+          <input id="td-auth-create-email" type="email" name="email" placeholder="you@gmail.com" autocomplete="email" required />
+        </div>
+      </div>
+      <div class="td-auth-form-group">
+        <label class="td-auth-label" for="td-auth-phone">Phone number <span aria-hidden="true">*</span></label>
+        <div class="td-auth-field">
+          <i class="bi bi-telephone" aria-hidden="true"></i>
+          <input id="td-auth-phone" type="tel" name="phone" placeholder="+92 300 1234567" autocomplete="tel" required />
+        </div>
+      </div>
+      <div class="td-auth-form-group">
+        <label class="td-auth-label" for="td-auth-create-password">Password <span aria-hidden="true">*</span></label>
+        <div class="td-auth-field">
+          <i class="bi bi-lock" aria-hidden="true"></i>
+          <input id="td-auth-create-password" type="password" name="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required data-auth-strength-input />
+          <button class="td-auth-password-toggle" type="button" aria-label="Show password" data-auth-password-toggle><i class="bi bi-eye" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="td-auth-strength" aria-live="polite"><span><i></i><i></i><i></i></span><small data-auth-strength-label>Use at least 6 characters</small></div>
+      <div class="td-auth-form-group">
+        <label class="td-auth-label" for="td-auth-confirm-password">Confirm password <span aria-hidden="true">*</span></label>
+        <div class="td-auth-field">
+          <i class="bi bi-lock" aria-hidden="true"></i>
+          <input id="td-auth-confirm-password" type="password" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" minlength="6" required data-auth-confirm-password />
+          <button class="td-auth-password-toggle" type="button" aria-label="Show password" data-auth-password-toggle><i class="bi bi-eye" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <label class="td-auth-terms"><input type="checkbox" name="terms" required /> <span>I agree to the <u>Terms of service</u> and <u>Privacy policy</u>.</span></label>
+      <button class="td-auth-primary" type="submit">Create account</button>
+      <div class="td-auth-divider"><span>or continue with</span></div>
+      <div class="td-auth-social-row">
+        <button class="td-auth-social" type="button" data-auth-provider="Google"><span class="td-auth-social-icon td-auth-social-icon--google" aria-hidden="true">G</span>Continue with Google</button>
+        <button class="td-auth-social" type="button" data-auth-provider="Facebook"><i class="bi bi-facebook td-auth-social-icon td-auth-social-icon--facebook" aria-hidden="true"></i>Continue with Facebook</button>
+      </div>
+      <p class="td-auth-switch">Already have an account? <button type="button" class="td-auth-text-button" data-auth-open="login">Log in</button></p>
+      <p class="td-auth-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <form class="td-auth-view" data-auth-view="forgot" data-auth-form="forgot" hidden>
+      <h2 id="td-auth-forgot-title">Forgot password?</h2>
+      <p class="td-auth-subtitle">Enter your email and we'll send you a link to reset your password.</p>
+      <label class="td-auth-field">
+        <i class="bi bi-envelope" aria-hidden="true"></i>
+        <span class="visually-hidden">Email address</span>
+        <input type="email" name="email" placeholder="Email address" autocomplete="email" required />
+      </label>
+      <button class="td-auth-primary" type="submit">Send reset link</button>
+      <p class="td-auth-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
+</div>

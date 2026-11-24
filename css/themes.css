@@ -714,6 +714,24 @@ b {
 .pop {
   min-width: var(--td-popover-min-width);
 }
+/* Search interaction panels share the same surface across flight searches. */
+.td-fld > .pop,
+.sf-fld > .pop,
+.td-multi-location > .pop,
+.sf-multi-location > .pop,
+.dd > .dd-m {
+  background: #fff;
+  border: 1px solid #d8e4f8;
+  border-radius: 12px;
+  box-shadow: 0 5px 14px rgba(15, 35, 75, .14);
+  color: var(--td-text);
+}
+.dd > .dd-m .dd-o:hover,
+.dd > .dd-m .dd-o:focus-within,
+.dd > .dd-m .dd-o:has(:checked) {
+  background: #e6efff;
+  color: var(--td-blue);
+}
 .td-ft .pop,
 .sf-ft .pop {
   left: auto;

@@ -21,9 +21,17 @@
 }
 
 .my-bookings-page .acct-wrap {
-  max-width: 1140px;
+  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  max-width: none;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0;
+  box-sizing: border-box;
+}
+.my-bookings-page .acct-wrap > .row { margin-left: 0; margin-right: 0; }
+.my-bookings-page .acct-wrap > .row > :first-child { padding-left: 0; }
+.my-bookings-page .acct-wrap > .row > :last-child { padding-right: 0; }
+@media (max-width: 991.98px) {
+  .my-bookings-page .acct-wrap > .row > * { padding-left: 0; padding-right: 0; }
 }
 
 /* 3. Floating Navigation Tabs Card */
@@ -70,12 +78,27 @@
   transition: color 0.18s ease;
 }
 
-.my-bookings-page .bk-tabs-card a:hover {
-  color: #0f172a;
+.my-bookings-page .bk-tabs-card a:hover,
+.my-bookings-page .bk-tabs-card a:focus-visible {
+  background: #f4f7fc;
+  color: #0d6efd;
 }
 
-.my-bookings-page .bk-tabs-card a:hover i {
-  color: #0f172a;
+/* Match the header Sign In hover treatment on booking controls. */
+.my-bookings-page .bo:hover,
+.my-bookings-page .bo:focus-visible,
+.my-bookings-page .pill:hover,
+.my-bookings-page .pill:focus-visible {
+  border-color: var(--td-brand-blue);
+  background: linear-gradient(145deg, var(--td-active-soft), var(--td-white) 72%);
+  color: var(--td-brand-blue);
+  box-shadow: var(--td-shadow);
+  transform: translateY(-1px);
+}
+
+.my-bookings-page .bk-tabs-card a:hover i,
+.my-bookings-page .bk-tabs-card a:focus-visible i {
+  color: #0d6efd;
 }
 
 .my-bookings-page .bk-tabs-card a.on {
@@ -386,6 +409,8 @@
 
 .my-bookings-page .acts li a:hover {
   background: #f8fafc;
+  box-shadow: inset 0 0 0 1px var(--blue);
+  transform: none;
 }
 
 .my-bookings-page .acts li a i:first-child {
@@ -935,6 +960,23 @@
 }
 .my-bookings-page .hero.bk-hero h1 { color: var(--td-brand-yellow) !important; }
 .my-bookings-page .hero.bk-hero p { color: #fff; }
+.my-bookings-page .acct-nav {
+  position: relative;
+  z-index: 2;
+  margin: -39px 0 24px;
+  padding: 4px 16px;
+  border-radius: 999px;
+}
+.my-bookings-page .acct-nav .tabs { flex: 1; margin: 0; border: 0; }
+.my-bookings-page .acct-nav .tabs li { flex: 1 1 0; min-width: 0; }
+.my-bookings-page .acct-nav .tabs a { flex-direction: row; justify-content: center; gap: 8px; padding: 12px 8px; }
+.my-bookings-page .acct-nav .tabs a.on {
+  border-radius: 12px;
+  border-bottom-color: var(--td-brand-blue);
+  background: linear-gradient(145deg, var(--td-active-soft), var(--td-white) 72%);
+  color: var(--td-brand-blue);
+  box-shadow: var(--td-shadow);
+}
 @media (max-width: 767.98px) {
   .my-bookings-page .acct-wrap > .hero.bk-hero {
     width: calc(100vw - 2 * var(--td-space-2));
@@ -942,4 +984,6 @@
     padding: 22px 20px;
     border-radius: 18px;
   }
+  .my-bookings-page .acct-nav { margin-top: -34px; padding: 6px 10px; border-radius: 18px; }
+  .my-bookings-page .acct-nav .tabs a { flex-direction: column; gap: 2px; padding: 5px 3px; font-size: 10px; }
 }

@@ -15,32 +15,30 @@
 <link href="css/account.css" rel="stylesheet">
 <link href="css/my-bookings.css" rel="stylesheet">
 <link href="components/footer.css?v=20261112-31" rel="stylesheet">
+<link href="css/account-top-shared.css" rel="stylesheet">
 </head>
-<body class="my-bookings-page">
+<body class="my-bookings-page account-shared-top">
 
 <div data-component="header"></div>
 
 <main class="acct">
-  <nav class="acct-pages-nav" aria-label="Account pages">
+  <nav class="acct-pages-nav d-none" aria-label="Account pages">
     <a href="account-overview.html">Overview</a><a href="my-bookings.html" aria-current="page">Bookings</a><a href="wallet.html">Wallet</a><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a><a href="saved-travellers.html">Travelers</a><a href="payment-methods.html">Payment methods</a><a href="preferences-notifications.html">Preferences</a><a href="help-support.html">Help &amp; support</a><a href="search-popups.html">Search tools</a>
   </nav>
 
   <div class="container acct-wrap">
-    <!-- Hero Banner -->
-    <section class="hero bk-hero">
+    <!-- Hero Banner (Matches media_1795504369825_5e020fe7.jpg) -->
+    <div class="hero pg-h">
       <span class="eyebrow">MY ACCOUNT</span>
-      <h1>My bookings</h1>
-      <p>View and manage your flight, hotel and visa bookings in one place.</p>
-    </section>
+      <h1>Your next journey, all in one place.</h1>
+      <p>
+        Manage your bookings, wallet, rewards, and travel details &mdash; so
+        you can spend less time planning and more time exploring.
+      </p>
+    </div>
 
     <!-- Floating Navigation Tabs Card -->
-    <ul class="tabs bk-tabs-card">
-      <li><a href="account-overview.html"><i class="bi bi-house"></i><span>Overview</span></a></li>
-      <li><a class="on" href="my-bookings.html"><i class="bi bi-calendar3"></i><span>My bookings</span></a></li>
-      <li><a href="#"><i class="bi bi-bookmark"></i><span class="d-none d-md-inline">Saved trips</span><span class="d-md-none">Saved</span></a></li>
-      <li><a href="saved-travellers.html"><i class="bi bi-people"></i><span>Travelers</span></a></li>
-      <li><a href="#"><i class="bi bi-gear"></i><span class="d-none d-md-inline">Account settings</span><span class="d-md-none">Settings</span></a></li>
-    </ul>
+    <div class="cx acct-nav"><div class="who"><img class="av who-profile-img" src="images/profile-img.avif" alt="Ali Khan"><div><strong>Ali Khan</strong><span>My Account <i class="bi bi-chevron-down"></i></span></div></div><ul class="tabs"><li><a href="account-overview.html"><i class="bi bi-house"></i><span>Overview</span></a></li><li><a href="my-bookings.html" class="on" aria-current="page"><i class="bi bi-calendar3"></i><span>Bookings</span></a></li><li><a href="wallet.html"><i class="bi bi-wallet2"></i><span>Wallet</span></a></li><li><a href="rewards.html"><i class="bi bi-gift"></i><span>Rewards</span></a></li><li><a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a></li></ul></div>
 
     <!-- Filter Pills & Search Bar -->
     <div class="row g-2 align-items-center bk-filter-row">
@@ -163,7 +161,7 @@
         </div>
         <div class="bk-action">
           <button class="bk-btn-manage" type="button" data-bs-toggle="collapse" data-bs-target="#manage2" aria-expanded="true" aria-controls="manage2">
-            <span>Manage booking</span> <i class="bi bi-chevron-down"></i>
+            <span>Manage booking</span> <i class="bi bi-chevron-up"></i>
           </button>
         </div>
       </div>

@@ -432,6 +432,17 @@
   text-decoration: none;
   transition: all 180ms ease;
 }
+@media (max-width: 767.98px) {
+  .wallet-page .wal-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .wallet-page .wal-pills .pill {
+    flex: 1 1 auto;
+    padding-inline: 12px;
+  }
+}
 .pill:hover {
   background: var(--tint);
   color: var(--blue);
@@ -789,6 +800,17 @@
   height: 100%;
   color: var(--navy);
   text-decoration: none;
+}
+.account-overview-page .stat {
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.account-overview-page .stat:hover,
+.account-overview-page .stat:focus-visible {
+  border-color: var(--td-brand-blue);
+  background: linear-gradient(145deg, var(--td-active-soft), var(--td-white) 72%);
+  color: var(--td-brand-blue);
+  box-shadow: var(--td-shadow);
+  transform: translateY(-1px);
 }
 .stat small {
   font-size: 11.5px;
@@ -2039,7 +2061,10 @@
 }
 
 /* Shared fixes */
-.account-overview-page .acct-wrap > .hero.pg-h {
+/* Shared Hero & Navigation across all My Account pages (Matches media_1795504369825_5e020fe7.jpg) */
+.acct-wrap > .hero.pg-h,
+.account-overview-page .acct-wrap > .hero.pg-h,
+.account-shared-top .acct-wrap > .hero.pg-h {
   position: relative;
   left: 50%;
   width: calc(100vw - 2 * var(--td-hero-banner-horizontal-inset));
@@ -2049,51 +2074,185 @@
   border-radius: 22px;
   background: linear-gradient(90deg, rgba(var(--td-brand-navy-rgb), .8), rgba(var(--td-brand-navy-rgb), .35)), url('../images/seats-meals-baggage-hero.jpg') center / cover no-repeat;
 }
-.account-overview-page .hero.pg-h h1 { color: var(--td-brand-yellow) !important; }
-.account-overview-page .hero.pg-h p { color: #fff; }
-.account-overview-page .acct-wrap > .row {
+.acct-wrap > .hero.pg-h .eyebrow,
+.account-overview-page .hero.pg-h .eyebrow,
+.account-shared-top .hero.pg-h .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+.acct-wrap > .hero.pg-h h1,
+.account-overview-page .hero.pg-h h1,
+.account-shared-top .hero.pg-h h1 {
+  color: var(--td-brand-yellow, #ffc21c) !important;
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+.acct-wrap > .hero.pg-h p,
+.account-overview-page .hero.pg-h p,
+.account-shared-top .hero.pg-h p {
+  color: #ffffff;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  max-width: 520px;
+  margin: 0;
+  opacity: 0.95;
+}
+.rewards-page .vc { padding: 0 !important; }
+.rewards-page .vc > .vc-i { width: 100%; margin: 0; border-radius: 0; }
+.rewards-page .reward-redeem-btn {
+  width: 110px;
+  min-width: 110px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+}
+.rewards-page .reward-confirm-btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+}
+.profile-page .profile-save-btn {
+  min-width: 142px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+}
+.account-overview-page .acct-wrap > .row,
+.wallet-page .acct-wrap > .row {
   margin-right: 0;
   margin-left: 0;
+}
+.wallet-page .acct-wrap {
+  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
 }
 .account-overview-page .acct-wrap > :not(.hero.pg-h) {
   box-sizing: border-box;
   max-width: 100%;
 }
-.account-overview-page .acct-wrap > .row > :first-child { padding-left: 0; }
-.account-overview-page .acct-wrap > .row > :last-child { padding-right: 0; }
+.account-overview-page .acct-wrap > .row > :first-child,
+.wallet-page .acct-wrap > .row > :first-child { padding-left: 0; }
+.account-overview-page .acct-wrap > .row > :last-child,
+.wallet-page .acct-wrap > .row > :last-child { padding-right: 0; }
 @media (max-width: 991.98px) {
-  .account-overview-page .acct-wrap > .row > * { padding-left: 0; padding-right: 0; }
+  .account-overview-page .acct-wrap > .row > *,
+  .wallet-page .acct-wrap > .row > * { padding-left: 0; padding-right: 0; }
 }
 .account-overview-page .trip-i {
   background-image: linear-gradient(rgba(8, 28, 60, 0.18), rgba(8, 28, 60, 0.18)), url("../images/city.jpg");
 }
-.account-overview-page .acct-nav {
+.acct-nav,
+.account-overview-page .acct-nav,
+.account-shared-top .acct-nav {
   position: relative;
   z-index: 1;
   margin-top: -39px;
   margin-bottom: 24px;
   padding: 4px 16px;
   border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--line, #e2e8f0);
 }
-.account-overview-page .acct-nav .tabs a { flex-direction: row; justify-content: center; gap: 8px; padding: 12px 8px; }
+.acct-nav .tabs,
+.account-overview-page .acct-nav .tabs,
+.account-shared-top .acct-nav .tabs {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.acct-nav .tabs a,
+.account-overview-page .acct-nav .tabs a,
+.account-shared-top .acct-nav .tabs a {
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: all 180ms ease;
+}
+.acct-nav .tabs a.on,
+.acct-nav .tabs a[aria-current="page"],
+.account-overview-page .acct-nav .tabs a.on,
+.account-overview-page .acct-nav .tabs a[aria-current="page"],
+.account-shared-top .acct-nav .tabs a.on,
+.account-shared-top .acct-nav .tabs a[aria-current="page"] {
+  border-radius: 12px;
+  border-bottom-color: var(--td-brand-blue, #0d6efd);
+  background: linear-gradient(145deg, var(--td-active-soft, rgba(30, 80, 210, 0.1)), var(--td-white, #ffffff) 72%);
+  color: var(--td-brand-blue, #0d6efd);
+  box-shadow: var(--td-shadow, 0 2px 6px rgba(13, 110, 253, 0.12));
+}
+.acct-nav .tabs a:hover:not(.on),
+.acct-nav .tabs a:focus-visible:not(.on),
+.account-overview-page .acct-nav .tabs a:hover:not(.on),
+.account-overview-page .acct-nav .tabs a:focus-visible:not(.on),
+.account-shared-top .acct-nav .tabs a:hover:not(.on),
+.account-shared-top .acct-nav .tabs a:focus-visible:not(.on) {
+  border-bottom-color: transparent;
+  background: #f4f7fc;
+  color: var(--td-brand-blue, #0d6efd);
+  box-shadow: none;
+  transform: none;
+}
+.acct-nav .tabs a:hover:not(.on) i,
+.acct-nav .tabs a:focus-visible:not(.on) i,
+.account-overview-page .acct-nav .tabs a:hover:not(.on) i,
+.account-overview-page .acct-nav .tabs a:focus-visible:not(.on) i,
+.account-shared-top .acct-nav .tabs a:hover:not(.on) i,
+.account-shared-top .acct-nav .tabs a:focus-visible:not(.on) i {
+  color: var(--td-brand-blue, #0d6efd);
+}
 @media (max-width: 767.98px) {
-  .account-overview-page .acct-wrap > .hero.pg-h {
+  .acct-wrap > .hero.pg-h,
+  .account-overview-page .acct-wrap > .hero.pg-h,
+  .account-shared-top .acct-wrap > .hero.pg-h {
     width: calc(100vw - 2 * var(--td-space-2));
     min-height: 150px;
     padding: 22px 20px;
     border-radius: 18px;
   }
-  .account-overview-page .acct-nav { margin-top: -34px; }
+  .acct-nav,
+  .account-overview-page .acct-nav,
+  .account-shared-top .acct-nav { margin-top: -34px; }
 }
 @media (max-width: 767.98px) {
-  .account-overview-page .acct-pages-nav { display: none; }
-  .account-overview-page .acct { padding-top: 8px; font-size: 12px; }
-  .account-overview-page .acct-nav { padding: 6px 10px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--td-shadow); }
-  .account-overview-page .who { padding: 4px 6px; margin-bottom: 2px; }
-  .account-overview-page .acct-nav .tabs a { flex-direction: column; gap: 2px; padding: 5px 3px; font-size: 10px; min-width: 0; }
-  .account-overview-page .tabs li { flex: 1 1 0; }
-  .account-overview-page .pg-h h1 { font-size: 22px; line-height: 1.25; }
-  .account-overview-page .pg-h p { font-size: 12px; line-height: 1.35; margin: 0; }
+  .account-overview-page .acct-pages-nav,
+  .account-shared-top .acct-pages-nav { display: none; }
+  .account-overview-page .acct,
+  .account-shared-top .acct { padding-top: 8px; font-size: 12px; }
+  .acct-nav,
+  .account-overview-page .acct-nav,
+  .account-shared-top .acct-nav { padding: 6px 10px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--td-shadow); }
+  .who { padding: 4px 6px; margin-bottom: 2px; }
+  .acct-nav .tabs a,
+  .account-overview-page .acct-nav .tabs a,
+  .account-shared-top .acct-nav .tabs a { flex-direction: column; gap: 2px; padding: 5px 3px; font-size: 10px; min-width: 0; }
+  .tabs li { flex: 1 1 0; }
+  .pg-h h1 { font-size: 22px; line-height: 1.25; }
+  .pg-h p { font-size: 12px; line-height: 1.35; margin: 0; }
   .account-overview-page .trip-b { padding: 14px 18px 12px; }
   .account-overview-page .trip-b h2 { font-size: 17px; margin: 8px 0; }
   .account-overview-page .trip-b h2 i { margin: 0; }

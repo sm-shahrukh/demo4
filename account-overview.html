@@ -1,113 +1,306 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Account overview | TravelDeals</title>
-<link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="css/themes.css" rel="stylesheet">
-<link href="components/header.css?v=20261112-31" rel="stylesheet">
-<link href="css/account.css" rel="stylesheet">
-<link href="components/footer.css?v=20261112-31" rel="stylesheet">
-</head>
-<body class="account-overview-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Account overview | TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/themes.css" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account.css" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+  </head>
+  <body class="account-overview-page">
+    <div data-component="header"></div>
 
-<div data-component="header"></div>
+    <main class="acct">
+      <nav class="acct-pages-nav d-none" aria-label="Account pages">
+        <a href="account-overview.html" aria-current="page">Overview</a
+        ><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a
+        ><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a
+        ><a href="saved-travellers.html">Travelers</a
+        ><a href="payment-methods.html">Payment methods</a
+        ><a href="preferences-notifications.html">Preferences</a
+        ><a href="help-support.html">Help &amp; support</a
+        ><a href="search-popups.html">Search tools</a>
+      </nav>
 
-<main class="acct">
-<nav class="acct-pages-nav d-none" aria-label="Account pages">
-  <a href="account-overview.html" aria-current="page">Overview</a><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a><a href="saved-travellers.html">Travelers</a><a href="payment-methods.html">Payment methods</a><a href="preferences-notifications.html">Preferences</a><a href="help-support.html">Help &amp; support</a><a href="search-popups.html">Search tools</a>
-</nav>
+      <div class="container acct-wrap">
+        <div class="hero pg-h">
+          <span class="eyebrow">MY ACCOUNT</span>
+          <h1>Your next journey, all in one place.</h1>
+          <p>
+            Manage your bookings, wallet, rewards, and travel details &mdash; so
+            you can spend less time planning and more time exploring.
+          </p>
+        </div>
+        <div class="cx acct-nav">
+          <div class="who">
+            <img
+              class="av who-profile-img"
+              src="images/profile-img.avif"
+              alt="Ali Khan"
+            />
+            <div>
+              <strong>Ali Khan</strong
+              ><span>My Account <i class="bi bi-chevron-down"></i></span>
+            </div>
+          </div>
+          <ul class="tabs">
+            <li>
+              <a class="on" href="account-overview.html"
+                ><i class="bi bi-house"></i>Overview</a
+              >
+            </li>
+            <li>
+              <a href="my-bookings.html"
+                ><i class="bi bi-calendar3"></i>Bookings</a
+              >
+            </li>
+            <li>
+              <a href="wallet.html"><i class="bi bi-wallet2"></i>Wallet</a>
+            </li>
+            <li>
+              <a href="rewards.html"><i class="bi bi-gift"></i>Rewards</a>
+            </li>
+            <li>
+              <a href="profile.html"><i class="bi bi-person"></i>Profile</a>
+            </li>
+          </ul>
+        </div>
 
-<div class="container acct-wrap">
-<div class="hero pg-h">
-  <span class="eyebrow">MY ACCOUNT</span>
-  <h1>Your next journey, all in one place.</h1>
-  <p>Manage your bookings, wallet, rewards, and travel details &mdash; so you can spend less time planning and more time exploring.</p>
-</div>
-<div class="cx acct-nav">
-  <div class="who"><img class="av who-profile-img" src="images/profile-img.avif" alt="Ali Khan"><div><strong>Ali Khan</strong><span>My Account <i class="bi bi-chevron-down"></i></span></div></div>
-  <ul class="tabs">
-    <li><a class="on" href="account-overview.html"><i class="bi bi-house"></i>Overview</a></li>
-    <li><a href="my-bookings.html"><i class="bi bi-calendar3"></i>Bookings</a></li>
-    <li><a href="wallet.html"><i class="bi bi-wallet2"></i>Wallet</a></li>
-    <li><a href="rewards.html"><i class="bi bi-gift"></i>Rewards</a></li>
-    <li><a href="profile.html"><i class="bi bi-person"></i>Profile</a></li>
-  </ul>
-</div>
+        <section class="cx trip" aria-label="Upcoming trip">
+          <div class="trip-b">
+            <span class="tag"
+              ><i class="bi bi-airplane"></i> Upcoming trip</span
+            >
+            <h2>
+              Islamabad (ISB) <i class="bi bi-arrow-right"></i> Dubai (DXB)
+            </h2>
+            <ul class="chips">
+              <li><i class="bi bi-calendar3"></i> Sat, Nov 21, 2025</li>
+              <li><i class="bi bi-person"></i> 1 Traveler</li>
+              <li><i class="bi bi-person-workspace"></i> Economy</li>
+            </ul>
+            <a href="my-bookings.html" class="btn-search trip-booking-btn">
+              <span class="td-search-label td-search-label--out"
+                >View booking <i class="bi bi-chevron-right"></i
+              ></span>
+              <span
+                class="td-search-label td-search-label--in"
+                aria-hidden="true"
+                >View booking <i class="bi bi-chevron-right"></i
+              ></span>
+            </a>
+          </div>
+          <div
+            class="trip-i ph ph-dubai"
+            role="img"
+            aria-label="Dubai skyline"
+          ></div>
+        </section>
 
-<section class="cx trip" aria-label="Upcoming trip">
-  <div class="trip-b">
-    <span class="tag"><i class="bi bi-airplane"></i> Upcoming trip</span>
-    <h2>Islamabad (ISB) <i class="bi bi-arrow-right"></i> Dubai (DXB)</h2>
-    <ul class="chips">
-      <li><i class="bi bi-calendar3"></i> Sat, Nov 21, 2025</li>
-      <li><i class="bi bi-person"></i> 1 Traveler</li>
-      <li><i class="bi bi-person-workspace"></i> Economy</li>
-    </ul>
-    <a href="my-bookings.html" class="btn-search trip-booking-btn">
-      <span class="td-search-label td-search-label--out">View booking <i class="bi bi-chevron-right"></i></span>
-      <span class="td-search-label td-search-label--in" aria-hidden="true">View booking <i class="bi bi-chevron-right"></i></span>
-    </a>
-  </div>
-  <div class="trip-i ph ph-dubai" role="img" aria-label="Dubai skyline"></div>
-</section>
+        <div class="row g-2 g-lg-3 sec">
+          <div class="col-12 col-lg-4">
+            <a href="my-bookings.html" class="cx stat"
+              ><span class="ib"><i class="bi bi-calendar3"></i></span>
+              <div><small>Upcoming trips</small><strong>1</strong></div>
+              <i class="bi bi-chevron-right go"></i
+            ></a>
+          </div>
+          <div class="col-12 col-lg-4">
+            <a href="wallet.html" class="cx stat"
+              ><span class="ib"><i class="bi bi-wallet2"></i></span>
+              <div>
+                <small>Wallet balance</small><strong>PKR 12,500</strong>
+              </div>
+              <i class="bi bi-chevron-right go"></i
+            ></a>
+          </div>
+          <div class="col-12 col-lg-4">
+            <a href="rewards.html" class="cx stat"
+              ><span class="ib"><i class="bi bi-gift"></i></span>
+              <div><small>Reward points</small><strong>2,450</strong></div>
+              <i class="bi bi-chevron-right go"></i
+            ></a>
+          </div>
+        </div>
 
-<div class="row g-2 g-lg-3 sec">
-  <div class="col-12 col-lg-4"><a href="my-bookings.html" class="cx stat"><span class="ib"><i class="bi bi-calendar3"></i></span><div><small>Upcoming trips</small><strong>1</strong></div><i class="bi bi-chevron-right go"></i></a></div>
-  <div class="col-12 col-lg-4"><a href="wallet.html" class="cx stat"><span class="ib"><i class="bi bi-wallet2"></i></span><div><small>Wallet balance</small><strong>PKR 12,500</strong></div><i class="bi bi-chevron-right go"></i></a></div>
-  <div class="col-12 col-lg-4"><a href="rewards.html" class="cx stat"><span class="ib"><i class="bi bi-gift"></i></span><div><small>Reward points</small><strong>2,450</strong></div><i class="bi bi-chevron-right go"></i></a></div>
-</div>
+        <div class="row g-2 g-lg-3 sec">
+          <div class="col-12 col-lg-5">
+            <section class="cx h-100">
+              <div class="hd">
+                <div class="ic-row">
+                  <i class="bi bi-person fs-5 text-primary"></i>
+                  <div>
+                    <h2 class="st">Saved travellers</h2>
+                    <p class="ss">Quickly select travellers when you book.</p>
+                  </div>
+                </div>
+                <a href="saved-travellers.html" class="lk"
+                  >Add traveller <i class="bi bi-chevron-right"></i
+                ></a>
+              </div>
+              <ul class="rows">
+                <li>
+                  <span class="ib ib-r"><i class="bi bi-person"></i></span>
+                  <div class="m">
+                    <strong
+                      >Ali Khan
+                      <span class="bdg bdg-b ms-1">Primary</span></strong
+                    ><small
+                      >Passport: AJ1234567 &bull; Expires: Mar 10, 2030</small
+                    >
+                  </div>
+                  <i class="bi bi-chevron-right go"></i>
+                </li>
+                <li>
+                  <span class="ib ib-r"><i class="bi bi-person"></i></span>
+                  <div class="m">
+                    <strong>Sana Khan</strong
+                    ><small
+                      >Passport: BK7654321 &bull; Expires: Aug 21, 2029</small
+                    >
+                  </div>
+                  <i class="bi bi-chevron-right go"></i>
+                </li>
+              </ul>
+            </section>
+          </div>
+          <div class="col-12 col-lg-7">
+            <section class="cx h-100">
+              <div class="hd">
+                <div class="ic-row">
+                  <i class="bi bi-clock fs-5 text-primary"></i>
+                  <div>
+                    <h2 class="st">Recent activity</h2>
+                    <p class="ss">Your latest account activity and updates.</p>
+                  </div>
+                </div>
+                <a href="#" class="lk"
+                  >View all <i class="bi bi-chevron-right"></i
+                ></a>
+              </div>
+              <ul class="rows">
+                <li>
+                  <span class="ib ib-r"><i class="bi bi-airplane"></i></span>
+                  <div class="m">
+                    <strong>Flight booked: Islamabad &rarr; Dubai</strong
+                    ><small>Nov 10, 2025 &bull; Booking ID: TD784532</small>
+                  </div>
+                  <span class="bdg">Confirmed</span>
+                </li>
+                <li>
+                  <span class="ib ib-r"><i class="bi bi-wallet2"></i></span>
+                  <div class="m">
+                    <strong>Added to wallet</strong
+                    ><small>Nov 8, 2025 &bull; PKR 10,000</small>
+                  </div>
+                  <span class="bdg bdg-b">Completed</span>
+                </li>
+                <li>
+                  <span class="ib ib-r"><i class="bi bi-gift"></i></span>
+                  <div class="m">
+                    <strong>Reward points earned</strong
+                    ><small>Nov 8, 2025 &bull; From flight booking</small>
+                  </div>
+                  <span class="e">+2,450 pts</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
 
-<div class="row g-2 g-lg-3 sec">
-  <div class="col-12 col-lg-5">
-    <section class="cx h-100">
-      <div class="hd"><div class="ic-row"><i class="bi bi-person fs-5 text-primary"></i><div><h2 class="st">Saved travellers</h2><p class="ss">Quickly select travellers when you book.</p></div></div><a href="saved-travellers.html" class="lk">Add traveller <i class="bi bi-chevron-right"></i></a></div>
-      <ul class="rows">
-        <li><span class="ib ib-r"><i class="bi bi-person"></i></span><div class="m"><strong>Ali Khan <span class="bdg bdg-b ms-1">Primary</span></strong><small>Passport: AJ1234567 &bull; Expires: Mar 10, 2030</small></div><i class="bi bi-chevron-right go"></i></li>
-        <li><span class="ib ib-r"><i class="bi bi-person"></i></span><div class="m"><strong>Sana Khan</strong><small>Passport: BK7654321 &bull; Expires: Aug 21, 2029</small></div><i class="bi bi-chevron-right go"></i></li>
-      </ul>
-    </section>
-  </div>
-  <div class="col-12 col-lg-7">
-    <section class="cx h-100">
-      <div class="hd"><div class="ic-row"><i class="bi bi-clock fs-5 text-primary"></i><div><h2 class="st">Recent activity</h2><p class="ss">Your latest account activity and updates.</p></div></div><a href="#" class="lk">View all <i class="bi bi-chevron-right"></i></a></div>
-      <ul class="rows">
-        <li><span class="ib ib-r"><i class="bi bi-airplane"></i></span><div class="m"><strong>Flight booked: Islamabad &rarr; Dubai</strong><small>Nov 10, 2025 &bull; Booking ID: TD784532</small></div><span class="bdg">Confirmed</span></li>
-        <li><span class="ib ib-r"><i class="bi bi-wallet2"></i></span><div class="m"><strong>Added to wallet</strong><small>Nov 8, 2025 &bull; PKR 10,000</small></div><span class="bdg bdg-b">Completed</span></li>
-        <li><span class="ib ib-r"><i class="bi bi-gift"></i></span><div class="m"><strong>Reward points earned</strong><small>Nov 8, 2025 &bull; From flight booking</small></div><span class="e">+2,450 pts</span></li>
-      </ul>
-    </section>
-  </div>
-</div>
+        <section class="sec">
+          <div class="hd">
+            <div>
+              <h2 class="st">Get inspired for your next trip</h2>
+              <p class="ss">
+                Explore popular destinations and start planning your next
+                journey.
+              </p>
+            </div>
+            <a href="index.html#destinations" class="lk d-none d-lg-inline"
+              >Explore all destinations <i class="bi bi-chevron-right"></i
+            ></a>
+          </div>
+          <div class="td-dest acct-destinations">
+            <a class="td-dc" href="search-flight.html"
+              ><img src="images/istanbul.jpg" alt="Istanbul" /><span
+                class="td-dest-copy"
+                ><span class="td-dest-heading"
+                  ><b>Istanbul</b
+                  ><span class="td-dest-explore"
+                    >EXPLORE <i class="bi bi-chevron-right"></i></span></span
+                ><small>History, culture and vibrant streets.</small></span
+              ></a
+            >
+            <a class="td-dc" href="search-flight.html"
+              ><img src="images/dubai.jpg" alt="Dubai" /><span
+                class="td-dest-copy"
+                ><span class="td-dest-heading"
+                  ><b>Dubai</b
+                  ><span class="td-dest-explore"
+                    >EXPLORE <i class="bi bi-chevron-right"></i></span></span
+                ><small>Modern sights and world-class shopping.</small></span
+              ></a
+            >
+            <a class="td-dc" href="search-flight.html"
+              ><img src="images/hunza.jpg" alt="Hunza" /><span
+                class="td-dest-copy"
+                ><span class="td-dest-heading"
+                  ><b>Hunza</b
+                  ><span class="td-dest-explore"
+                    >EXPLORE <i class="bi bi-chevron-right"></i></span></span
+                ><small>Majestic peaks and serene valleys.</small></span
+              ></a
+            >
+            <a class="td-dc" href="search-flight.html"
+              ><img src="images/mosque.jpg" alt="Jeddah" /><span
+                class="td-dest-copy"
+                ><span class="td-dest-heading"
+                  ><b>Jeddah</b
+                  ><span class="td-dest-explore"
+                    >EXPLORE <i class="bi bi-chevron-right"></i></span></span
+                ><small>Coastal charm and rich heritage.</small></span
+              ></a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <nav class="td-mobile-navigation" aria-label="Quick navigation">
+      <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
+      <a href="search-flight.html"
+        ><i class="bi bi-airplane"></i><span>Flights</span></a
+      >
+      <a href="index.html#flight-deals"
+        ><i class="bi bi-building"></i><span>Hotels</span></a
+      >
+      <a href="index.html#help"
+        ><i class="bi bi-passport"></i><span>Visa</span></a
+      >
+      <a href="account-overview.html" aria-current="page" class="active"
+        ><i class="bi bi-person-fill"></i><span>Account</span></a
+      >
+    </nav>
 
-<section class="sec">
-  <div class="hd"><div><h2 class="st">Get inspired for your next trip</h2><p class="ss">Explore popular destinations and start planning your next journey.</p></div><a href="index.html#destinations" class="lk d-none d-lg-inline">Explore all destinations <i class="bi bi-chevron-right"></i></a></div>
-  <div class="td-dest acct-destinations">
-    <a class="td-dc" href="search-flight.html"><img src="images/istanbul.jpg" alt="Istanbul"><span class="td-dest-copy"><span class="td-dest-heading"><b>Istanbul</b><span class="td-dest-explore">EXPLORE <i class="bi bi-chevron-right"></i></span></span><small>History, culture and vibrant streets.</small></span></a>
-    <a class="td-dc" href="search-flight.html"><img src="images/dubai.jpg" alt="Dubai"><span class="td-dest-copy"><span class="td-dest-heading"><b>Dubai</b><span class="td-dest-explore">EXPLORE <i class="bi bi-chevron-right"></i></span></span><small>Modern sights and world-class shopping.</small></span></a>
-    <a class="td-dc" href="search-flight.html"><img src="images/hunza.jpg" alt="Hunza"><span class="td-dest-copy"><span class="td-dest-heading"><b>Hunza</b><span class="td-dest-explore">EXPLORE <i class="bi bi-chevron-right"></i></span></span><small>Majestic peaks and serene valleys.</small></span></a>
-    <a class="td-dc" href="search-flight.html"><img src="images/mosque.jpg" alt="Jeddah"><span class="td-dest-copy"><span class="td-dest-heading"><b>Jeddah</b><span class="td-dest-explore">EXPLORE <i class="bi bi-chevron-right"></i></span></span><small>Coastal charm and rich heritage.</small></span></a>
-  </div>
-</section>
-
-</div>
-</main>
-<nav class="td-mobile-navigation" aria-label="Quick navigation">
-  <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
-  <a href="search-flight.html"><i class="bi bi-airplane"></i><span>Flights</span></a>
-  <a href="index.html#flight-deals"><i class="bi bi-building"></i><span>Hotels</span></a>
-  <a href="index.html#help"><i class="bi bi-passport"></i><span>Visa</span></a>
-  <a href="account-overview.html" aria-current="page" class="active"><i class="bi bi-person-fill"></i><span>Account</span></a>
-</nav>
-
-<div data-component="footer"></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="components/include.js" defer></script>
-</body>
+    <div data-component="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="components/include.js" defer></script>
+  </body>
 </html>
