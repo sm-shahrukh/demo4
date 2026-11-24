@@ -1,261 +1,610 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saved travellers | TravelDeals</title>
-<link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="css/themes.css" rel="stylesheet">
-<link href="components/header.css?v=20261112-31" rel="stylesheet">
-<link href="css/account.css" rel="stylesheet">
-<link href="css/account-top-shared.css" rel="stylesheet">
-<link href="components/footer.css?v=20261112-31" rel="stylesheet">
-<link href="css/account-buttons.css" rel="stylesheet">
-<link rel="stylesheet" href="components/site-loaders.css">
-<script defer src="components/loader-assets/logo.js"></script>
-<script defer src="components/site-loaders.js"></script>
-</head>
-<body class="saved-travellers-page account-shared-top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saved travellers | TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/themes.css" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account.css" rel="stylesheet" />
+    <link href="css/account-top-shared.css" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account-buttons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="components/site-loaders.css" />
+    <script defer src="components/loader-assets/logo.js"></script>
+    <script defer src="components/site-loaders.js"></script>
+  </head>
+  <body class="saved-travellers-page account-shared-top">
+    <div data-component="header"></div>
 
-<div data-component="header"></div>
+    <main class="acct">
+      <nav class="acct-pages-nav d-none" aria-label="Account pages">
+        <a href="account-overview.html">Overview</a
+        ><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a
+        ><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a
+        ><a href="saved-travellers.html" aria-current="page">Travelers</a
+        ><a href="payment-methods.html">Payment methods</a
+        ><a href="preferences-notifications.html">Preferences</a
+        ><a href="help-support.html">Help &amp; support</a
+        ><a href="search-popups.html">Search tools</a>
+      </nav>
 
-<main class="acct">
-<nav class="acct-pages-nav d-none" aria-label="Account pages">
-  <a href="account-overview.html">Overview</a><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a><a href="saved-travellers.html" aria-current="page">Travelers</a><a href="payment-methods.html">Payment methods</a><a href="preferences-notifications.html">Preferences</a><a href="help-support.html">Help &amp; support</a><a href="search-popups.html">Search tools</a>
-</nav>
+      <div class="container acct-wrap">
+        <!-- Hero Banner (Matches media_1795504369825_5e020fe7.jpg) -->
+        <div class="hero pg-h">
+          <span class="eyebrow">MY ACCOUNT</span>
+          <h1>Your next journey, all in one place.</h1>
+          <p>
+            Manage your bookings, wallet, rewards, and travel details &mdash; so
+            you can spend less time planning and more time exploring.
+          </p>
+        </div>
 
-<div class="container acct-wrap">
-<!-- Hero Banner (Matches media_1795504369825_5e020fe7.jpg) -->
-<div class="hero pg-h">
-  <span class="eyebrow">MY ACCOUNT</span>
-  <h1>Your next journey, all in one place.</h1>
-  <p>
-    Manage your bookings, wallet, rewards, and travel details &mdash; so
-    you can spend less time planning and more time exploring.
-  </p>
-</div>
-
-<!-- Floating Navigation Tabs Card -->
-<div class="cx acct-nav"><div class="who"><img class="av who-profile-img" src="images/profile-img.avif" alt="Ali Khan"><div><strong>Ali Khan</strong><span>My Account <i class="bi bi-chevron-down"></i></span></div></div><ul class="tabs"><li><a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a></li><li><a href="saved-travellers.html" class="on" aria-current="page"><i class="bi bi-people"></i><span>Saved Travellers</span></a></li><li><a href="payment-methods.html"><i class="bi bi-credit-card"></i><span>Payment Methods</span></a></li><li><a href="preferences-notifications.html"><i class="bi bi-bell"></i><span>Preferences &amp; Notifications</span></a></li><li><a href="help-support.html"><i class="bi bi-question-circle"></i><span>Help &amp; Support</span></a></li></ul></div>
-
-<!-- Travellers Grid -->
-<h2 class="st fs-5 fw-bold mb-1">Your travellers</h2>
-<p class="ss text-muted mb-3">Add and manage travellers to speed up your flight, hotel and visa bookings.</p>
-
-<div class="row g-3">
-  <div class="col-12 col-lg-4">
-    <article class="cx tr-c h-100 p-4 border rounded-4 bg-white d-flex flex-column justify-content-between">
-      <div>
-        <div class="top d-flex align-items-center justify-content-between mb-3">
-          <div class="d-flex align-items-center gap-2">
-            <span class="ib ib-r p-2 bg-primary-subtle text-primary rounded-circle"><i class="bi bi-person fs-5"></i></span>
+        <!-- Floating Navigation Tabs Card -->
+        <div class="cx acct-nav">
+          <div class="who">
+            <img
+              class="av who-profile-img"
+              src="images/profile-img.avif"
+              alt="Ali Khan"
+            />
             <div>
-              <strong class="d-block fs-6">Ali Khan</strong>
-              <small class="text-muted" style="font-size: 11px;">Primary traveller</small>
+              <strong>Ali Khan</strong
+              ><span>My Account <i class="bi bi-chevron-down"></i></span>
             </div>
           </div>
-          <button class="btn btn-sm btn-light border-0 text-muted" aria-label="More options"><i class="bi bi-three-dots"></i></button>
+          <ul class="tabs">
+            <li>
+              <a href="profile.html"
+                ><i class="bi bi-person"></i><span>Profile</span></a
+              >
+            </li>
+            <li>
+              <a href="saved-travellers.html" class="on" aria-current="page"
+                ><i class="bi bi-people"></i><span>Saved Travellers</span></a
+              >
+            </li>
+            <li>
+              <a href="payment-methods.html"
+                ><i class="bi bi-credit-card"></i
+                ><span>Payment Methods</span></a
+              >
+            </li>
+            <li>
+              <a href="preferences-notifications.html"
+                ><i class="bi bi-bell"></i
+                ><span>Preferences &amp; Notifications</span></a
+              >
+            </li>
+            <li>
+              <a href="help-support.html"
+                ><i class="bi bi-question-circle"></i
+                ><span>Help &amp; Support</span></a
+              >
+            </li>
+          </ul>
         </div>
-        <ul class="kv list-unstyled mb-3" style="font-size: 13px;">
-          <li class="d-flex justify-content-between py-1 border-bottom"><span><i class="bi bi-passport text-primary me-2"></i>Passport</span><strong>PA78****</strong></li>
-          <li class="d-flex justify-content-between py-1 border-bottom"><span><i class="bi bi-globe2 text-primary me-2"></i>Nationality</span><strong>Pakistani</strong></li>
-          <li class="d-flex justify-content-between py-1"><span><i class="bi bi-calendar3 text-primary me-2"></i>Date of birth</span><strong>14 Mar 1990</strong></li>
-        </ul>
-      </div>
-      <button class="bo bw w-100 rounded-pill py-2 fw-semibold" type="button" data-bs-toggle="modal" data-bs-target="#editModal"><i class="bi bi-pencil me-1"></i> Edit details</button>
-    </article>
-  </div>
 
-  <div class="col-12 col-lg-4">
-    <article class="cx tr-c h-100 p-4 border rounded-4 bg-white d-flex flex-column justify-content-between">
-      <div>
-        <div class="top d-flex align-items-center justify-content-between mb-3">
-          <div class="d-flex align-items-center gap-2">
-            <span class="ib ib-r p-2 bg-primary-subtle text-primary rounded-circle"><i class="bi bi-person fs-5"></i></span>
-            <div>
-              <strong class="d-block fs-6">Sara Khan</strong>
-              <small class="text-muted" style="font-size: 11px;">Traveller</small>
+        <!-- Travellers Grid -->
+        <h2 class="st fs-5 fw-bold mb-1">Your travellers</h2>
+        <p class="ss text-muted mb-3">
+          Add and manage travellers to speed up your flight, hotel and visa
+          bookings.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-12 col-lg-4">
+            <article
+              class="cx tr-c h-100 p-4 border rounded-4 bg-white d-flex flex-column justify-content-between"
+            >
+              <div>
+                <div
+                  class="top d-flex align-items-center justify-content-between mb-3"
+                >
+                  <div class="d-flex align-items-center gap-2">
+                    <span
+                      class="ib ib-r p-2 bg-primary-subtle text-primary rounded-circle"
+                      ><i class="bi bi-person fs-5"></i
+                    ></span>
+                    <div>
+                      <strong class="d-block fs-6">Ali Khan</strong>
+                      <small class="text-muted" style="font-size: 11px"
+                        >Primary traveller</small
+                      >
+                    </div>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-light border-0 text-muted"
+                    aria-label="More options"
+                  >
+                    <i class="bi bi-three-dots"></i>
+                  </button>
+                </div>
+                <ul class="kv list-unstyled mb-3" style="font-size: 13px">
+                  <li class="d-flex justify-content-between py-1 border-bottom">
+                    <span
+                      ><i class="bi bi-passport text-primary me-2"></i
+                      >Passport</span
+                    ><strong>PA78****</strong>
+                  </li>
+                  <li class="d-flex justify-content-between py-1 border-bottom">
+                    <span
+                      ><i class="bi bi-globe2 text-primary me-2"></i
+                      >Nationality</span
+                    ><strong>Pakistani</strong>
+                  </li>
+                  <li class="d-flex justify-content-between py-1">
+                    <span
+                      ><i class="bi bi-calendar3 text-primary me-2"></i>Date of
+                      birth</span
+                    ><strong>14 Mar 1990</strong>
+                  </li>
+                </ul>
+              </div>
+              <button
+                class="bo bw w-100 rounded-pill py-2 fw-semibold"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#editModal"
+              >
+                <i class="bi bi-pencil me-1"></i> Edit details
+              </button>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <article
+              class="cx tr-c h-100 p-4 border rounded-4 bg-white d-flex flex-column justify-content-between"
+            >
+              <div>
+                <div
+                  class="top d-flex align-items-center justify-content-between mb-3"
+                >
+                  <div class="d-flex align-items-center gap-2">
+                    <span
+                      class="ib ib-r p-2 bg-primary-subtle text-primary rounded-circle"
+                      ><i class="bi bi-person fs-5"></i
+                    ></span>
+                    <div>
+                      <strong class="d-block fs-6">Sara Khan</strong>
+                      <small class="text-muted" style="font-size: 11px"
+                        >Traveller</small
+                      >
+                    </div>
+                  </div>
+                  <button
+                    class="btn btn-sm btn-light border-0 text-muted"
+                    aria-label="More options"
+                    data-bs-toggle="modal"
+                    data-bs-target="#deleteModal"
+                  >
+                    <i class="bi bi-three-dots"></i>
+                  </button>
+                </div>
+                <ul class="kv list-unstyled mb-3" style="font-size: 13px">
+                  <li class="d-flex justify-content-between py-1 border-bottom">
+                    <span
+                      ><i class="bi bi-passport text-primary me-2"></i
+                      >Passport</span
+                    ><strong>ZX63****</strong>
+                  </li>
+                  <li class="d-flex justify-content-between py-1 border-bottom">
+                    <span
+                      ><i class="bi bi-globe2 text-primary me-2"></i
+                      >Nationality</span
+                    ><strong>Pakistani</strong>
+                  </li>
+                  <li class="d-flex justify-content-between py-1">
+                    <span
+                      ><i class="bi bi-calendar3 text-primary me-2"></i>Date of
+                      birth</span
+                    ><strong>26 Aug 1994</strong>
+                  </li>
+                </ul>
+              </div>
+              <button
+                class="bo bw w-100 rounded-pill py-2 fw-semibold"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#editModal"
+              >
+                <i class="bi bi-pencil me-1"></i> Edit details
+              </button>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <div
+              class="tr-add h-100 p-4 border border-dashed rounded-4 bg-white text-center d-flex flex-column align-items-center justify-content-center"
+            >
+              <i class="bi bi-person-plus text-primary fs-1 mb-2"></i>
+              <strong class="d-block fs-6 mb-1">Add traveller</strong>
+              <p class="text-muted small mb-3" style="max-width: 220px">
+                Save another traveller's details for quicker checkout.
+              </p>
+              <button
+                class="btn-search account-traveller-btn"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#addModal"
+              >
+                <span class="td-search-label td-search-label--out"
+                  >Add traveller <i class="bi bi-arrow-right ms-1"></i></span
+                ><span
+                  class="td-search-label td-search-label--in"
+                  aria-hidden="true"
+                  >Add traveller <i class="bi bi-arrow-right ms-1"></i
+                ></span>
+              </button>
             </div>
           </div>
-          <button class="btn btn-sm btn-light border-0 text-muted" aria-label="More options" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="bi bi-three-dots"></i></button>
         </div>
-        <ul class="kv list-unstyled mb-3" style="font-size: 13px;">
-          <li class="d-flex justify-content-between py-1 border-bottom"><span><i class="bi bi-passport text-primary me-2"></i>Passport</span><strong>ZX63****</strong></li>
-          <li class="d-flex justify-content-between py-1 border-bottom"><span><i class="bi bi-globe2 text-primary me-2"></i>Nationality</span><strong>Pakistani</strong></li>
-          <li class="d-flex justify-content-between py-1"><span><i class="bi bi-calendar3 text-primary me-2"></i>Date of birth</span><strong>26 Aug 1994</strong></li>
-        </ul>
+
+        <!-- Value Prop Feature Card -->
+        <section class="cx cx-t sec mt-4 p-4 border rounded-4 bg-white">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg-7 d-flex align-items-start gap-3">
+              <i
+                class="bi bi-lightning-charge text-primary fs-2 flex-shrink-0"
+              ></i>
+              <div>
+                <h2 class="st fs-6 fw-bold mb-1">
+                  Faster checkout, every time
+                </h2>
+                <p class="ss text-muted mb-0" style="font-size: 12.5px">
+                  Save your travel companions' details once and use them across
+                  flights, hotels and visa bookings. No need to re-enter
+                  passport, nationality or date of birth each time.
+                </p>
+              </div>
+            </div>
+            <div class="col-12 col-lg-5">
+              <ul
+                class="chk list-unstyled ps-lg-4 mb-0"
+                style="font-size: 12.5px"
+              >
+                <li class="mb-1">
+                  <i class="bi bi-check2 text-success me-2"></i>Quick and
+                  accurate bookings
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check2 text-success me-2"></i>Fewer forms to
+                  fill
+                </li>
+                <li>
+                  <i class="bi bi-check2 text-success me-2"></i>Manage and
+                  update anytime
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Edit Traveller Modal -->
+        <div
+          class="modal fade sheet"
+          id="editModal"
+          tabindex="-1"
+          aria-labelledby="editTitle"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+              <div class="modal-body p-4">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <div>
+                    <h2 class="st fs-5 fw-bold mb-0" id="editTitle">
+                      Edit traveller
+                    </h2>
+                    <p class="ss text-muted mb-0" style="font-size: 12px">
+                      Update the traveller's details below.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="et"
+                    >Title</label
+                  >
+                  <select id="et" class="form-select rounded-3">
+                    <option>Mr</option>
+                    <option>Ms</option>
+                    <option>Mrs</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="en"
+                    >Full name</label
+                  >
+                  <input
+                    id="en"
+                    class="form-control rounded-3"
+                    value="Ali Khan"
+                  />
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="ed"
+                    >Date of birth</label
+                  >
+                  <div class="position-relative">
+                    <input
+                      id="ed"
+                      class="form-control rounded-3 pe-5"
+                      value="14 Mar 1990"
+                    />
+                    <i
+                      class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
+                    ></i>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="ena"
+                    >Nationality</label
+                  >
+                  <select id="ena" class="form-select rounded-3">
+                    <option>Pakistani</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="ep"
+                    >Passport number</label
+                  >
+                  <input
+                    id="ep"
+                    class="form-control rounded-3"
+                    value="PA7812345"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="lb fw-semibold small mb-1" for="ee"
+                    >Passport expiry</label
+                  >
+                  <div class="position-relative">
+                    <input
+                      id="ee"
+                      class="form-control rounded-3 pe-5"
+                      value="14 Mar 2030"
+                    />
+                    <i
+                      class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
+                    ></i>
+                  </div>
+                </div>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <button
+                      class="bb bw w-100 rounded-pill py-2 fw-semibold"
+                      data-bs-dismiss="modal"
+                    >
+                      Save changes
+                    </button>
+                  </div>
+                  <div class="col-6">
+                    <button
+                      class="bo bw w-100 rounded-pill py-2 fw-semibold"
+                      data-bs-dismiss="modal"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Traveller Modal -->
+        <div
+          class="modal fade sheet"
+          id="addModal"
+          tabindex="-1"
+          aria-labelledby="addTitle"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+              <div class="modal-body p-4">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <div>
+                    <h2 class="st fs-5 fw-bold mb-0" id="addTitle">
+                      Add traveller
+                    </h2>
+                    <p class="ss text-muted mb-0" style="font-size: 12px">
+                      Save a new traveller's details for faster bookings.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="at"
+                    >Title</label
+                  >
+                  <select id="at" class="form-select rounded-3">
+                    <option>Ms</option>
+                    <option>Mr</option>
+                    <option>Mrs</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="an"
+                    >Full name</label
+                  >
+                  <input
+                    id="an"
+                    class="form-control rounded-3"
+                    placeholder="As shown on passport"
+                  />
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="ad"
+                    >Date of birth</label
+                  >
+                  <div class="position-relative">
+                    <input
+                      id="ad"
+                      class="form-control rounded-3 pe-5"
+                      placeholder="DD Mon YYYY"
+                    />
+                    <i
+                      class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
+                    ></i>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="ana"
+                    >Nationality</label
+                  >
+                  <select id="ana" class="form-select rounded-3">
+                    <option>Pakistani</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="lb fw-semibold small mb-1" for="ap"
+                    >Passport number</label
+                  >
+                  <input
+                    id="ap"
+                    class="form-control rounded-3"
+                    placeholder="Passport number"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="lb fw-semibold small mb-1" for="ae"
+                    >Passport expiry</label
+                  >
+                  <div class="position-relative">
+                    <input
+                      id="ae"
+                      class="form-control rounded-3 pe-5"
+                      placeholder="DD Mon YYYY"
+                    />
+                    <i
+                      class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
+                    ></i>
+                  </div>
+                </div>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <button
+                      class="btn-search account-traveller-btn w-100"
+                      data-bs-dismiss="modal"
+                    >
+                      <span class="td-search-label td-search-label--out"
+                        >Add traveller</span
+                      ><span
+                        class="td-search-label td-search-label--in"
+                        aria-hidden="true"
+                        >Add traveller</span
+                      >
+                    </button>
+                  </div>
+                  <div class="col-6">
+                    <button
+                      class="bo bw w-100 rounded-pill py-2 fw-semibold"
+                      data-bs-dismiss="modal"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div
+          class="modal fade sheet"
+          id="deleteModal"
+          tabindex="-1"
+          aria-labelledby="delTitle"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+              <div class="modal-body p-4 text-center">
+                <i class="bi bi-trash3 text-danger fs-1 d-block mb-2"></i>
+                <h2 class="st fs-5 fw-bold mb-1" id="delTitle">
+                  Delete traveller?
+                </h2>
+                <p class="ss text-muted mb-4" style="font-size: 13px">
+                  Are you sure you want to remove Sara Khan from your saved
+                  travellers? This can't be undone.
+                </p>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <button
+                      class="bb bw w-100 rounded-pill py-2 fw-semibold btn-danger border-0"
+                      data-bs-dismiss="modal"
+                    >
+                      Delete traveller
+                    </button>
+                  </div>
+                  <div class="col-6">
+                    <button
+                      class="bo bw w-100 rounded-pill py-2 fw-semibold"
+                      data-bs-dismiss="modal"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <button class="bo bw w-100 rounded-pill py-2 fw-semibold" type="button" data-bs-toggle="modal" data-bs-target="#editModal"><i class="bi bi-pencil me-1"></i> Edit details</button>
-    </article>
-  </div>
+    </main>
 
-  <div class="col-12 col-lg-4">
-    <div class="tr-add h-100 p-4 border border-dashed rounded-4 bg-white text-center d-flex flex-column align-items-center justify-content-center">
-      <i class="bi bi-person-plus text-primary fs-1 mb-2"></i>
-      <strong class="d-block fs-6 mb-1">Add traveller</strong>
-      <p class="text-muted small mb-3" style="max-width: 220px;">Save another traveller's details for quicker checkout.</p>
-      <button class="btn-search account-traveller-btn" type="button" data-bs-toggle="modal" data-bs-target="#addModal"><span class="td-search-label td-search-label--out">Add traveller <i class="bi bi-arrow-right ms-1"></i></span><span class="td-search-label td-search-label--in" aria-hidden="true">Add traveller <i class="bi bi-arrow-right ms-1"></i></span></button>
-    </div>
-  </div>
-</div>
+    <nav class="td-mobile-navigation" aria-label="Quick navigation">
+      <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
+      <a href="search-flight.html"
+        ><i class="bi bi-airplane"></i><span>Flights</span></a
+      >
+      <a href="index.html#flight-deals"
+        ><i class="bi bi-building"></i><span>Hotels</span></a
+      >
+      <a href="index.html#help"
+        ><i class="bi bi-passport"></i><span>Visa</span></a
+      >
+      <a href="account-overview.html" aria-current="page" class="active"
+        ><i class="bi bi-person-fill"></i><span>Account</span></a
+      >
+    </nav>
 
-<!-- Value Prop Feature Card -->
-<section class="cx cx-t sec mt-4 p-4 border rounded-4 bg-white">
-  <div class="row g-3 align-items-center">
-    <div class="col-12 col-lg-7 d-flex align-items-start gap-3">
-      <i class="bi bi-lightning-charge text-primary fs-2 flex-shrink-0"></i>
-      <div>
-        <h2 class="st fs-6 fw-bold mb-1">Faster checkout, every time</h2>
-        <p class="ss text-muted mb-0" style="font-size: 12.5px;">Save your travel companions' details once and use them across flights, hotels and visa bookings. No need to re-enter passport, nationality or date of birth each time.</p>
-      </div>
-    </div>
-    <div class="col-12 col-lg-5">
-      <ul class="chk list-unstyled ps-lg-4 mb-0" style="font-size: 12.5px;">
-        <li class="mb-1"><i class="bi bi-check2 text-success me-2"></i>Quick and accurate bookings</li>
-        <li class="mb-1"><i class="bi bi-check2 text-success me-2"></i>Fewer forms to fill</li>
-        <li><i class="bi bi-check2 text-success me-2"></i>Manage and update anytime</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- Edit Traveller Modal -->
-<div class="modal fade sheet" id="editModal" tabindex="-1" aria-labelledby="editTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 rounded-4 shadow">
-      <div class="modal-body p-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <div>
-            <h2 class="st fs-5 fw-bold mb-0" id="editTitle">Edit traveller</h2>
-            <p class="ss text-muted mb-0" style="font-size: 12px;">Update the traveller's details below.</p>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="et">Title</label>
-          <select id="et" class="form-select rounded-3"><option>Mr</option><option>Ms</option><option>Mrs</option></select>
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="en">Full name</label>
-          <input id="en" class="form-control rounded-3" value="Ali Khan">
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="ed">Date of birth</label>
-          <div class="position-relative">
-            <input id="ed" class="form-control rounded-3 pe-5" value="14 Mar 1990">
-            <i class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"></i>
-          </div>
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="ena">Nationality</label>
-          <select id="ena" class="form-select rounded-3"><option>Pakistani</option><option>Other</option></select>
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="ep">Passport number</label>
-          <input id="ep" class="form-control rounded-3" value="PA7812345">
-        </div>
-        <div class="mb-3">
-          <label class="lb fw-semibold small mb-1" for="ee">Passport expiry</label>
-          <div class="position-relative">
-            <input id="ee" class="form-control rounded-3 pe-5" value="14 Mar 2030">
-            <i class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"></i>
-          </div>
-        </div>
-        <div class="row g-2">
-          <div class="col-6"><button class="bb bw w-100 rounded-pill py-2 fw-semibold" data-bs-dismiss="modal">Save changes</button></div>
-          <div class="col-6"><button class="bo bw w-100 rounded-pill py-2 fw-semibold" data-bs-dismiss="modal">Cancel</button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Add Traveller Modal -->
-<div class="modal fade sheet" id="addModal" tabindex="-1" aria-labelledby="addTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 rounded-4 shadow">
-      <div class="modal-body p-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <div>
-            <h2 class="st fs-5 fw-bold mb-0" id="addTitle">Add traveller</h2>
-            <p class="ss text-muted mb-0" style="font-size: 12px;">Save a new traveller's details for faster bookings.</p>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="at">Title</label>
-          <select id="at" class="form-select rounded-3"><option>Ms</option><option>Mr</option><option>Mrs</option></select>
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="an">Full name</label>
-          <input id="an" class="form-control rounded-3" placeholder="As shown on passport">
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="ad">Date of birth</label>
-          <div class="position-relative">
-            <input id="ad" class="form-control rounded-3 pe-5" placeholder="DD Mon YYYY">
-            <i class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"></i>
-          </div>
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="ana">Nationality</label>
-          <select id="ana" class="form-select rounded-3"><option>Pakistani</option><option>Other</option></select>
-        </div>
-        <div class="mb-2">
-          <label class="lb fw-semibold small mb-1" for="ap">Passport number</label>
-          <input id="ap" class="form-control rounded-3" placeholder="Passport number">
-        </div>
-        <div class="mb-3">
-          <label class="lb fw-semibold small mb-1" for="ae">Passport expiry</label>
-          <div class="position-relative">
-            <input id="ae" class="form-control rounded-3 pe-5" placeholder="DD Mon YYYY">
-            <i class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"></i>
-          </div>
-        </div>
-        <div class="row g-2">
-          <div class="col-6"><button class="btn-search account-traveller-btn w-100" data-bs-dismiss="modal"><span class="td-search-label td-search-label--out">Add traveller</span><span class="td-search-label td-search-label--in" aria-hidden="true">Add traveller</span></button></div>
-          <div class="col-6"><button class="bo bw w-100 rounded-pill py-2 fw-semibold" data-bs-dismiss="modal">Cancel</button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Delete Confirmation Modal -->
-<div class="modal fade sheet" id="deleteModal" tabindex="-1" aria-labelledby="delTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 rounded-4 shadow">
-      <div class="modal-body p-4 text-center">
-        <i class="bi bi-trash3 text-danger fs-1 d-block mb-2"></i>
-        <h2 class="st fs-5 fw-bold mb-1" id="delTitle">Delete traveller?</h2>
-        <p class="ss text-muted mb-4" style="font-size: 13px;">Are you sure you want to remove Sara Khan from your saved travellers? This can't be undone.</p>
-        <div class="row g-2">
-          <div class="col-6"><button class="bb bw w-100 rounded-pill py-2 fw-semibold btn-danger border-0" data-bs-dismiss="modal">Delete traveller</button></div>
-          <div class="col-6"><button class="bo bw w-100 rounded-pill py-2 fw-semibold" data-bs-dismiss="modal">Cancel</button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-</div>
-</main>
-
-<nav class="td-mobile-navigation" aria-label="Quick navigation">
-  <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
-  <a href="search-flight.html"><i class="bi bi-airplane"></i><span>Flights</span></a>
-  <a href="index.html#flight-deals"><i class="bi bi-building"></i><span>Hotels</span></a>
-  <a href="index.html#help"><i class="bi bi-passport"></i><span>Visa</span></a>
-  <a href="account-overview.html" aria-current="page" class="active"><i class="bi bi-person-fill"></i><span>Account</span></a>
-</nav>
-
-<div data-component="footer"></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="components/include.js" defer></script>
-</body>
+    <div data-component="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="components/include.js" defer></script>
+  </body>
 </html>

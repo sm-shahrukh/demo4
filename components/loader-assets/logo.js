@@ -33,11 +33,16 @@ window.TDLogo = {
   },
   /* copies the logo shapes (white) into the mask used by the light sheen */
   mask(svg) {
-    const m = svg.querySelector('#sm'), c = svg.querySelector('.content').cloneNode(true);
-    [c, ...c.querySelectorAll('*')].forEach(n => {
-      n.removeAttribute('class'); n.removeAttribute('style');
-      if (n.tagName === 'path') { n.setAttribute('fill', '#fff'); n.removeAttribute('pathLength'); }
+    const m = svg.querySelector("#sm"),
+      c = svg.querySelector(".content").cloneNode(true);
+    [c, ...c.querySelectorAll("*")].forEach((n) => {
+      n.removeAttribute("class");
+      n.removeAttribute("style");
+      if (n.tagName === "path") {
+        n.setAttribute("fill", "#fff");
+        n.removeAttribute("pathLength");
+      }
     });
     m.append(c);
-  }
+  },
 };

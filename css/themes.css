@@ -668,7 +668,7 @@ b {
   background: #fff;
   border: 1px solid #d8e4f8;
   border-radius: 12px;
-  box-shadow: 0 5px 14px rgba(15, 35, 75, .14);
+  box-shadow: 0 5px 14px rgba(15, 35, 75, 0.14);
   color: var(--td-text);
 }
 .dd > .dd-m .dd-o:hover,
@@ -1354,28 +1354,115 @@ b {
   }
 }
 /* One shared type scale for page content. */
-body h1, body h1[class] { font-size: clamp(1.625rem, 2.2vw, 2rem) !important; line-height: 1.2 !important; }
-body h2, body h2[class] { font-size: 1.375rem !important; line-height: 1.3 !important; }
-body h3, body h3[class] { font-size: 1.125rem !important; line-height: 1.35 !important; }
-body h4, body h4[class], body h5, body h5[class], body h6, body h6[class] { font-size: 1rem !important; line-height: 1.4 !important; }
-body p, body p[class] { font-size: .9375rem !important; line-height: 1.5 !important; }
-body small, body small[class], body .small, body .small[class] { font-size: .8125rem !important; line-height: 1.4 !important; }
+body h1,
+body h1[class] {
+  font-size: clamp(1.625rem, 2.2vw, 2rem) !important;
+  line-height: 1.2 !important;
+}
+body h2,
+body h2[class] {
+  font-size: 1.375rem !important;
+  line-height: 1.3 !important;
+}
+body h3,
+body h3[class] {
+  font-size: 1.125rem !important;
+  line-height: 1.35 !important;
+}
+body h4,
+body h4[class],
+body h5,
+body h5[class],
+body h6,
+body h6[class] {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+}
+body p,
+body p[class] {
+  font-size: 0.9375rem !important;
+  line-height: 1.5 !important;
+}
+body small,
+body small[class],
+body .small,
+body .small[class] {
+  font-size: 0.8125rem !important;
+  line-height: 1.4 !important;
+}
 @media (max-width: 640px) {
-  body h1, body h1[class] { font-size: 1.5rem !important; }
-  body h2, body h2[class] { font-size: 1.25rem !important; }
-  body h3, body h3[class] { font-size: 1.0625rem !important; }
-  body p, body p[class] { font-size: .875rem !important; }
-  body small, body small[class], body .small, body .small[class] { font-size: .75rem !important; }
+  body h1,
+  body h1[class] {
+    font-size: 1.5rem !important;
+  }
+  body h2,
+  body h2[class] {
+    font-size: 1.25rem !important;
+  }
+  body h3,
+  body h3[class] {
+    font-size: 1.0625rem !important;
+  }
+  body p,
+  body p[class] {
+    font-size: 0.875rem !important;
+  }
+  body small,
+  body small[class],
+  body .small,
+  body .small[class] {
+    font-size: 0.75rem !important;
+  }
 }
 /* Booking progress and add-on tabs on small screens. */
 @media (max-width: 767.98px) {
-  .td-page .td-steps-card { padding: 14px 8px 0; border-radius: 24px; }
-  .td-page .td-steps-card .td-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 0 0 14px; }
-  .td-page .td-steps-card .td-step-line { display: none; }
-  .td-page .td-steps-card .td-step { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
-  .td-page .td-steps-card .td-step-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; font-size: 12px; line-height: 1.2; white-space: nowrap; }
-  .td-page .td-steps-card .td-step-icon { font-size: 18px; line-height: 1; }
-  .td-page .td-steps-card .td-step-badge { width: 23px; height: 23px; font-size: 11px; }
-  .td-page .td-steps-card .td-tabs { margin: 0; }
-  .td-page .td-steps-card .td-tab { justify-content: center; gap: 5px; font-size: 12px; }
+  .td-page .td-steps-card {
+    padding: 14px 8px 0;
+    border-radius: 24px;
+  }
+  .td-page .td-steps-card .td-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 0 0 14px;
+  }
+  .td-page .td-steps-card .td-step-line {
+    display: none;
+  }
+  .td-page .td-steps-card .td-step {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .td-page .td-steps-card .td-step-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .td-page .td-steps-card .td-step-icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .td-page .td-steps-card .td-step-badge {
+    width: 23px;
+    height: 23px;
+    font-size: 11px;
+  }
+  .td-page .td-steps-card .td-tabs {
+    margin: 0;
+  }
+  .td-page .td-steps-card .td-tab {
+    justify-content: center;
+    gap: 5px;
+    font-size: 12px;
+  }
 }

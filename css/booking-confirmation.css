@@ -30,9 +30,9 @@
 .confirmation-eyebrow {
   margin: 0 0 8px;
   color: var(--td-blue);
-  font-size: .8rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -68,13 +68,13 @@
 
 .confirmation-details dt {
   color: var(--td-muted);
-  font-size: .75rem;
+  font-size: 0.75rem;
 }
 
 .confirmation-details dd {
   margin: 4px 0 0;
   color: var(--td-navy);
-  font-size: .95rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 

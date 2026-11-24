@@ -10,10 +10,25 @@
   left: 50%;
   width: calc(100vw - 2 * var(--td-hero-banner-horizontal-inset, 24px));
   min-height: 182px;
-  padding: 28px max(0px, calc((100vw - min(calc(var(--td-content-max-width, 1200px) - 24px), calc(100vw - 2 * var(--td-content-gutter, 20px)))) / 2 - var(--td-hero-banner-horizontal-inset, 24px)));
+  padding: 28px
+    max(
+      0px,
+      calc(
+        (
+            100vw -
+              min(
+                calc(var(--td-content-max-width, 1200px) - 24px),
+                calc(100vw - 2 * var(--td-content-gutter, 20px))
+              )
+          ) /
+          2 - var(--td-hero-banner-horizontal-inset, 24px)
+      )
+    );
   transform: translateX(-50%);
   border-radius: 22px;
-  background: linear-gradient(90deg, rgba(8, 28, 60, 0.8) 0%, rgba(8, 28, 60, 0.35) 100%), url('../images/seats-meals-baggage-hero.jpg') center / cover no-repeat;
+  background:
+    linear-gradient(90deg, rgba(8, 28, 60, 0.8) 0%, rgba(8, 28, 60, 0.35) 100%),
+    url("../images/seats-meals-baggage-hero.jpg") center / cover no-repeat;
   color: #ffffff;
   box-sizing: border-box;
 }
@@ -34,7 +49,7 @@
 .account-overview-page .hero.pg-h h1,
 .account-shared-top .hero.pg-h h1 {
   color: var(--td-brand-yellow, #ffc21c) !important;
-  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-heading, "Plus Jakarta Sans", sans-serif);
   font-size: 1.85rem;
   font-weight: 800;
   line-height: 1.25;
@@ -148,7 +163,11 @@
 }
 
 .acct-nav .tabs a {
-  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 }
 .acct-nav .tabs a:focus-visible:not(.on) {
   background: #f4f7fc;
@@ -210,15 +229,44 @@
   }
 }
 @media (max-width: 767.98px) {
-  :is(.profile-page, .saved-travellers-page, .payment-methods-page, .preferences-notifications-page, .help-support-page) .acct-nav .tabs {
+  :is(
+      .profile-page,
+      .saved-travellers-page,
+      .payment-methods-page,
+      .preferences-notifications-page,
+      .help-support-page
+    )
+    .acct-nav
+    .tabs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     width: 100%;
     overflow: visible;
   }
-  :is(.profile-page, .saved-travellers-page, .payment-methods-page, .preferences-notifications-page, .help-support-page) .acct-nav .tabs li { min-width: 0; width: auto; }
-  :is(.profile-page, .saved-travellers-page, .payment-methods-page, .preferences-notifications-page, .help-support-page) .acct-nav .tabs a {
+  :is(
+      .profile-page,
+      .saved-travellers-page,
+      .payment-methods-page,
+      .preferences-notifications-page,
+      .help-support-page
+    )
+    .acct-nav
+    .tabs
+    li {
+    min-width: 0;
+    width: auto;
+  }
+  :is(
+      .profile-page,
+      .saved-travellers-page,
+      .payment-methods-page,
+      .preferences-notifications-page,
+      .help-support-page
+    )
+    .acct-nav
+    .tabs
+    a {
     min-width: 0;
     min-height: 68px;
     padding: 8px 4px;
@@ -229,5 +277,19 @@
     text-align: center;
     white-space: normal;
   }
-  :is(.profile-page, .saved-travellers-page, .payment-methods-page, .preferences-notifications-page, .help-support-page) .acct-nav .tabs a span { font-size: 11px; line-height: 1.2; white-space: normal; }
+  :is(
+      .profile-page,
+      .saved-travellers-page,
+      .payment-methods-page,
+      .preferences-notifications-page,
+      .help-support-page
+    )
+    .acct-nav
+    .tabs
+    a
+    span {
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: normal;
+  }
 }

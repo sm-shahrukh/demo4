@@ -1,524 +1,1043 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My wallet | TravelDeals</title>
-<link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="css/themes.css" rel="stylesheet">
-<link href="components/header.css?v=20261112-31" rel="stylesheet">
-<link href="css/account.css" rel="stylesheet">
-<link href="css/wallet.css?v=20261124-wallet-demo-match" rel="stylesheet">
-<link href="components/footer.css?v=20261112-31" rel="stylesheet">
-<link href="css/account-top-shared.css" rel="stylesheet">
-<link href="css/account-buttons.css" rel="stylesheet">
-<link rel="stylesheet" href="components/site-loaders.css">
-<script defer src="components/loader-assets/logo.js"></script>
-<script defer src="components/site-loaders.js"></script>
-</head>
-<body class="wallet-page account-shared-top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My wallet | TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/themes.css" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account.css" rel="stylesheet" />
+    <link href="css/wallet.css?v=20261124-wallet-demo-match" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account-top-shared.css" rel="stylesheet" />
+    <link href="css/account-buttons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="components/site-loaders.css" />
+    <script defer src="components/loader-assets/logo.js"></script>
+    <script defer src="components/site-loaders.js"></script>
+  </head>
+  <body class="wallet-page account-shared-top">
+    <div data-component="header"></div>
 
-<div data-component="header"></div>
+    <main class="acct">
+      <nav class="acct-pages-nav d-none" aria-label="Account pages">
+        <a href="account-overview.html">Overview</a
+        ><a href="my-bookings.html">Bookings</a
+        ><a href="wallet.html" aria-current="page">Wallet</a
+        ><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a
+        ><a href="saved-travellers.html">Travelers</a
+        ><a href="payment-methods.html">Payment methods</a
+        ><a href="preferences-notifications.html">Preferences</a
+        ><a href="help-support.html">Help &amp; support</a
+        ><a href="search-popups.html">Search tools</a>
+      </nav>
 
-<main class="acct">
-  <nav class="acct-pages-nav d-none" aria-label="Account pages">
-    <a href="account-overview.html">Overview</a><a href="my-bookings.html">Bookings</a><a href="wallet.html" aria-current="page">Wallet</a><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a><a href="saved-travellers.html">Travelers</a><a href="payment-methods.html">Payment methods</a><a href="preferences-notifications.html">Preferences</a><a href="help-support.html">Help &amp; support</a><a href="search-popups.html">Search tools</a>
-  </nav>
-
-  <div class="container acct-wrap">
-    <!-- Page Header -->
-    <div class="hero pg-h">
-      <span class="eyebrow">MY ACCOUNT</span>
-      <h1>Your next journey, all in one place.</h1>
-      <p>Manage your bookings, wallet, rewards, and travel details &mdash; so you can spend less time planning and more time exploring.</p>
-    </div>
-
-    <!-- Navigation Tabs Bar -->
-    <div class="cx acct-nav"><div class="who"><img class="av who-profile-img" src="images/profile-img.avif" alt="Ali Khan"><div><strong>Ali Khan</strong><span>My Account <i class="bi bi-chevron-down"></i></span></div></div><ul class="tabs"><li><a href="account-overview.html"><i class="bi bi-house"></i><span>Overview</span></a></li><li><a href="my-bookings.html"><i class="bi bi-calendar3"></i><span>Bookings</span></a></li><li><a href="wallet.html" class="on" aria-current="page"><i class="bi bi-wallet2"></i><span>Wallet</span></a></li><li><a href="rewards.html"><i class="bi bi-gift"></i><span>Rewards</span></a></li><li><a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a></li></ul></div>
-
-    <!-- Main 2-Column Content Grid -->
-    <div class="row g-4">
-      <!-- Left Column: Balance Cards + Transactions -->
-      <div class="col-12 col-lg-8">
-        <!-- Top Balance & Refund Cards -->
-        <div class="row g-3">
-          <div class="col-12 col-md-7">
-            <div class="wal-card-balance">
-              <!-- Background Plane Flight Path Graphic -->
-              <svg class="bg-plane-trail" viewBox="0 0 200 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M10 75 C 60 75, 110 50, 180 20" stroke="white" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.8"/>
-                <g transform="translate(115, 38) rotate(25)">
-                  <path d="M12 0 L15 2 L9 9 L15 15 L12 17 L5 11 L1 13 L0 11 L3 8 L0 5 L1 3 L5 5 Z" fill="white" opacity="0.95"/>
-                </g>
-                <circle cx="10" cy="75" r="2.5" fill="white" opacity="0.8"/>
-                <g transform="translate(174, 10)">
-                  <path d="M5 0 C 2.2 0 0 2.2 0 5 C 0 8.8 5 14 5 14 C 5 14 10 8.8 10 5 C 10 2.2 7.8 0 5 0 Z" fill="white"/>
-                  <circle cx="5" cy="5" r="2" fill="#0d52d6"/>
-                </g>
-              </svg>
-              <div>
-                <div class="wal-balance-top">
-                  <span class="wal-icon-badge"><i class="bi bi-wallet2"></i></span>
-                  <span>Wallet balance</span>
-                  <i class="bi bi-info-circle" style="cursor: pointer; opacity: 0.85;" title="Available balance in your TravelDeals account"></i>
-                </div>
-                <div class="wal-balance-amount">PKR 12,500</div>
-                <div class="wal-balance-sub">Available to book flights, hotels, and visa services</div>
-              </div>
-              <button class="wal-btn-add" type="button" data-bs-toggle="modal" data-bs-target="#fundsModal">
-                Add funds <i class="bi bi-plus-lg"></i>
-              </button>
-            </div>
-          </div>
-          <div class="col-12 col-md-5">
-            <div class="wal-card-refund">
-              <div>
-                <div class="d-flex align-items-center justify-content-between">
-                  <div class="wal-refund-top">
-                    <span class="wal-refund-icon"><i class="bi bi-arrow-repeat"></i></span>
-                    <span class="wal-refund-label">Pending refund <i class="bi bi-info-circle ms-1" style="cursor: pointer; opacity: 0.7;" title="Refunds currently being processed"></i></span>
-                  </div>
-                  <i class="bi bi-chevron-right text-muted d-lg-none"></i>
-                </div>
-                <div class="wal-refund-amount">PKR 4,000</div>
-                <div class="wal-refund-sub">1 refund in progress</div>
-              </div>
-              <button class="wal-btn-details d-none d-lg-inline-flex" type="button" data-bs-toggle="offcanvas" data-bs-target="#txPanel">
-                View details <i class="bi bi-chevron-right"></i>
-              </button>
-            </div>
-          </div>
+      <div class="container acct-wrap">
+        <!-- Page Header -->
+        <div class="hero pg-h">
+          <span class="eyebrow">MY ACCOUNT</span>
+          <h1>Your next journey, all in one place.</h1>
+          <p>
+            Manage your bookings, wallet, rewards, and travel details &mdash; so
+            you can spend less time planning and more time exploring.
+          </p>
         </div>
 
-        <!-- Transactions Section -->
-        <section class="wal-card-tx">
-          <div>
-            <h2 class="wal-tx-title">Transactions</h2>
-            <p class="wal-tx-sub">Track your wallet activity, including credits, payments, and refunds.</p>
-          </div>
-          <div class="wal-pills">
-            <button type="button" class="pill on" data-filter="all">All</button>
-            <button type="button" class="pill" data-filter="credit">Credits</button>
-            <button type="button" class="pill" data-filter="payment">Payments</button>
-            <button type="button" class="pill" data-filter="refund">Refunds</button>
-          </div>
-
-          <!-- Transactions Table -->
-          <table class="wal-tx-table">
-            <thead>
-              <tr>
-                <th style="width: 130px;">Date <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i></th>
-                <th>Description</th>
-                <th style="width: 80px;" class="d-none d-lg-table-cell"></th>
-                <th style="width: 140px;">Amount</th>
-                <th style="width: 110px;" class="d-none d-lg-table-cell">Status</th>
-                <th style="width: 36px;" class="d-none d-lg-table-cell"></th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Row 1: Flight booking -->
-              <tr class="wal-tx-row" data-type="payment" data-bs-toggle="offcanvas" data-bs-target="#txPanel"
-                  data-title="Flight booking" data-desc="Karachi → Istanbul (TK-709)" data-amount="− PKR 58,900"
-                  data-status="Completed" data-txid="TD98437621" data-order="TD582840" data-date="Nov 21, 2025, 10:34 AM"
-                  data-method="Visa **** 4467" data-route="Karachi (KHI) → Istanbul (IST)" data-airline="Turkish Airlines"
-                  data-travelers="1 Adult" data-total="PKR 58,900">
-                <td>
-                  <div class="wal-tx-date">Nov 21, 2025<small>10:34 AM</small></div>
-                </td>
-                <td>
-                  <div class="wal-tx-desc">
-                    <div class="wal-tx-icon"><i class="bi bi-airplane" style="transform: rotate(-45deg);"></i></div>
-                    <div class="wal-tx-info">
-                      <strong>Flight booking</strong>
-                      <small>Karachi &rarr; Istanbul (TK-709)</small>
-                      <small class="wal-tx-date-mobile d-lg-none text-muted">Nov 21, 2025, 10:34 AM</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="d-none d-lg-table-cell"></td>
-                <td>
-                  <span class="wal-tx-amount">&minus; PKR 58,900</span>
-                  <span class="wal-badge-completed d-lg-none mt-1">Completed</span>
-                </td>
-                <td class="d-none d-lg-table-cell"><span class="wal-badge-completed">Completed</span></td>
-                <td class="d-none d-lg-table-cell"><button class="wal-btn-dots" type="button" aria-label="More"><i class="bi bi-three-dots"></i></button></td>
-              </tr>
-
-              <!-- Row 2: Wallet top-up -->
-              <tr class="wal-tx-row" data-type="credit" data-bs-toggle="offcanvas" data-bs-target="#txPanel"
-                  data-title="Wallet top-up" data-desc="Added via card • Visa **** 4467" data-amount="+ PKR 10,000"
-                  data-status="Completed" data-txid="TD98437512" data-order="TD582790" data-date="Nov 19, 2025, 03:18 PM"
-                  data-method="Visa **** 4467" data-route="N/A (Wallet Top-up)" data-airline="N/A"
-                  data-travelers="Self" data-total="PKR 10,000">
-                <td>
-                  <div class="wal-tx-date">Nov 19, 2025<small>03:18 PM</small></div>
-                </td>
-                <td>
-                  <div class="wal-tx-desc">
-                    <div class="wal-tx-icon"><i class="bi bi-plus-lg"></i></div>
-                    <div class="wal-tx-info">
-                      <strong>Wallet top-up</strong>
-                      <small>Added via card &bull; Visa **** 4467</small>
-                      <small class="wal-tx-date-mobile d-lg-none text-muted">Nov 19, 2025, 03:18 PM</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="d-none d-lg-table-cell"></td>
-                <td>
-                  <span class="wal-tx-amount text-success">+ PKR 10,000</span>
-                  <span class="wal-badge-completed d-lg-none mt-1">Completed</span>
-                </td>
-                <td class="d-none d-lg-table-cell"><span class="wal-badge-completed">Completed</span></td>
-                <td class="d-none d-lg-table-cell"><button class="wal-btn-dots" type="button" aria-label="More"><i class="bi bi-three-dots"></i></button></td>
-              </tr>
-
-              <!-- Row 3: Refund -->
-              <tr class="wal-tx-row" data-type="refund" data-bs-toggle="offcanvas" data-bs-target="#txPanel"
-                  data-title="Refund (Flight cancellation)" data-desc="Order #TD582731" data-amount="+ PKR 4,000"
-                  data-status="Pending" data-txid="TD98437401" data-order="TD582731" data-date="Nov 17, 2025, 11:27 AM"
-                  data-method="Wallet Balance" data-route="Islamabad → Skardu" data-airline="PIA"
-                  data-travelers="1 Adult" data-total="PKR 4,000">
-                <td>
-                  <div class="wal-tx-date">Nov 17, 2025<small>11:27 AM</small></div>
-                </td>
-                <td>
-                  <div class="wal-tx-desc">
-                    <div class="wal-tx-icon"><i class="bi bi-arrow-repeat"></i></div>
-                    <div class="wal-tx-info">
-                      <strong>Refund (Flight cancellation)</strong>
-                      <small>Order #TD582731</small>
-                      <small class="wal-tx-date-mobile d-lg-none text-muted">Nov 17, 2025, 11:27 AM</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="d-none d-lg-table-cell"></td>
-                <td>
-                  <span class="wal-tx-amount text-primary">+ PKR 4,000</span>
-                  <span class="wal-badge-pending d-lg-none mt-1">Pending</span>
-                </td>
-                <td class="d-none d-lg-table-cell"><span class="wal-badge-pending">Pending</span></td>
-                <td class="d-none d-lg-table-cell"><button class="wal-btn-dots" type="button" aria-label="More"><i class="bi bi-three-dots"></i></button></td>
-              </tr>
-
-              <!-- Row 4: Hotel booking -->
-              <tr class="wal-tx-row" data-type="payment" data-bs-toggle="offcanvas" data-bs-target="#txPanel"
-                  data-title="Hotel booking" data-desc="Dubai • 3 nights" data-amount="− PKR 42,000"
-                  data-status="Completed" data-txid="TD98437319" data-order="TD582690" data-date="Nov 12, 2025, 04:52 PM"
-                  data-method="Visa **** 4467" data-route="Dubai (Downtown Hotel)" data-airline="N/A"
-                  data-travelers="2 Guests" data-total="PKR 42,000">
-                <td>
-                  <div class="wal-tx-date">Nov 12, 2025<small>04:52 PM</small></div>
-                </td>
-                <td>
-                  <div class="wal-tx-desc">
-                    <div class="wal-tx-icon"><i class="bi bi-building"></i></div>
-                    <div class="wal-tx-info">
-                      <strong>Hotel booking</strong>
-                      <small>Dubai &bull; 3 nights</small>
-                      <small class="wal-tx-date-mobile d-lg-none text-muted">Nov 12, 2025, 04:52 PM</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="d-none d-lg-table-cell"></td>
-                <td>
-                  <span class="wal-tx-amount">&minus; PKR 42,000</span>
-                  <span class="wal-badge-completed d-lg-none mt-1">Completed</span>
-                </td>
-                <td class="d-none d-lg-table-cell"><span class="wal-badge-completed">Completed</span></td>
-                <td class="d-none d-lg-table-cell"><button class="wal-btn-dots" type="button" aria-label="More"><i class="bi bi-three-dots"></i></button></td>
-              </tr>
-
-              <!-- Row 5: Wallet top-up (Bank) -->
-              <tr class="wal-tx-row" data-type="credit" data-bs-toggle="offcanvas" data-bs-target="#txPanel"
-                  data-title="Wallet top-up" data-desc="Added via bank transfer" data-amount="+ PKR 15,000"
-                  data-status="Completed" data-txid="TD98437205" data-order="TD582610" data-date="Nov 10, 2025, 09:10 AM"
-                  data-method="Bank Transfer (HBL)" data-route="N/A (Wallet Top-up)" data-airline="N/A"
-                  data-travelers="Self" data-total="PKR 15,000">
-                <td>
-                  <div class="wal-tx-date">Nov 10, 2025<small>09:10 AM</small></div>
-                </td>
-                <td>
-                  <div class="wal-tx-desc">
-                    <div class="wal-tx-icon"><i class="bi bi-plus-lg"></i></div>
-                    <div class="wal-tx-info">
-                      <strong>Wallet top-up</strong>
-                      <small>Added via bank transfer</small>
-                      <small class="wal-tx-date-mobile d-lg-none text-muted">Nov 10, 2025, 09:10 AM</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="d-none d-lg-table-cell"><span class="wal-badge-credit">Credit</span></td>
-                <td>
-                  <span class="wal-tx-amount text-success">+ PKR 15,000</span>
-                  <span class="wal-badge-completed d-lg-none mt-1">Completed</span>
-                </td>
-                <td class="d-none d-lg-table-cell"><span class="wal-badge-completed">Completed</span></td>
-                <td class="d-none d-lg-table-cell"><button class="wal-btn-dots" type="button" aria-label="More"><i class="bi bi-three-dots"></i></button></td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-      </div>
-
-      <!-- Right Column: Transaction Details Card -->
-      <div class="col-12 col-lg-4 d-none d-lg-block">
-        <aside class="wal-card-details" id="desktopTxDetails">
-          <div class="wal-details-header">
-            <h2 class="wal-details-title">Transaction details</h2>
-            <button type="button" class="btn-close" aria-label="Close" style="font-size: 11px;" onclick="document.getElementById('desktopTxDetails').style.opacity='0.5';"></button>
-          </div>
-          <div class="wal-tx-summary-box">
-            <div class="wal-tx-summary-icon" id="dIcon"><i class="bi bi-airplane" style="transform: rotate(-45deg);"></i></div>
+        <!-- Navigation Tabs Bar -->
+        <div class="cx acct-nav">
+          <div class="who">
+            <img
+              class="av who-profile-img"
+              src="images/profile-img.avif"
+              alt="Ali Khan"
+            />
             <div>
-              <strong class="d-block text-dark" style="font-size: 13.5px;" id="dTitle">Flight booking</strong>
-              <small class="text-muted" style="font-size: 11.5px;" id="dDesc">Karachi &rarr; Istanbul (TK-709)</small>
+              <strong>Ali Khan</strong
+              ><span>My Account <i class="bi bi-chevron-down"></i></span>
             </div>
           </div>
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div>
-              <small class="text-muted d-block" style="font-size: 11.5px;">Amount</small>
-              <div class="fs-4 fw-bold text-dark" id="dAmount">&minus; PKR 58,900</div>
-            </div>
-            <div>
-              <small class="text-muted d-block text-end" style="font-size: 11.5px;">Status</small>
-              <span class="wal-badge-completed" id="dStatus">Completed</span>
-            </div>
-          </div>
-          <ul class="wal-kv-list">
-            <li><span>Transaction ID</span><strong class="d-inline-flex align-items-center gap-1"><span id="dTxId">TD98437621</span> <i class="bi bi-copy text-primary" id="copyTxBtn" style="cursor: pointer; font-size: 12px;" title="Copy Transaction ID"></i></strong></li>
-            <li><span>Order ID</span><strong id="dOrder">TD582840</strong></li>
-            <li><span>Date &amp; time</span><strong id="dDate">Nov 21, 2025, 10:34 AM</strong></li>
-            <li><span>Payment method</span><strong class="d-inline-flex align-items-center gap-1" id="dMethod"><i class="bi bi-credit-card text-primary me-1"></i> Visa **** 4467</strong></li>
+          <ul class="tabs">
+            <li>
+              <a href="account-overview.html"
+                ><i class="bi bi-house"></i><span>Overview</span></a
+              >
+            </li>
+            <li>
+              <a href="my-bookings.html"
+                ><i class="bi bi-calendar3"></i><span>Bookings</span></a
+              >
+            </li>
+            <li>
+              <a href="wallet.html" class="on" aria-current="page"
+                ><i class="bi bi-wallet2"></i><span>Wallet</span></a
+              >
+            </li>
+            <li>
+              <a href="rewards.html"
+                ><i class="bi bi-gift"></i><span>Rewards</span></a
+              >
+            </li>
+            <li>
+              <a href="profile.html"
+                ><i class="bi bi-person"></i><span>Profile</span></a
+              >
+            </li>
           </ul>
-          <h3 class="fs-6 fw-bold text-dark mb-2">Booking details</h3>
-          <ul class="wal-kv-list">
-            <li><span>Route</span><strong id="dRoute">Karachi (KHI) &rarr; Istanbul (IST)</strong></li>
-            <li><span>Airline</span><strong id="dAirline">Turkish Airlines</strong></li>
-            <li><span>Travelers</span><strong id="dTravelers">1 Adult</strong></li>
-            <li><span>Order total</span><strong id="dTotal">PKR 58,900</strong></li>
-          </ul>
-          <a href="#" class="wal-btn-receipt" onclick="event.preventDefault(); alert('Downloading receipt for ' + document.getElementById('dTxId').innerText);"><i class="bi bi-download"></i> Download receipt</a>
-        </aside>
-      </div>
-    </div>
+        </div>
 
-    <!-- Add Funds Modal -->
-    <div class="modal fade sheet" id="fundsModal" tabindex="-1" aria-labelledby="fundsTitle" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered wal-modal-dialog">
-        <div class="modal-content wal-modal-content">
-          <div class="modal-body wal-modal-body">
-            <button type="button" class="btn-close wal-modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            <h2 class="wal-modal-title" id="fundsTitle">Add funds</h2>
-            <p class="wal-modal-sub">Add balance to your TravelDeals wallet for faster, easier bookings.</p>
-            
-            <label class="d-block fw-bold small text-dark mb-2">Add amount</label>
-            <div class="wal-chipset">
-              <label><input type="radio" name="amt" value="2,000"><span>PKR 2,000</span></label>
-              <label><input type="radio" name="amt" value="5,000" checked><span>PKR 5,000</span></label>
-              <label><input type="radio" name="amt" value="10,000"><span>PKR 10,000</span></label>
-              <label><input type="radio" name="amt" value="other"><span>Other</span></label>
+        <!-- Main 2-Column Content Grid -->
+        <div class="row g-4">
+          <!-- Left Column: Balance Cards + Transactions -->
+          <div class="col-12 col-lg-8">
+            <!-- Top Balance & Refund Cards -->
+            <div class="row g-3">
+              <div class="col-12 col-md-7">
+                <div class="wal-card-balance">
+                  <!-- Background Plane Flight Path Graphic -->
+                  <svg
+                    class="bg-plane-trail"
+                    viewBox="0 0 200 90"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M10 75 C 60 75, 110 50, 180 20"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-dasharray="4 4"
+                      fill="none"
+                      opacity="0.8"
+                    />
+                    <g transform="translate(115, 38) rotate(25)">
+                      <path
+                        d="M12 0 L15 2 L9 9 L15 15 L12 17 L5 11 L1 13 L0 11 L3 8 L0 5 L1 3 L5 5 Z"
+                        fill="white"
+                        opacity="0.95"
+                      />
+                    </g>
+                    <circle
+                      cx="10"
+                      cy="75"
+                      r="2.5"
+                      fill="white"
+                      opacity="0.8"
+                    />
+                    <g transform="translate(174, 10)">
+                      <path
+                        d="M5 0 C 2.2 0 0 2.2 0 5 C 0 8.8 5 14 5 14 C 5 14 10 8.8 10 5 C 10 2.2 7.8 0 5 0 Z"
+                        fill="white"
+                      />
+                      <circle cx="5" cy="5" r="2" fill="#0d52d6" />
+                    </g>
+                  </svg>
+                  <div>
+                    <div class="wal-balance-top">
+                      <span class="wal-icon-badge"
+                        ><i class="bi bi-wallet2"></i
+                      ></span>
+                      <span>Wallet balance</span>
+                      <i
+                        class="bi bi-info-circle"
+                        style="cursor: pointer; opacity: 0.85"
+                        title="Available balance in your TravelDeals account"
+                      ></i>
+                    </div>
+                    <div class="wal-balance-amount">PKR 12,500</div>
+                    <div class="wal-balance-sub">
+                      Available to book flights, hotels, and visa services
+                    </div>
+                  </div>
+                  <button
+                    class="wal-btn-add"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#fundsModal"
+                  >
+                    Add funds <i class="bi bi-plus-lg"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-md-5">
+                <div class="wal-card-refund">
+                  <div>
+                    <div
+                      class="d-flex align-items-center justify-content-between"
+                    >
+                      <div class="wal-refund-top">
+                        <span class="wal-refund-icon"
+                          ><i class="bi bi-arrow-repeat"></i
+                        ></span>
+                        <span class="wal-refund-label"
+                          >Pending refund
+                          <i
+                            class="bi bi-info-circle ms-1"
+                            style="cursor: pointer; opacity: 0.7"
+                            title="Refunds currently being processed"
+                          ></i
+                        ></span>
+                      </div>
+                      <i class="bi bi-chevron-right text-muted d-lg-none"></i>
+                    </div>
+                    <div class="wal-refund-amount">PKR 4,000</div>
+                    <div class="wal-refund-sub">1 refund in progress</div>
+                  </div>
+                  <button
+                    class="wal-btn-details d-none d-lg-inline-flex"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#txPanel"
+                  >
+                    View details <i class="bi bi-chevron-right"></i>
+                  </button>
+                </div>
+              </div>
             </div>
-            
-            <div class="wal-amount-box" id="modalAmountDisplay">PKR 5,000</div>
-            
-            <label class="d-block fw-bold small text-dark mb-2">Pay with</label>
-            <label class="wal-pay-opt selected" id="optCard">
-              <input type="radio" name="pw" checked>
-              <i class="bi bi-credit-card wal-pay-opt-icon"></i>
-              <div class="wal-pay-opt-text">
-                <strong>Card (Visa, Mastercard)</strong>
-                <small>Add funds instantly and start booking right away.</small>
+
+            <!-- Transactions Section -->
+            <section class="wal-card-tx">
+              <div>
+                <h2 class="wal-tx-title">Transactions</h2>
+                <p class="wal-tx-sub">
+                  Track your wallet activity, including credits, payments, and
+                  refunds.
+                </p>
               </div>
-            </label>
-            <label class="wal-pay-opt" id="optBank">
-              <input type="radio" name="pw">
-              <i class="bi bi-bank wal-pay-opt-icon"></i>
-              <div class="wal-pay-opt-text">
-                <strong>Bank transfer</strong>
-                <small>Transfer from your bank account.</small>
+              <div class="wal-pills">
+                <button type="button" class="pill on" data-filter="all">
+                  All
+                </button>
+                <button type="button" class="pill" data-filter="credit">
+                  Credits
+                </button>
+                <button type="button" class="pill" data-filter="payment">
+                  Payments
+                </button>
+                <button type="button" class="pill" data-filter="refund">
+                  Refunds
+                </button>
               </div>
-            </label>
-            
-            <button class="wal-btn-submit" type="button" id="modalSubmitBtn" data-bs-dismiss="modal">Add PKR 5,000</button>
+
+              <!-- Transactions Table -->
+              <table class="wal-tx-table">
+                <thead>
+                  <tr>
+                    <th style="width: 130px">
+                      Date
+                      <i
+                        class="bi bi-chevron-down ms-1"
+                        style="font-size: 10px"
+                      ></i>
+                    </th>
+                    <th>Description</th>
+                    <th style="width: 80px" class="d-none d-lg-table-cell"></th>
+                    <th style="width: 140px">Amount</th>
+                    <th style="width: 110px" class="d-none d-lg-table-cell">
+                      Status
+                    </th>
+                    <th style="width: 36px" class="d-none d-lg-table-cell"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Row 1: Flight booking -->
+                  <tr
+                    class="wal-tx-row"
+                    data-type="payment"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#txPanel"
+                    data-title="Flight booking"
+                    data-desc="Karachi → Istanbul (TK-709)"
+                    data-amount="− PKR 58,900"
+                    data-status="Completed"
+                    data-txid="TD98437621"
+                    data-order="TD582840"
+                    data-date="Nov 21, 2025, 10:34 AM"
+                    data-method="Visa **** 4467"
+                    data-route="Karachi (KHI) → Istanbul (IST)"
+                    data-airline="Turkish Airlines"
+                    data-travelers="1 Adult"
+                    data-total="PKR 58,900"
+                  >
+                    <td>
+                      <div class="wal-tx-date">
+                        Nov 21, 2025<small>10:34 AM</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="wal-tx-desc">
+                        <div class="wal-tx-icon">
+                          <i
+                            class="bi bi-airplane"
+                            style="transform: rotate(-45deg)"
+                          ></i>
+                        </div>
+                        <div class="wal-tx-info">
+                          <strong>Flight booking</strong>
+                          <small>Karachi &rarr; Istanbul (TK-709)</small>
+                          <small class="wal-tx-date-mobile d-lg-none text-muted"
+                            >Nov 21, 2025, 10:34 AM</small
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="d-none d-lg-table-cell"></td>
+                    <td>
+                      <span class="wal-tx-amount">&minus; PKR 58,900</span>
+                      <span class="wal-badge-completed d-lg-none mt-1"
+                        >Completed</span
+                      >
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <span class="wal-badge-completed">Completed</span>
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <button
+                        class="wal-btn-dots"
+                        type="button"
+                        aria-label="More"
+                      >
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: Wallet top-up -->
+                  <tr
+                    class="wal-tx-row"
+                    data-type="credit"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#txPanel"
+                    data-title="Wallet top-up"
+                    data-desc="Added via card • Visa **** 4467"
+                    data-amount="+ PKR 10,000"
+                    data-status="Completed"
+                    data-txid="TD98437512"
+                    data-order="TD582790"
+                    data-date="Nov 19, 2025, 03:18 PM"
+                    data-method="Visa **** 4467"
+                    data-route="N/A (Wallet Top-up)"
+                    data-airline="N/A"
+                    data-travelers="Self"
+                    data-total="PKR 10,000"
+                  >
+                    <td>
+                      <div class="wal-tx-date">
+                        Nov 19, 2025<small>03:18 PM</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="wal-tx-desc">
+                        <div class="wal-tx-icon">
+                          <i class="bi bi-plus-lg"></i>
+                        </div>
+                        <div class="wal-tx-info">
+                          <strong>Wallet top-up</strong>
+                          <small>Added via card &bull; Visa **** 4467</small>
+                          <small class="wal-tx-date-mobile d-lg-none text-muted"
+                            >Nov 19, 2025, 03:18 PM</small
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="d-none d-lg-table-cell"></td>
+                    <td>
+                      <span class="wal-tx-amount text-success"
+                        >+ PKR 10,000</span
+                      >
+                      <span class="wal-badge-completed d-lg-none mt-1"
+                        >Completed</span
+                      >
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <span class="wal-badge-completed">Completed</span>
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <button
+                        class="wal-btn-dots"
+                        type="button"
+                        aria-label="More"
+                      >
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: Refund -->
+                  <tr
+                    class="wal-tx-row"
+                    data-type="refund"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#txPanel"
+                    data-title="Refund (Flight cancellation)"
+                    data-desc="Order #TD582731"
+                    data-amount="+ PKR 4,000"
+                    data-status="Pending"
+                    data-txid="TD98437401"
+                    data-order="TD582731"
+                    data-date="Nov 17, 2025, 11:27 AM"
+                    data-method="Wallet Balance"
+                    data-route="Islamabad → Skardu"
+                    data-airline="PIA"
+                    data-travelers="1 Adult"
+                    data-total="PKR 4,000"
+                  >
+                    <td>
+                      <div class="wal-tx-date">
+                        Nov 17, 2025<small>11:27 AM</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="wal-tx-desc">
+                        <div class="wal-tx-icon">
+                          <i class="bi bi-arrow-repeat"></i>
+                        </div>
+                        <div class="wal-tx-info">
+                          <strong>Refund (Flight cancellation)</strong>
+                          <small>Order #TD582731</small>
+                          <small class="wal-tx-date-mobile d-lg-none text-muted"
+                            >Nov 17, 2025, 11:27 AM</small
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="d-none d-lg-table-cell"></td>
+                    <td>
+                      <span class="wal-tx-amount text-primary"
+                        >+ PKR 4,000</span
+                      >
+                      <span class="wal-badge-pending d-lg-none mt-1"
+                        >Pending</span
+                      >
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <span class="wal-badge-pending">Pending</span>
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <button
+                        class="wal-btn-dots"
+                        type="button"
+                        aria-label="More"
+                      >
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: Hotel booking -->
+                  <tr
+                    class="wal-tx-row"
+                    data-type="payment"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#txPanel"
+                    data-title="Hotel booking"
+                    data-desc="Dubai • 3 nights"
+                    data-amount="− PKR 42,000"
+                    data-status="Completed"
+                    data-txid="TD98437319"
+                    data-order="TD582690"
+                    data-date="Nov 12, 2025, 04:52 PM"
+                    data-method="Visa **** 4467"
+                    data-route="Dubai (Downtown Hotel)"
+                    data-airline="N/A"
+                    data-travelers="2 Guests"
+                    data-total="PKR 42,000"
+                  >
+                    <td>
+                      <div class="wal-tx-date">
+                        Nov 12, 2025<small>04:52 PM</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="wal-tx-desc">
+                        <div class="wal-tx-icon">
+                          <i class="bi bi-building"></i>
+                        </div>
+                        <div class="wal-tx-info">
+                          <strong>Hotel booking</strong>
+                          <small>Dubai &bull; 3 nights</small>
+                          <small class="wal-tx-date-mobile d-lg-none text-muted"
+                            >Nov 12, 2025, 04:52 PM</small
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="d-none d-lg-table-cell"></td>
+                    <td>
+                      <span class="wal-tx-amount">&minus; PKR 42,000</span>
+                      <span class="wal-badge-completed d-lg-none mt-1"
+                        >Completed</span
+                      >
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <span class="wal-badge-completed">Completed</span>
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <button
+                        class="wal-btn-dots"
+                        type="button"
+                        aria-label="More"
+                      >
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5: Wallet top-up (Bank) -->
+                  <tr
+                    class="wal-tx-row"
+                    data-type="credit"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#txPanel"
+                    data-title="Wallet top-up"
+                    data-desc="Added via bank transfer"
+                    data-amount="+ PKR 15,000"
+                    data-status="Completed"
+                    data-txid="TD98437205"
+                    data-order="TD582610"
+                    data-date="Nov 10, 2025, 09:10 AM"
+                    data-method="Bank Transfer (HBL)"
+                    data-route="N/A (Wallet Top-up)"
+                    data-airline="N/A"
+                    data-travelers="Self"
+                    data-total="PKR 15,000"
+                  >
+                    <td>
+                      <div class="wal-tx-date">
+                        Nov 10, 2025<small>09:10 AM</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="wal-tx-desc">
+                        <div class="wal-tx-icon">
+                          <i class="bi bi-plus-lg"></i>
+                        </div>
+                        <div class="wal-tx-info">
+                          <strong>Wallet top-up</strong>
+                          <small>Added via bank transfer</small>
+                          <small class="wal-tx-date-mobile d-lg-none text-muted"
+                            >Nov 10, 2025, 09:10 AM</small
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <span class="wal-badge-credit">Credit</span>
+                    </td>
+                    <td>
+                      <span class="wal-tx-amount text-success"
+                        >+ PKR 15,000</span
+                      >
+                      <span class="wal-badge-completed d-lg-none mt-1"
+                        >Completed</span
+                      >
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <span class="wal-badge-completed">Completed</span>
+                    </td>
+                    <td class="d-none d-lg-table-cell">
+                      <button
+                        class="wal-btn-dots"
+                        type="button"
+                        aria-label="More"
+                      >
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+
+          <!-- Right Column: Transaction Details Card -->
+          <div class="col-12 col-lg-4 d-none d-lg-block">
+            <aside class="wal-card-details" id="desktopTxDetails">
+              <div class="wal-details-header">
+                <h2 class="wal-details-title">Transaction details</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  aria-label="Close"
+                  style="font-size: 11px"
+                  onclick="
+                    document.getElementById('desktopTxDetails').style.opacity =
+                      '0.5'
+                  "
+                ></button>
+              </div>
+              <div class="wal-tx-summary-box">
+                <div class="wal-tx-summary-icon" id="dIcon">
+                  <i
+                    class="bi bi-airplane"
+                    style="transform: rotate(-45deg)"
+                  ></i>
+                </div>
+                <div>
+                  <strong
+                    class="d-block text-dark"
+                    style="font-size: 13.5px"
+                    id="dTitle"
+                    >Flight booking</strong
+                  >
+                  <small class="text-muted" style="font-size: 11.5px" id="dDesc"
+                    >Karachi &rarr; Istanbul (TK-709)</small
+                  >
+                </div>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <div>
+                  <small class="text-muted d-block" style="font-size: 11.5px"
+                    >Amount</small
+                  >
+                  <div class="fs-4 fw-bold text-dark" id="dAmount">
+                    &minus; PKR 58,900
+                  </div>
+                </div>
+                <div>
+                  <small
+                    class="text-muted d-block text-end"
+                    style="font-size: 11.5px"
+                    >Status</small
+                  >
+                  <span class="wal-badge-completed" id="dStatus"
+                    >Completed</span
+                  >
+                </div>
+              </div>
+              <ul class="wal-kv-list">
+                <li>
+                  <span>Transaction ID</span
+                  ><strong class="d-inline-flex align-items-center gap-1"
+                    ><span id="dTxId">TD98437621</span>
+                    <i
+                      class="bi bi-copy text-primary"
+                      id="copyTxBtn"
+                      style="cursor: pointer; font-size: 12px"
+                      title="Copy Transaction ID"
+                    ></i
+                  ></strong>
+                </li>
+                <li>
+                  <span>Order ID</span><strong id="dOrder">TD582840</strong>
+                </li>
+                <li>
+                  <span>Date &amp; time</span
+                  ><strong id="dDate">Nov 21, 2025, 10:34 AM</strong>
+                </li>
+                <li>
+                  <span>Payment method</span
+                  ><strong
+                    class="d-inline-flex align-items-center gap-1"
+                    id="dMethod"
+                    ><i class="bi bi-credit-card text-primary me-1"></i> Visa
+                    **** 4467</strong
+                  >
+                </li>
+              </ul>
+              <h3 class="fs-6 fw-bold text-dark mb-2">Booking details</h3>
+              <ul class="wal-kv-list">
+                <li>
+                  <span>Route</span
+                  ><strong id="dRoute"
+                    >Karachi (KHI) &rarr; Istanbul (IST)</strong
+                  >
+                </li>
+                <li>
+                  <span>Airline</span
+                  ><strong id="dAirline">Turkish Airlines</strong>
+                </li>
+                <li>
+                  <span>Travelers</span><strong id="dTravelers">1 Adult</strong>
+                </li>
+                <li>
+                  <span>Order total</span
+                  ><strong id="dTotal">PKR 58,900</strong>
+                </li>
+              </ul>
+              <a
+                href="#"
+                class="wal-btn-receipt"
+                onclick="
+                  event.preventDefault();
+                  alert(
+                    'Downloading receipt for ' +
+                      document.getElementById('dTxId').innerText,
+                  );
+                "
+                ><i class="bi bi-download"></i> Download receipt</a
+              >
+            </aside>
+          </div>
+        </div>
+
+        <!-- Add Funds Modal -->
+        <div
+          class="modal fade sheet"
+          id="fundsModal"
+          tabindex="-1"
+          aria-labelledby="fundsTitle"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered wal-modal-dialog">
+            <div class="modal-content wal-modal-content">
+              <div class="modal-body wal-modal-body">
+                <button
+                  type="button"
+                  class="btn-close wal-modal-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+                <h2 class="wal-modal-title" id="fundsTitle">Add funds</h2>
+                <p class="wal-modal-sub">
+                  Add balance to your TravelDeals wallet for faster, easier
+                  bookings.
+                </p>
+
+                <label class="d-block fw-bold small text-dark mb-2"
+                  >Add amount</label
+                >
+                <div class="wal-chipset">
+                  <label
+                    ><input type="radio" name="amt" value="2,000" /><span
+                      >PKR 2,000</span
+                    ></label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="amt"
+                      value="5,000"
+                      checked
+                    /><span>PKR 5,000</span></label
+                  >
+                  <label
+                    ><input type="radio" name="amt" value="10,000" /><span
+                      >PKR 10,000</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="amt" value="other" /><span
+                      >Other</span
+                    ></label
+                  >
+                </div>
+
+                <div class="wal-amount-box" id="modalAmountDisplay">
+                  PKR 5,000
+                </div>
+
+                <label class="d-block fw-bold small text-dark mb-2"
+                  >Pay with</label
+                >
+                <label class="wal-pay-opt selected" id="optCard">
+                  <input type="radio" name="pw" checked />
+                  <i class="bi bi-credit-card wal-pay-opt-icon"></i>
+                  <div class="wal-pay-opt-text">
+                    <strong>Card (Visa, Mastercard)</strong>
+                    <small
+                      >Add funds instantly and start booking right away.</small
+                    >
+                  </div>
+                </label>
+                <label class="wal-pay-opt" id="optBank">
+                  <input type="radio" name="pw" />
+                  <i class="bi bi-bank wal-pay-opt-icon"></i>
+                  <div class="wal-pay-opt-text">
+                    <strong>Bank transfer</strong>
+                    <small>Transfer from your bank account.</small>
+                  </div>
+                </label>
+
+                <button
+                  class="wal-btn-submit"
+                  type="button"
+                  id="modalSubmitBtn"
+                  data-bs-dismiss="modal"
+                >
+                  Add PKR 5,000
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaction Details Offcanvas for Mobile -->
+        <div
+          class="offcanvas offcanvas-end wal-offcanvas d-lg-none"
+          tabindex="-1"
+          id="txPanel"
+          aria-labelledby="txTitle"
+        >
+          <div class="offcanvas-header wal-offcanvas-header">
+            <h2 class="wal-offcanvas-title" id="txTitle">
+              Transaction details
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="offcanvas"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="offcanvas-body wal-offcanvas-body">
+            <div class="wal-tx-summary-box">
+              <div class="wal-tx-summary-icon" id="mIcon">
+                <i class="bi bi-airplane" style="transform: rotate(-45deg)"></i>
+              </div>
+              <div>
+                <strong class="d-block fs-6 text-dark" id="mTitle"
+                  >Flight booking</strong
+                >
+                <small class="text-muted" id="mDesc"
+                  >Karachi &rarr; Istanbul (TK-709)</small
+                >
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <small class="text-muted d-block" style="font-size: 11.5px"
+                  >Amount</small
+                >
+                <div class="fs-4 fw-bold text-dark" id="mAmount">
+                  &minus; PKR 58,900
+                </div>
+              </div>
+              <div>
+                <small
+                  class="text-muted d-block text-end"
+                  style="font-size: 11.5px"
+                  >Status</small
+                >
+                <span class="wal-badge-completed" id="mStatus">Completed</span>
+              </div>
+            </div>
+            <ul class="wal-kv-list">
+              <li>
+                <span>Transaction ID</span
+                ><strong class="d-inline-flex align-items-center gap-1"
+                  ><span id="mTxId">TD98437621</span>
+                  <i
+                    class="bi bi-copy text-primary"
+                    id="copyTxBtnMob"
+                    style="cursor: pointer; font-size: 12px"
+                  ></i
+                ></strong>
+              </li>
+              <li>
+                <span>Order ID</span><strong id="mOrder">TD582840</strong>
+              </li>
+              <li>
+                <span>Date &amp; time</span
+                ><strong id="mDate">Nov 21, 2025, 10:34 AM</strong>
+              </li>
+              <li>
+                <span>Payment method</span
+                ><strong
+                  class="d-inline-flex align-items-center gap-1"
+                  id="mMethod"
+                  ><i class="bi bi-credit-card text-primary me-1"></i> Visa ****
+                  4467</strong
+                >
+              </li>
+            </ul>
+            <h3 class="fs-6 fw-bold text-dark mb-2">Booking details</h3>
+            <ul class="wal-kv-list">
+              <li>
+                <span>Route</span
+                ><strong id="mRoute"
+                  >Karachi (KHI) &rarr; Istanbul (IST)</strong
+                >
+              </li>
+              <li>
+                <span>Airline</span
+                ><strong id="mAirline">Turkish Airlines</strong>
+              </li>
+              <li>
+                <span>Travelers</span><strong id="mTravelers">1 Adult</strong>
+              </li>
+              <li>
+                <span>Order total</span><strong id="mTotal">PKR 58,900</strong>
+              </li>
+            </ul>
+            <a
+              href="#"
+              class="wal-btn-receipt"
+              onclick="
+                event.preventDefault();
+                alert('Downloading receipt...');
+              "
+              ><i class="bi bi-download"></i> Download receipt</a
+            >
           </div>
         </div>
       </div>
-    </div>
+    </main>
 
-    <!-- Transaction Details Offcanvas for Mobile -->
-    <div class="offcanvas offcanvas-end wal-offcanvas d-lg-none" tabindex="-1" id="txPanel" aria-labelledby="txTitle">
-      <div class="offcanvas-header wal-offcanvas-header">
-        <h2 class="wal-offcanvas-title" id="txTitle">Transaction details</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-      </div>
-      <div class="offcanvas-body wal-offcanvas-body">
-        <div class="wal-tx-summary-box">
-          <div class="wal-tx-summary-icon" id="mIcon"><i class="bi bi-airplane" style="transform: rotate(-45deg);"></i></div>
-          <div>
-            <strong class="d-block fs-6 text-dark" id="mTitle">Flight booking</strong>
-            <small class="text-muted" id="mDesc">Karachi &rarr; Istanbul (TK-709)</small>
-          </div>
-        </div>
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <div>
-            <small class="text-muted d-block" style="font-size: 11.5px;">Amount</small>
-            <div class="fs-4 fw-bold text-dark" id="mAmount">&minus; PKR 58,900</div>
-          </div>
-          <div>
-            <small class="text-muted d-block text-end" style="font-size: 11.5px;">Status</small>
-            <span class="wal-badge-completed" id="mStatus">Completed</span>
-          </div>
-        </div>
-        <ul class="wal-kv-list">
-          <li><span>Transaction ID</span><strong class="d-inline-flex align-items-center gap-1"><span id="mTxId">TD98437621</span> <i class="bi bi-copy text-primary" id="copyTxBtnMob" style="cursor: pointer; font-size: 12px;"></i></strong></li>
-          <li><span>Order ID</span><strong id="mOrder">TD582840</strong></li>
-          <li><span>Date &amp; time</span><strong id="mDate">Nov 21, 2025, 10:34 AM</strong></li>
-          <li><span>Payment method</span><strong class="d-inline-flex align-items-center gap-1" id="mMethod"><i class="bi bi-credit-card text-primary me-1"></i> Visa **** 4467</strong></li>
-        </ul>
-        <h3 class="fs-6 fw-bold text-dark mb-2">Booking details</h3>
-        <ul class="wal-kv-list">
-          <li><span>Route</span><strong id="mRoute">Karachi (KHI) &rarr; Istanbul (IST)</strong></li>
-          <li><span>Airline</span><strong id="mAirline">Turkish Airlines</strong></li>
-          <li><span>Travelers</span><strong id="mTravelers">1 Adult</strong></li>
-          <li><span>Order total</span><strong id="mTotal">PKR 58,900</strong></li>
-        </ul>
-        <a href="#" class="wal-btn-receipt" onclick="event.preventDefault(); alert('Downloading receipt...');"><i class="bi bi-download"></i> Download receipt</a>
-      </div>
-    </div>
+    <!-- Bottom Quick Navigation (Mobile) -->
+    <nav class="td-mobile-navigation" aria-label="Quick navigation">
+      <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
+      <a href="search-flight.html"
+        ><i class="bi bi-airplane"></i><span>Flights</span></a
+      >
+      <a href="index.html#flight-deals"
+        ><i class="bi bi-building"></i><span>Hotels</span></a
+      >
+      <a href="index.html#help"
+        ><i class="bi bi-passport"></i><span>Visa</span></a
+      >
+      <a href="account-overview.html" aria-current="page" class="active"
+        ><i class="bi bi-person-fill"></i><span>Account</span></a
+      >
+    </nav>
 
-  </div>
-</main>
+    <div data-component="footer"></div>
 
-<!-- Bottom Quick Navigation (Mobile) -->
-<nav class="td-mobile-navigation" aria-label="Quick navigation">
-  <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
-  <a href="search-flight.html"><i class="bi bi-airplane"></i><span>Flights</span></a>
-  <a href="index.html#flight-deals"><i class="bi bi-building"></i><span>Hotels</span></a>
-  <a href="index.html#help"><i class="bi bi-passport"></i><span>Visa</span></a>
-  <a href="account-overview.html" aria-current="page" class="active"><i class="bi bi-person-fill"></i><span>Account</span></a>
-</nav>
-
-<div data-component="footer"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="components/include.js" defer></script>
-<script>
-  // Filter pills
-  document.querySelectorAll('.wal-pills .pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.wal-pills .pill').forEach(b => b.classList.remove('on'));
-      btn.classList.add('on');
-      const filter = btn.getAttribute('data-filter');
-      document.querySelectorAll('.wal-tx-table tbody tr').forEach(tr => {
-        if (filter === 'all' || tr.getAttribute('data-type') === filter) {
-          tr.style.display = '';
-        } else {
-          tr.style.display = 'none';
-        }
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="components/include.js" defer></script>
+    <script>
+      // Filter pills
+      document.querySelectorAll(".wal-pills .pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".wal-pills .pill")
+            .forEach((b) => b.classList.remove("on"));
+          btn.classList.add("on");
+          const filter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".wal-tx-table tbody tr").forEach((tr) => {
+            if (filter === "all" || tr.getAttribute("data-type") === filter) {
+              tr.style.display = "";
+            } else {
+              tr.style.display = "none";
+            }
+          });
+        });
       });
-    });
-  });
 
-  // Modal amount chips
-  document.querySelectorAll('input[name="amt"]').forEach(input => {
-    input.addEventListener('change', () => {
-      const val = input.value;
-      const display = document.getElementById('modalAmountDisplay');
-      const btn = document.getElementById('modalSubmitBtn');
-      if (val === 'other') {
-        display.innerHTML = '<input type="number" class="form-control form-control-sm border-0 fw-bold fs-5 p-0" placeholder="Enter amount in PKR" autofocus>';
-        btn.textContent = 'Add Funds';
-      } else {
-        display.textContent = 'PKR ' + val;
-        btn.textContent = 'Add PKR ' + val;
-      }
-    });
-  });
+      // Modal amount chips
+      document.querySelectorAll('input[name="amt"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          const val = input.value;
+          const display = document.getElementById("modalAmountDisplay");
+          const btn = document.getElementById("modalSubmitBtn");
+          if (val === "other") {
+            display.innerHTML =
+              '<input type="number" class="form-control form-control-sm border-0 fw-bold fs-5 p-0" placeholder="Enter amount in PKR" autofocus>';
+            btn.textContent = "Add Funds";
+          } else {
+            display.textContent = "PKR " + val;
+            btn.textContent = "Add PKR " + val;
+          }
+        });
+      });
 
-  // Modal payment options radio
-  document.querySelectorAll('.wal-pay-opt').forEach(opt => {
-    opt.addEventListener('click', () => {
-      document.querySelectorAll('.wal-pay-opt').forEach(o => o.classList.remove('selected'));
-      opt.classList.add('selected');
-    });
-  });
+      // Modal payment options radio
+      document.querySelectorAll(".wal-pay-opt").forEach((opt) => {
+        opt.addEventListener("click", () => {
+          document
+            .querySelectorAll(".wal-pay-opt")
+            .forEach((o) => o.classList.remove("selected"));
+          opt.classList.add("selected");
+        });
+      });
 
-  // Row click to update Transaction Details panel (Desktop and Mobile)
-  document.querySelectorAll('.wal-tx-row').forEach(row => {
-    row.addEventListener('click', () => {
-      const title = row.getAttribute('data-title');
-      const desc = row.getAttribute('data-desc');
-      const amount = row.getAttribute('data-amount');
-      const status = row.getAttribute('data-status');
-      const txid = row.getAttribute('data-txid');
-      const order = row.getAttribute('data-order');
-      const date = row.getAttribute('data-date');
-      const method = row.getAttribute('data-method');
-      const route = row.getAttribute('data-route');
-      const airline = row.getAttribute('data-airline');
-      const travelers = row.getAttribute('data-travelers');
-      const total = row.getAttribute('data-total');
+      // Row click to update Transaction Details panel (Desktop and Mobile)
+      document.querySelectorAll(".wal-tx-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          const title = row.getAttribute("data-title");
+          const desc = row.getAttribute("data-desc");
+          const amount = row.getAttribute("data-amount");
+          const status = row.getAttribute("data-status");
+          const txid = row.getAttribute("data-txid");
+          const order = row.getAttribute("data-order");
+          const date = row.getAttribute("data-date");
+          const method = row.getAttribute("data-method");
+          const route = row.getAttribute("data-route");
+          const airline = row.getAttribute("data-airline");
+          const travelers = row.getAttribute("data-travelers");
+          const total = row.getAttribute("data-total");
 
-      // Desktop
-      const dt = document.getElementById('desktopTxDetails');
-      if (dt) dt.style.opacity = '1';
-      const el = (id) => document.getElementById(id);
-      if (el('dTitle')) el('dTitle').textContent = title;
-      if (el('dDesc')) el('dDesc').textContent = desc;
-      if (el('dAmount')) el('dAmount').textContent = amount;
-      if (el('dStatus')) {
-        el('dStatus').textContent = status;
-        el('dStatus').className = status === 'Pending' ? 'wal-badge-pending' : 'wal-badge-completed';
-      }
-      if (el('dTxId')) el('dTxId').textContent = txid;
-      if (el('dOrder')) el('dOrder').textContent = order;
-      if (el('dDate')) el('dDate').textContent = date;
-      if (el('dMethod')) el('dMethod').innerHTML = '<i class="bi bi-credit-card text-primary me-1"></i> ' + method;
-      if (el('dRoute')) el('dRoute').textContent = route;
-      if (el('dAirline')) el('dAirline').textContent = airline;
-      if (el('dTravelers')) el('dTravelers').textContent = travelers;
-      if (el('dTotal')) el('dTotal').textContent = total;
+          // Desktop
+          const dt = document.getElementById("desktopTxDetails");
+          if (dt) dt.style.opacity = "1";
+          const el = (id) => document.getElementById(id);
+          if (el("dTitle")) el("dTitle").textContent = title;
+          if (el("dDesc")) el("dDesc").textContent = desc;
+          if (el("dAmount")) el("dAmount").textContent = amount;
+          if (el("dStatus")) {
+            el("dStatus").textContent = status;
+            el("dStatus").className =
+              status === "Pending"
+                ? "wal-badge-pending"
+                : "wal-badge-completed";
+          }
+          if (el("dTxId")) el("dTxId").textContent = txid;
+          if (el("dOrder")) el("dOrder").textContent = order;
+          if (el("dDate")) el("dDate").textContent = date;
+          if (el("dMethod"))
+            el("dMethod").innerHTML =
+              '<i class="bi bi-credit-card text-primary me-1"></i> ' + method;
+          if (el("dRoute")) el("dRoute").textContent = route;
+          if (el("dAirline")) el("dAirline").textContent = airline;
+          if (el("dTravelers")) el("dTravelers").textContent = travelers;
+          if (el("dTotal")) el("dTotal").textContent = total;
 
-      // Mobile
-      if (el('mTitle')) el('mTitle').textContent = title;
-      if (el('mDesc')) el('mDesc').textContent = desc;
-      if (el('mAmount')) el('mAmount').textContent = amount;
-      if (el('mStatus')) {
-        el('mStatus').textContent = status;
-        el('mStatus').className = status === 'Pending' ? 'wal-badge-pending' : 'wal-badge-completed';
-      }
-      if (el('mTxId')) el('mTxId').textContent = txid;
-      if (el('mOrder')) el('mOrder').textContent = order;
-      if (el('mDate')) el('mDate').textContent = date;
-      if (el('mMethod')) el('mMethod').innerHTML = '<i class="bi bi-credit-card text-primary me-1"></i> ' + method;
-      if (el('mRoute')) el('mRoute').textContent = route;
-      if (el('mAirline')) el('mAirline').textContent = airline;
-      if (el('mTravelers')) el('mTravelers').textContent = travelers;
-      if (el('mTotal')) el('mTotal').textContent = total;
-    });
-  });
+          // Mobile
+          if (el("mTitle")) el("mTitle").textContent = title;
+          if (el("mDesc")) el("mDesc").textContent = desc;
+          if (el("mAmount")) el("mAmount").textContent = amount;
+          if (el("mStatus")) {
+            el("mStatus").textContent = status;
+            el("mStatus").className =
+              status === "Pending"
+                ? "wal-badge-pending"
+                : "wal-badge-completed";
+          }
+          if (el("mTxId")) el("mTxId").textContent = txid;
+          if (el("mOrder")) el("mOrder").textContent = order;
+          if (el("mDate")) el("mDate").textContent = date;
+          if (el("mMethod"))
+            el("mMethod").innerHTML =
+              '<i class="bi bi-credit-card text-primary me-1"></i> ' + method;
+          if (el("mRoute")) el("mRoute").textContent = route;
+          if (el("mAirline")) el("mAirline").textContent = airline;
+          if (el("mTravelers")) el("mTravelers").textContent = travelers;
+          if (el("mTotal")) el("mTotal").textContent = total;
+        });
+      });
 
-  // Copy buttons
-  const copyFn = (btnId, textId) => {
-    const btn = document.getElementById(btnId);
-    if (!btn) return;
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const txt = document.getElementById(textId)?.textContent;
-      if (txt) {
-        navigator.clipboard.writeText(txt);
-        btn.className = 'bi bi-check-lg text-success';
-        setTimeout(() => { btn.className = 'bi bi-copy text-primary'; }, 1500);
-      }
-    });
-  };
-  copyFn('copyTxBtn', 'dTxId');
-  copyFn('copyTxBtnMob', 'mTxId');
-</script>
-</body>
+      // Copy buttons
+      const copyFn = (btnId, textId) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const txt = document.getElementById(textId)?.textContent;
+          if (txt) {
+            navigator.clipboard.writeText(txt);
+            btn.className = "bi bi-check-lg text-success";
+            setTimeout(() => {
+              btn.className = "bi bi-copy text-primary";
+            }, 1500);
+          }
+        });
+      };
+      copyFn("copyTxBtn", "dTxId");
+      copyFn("copyTxBtnMob", "mTxId");
+    </script>
+  </body>
 </html>

@@ -1,45 +1,65 @@
 (() => {
   const accountLinks = [
-    ['account-overview.html', 'Overview'], ['my-bookings.html', 'My Bookings'],
-    ['wallet.html', 'Wallet'], ['rewards.html', 'Rewards'], ['profile.html', 'Profile'],
-    ['saved-travellers.html', 'Saved Travellers'], ['payment-methods.html', 'Payment Methods'],
-    ['preferences-notifications.html', 'Preferences & Notifications'], ['help-support.html', 'Help & Support']
+    ["account-overview.html", "Overview"],
+    ["my-bookings.html", "My Bookings"],
+    ["wallet.html", "Wallet"],
+    ["rewards.html", "Rewards"],
+    ["profile.html", "Profile"],
+    ["saved-travellers.html", "Saved Travellers"],
+    ["payment-methods.html", "Payment Methods"],
+    ["preferences-notifications.html", "Preferences & Notifications"],
+    ["help-support.html", "Help & Support"],
   ];
   function makeAccountMenu() {
-    const menu = document.createElement('nav');
-    menu.className = 'td-account-dropdown-menu';
-    menu.setAttribute('aria-label', 'My account pages');
-    const icons = ['house', 'calendar3', 'wallet2', 'gift', 'person', 'people', 'credit-card', 'bell', 'question-circle'];
+    const menu = document.createElement("nav");
+    menu.className = "td-account-dropdown-menu";
+    menu.setAttribute("aria-label", "My account pages");
+    const icons = [
+      "house",
+      "calendar3",
+      "wallet2",
+      "gift",
+      "person",
+      "people",
+      "credit-card",
+      "bell",
+      "question-circle",
+    ];
     accountLinks.forEach(([href, label], index) => {
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = href;
-      const icon = document.createElement('i');
+      const icon = document.createElement("i");
       icon.className = `bi bi-${icons[index]}`;
-      icon.setAttribute('aria-hidden', 'true');
-      const text = document.createElement('span');
+      icon.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
       text.textContent = label;
       link.append(icon, text);
-      if (location.pathname.split('/').pop() === href) link.setAttribute('aria-current', 'page');
+      if (location.pathname.split("/").pop() === href)
+        link.setAttribute("aria-current", "page");
       menu.appendChild(link);
     });
     return menu;
   }
-  document.addEventListener('click', (event) => {
-    document.querySelectorAll('.td-account-dropdown[open]').forEach((dropdown) => {
-      if (!dropdown.contains(event.target)) dropdown.open = false;
-    });
+  document.addEventListener("click", (event) => {
+    document
+      .querySelectorAll(".td-account-dropdown[open]")
+      .forEach((dropdown) => {
+        if (!dropdown.contains(event.target)) dropdown.open = false;
+      });
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    document.querySelectorAll('.td-account-dropdown[open]').forEach((dropdown) => {
-      dropdown.open = false;
-      dropdown.querySelector('summary')?.focus();
-    });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document
+      .querySelectorAll(".td-account-dropdown[open]")
+      .forEach((dropdown) => {
+        dropdown.open = false;
+        dropdown.querySelector("summary")?.focus();
+      });
   });
-  document.querySelectorAll('.acct-nav .who').forEach((who) => {
-    const details = document.createElement('details');
-    details.className = 'td-account-dropdown td-account-card-dropdown';
-    const summary = document.createElement('summary');
+  document.querySelectorAll(".acct-nav .who").forEach((who) => {
+    const details = document.createElement("details");
+    details.className = "td-account-dropdown td-account-card-dropdown";
+    const summary = document.createElement("summary");
     summary.className = who.className;
     while (who.firstChild) summary.appendChild(who.firstChild);
     who.replaceWith(details);
@@ -61,13 +81,14 @@
         template.innerHTML = markup;
         target.replaceWith(template.content);
         if (name === "header") {
-          const actions = document.querySelector('.td-header-actions');
+          const actions = document.querySelector(".td-header-actions");
           if (actions) {
-            const details = document.createElement('details');
-            details.className = 'td-account-dropdown td-header-account';
-            const summary = document.createElement('summary');
-            summary.setAttribute('aria-label', 'My account');
-            summary.innerHTML = '<i class="bi bi-person-circle" aria-hidden="true"></i><span>My Account</span><i class="bi bi-chevron-down" aria-hidden="true"></i>';
+            const details = document.createElement("details");
+            details.className = "td-account-dropdown td-header-account";
+            const summary = document.createElement("summary");
+            summary.setAttribute("aria-label", "My account");
+            summary.innerHTML =
+              '<i class="bi bi-person-circle" aria-hidden="true"></i><span>My Account</span><i class="bi bi-chevron-down" aria-hidden="true"></i>';
             details.append(summary, makeAccountMenu());
             actions.appendChild(details);
           }
@@ -106,10 +127,7 @@
       modal.querySelector(".td-auth-visual").dataset.state = name;
       const dialog = modal.querySelector(".td-auth-dialog");
       dialog.dataset.state = name;
-      dialog.setAttribute(
-        "aria-labelledby",
-        `td-auth-${name}-title`,
-      );
+      dialog.setAttribute("aria-labelledby", `td-auth-${name}-title`);
       requestAnimationFrame(() => {
         modal.querySelector(`[data-auth-view="${name}"] input`)?.focus();
       });
@@ -149,14 +167,19 @@
         const input = toggle.parentElement.querySelector("input");
         const showing = input.type === "password";
         input.type = showing ? "text" : "password";
-        toggle.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+        toggle.setAttribute(
+          "aria-label",
+          showing ? "Hide password" : "Show password",
+        );
         toggle.innerHTML = `<i class="bi ${showing ? "bi-eye-slash" : "bi-eye"}" aria-hidden="true"></i>`;
         return;
       }
 
       const socialButton = event.target.closest("[data-auth-provider]");
       if (socialButton) {
-        const feedback = event.target.closest("form").querySelector(".td-auth-feedback");
+        const feedback = event.target
+          .closest("form")
+          .querySelector(".td-auth-feedback");
         feedback.textContent = `${socialButton.dataset.authProvider} sign-in isn't connected in this demo.`;
         feedback.hidden = false;
       }
@@ -169,8 +192,11 @@
         return;
       }
       if (event.key === "Tab") {
-        const focusable = [...modal.querySelectorAll("button:not([disabled]), input:not([disabled])")]
-          .filter((element) => element.getClientRects().length);
+        const focusable = [
+          ...modal.querySelectorAll(
+            "button:not([disabled]), input:not([disabled])",
+          ),
+        ].filter((element) => element.getClientRects().length);
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (event.shiftKey && document.activeElement === first) {
@@ -208,17 +234,23 @@
     createPassword.addEventListener("input", validatePasswordMatch);
     confirmPassword.addEventListener("input", validatePasswordMatch);
 
-    modal.querySelector("[data-auth-strength-input]").addEventListener("input", (event) => {
-      const value = event.target.value;
-      const score = [
-        value.length >= 6,
-        /[A-Z]/.test(value) && /[a-z]/.test(value),
-        /\d|[^A-Za-z0-9]/.test(value),
-      ].filter(Boolean).length;
-      const strength = modal.querySelector(".td-auth-strength");
-      strength.dataset.level = score ? String(score) : "0";
-      strength.querySelector("[data-auth-strength-label]").textContent =
-        ["Use at least 6 characters", "Weak password", "Fair password", "Strong password"][score];
-    });
+    modal
+      .querySelector("[data-auth-strength-input]")
+      .addEventListener("input", (event) => {
+        const value = event.target.value;
+        const score = [
+          value.length >= 6,
+          /[A-Z]/.test(value) && /[a-z]/.test(value),
+          /\d|[^A-Za-z0-9]/.test(value),
+        ].filter(Boolean).length;
+        const strength = modal.querySelector(".td-auth-strength");
+        strength.dataset.level = score ? String(score) : "0";
+        strength.querySelector("[data-auth-strength-label]").textContent = [
+          "Use at least 6 characters",
+          "Weak password",
+          "Fair password",
+          "Strong password",
+        ][score];
+      });
   }
 })();

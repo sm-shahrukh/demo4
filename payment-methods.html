@@ -1,193 +1,398 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payment methods | TravelDeals</title>
-<link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="css/themes.css" rel="stylesheet">
-<link href="components/header.css?v=20261112-31" rel="stylesheet">
-<link href="css/account.css" rel="stylesheet">
-<link href="css/account-top-shared.css" rel="stylesheet">
-<link href="components/footer.css?v=20261112-31" rel="stylesheet">
-<link href="css/account-buttons.css" rel="stylesheet">
-<link rel="stylesheet" href="components/site-loaders.css">
-<script defer src="components/loader-assets/logo.js"></script>
-<script defer src="components/site-loaders.js"></script>
-</head>
-<body class="payment-methods-page account-shared-top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment methods | TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/themes.css" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account.css" rel="stylesheet" />
+    <link href="css/account-top-shared.css" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account-buttons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="components/site-loaders.css" />
+    <script defer src="components/loader-assets/logo.js"></script>
+    <script defer src="components/site-loaders.js"></script>
+  </head>
+  <body class="payment-methods-page account-shared-top">
+    <div data-component="header"></div>
 
-<div data-component="header"></div>
+    <main class="acct">
+      <nav class="acct-pages-nav d-none" aria-label="Account pages">
+        <a href="account-overview.html">Overview</a
+        ><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a
+        ><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a
+        ><a href="saved-travellers.html">Travelers</a
+        ><a href="payment-methods.html" aria-current="page">Payment methods</a
+        ><a href="preferences-notifications.html">Preferences</a
+        ><a href="help-support.html">Help &amp; support</a
+        ><a href="search-popups.html">Search tools</a>
+      </nav>
 
-<main class="acct">
-<nav class="acct-pages-nav d-none" aria-label="Account pages">
-  <a href="account-overview.html">Overview</a><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a><a href="saved-travellers.html">Travelers</a><a href="payment-methods.html" aria-current="page">Payment methods</a><a href="preferences-notifications.html">Preferences</a><a href="help-support.html">Help &amp; support</a><a href="search-popups.html">Search tools</a>
-</nav>
+      <div class="container acct-wrap">
+        <!-- Hero Banner (Matches media_1795504369825_5e020fe7.jpg) -->
+        <div class="hero pg-h">
+          <span class="eyebrow">MY ACCOUNT</span>
+          <h1>Your next journey, all in one place.</h1>
+          <p>
+            Manage your bookings, wallet, rewards, and travel details &mdash; so
+            you can spend less time planning and more time exploring.
+          </p>
+        </div>
 
-<div class="container acct-wrap">
-<!-- Hero Banner (Matches media_1795504369825_5e020fe7.jpg) -->
-<div class="hero pg-h">
-  <span class="eyebrow">MY ACCOUNT</span>
-  <h1>Your next journey, all in one place.</h1>
-  <p>
-    Manage your bookings, wallet, rewards, and travel details &mdash; so
-    you can spend less time planning and more time exploring.
-  </p>
-</div>
-
-<!-- Floating Navigation Tabs Card -->
-<div class="cx acct-nav"><div class="who"><img class="av who-profile-img" src="images/profile-img.avif" alt="Ali Khan"><div><strong>Ali Khan</strong><span>My Account <i class="bi bi-chevron-down"></i></span></div></div><ul class="tabs"><li><a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a></li><li><a href="saved-travellers.html"><i class="bi bi-people"></i><span>Saved Travellers</span></a></li><li><a href="payment-methods.html" class="on" aria-current="page"><i class="bi bi-credit-card"></i><span>Payment Methods</span></a></li><li><a href="preferences-notifications.html"><i class="bi bi-bell"></i><span>Preferences &amp; Notifications</span></a></li><li><a href="help-support.html"><i class="bi bi-question-circle"></i><span>Help &amp; Support</span></a></li></ul></div>
-
-<!-- Saved Payment Methods -->
-<h2 class="st fs-5 fw-bold mb-1">Saved payment methods</h2>
-<p class="ss text-muted mb-3">Manage your cards and other payment options for faster, more secure bookings.</p>
-
-<div class="row g-3">
-  <div class="col-12 col-lg-8">
-    <div class="row g-3 mb-3">
-      <div class="col-12 col-sm-6">
-        <article class="cx cx-t pm p-3 border rounded-4 bg-white d-flex align-items-center justify-content-between h-100">
-          <div class="d-flex align-items-center gap-3">
-            <span class="badge bg-primary fs-6 px-2 py-1 text-white fw-bold">VISA</span>
+        <!-- Floating Navigation Tabs Card -->
+        <div class="cx acct-nav">
+          <div class="who">
+            <img
+              class="av who-profile-img"
+              src="images/profile-img.avif"
+              alt="Ali Khan"
+            />
             <div>
-              <div class="d-flex align-items-center gap-2">
-                <strong class="fs-6">Visa &bull;&bull;&bull;&bull; 4721</strong>
-                <span class="badge bg-primary-subtle text-primary border-0" style="font-size: 10px;">Default</span>
+              <strong>Ali Khan</strong
+              ><span>My Account <i class="bi bi-chevron-down"></i></span>
+            </div>
+          </div>
+          <ul class="tabs">
+            <li>
+              <a href="profile.html"
+                ><i class="bi bi-person"></i><span>Profile</span></a
+              >
+            </li>
+            <li>
+              <a href="saved-travellers.html"
+                ><i class="bi bi-people"></i><span>Saved Travellers</span></a
+              >
+            </li>
+            <li>
+              <a href="payment-methods.html" class="on" aria-current="page"
+                ><i class="bi bi-credit-card"></i
+                ><span>Payment Methods</span></a
+              >
+            </li>
+            <li>
+              <a href="preferences-notifications.html"
+                ><i class="bi bi-bell"></i
+                ><span>Preferences &amp; Notifications</span></a
+              >
+            </li>
+            <li>
+              <a href="help-support.html"
+                ><i class="bi bi-question-circle"></i
+                ><span>Help &amp; Support</span></a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Saved Payment Methods -->
+        <h2 class="st fs-5 fw-bold mb-1">Saved payment methods</h2>
+        <p class="ss text-muted mb-3">
+          Manage your cards and other payment options for faster, more secure
+          bookings.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-12 col-lg-8">
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <article
+                  class="cx cx-t pm p-3 border rounded-4 bg-white d-flex align-items-center justify-content-between h-100"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <span
+                      class="badge bg-primary fs-6 px-2 py-1 text-white fw-bold"
+                      >VISA</span
+                    >
+                    <div>
+                      <div class="d-flex align-items-center gap-2">
+                        <strong class="fs-6"
+                          >Visa &bull;&bull;&bull;&bull; 4721</strong
+                        >
+                        <span
+                          class="badge bg-primary-subtle text-primary border-0"
+                          style="font-size: 10px"
+                          >Default</span
+                        >
+                      </div>
+                      <small
+                        class="text-muted d-block"
+                        style="font-size: 11.5px"
+                        >Expires Dec 2027</small
+                      >
+                    </div>
+                  </div>
+                  <button
+                    class="btn btn-sm text-muted p-0 border-0"
+                    aria-label="More options"
+                  >
+                    <i class="bi bi-three-dots-vertical fs-5"></i>
+                  </button>
+                </article>
               </div>
-              <small class="text-muted d-block" style="font-size: 11.5px;">Expires Dec 2027</small>
+
+              <div class="col-12 col-sm-6">
+                <article
+                  class="cx cx-t pm p-3 border rounded-4 bg-white d-flex align-items-center justify-content-between h-100"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center" style="width: 32px">
+                      <span
+                        class="rounded-circle d-inline-block"
+                        style="
+                          width: 18px;
+                          height: 18px;
+                          background: #eb001b;
+                          margin-right: -8px;
+                        "
+                      ></span>
+                      <span
+                        class="rounded-circle d-inline-block opacity-75"
+                        style="width: 18px; height: 18px; background: #f79e1b"
+                      ></span>
+                    </div>
+                    <div>
+                      <strong class="fs-6"
+                        >Mastercard &bull;&bull;&bull;&bull; 8820</strong
+                      >
+                      <small
+                        class="text-muted d-block"
+                        style="font-size: 11.5px"
+                        >Expires Aug 2026</small
+                      >
+                    </div>
+                  </div>
+                  <button
+                    class="btn btn-sm text-muted p-0 border-0"
+                    aria-label="More options"
+                  >
+                    <i class="bi bi-three-dots-vertical fs-5"></i>
+                  </button>
+                </article>
+              </div>
             </div>
-          </div>
-          <button class="btn btn-sm text-muted p-0 border-0" aria-label="More options"><i class="bi bi-three-dots-vertical fs-5"></i></button>
-        </article>
-      </div>
 
-      <div class="col-12 col-sm-6">
-        <article class="cx cx-t pm p-3 border rounded-4 bg-white d-flex align-items-center justify-content-between h-100">
-          <div class="d-flex align-items-center gap-3">
-            <div class="d-flex align-items-center" style="width: 32px;">
-              <span class="rounded-circle d-inline-block" style="width: 18px; height: 18px; background: #eb001b; margin-right: -8px;"></span>
-              <span class="rounded-circle d-inline-block opacity-75" style="width: 18px; height: 18px; background: #f79e1b;"></span>
+            <!-- Mobile Add Payment Method Button -->
+            <div class="d-lg-none mb-3">
+              <button
+                class="bb bw w-100 rounded-pill py-2 fw-semibold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#addPm"
+                aria-expanded="false"
+                aria-controls="addPm"
+              >
+                <i class="bi bi-plus-lg me-1"></i> Add payment method
+              </button>
             </div>
-            <div>
-              <strong class="fs-6">Mastercard &bull;&bull;&bull;&bull; 8820</strong>
-              <small class="text-muted d-block" style="font-size: 11.5px;">Expires Aug 2026</small>
-            </div>
+
+            <!-- Add New Payment Method Card -->
+            <section
+              class="cx p-4 border rounded-4 bg-white collapse d-lg-block"
+              id="addPm"
+            >
+              <h2 class="st fs-5 fw-bold mb-1">Add new payment method</h2>
+              <p class="ss text-muted mb-3" style="font-size: 12.5px">
+                Save a card to check out faster on flights, hotels and visa
+                services.
+              </p>
+
+              <div class="mb-3">
+                <label class="lb fw-semibold small mb-1" for="cn"
+                  >Card number</label
+                >
+                <div class="position-relative">
+                  <input
+                    id="cn"
+                    class="form-control rounded-3 ps-5"
+                    placeholder="1234 5678 9012 3456"
+                    inputmode="numeric"
+                    autocomplete="cc-number"
+                  />
+                  <i
+                    class="bi bi-credit-card position-absolute start-0 top-50 translate-middle-y ms-3 text-muted"
+                  ></i>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="lb fw-semibold small mb-1" for="ce"
+                    >Expiry date</label
+                  >
+                  <div class="position-relative">
+                    <input
+                      id="ce"
+                      class="form-control rounded-3 ps-5"
+                      placeholder="MM / YY"
+                      autocomplete="cc-exp"
+                    />
+                    <i
+                      class="bi bi-calendar3 position-absolute start-0 top-50 translate-middle-y ms-3 text-muted"
+                    ></i>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <label class="lb fw-semibold small mb-1" for="cv">CVV</label>
+                  <div class="position-relative">
+                    <input
+                      id="cv"
+                      class="form-control rounded-3 ps-5 pe-5"
+                      placeholder="123"
+                      autocomplete="cc-csc"
+                    />
+                    <i
+                      class="bi bi-lock position-absolute start-0 top-50 translate-middle-y ms-3 text-muted"
+                    ></i>
+                    <i
+                      class="bi bi-info-circle position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
+                      style="cursor: pointer"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="lb fw-semibold small mb-1" for="ch"
+                  >Cardholder name</label
+                >
+                <div class="position-relative">
+                  <input
+                    id="ch"
+                    class="form-control rounded-3 ps-5"
+                    value="Asad Khan"
+                    autocomplete="cc-name"
+                  />
+                  <i
+                    class="bi bi-person position-absolute start-0 top-50 translate-middle-y ms-3 text-muted"
+                  ></i>
+                </div>
+              </div>
+
+              <div class="form-check mb-4">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="def"
+                  checked
+                />
+                <label class="form-check-label small text-muted" for="def"
+                  >Set as my default payment method</label
+                >
+              </div>
+
+              <button class="btn-search account-add-card-btn" type="button">
+                <span class="td-search-label td-search-label--out"
+                  >Add card</span
+                ><span
+                  class="td-search-label td-search-label--in"
+                  aria-hidden="true"
+                  >Add card</span
+                >
+              </button>
+            </section>
           </div>
-          <button class="btn btn-sm text-muted p-0 border-0" aria-label="More options"><i class="bi bi-three-dots-vertical fs-5"></i></button>
-        </article>
-      </div>
-    </div>
 
-    <!-- Mobile Add Payment Method Button -->
-    <div class="d-lg-none mb-3">
-      <button class="bb bw w-100 rounded-pill py-2 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#addPm" aria-expanded="false" aria-controls="addPm">
-        <i class="bi bi-plus-lg me-1"></i> Add payment method
-      </button>
-    </div>
+          <!-- Right Column / Information -->
+          <div class="col-12 col-lg-4">
+            <section class="cx cx-t p-4 border rounded-4 bg-white mb-3">
+              <div class="d-flex align-items-start gap-3 mb-2">
+                <i
+                  class="bi bi-shield-check text-primary fs-3 flex-shrink-0"
+                ></i>
+                <div>
+                  <h2 class="st fs-6 fw-bold mb-1">Safe and secure payments</h2>
+                  <p class="ss text-muted mb-0" style="font-size: 12.5px">
+                    Your payment details are encrypted and stored securely so
+                    you can book with confidence.
+                  </p>
+                </div>
+              </div>
+              <ul
+                class="chk list-unstyled ps-4 mb-0 d-none d-lg-block mt-3"
+                style="font-size: 12.5px"
+              >
+                <li class="mb-1">
+                  <i class="bi bi-check2 text-success me-2"></i
+                  >Industry-standard encryption
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check2 text-success me-2"></i>Your card
+                  details are never shared
+                </li>
+                <li>
+                  <i class="bi bi-check2 text-success me-2"></i>A faster, easier
+                  checkout experience
+                </li>
+              </ul>
+            </section>
 
-    <!-- Add New Payment Method Card -->
-    <section class="cx p-4 border rounded-4 bg-white collapse d-lg-block" id="addPm">
-      <h2 class="st fs-5 fw-bold mb-1">Add new payment method</h2>
-      <p class="ss text-muted mb-3" style="font-size: 12.5px;">Save a card to check out faster on flights, hotels and visa services.</p>
-      
-      <div class="mb-3">
-        <label class="lb fw-semibold small mb-1" for="cn">Card number</label>
-        <div class="position-relative">
-          <input id="cn" class="form-control rounded-3 ps-5" placeholder="1234 5678 9012 3456" inputmode="numeric" autocomplete="cc-number">
-          <i class="bi bi-credit-card position-absolute start-0 top-50 translate-middle-y ms-3 text-muted"></i>
-        </div>
-      </div>
-
-      <div class="row g-2 mb-3">
-        <div class="col-6">
-          <label class="lb fw-semibold small mb-1" for="ce">Expiry date</label>
-          <div class="position-relative">
-            <input id="ce" class="form-control rounded-3 ps-5" placeholder="MM / YY" autocomplete="cc-exp">
-            <i class="bi bi-calendar3 position-absolute start-0 top-50 translate-middle-y ms-3 text-muted"></i>
+            <section
+              class="cx cx-t p-4 border rounded-4 bg-white d-none d-lg-block"
+            >
+              <div class="d-flex align-items-start gap-3 mb-2">
+                <i class="bi bi-geo-alt text-primary fs-3 flex-shrink-0"></i>
+                <div>
+                  <h2 class="st fs-6 fw-bold mb-1">Billing address</h2>
+                  <p class="ss text-muted mb-0" style="font-size: 12.5px">
+                    This address is used for your payment methods and booking
+                    receipts.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-start border-top pt-3 mt-3"
+              >
+                <address class="mb-0 small text-muted" style="line-height: 1.5">
+                  <strong class="text-dark d-block">Asad Khan</strong>
+                  House 14, Street 23, F-7/2<br />
+                  Islamabad 44000, Pakistan
+                </address>
+                <a
+                  href="#"
+                  class="bo bsm rounded-pill px-3 py-1 small fw-semibold text-decoration-none"
+                  ><i class="bi bi-pencil me-1"></i> Edit</a
+                >
+              </div>
+            </section>
           </div>
         </div>
-        <div class="col-6">
-          <label class="lb fw-semibold small mb-1" for="cv">CVV</label>
-          <div class="position-relative">
-            <input id="cv" class="form-control rounded-3 ps-5 pe-5" placeholder="123" autocomplete="cc-csc">
-            <i class="bi bi-lock position-absolute start-0 top-50 translate-middle-y ms-3 text-muted"></i>
-            <i class="bi bi-info-circle position-absolute end-0 top-50 translate-middle-y me-3 text-muted" style="cursor: pointer;"></i>
-          </div>
-        </div>
       </div>
+    </main>
 
-      <div class="mb-3">
-        <label class="lb fw-semibold small mb-1" for="ch">Cardholder name</label>
-        <div class="position-relative">
-          <input id="ch" class="form-control rounded-3 ps-5" value="Asad Khan" autocomplete="cc-name">
-          <i class="bi bi-person position-absolute start-0 top-50 translate-middle-y ms-3 text-muted"></i>
-        </div>
-      </div>
+    <nav class="td-mobile-navigation" aria-label="Quick navigation">
+      <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
+      <a href="search-flight.html"
+        ><i class="bi bi-airplane"></i><span>Flights</span></a
+      >
+      <a href="index.html#flight-deals"
+        ><i class="bi bi-building"></i><span>Hotels</span></a
+      >
+      <a href="index.html#help"
+        ><i class="bi bi-passport"></i><span>Visa</span></a
+      >
+      <a href="account-overview.html" aria-current="page" class="active"
+        ><i class="bi bi-person-fill"></i><span>Account</span></a
+      >
+    </nav>
 
-      <div class="form-check mb-4">
-        <input class="form-check-input" type="checkbox" id="def" checked>
-        <label class="form-check-label small text-muted" for="def">Set as my default payment method</label>
-      </div>
-
-      <button class="btn-search account-add-card-btn" type="button"><span class="td-search-label td-search-label--out">Add card</span><span class="td-search-label td-search-label--in" aria-hidden="true">Add card</span></button>
-    </section>
-  </div>
-
-  <!-- Right Column / Information -->
-  <div class="col-12 col-lg-4">
-    <section class="cx cx-t p-4 border rounded-4 bg-white mb-3">
-      <div class="d-flex align-items-start gap-3 mb-2">
-        <i class="bi bi-shield-check text-primary fs-3 flex-shrink-0"></i>
-        <div>
-          <h2 class="st fs-6 fw-bold mb-1">Safe and secure payments</h2>
-          <p class="ss text-muted mb-0" style="font-size: 12.5px;">Your payment details are encrypted and stored securely so you can book with confidence.</p>
-        </div>
-      </div>
-      <ul class="chk list-unstyled ps-4 mb-0 d-none d-lg-block mt-3" style="font-size: 12.5px;">
-        <li class="mb-1"><i class="bi bi-check2 text-success me-2"></i>Industry-standard encryption</li>
-        <li class="mb-1"><i class="bi bi-check2 text-success me-2"></i>Your card details are never shared</li>
-        <li><i class="bi bi-check2 text-success me-2"></i>A faster, easier checkout experience</li>
-      </ul>
-    </section>
-
-    <section class="cx cx-t p-4 border rounded-4 bg-white d-none d-lg-block">
-      <div class="d-flex align-items-start gap-3 mb-2">
-        <i class="bi bi-geo-alt text-primary fs-3 flex-shrink-0"></i>
-        <div>
-          <h2 class="st fs-6 fw-bold mb-1">Billing address</h2>
-          <p class="ss text-muted mb-0" style="font-size: 12.5px;">This address is used for your payment methods and booking receipts.</p>
-        </div>
-      </div>
-      <div class="d-flex justify-content-between align-items-start border-top pt-3 mt-3">
-        <address class="mb-0 small text-muted" style="line-height: 1.5;">
-          <strong class="text-dark d-block">Asad Khan</strong>
-          House 14, Street 23, F-7/2<br>
-          Islamabad 44000, Pakistan
-        </address>
-        <a href="#" class="bo bsm rounded-pill px-3 py-1 small fw-semibold text-decoration-none"><i class="bi bi-pencil me-1"></i> Edit</a>
-      </div>
-    </section>
-  </div>
-</div>
-
-</div>
-</main>
-
-<nav class="td-mobile-navigation" aria-label="Quick navigation">
-  <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
-  <a href="search-flight.html"><i class="bi bi-airplane"></i><span>Flights</span></a>
-  <a href="index.html#flight-deals"><i class="bi bi-building"></i><span>Hotels</span></a>
-  <a href="index.html#help"><i class="bi bi-passport"></i><span>Visa</span></a>
-  <a href="account-overview.html" aria-current="page" class="active"><i class="bi bi-person-fill"></i><span>Account</span></a>
-</nav>
-
-<div data-component="footer"></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="components/include.js" defer></script>
-</body>
+    <div data-component="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="components/include.js" defer></script>
+  </body>
 </html>

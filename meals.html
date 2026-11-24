@@ -25,10 +25,10 @@
     <link href="components/header.css?v=20261112-31" rel="stylesheet" />
     <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
     <script src="components/include.js?v=20261112-31" defer></script>
-  <link rel="stylesheet" href="components/site-loaders.css">
-<script defer src="components/loader-assets/logo.js"></script>
-<script defer src="components/site-loaders.js"></script>
-</head>
+    <link rel="stylesheet" href="components/site-loaders.css" />
+    <script defer src="components/loader-assets/logo.js"></script>
+    <script defer src="components/site-loaders.js"></script>
+  </head>
   <body>
     <div data-component="header"></div>
     <div data-component="mobile-navigation"></div>
@@ -76,7 +76,10 @@
               <li class="td-step is-done">
                 <i class="bi bi-person td-step-icon" aria-hidden="true"></i>
                 <span class="td-step-label">Travellers</span>
-                <span class="td-step-badge"><i class="bi bi-check-lg" aria-hidden="true"></i><span class="visually-hidden">Completed</span></span>
+                <span class="td-step-badge"
+                  ><i class="bi bi-check-lg" aria-hidden="true"></i
+                  ><span class="visually-hidden">Completed</span></span
+                >
               </li>
               <li class="td-step-line" aria-hidden="true"></li>
               <li class="td-step is-current" aria-current="step">
@@ -180,12 +183,34 @@
                   id="mealGrid"
                 >
                   <div class="col">
-                    <article class="td-meal td-no-meal" data-meal="no-meal" data-name="No meal" data-price="0">
-                      <div class="td-meal-media td-no-meal-media" aria-hidden="true"><i class="bi bi-cup-hot"></i></div>
+                    <article
+                      class="td-meal td-no-meal"
+                      data-meal="no-meal"
+                      data-name="No meal"
+                      data-price="0"
+                    >
+                      <div
+                        class="td-meal-media td-no-meal-media"
+                        aria-hidden="true"
+                      >
+                        <i class="bi bi-cup-hot"></i>
+                      </div>
                       <div class="td-meal-body">
                         <h3 class="td-meal-name">No meal</h3>
-                        <p class="td-meal-desc">Continue without selecting a meal.</p>
-                        <div class="td-meal-foot"><span class="td-meal-price">PKR 0</span><button class="td-meal-select" type="button" data-meal-select aria-pressed="true">Selected</button></div>
+                        <p class="td-meal-desc">
+                          Continue without selecting a meal.
+                        </p>
+                        <div class="td-meal-foot">
+                          <span class="td-meal-price">PKR 0</span
+                          ><button
+                            class="td-meal-select"
+                            type="button"
+                            data-meal-select
+                            aria-pressed="true"
+                          >
+                            Selected
+                          </button>
+                        </div>
                       </div>
                     </article>
                   </div>
@@ -197,11 +222,7 @@
                       data-price="1500"
                     >
                       <div class="td-meal-media">
-                        <img
-                          src="images/meal1.jpg"
-                          alt=""
-                          loading="lazy"
-                        />
+                        <img src="images/meal1.jpg" alt="" loading="lazy" />
                         <span class="td-meal-tag"
                           ><i class="bi bi-egg-fried" aria-hidden="true"></i>
                           Non-Veg</span
@@ -214,7 +235,14 @@
                         </p>
                         <div class="td-meal-foot">
                           <span class="td-meal-price">PKR 1,500</span>
-                          <button class="td-meal-select" type="button" data-meal-select aria-pressed="false">Select</button>
+                          <button
+                            class="td-meal-select"
+                            type="button"
+                            data-meal-select
+                            aria-pressed="false"
+                          >
+                            Select
+                          </button>
                         </div>
                       </div>
                     </article>
@@ -227,11 +255,7 @@
                       data-price="1200"
                     >
                       <div class="td-meal-media">
-                        <img
-                          src="images/meal2.jpg"
-                          alt=""
-                          loading="lazy"
-                        />
+                        <img src="images/meal2.jpg" alt="" loading="lazy" />
                         <span class="td-meal-tag"
                           ><i class="bi bi-flower1" aria-hidden="true"></i>
                           Vegetarian</span
@@ -245,7 +269,14 @@
                         </p>
                         <div class="td-meal-foot">
                           <span class="td-meal-price">PKR 1,200</span>
-                          <button class="td-meal-select" type="button" data-meal-select aria-pressed="false">Select</button>
+                          <button
+                            class="td-meal-select"
+                            type="button"
+                            data-meal-select
+                            aria-pressed="false"
+                          >
+                            Select
+                          </button>
                         </div>
                       </div>
                     </article>
@@ -258,11 +289,7 @@
                       data-price="900"
                     >
                       <div class="td-meal-media">
-                        <img
-                          src="images/meal3.jpg"
-                          alt=""
-                          loading="lazy"
-                        />
+                        <img src="images/meal3.jpg" alt="" loading="lazy" />
                         <span class="td-meal-tag"
                           ><i
                             class="bi bi-brightness-high"
@@ -278,7 +305,14 @@
                         </p>
                         <div class="td-meal-foot">
                           <span class="td-meal-price">PKR 900</span>
-                          <button class="td-meal-select" type="button" data-meal-select aria-pressed="false">Select</button>
+                          <button
+                            class="td-meal-select"
+                            type="button"
+                            data-meal-select
+                            aria-pressed="false"
+                          >
+                            Select
+                          </button>
                         </div>
                       </div>
                     </article>
@@ -291,11 +325,7 @@
                       data-price="700"
                     >
                       <div class="td-meal-media">
-                        <img
-                          src="images/meal4.jpg"
-                          alt=""
-                          loading="lazy"
-                        />
+                        <img src="images/meal4.jpg" alt="" loading="lazy" />
                         <span class="td-meal-tag"
                           ><i class="bi bi-flower2" aria-hidden="true"></i>
                           Vegan</span
@@ -308,7 +338,14 @@
                         </p>
                         <div class="td-meal-foot">
                           <span class="td-meal-price">PKR 700</span>
-                          <button class="td-meal-select" type="button" data-meal-select aria-pressed="false">Select</button>
+                          <button
+                            class="td-meal-select"
+                            type="button"
+                            data-meal-select
+                            aria-pressed="false"
+                          >
+                            Select
+                          </button>
                         </div>
                       </div>
                     </article>
@@ -321,11 +358,7 @@
                       data-price="1300"
                     >
                       <div class="td-meal-media">
-                        <img
-                          src="images/meal5.jpg"
-                          alt=""
-                          loading="lazy"
-                        />
+                        <img src="images/meal5.jpg" alt="" loading="lazy" />
                         <span class="td-meal-tag"
                           ><i class="bi bi-cup-hot" aria-hidden="true"></i>
                           Breakfast</span
@@ -338,7 +371,14 @@
                         </p>
                         <div class="td-meal-foot">
                           <span class="td-meal-price">PKR 1,300</span>
-                          <button class="td-meal-select" type="button" data-meal-select aria-pressed="false">Select</button>
+                          <button
+                            class="td-meal-select"
+                            type="button"
+                            data-meal-select
+                            aria-pressed="false"
+                          >
+                            Select
+                          </button>
                         </div>
                       </div>
                     </article>
@@ -351,11 +391,7 @@
                       data-price="1000"
                     >
                       <div class="td-meal-media">
-                        <img
-                          src="images/meal6.jpg"
-                          alt=""
-                          loading="lazy"
-                        />
+                        <img src="images/meal6.jpg" alt="" loading="lazy" />
                         <span class="td-meal-tag"
                           ><i class="bi bi-emoji-smile" aria-hidden="true"></i>
                           Kids friendly</span
@@ -368,21 +404,52 @@
                         </p>
                         <div class="td-meal-foot">
                           <span class="td-meal-price">PKR 1,000</span>
-                          <button class="td-meal-select" type="button" data-meal-select aria-pressed="false">Select</button>
+                          <button
+                            class="td-meal-select"
+                            type="button"
+                            data-meal-select
+                            aria-pressed="false"
+                          >
+                            Select
+                          </button>
                         </div>
                       </div>
                     </article>
                   </div>
                   <div class="col">
-                    <article class="td-meal" data-meal="cheese-sandwich" data-name="Cheese sandwich" data-price="850">
+                    <article
+                      class="td-meal"
+                      data-meal="cheese-sandwich"
+                      data-name="Cheese sandwich"
+                      data-price="850"
+                    >
                       <div class="td-meal-media">
-                        <img src="images/cheese-sandwich.png" alt="" loading="lazy" />
-                        <span class="td-meal-tag"><i class="bi bi-flower2" aria-hidden="true"></i> Vegetarian</span>
+                        <img
+                          src="images/cheese-sandwich.png"
+                          alt=""
+                          loading="lazy"
+                        />
+                        <span class="td-meal-tag"
+                          ><i class="bi bi-flower2" aria-hidden="true"></i>
+                          Vegetarian</span
+                        >
                       </div>
                       <div class="td-meal-body">
                         <h3 class="td-meal-name">Cheese sandwich</h3>
-                        <p class="td-meal-desc">A toasted cheese and vegetable sandwich.</p>
-                        <div class="td-meal-foot"><span class="td-meal-price">PKR 850</span><button class="td-meal-select" type="button" data-meal-select aria-pressed="false">Select</button></div>
+                        <p class="td-meal-desc">
+                          A toasted cheese and vegetable sandwich.
+                        </p>
+                        <div class="td-meal-foot">
+                          <span class="td-meal-price">PKR 850</span
+                          ><button
+                            class="td-meal-select"
+                            type="button"
+                            data-meal-select
+                            aria-pressed="false"
+                          >
+                            Select
+                          </button>
+                        </div>
                       </div>
                     </article>
                   </div>
@@ -542,8 +609,6 @@
                 </div>
               </div>
             </div>
-
-
           </div>
         </div>
       </div>
@@ -622,7 +687,9 @@
         var grid = document.getElementById("mealGrid");
         var cards = $$(".td-meal", grid);
         state.mealNames = {};
-        cards.forEach(function (card) { state.mealNames[card.dataset.meal] = card.dataset.name; });
+        cards.forEach(function (card) {
+          state.mealNames[card.dataset.meal] = card.dataset.name;
+        });
         save();
         var lists = $$("[data-summary-list]");
         var totals = $$("[data-total]");
@@ -667,21 +734,41 @@
           var qty = state.meal[state.active],
             total = 0,
             itemCount = 0;
-          var selectedMeal = cards.find(function (card) { return card.dataset.meal !== "no-meal" && qty[card.dataset.meal] > 0; });
-          Object.keys(qty).forEach(function (key) { if (!selectedMeal || key !== selectedMeal.dataset.meal) qty[key] = 0; });
+          var selectedMeal = cards.find(function (card) {
+            return (
+              card.dataset.meal !== "no-meal" && qty[card.dataset.meal] > 0
+            );
+          });
+          Object.keys(qty).forEach(function (key) {
+            if (!selectedMeal || key !== selectedMeal.dataset.meal)
+              qty[key] = 0;
+          });
           save();
           lists.forEach(function (list) {
             list.replaceChildren();
           });
           cards.forEach(function (card) {
             var noMeal = card.dataset.meal === "no-meal";
-            var count = noMeal ? (Object.keys(qty).some(function (key) { return key !== "no-meal" && qty[key] > 0; }) ? 0 : 1) : (qty[card.dataset.meal] ? 1 : 0);
+            var count = noMeal
+              ? Object.keys(qty).some(function (key) {
+                  return key !== "no-meal" && qty[key] > 0;
+                })
+                ? 0
+                : 1
+              : qty[card.dataset.meal]
+                ? 1
+                : 0;
             if (!noMeal) qty[card.dataset.meal] = count;
             card.classList.toggle("is-selected", count > 0);
             var selectButton = card.querySelector("[data-meal-select]");
             selectButton.textContent = count ? "Selected" : "Select";
             selectButton.setAttribute("aria-pressed", String(count > 0));
-            selectButton.setAttribute("aria-label", noMeal ? "Select no meal" : (count ? "Remove " : "Select ") + card.dataset.name);
+            selectButton.setAttribute(
+              "aria-label",
+              noMeal
+                ? "Select no meal"
+                : (count ? "Remove " : "Select ") + card.dataset.name,
+            );
             if (count > 0 && !noMeal) {
               total += Number(card.dataset.price) * count;
               itemCount += count;
@@ -712,7 +799,9 @@
           var qty = state.meal[state.active],
             id = card.dataset.meal;
           var wasSelected = !!qty[id];
-          Object.keys(qty).forEach(function (key) { qty[key] = 0; });
+          Object.keys(qty).forEach(function (key) {
+            qty[key] = 0;
+          });
           if (id !== "no-meal" && !wasSelected) qty[id] = 1;
           save();
           renderMeals();

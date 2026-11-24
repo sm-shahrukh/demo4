@@ -8,8 +8,17 @@
   --amber: #b86e00;
   --line: var(--td-border, rgba(30, 80, 210, 0.18));
   --tint: var(--td-tint, #f0f4fd);
-  --grad: var(--td-search-gradient, linear-gradient(110deg, #1e50d2 0%, #0b2559 100%));
-  --font: var(--td-font-body, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);
+  --grad: var(
+    --td-search-gradient,
+    linear-gradient(110deg, #1e50d2 0%, #0b2559 100%)
+  );
+  --font: var(
+    --td-font-body,
+    "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    sans-serif
+  );
   --font-heading: var(--font-heading, "Plus Jakarta Sans", sans-serif);
 }
 .acct {
@@ -113,7 +122,12 @@
   color: #ffffff;
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(8, 28, 60, 0.88) 0%, rgba(8, 28, 60, 0.52) 50%, rgba(8, 28, 60, 0.08) 100%),
+    linear-gradient(
+      90deg,
+      rgba(8, 28, 60, 0.88) 0%,
+      rgba(8, 28, 60, 0.52) 50%,
+      rgba(8, 28, 60, 0.08) 100%
+    ),
     url("../images/hunza.jpg") center 46% / cover no-repeat,
     linear-gradient(135deg, #0d2c78 0%, #2f6ac5 100%);
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -200,7 +214,10 @@
   border-radius: var(--td-radius-card, 16px);
   background: #ffffff;
   box-shadow: var(--td-shadow, 0 6px 24px rgba(26, 60, 140, 0.06));
-  transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
 }
 .cx-t {
   background: linear-gradient(180deg, #f9fbff, var(--tint));
@@ -263,10 +280,11 @@
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(234, 178, 22, 0.28);
-  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
-              box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
-              color 250ms ease,
-              border-color 250ms ease;
+  transition:
+    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 250ms ease,
+    border-color 250ms ease;
 }
 .bb::before {
   position: absolute;
@@ -274,7 +292,10 @@
   inset: 0 auto 0 0;
   width: 0;
   border-radius: inherit;
-  background: var(--td-search-gradient, linear-gradient(110deg, #1e50d2 0%, #0b2559 100%));
+  background: var(
+    --td-search-gradient,
+    linear-gradient(110deg, #1e50d2 0%, #0b2559 100%)
+  );
   content: "";
   pointer-events: none;
   transition: width 320ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -323,15 +344,20 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 200ms ease,
-              border-color 200ms ease,
-              color 200ms ease,
-              transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-              box-shadow 200ms ease;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms ease;
 }
 .bo:hover,
 .bo:focus-visible {
-  background: linear-gradient(145deg, var(--td-active-soft, rgba(30, 80, 210, 0.12)), #ffffff 72%);
+  background: linear-gradient(
+    145deg,
+    var(--td-active-soft, rgba(30, 80, 210, 0.12)),
+    #ffffff 72%
+  );
   border-color: var(--td-blue, #1e50d2);
   color: var(--td-blue, #1e50d2);
   transform: translateY(-2px);
@@ -504,7 +530,9 @@
 .rows .go {
   color: var(--muted);
   font-size: 0.875rem;
-  transition: transform 180ms ease, color 180ms ease;
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
 }
 .rows li:hover .go {
   color: var(--blue);
@@ -556,7 +584,9 @@
   background: #fbfcff;
   color: var(--navy);
   font-size: 0.875rem;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 .in:focus {
   border-color: var(--blue);
@@ -802,12 +832,20 @@
   text-decoration: none;
 }
 .account-overview-page .stat {
-  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 .account-overview-page .stat:hover,
 .account-overview-page .stat:focus-visible {
   border-color: var(--td-brand-blue);
-  background: linear-gradient(145deg, var(--td-active-soft), var(--td-white) 72%);
+  background: linear-gradient(
+    145deg,
+    var(--td-active-soft),
+    var(--td-white) 72%
+  );
   color: var(--td-brand-blue);
   box-shadow: var(--td-shadow);
   transform: translateY(-1px);
@@ -854,12 +892,17 @@
   color: #fff;
   box-shadow: var(--td-shadow-lg, 0 8px 24px rgba(13, 27, 62, 0.16));
   text-decoration: none;
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
 }
 .acct .td-dc::after {
   position: absolute;
   inset: 0;
-  background: var(--td-destination-overlay, linear-gradient(180deg, transparent 30%, rgba(10, 20, 40, 0.82)));
+  background: var(
+    --td-destination-overlay,
+    linear-gradient(180deg, transparent 30%, rgba(10, 20, 40, 0.82))
+  );
   content: "";
 }
 .acct .td-dc img {
@@ -910,7 +953,10 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
 }
 .acct .td-dc:hover .td-dest-explore {
   border-color: var(--td-brand-yellow, #ffc21c);
@@ -975,7 +1021,10 @@
   gap: 10px 12px;
   margin-bottom: 12px;
   padding: 12px;
-  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
 }
 .bk:hover {
   border-color: var(--blue);
@@ -1140,7 +1189,9 @@
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
 }
 .wal .bw2:hover {
   transform: translateY(-2px);
@@ -1288,7 +1339,9 @@
   height: 100%;
   padding: 18px;
   text-align: center;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 .earn:hover {
   transform: translateY(-2px);
@@ -1877,7 +1930,10 @@
     font-size: 0.875rem;
     line-height: 1.5;
   }
-  .hero .eyebrow { font-size: 0.72rem; margin-bottom: 6px; }
+  .hero .eyebrow {
+    font-size: 0.72rem;
+    margin-bottom: 6px;
+  }
   .tabs {
     margin: 0 0 22px;
     overflow: visible;
@@ -2069,10 +2125,29 @@
   left: 50%;
   width: calc(100vw - 2 * var(--td-hero-banner-horizontal-inset));
   min-height: 182px;
-  padding: 28px max(0px, calc((100vw - min(calc(var(--td-content-max-width) - 24px), calc(100vw - 2 * var(--td-content-gutter)))) / 2 - var(--td-hero-banner-horizontal-inset)));
+  padding: 28px
+    max(
+      0px,
+      calc(
+        (
+            100vw -
+              min(
+                calc(var(--td-content-max-width) - 24px),
+                calc(100vw - 2 * var(--td-content-gutter))
+              )
+          ) /
+          2 - var(--td-hero-banner-horizontal-inset)
+      )
+    );
   transform: translateX(-50%);
   border-radius: 22px;
-  background: linear-gradient(90deg, rgba(var(--td-brand-navy-rgb), .8), rgba(var(--td-brand-navy-rgb), .35)), url('../images/seats-meals-baggage-hero.jpg') center / cover no-repeat;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--td-brand-navy-rgb), 0.8),
+      rgba(var(--td-brand-navy-rgb), 0.35)
+    ),
+    url("../images/seats-meals-baggage-hero.jpg") center / cover no-repeat;
 }
 .acct-wrap > .hero.pg-h .eyebrow,
 .account-overview-page .hero.pg-h .eyebrow,
@@ -2105,8 +2180,14 @@
   margin: 0;
   opacity: 0.95;
 }
-.rewards-page .vc { padding: 0 !important; }
-.rewards-page .vc > .vc-i { width: 100%; margin: 0; border-radius: 0; }
+.rewards-page .vc {
+  padding: 0 !important;
+}
+.rewards-page .vc > .vc-i {
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+}
 .rewards-page .reward-redeem-btn {
   width: 110px;
   min-width: 110px;
@@ -2139,7 +2220,10 @@
   margin-left: 0;
 }
 .wallet-page .acct-wrap {
-  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  width: min(
+    calc(var(--td-content-max-width) - 24px),
+    calc(100% - 2 * var(--td-content-gutter))
+  );
   max-width: none;
   margin-inline: auto;
   padding-inline: 0;
@@ -2149,15 +2233,24 @@
   max-width: 100%;
 }
 .account-overview-page .acct-wrap > .row > :first-child,
-.wallet-page .acct-wrap > .row > :first-child { padding-left: 0; }
+.wallet-page .acct-wrap > .row > :first-child {
+  padding-left: 0;
+}
 .account-overview-page .acct-wrap > .row > :last-child,
-.wallet-page .acct-wrap > .row > :last-child { padding-right: 0; }
+.wallet-page .acct-wrap > .row > :last-child {
+  padding-right: 0;
+}
 @media (max-width: 991.98px) {
   .account-overview-page .acct-wrap > .row > *,
-  .wallet-page .acct-wrap > .row > * { padding-left: 0; padding-right: 0; }
+  .wallet-page .acct-wrap > .row > * {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 .account-overview-page .trip-i {
-  background-image: linear-gradient(rgba(8, 28, 60, 0.18), rgba(8, 28, 60, 0.18)), url("../images/city.jpg");
+  background-image:
+    linear-gradient(rgba(8, 28, 60, 0.18), rgba(8, 28, 60, 0.18)),
+    url("../images/city.jpg");
 }
 .acct-nav,
 .account-overview-page .acct-nav,
@@ -2201,7 +2294,11 @@
 .account-shared-top .acct-nav .tabs a[aria-current="page"] {
   border-radius: 12px;
   border-bottom-color: var(--td-brand-blue, #0d6efd);
-  background: linear-gradient(145deg, var(--td-active-soft, rgba(30, 80, 210, 0.1)), var(--td-white, #ffffff) 72%);
+  background: linear-gradient(
+    145deg,
+    var(--td-active-soft, rgba(30, 80, 210, 0.1)),
+    var(--td-white, #ffffff) 72%
+  );
   color: var(--td-brand-blue, #0d6efd);
   box-shadow: var(--td-shadow, 0 2px 6px rgba(13, 110, 253, 0.12));
 }
@@ -2236,48 +2333,146 @@
   }
   .acct-nav,
   .account-overview-page .acct-nav,
-  .account-shared-top .acct-nav { margin-top: -34px; }
+  .account-shared-top .acct-nav {
+    margin-top: -34px;
+  }
 }
 @media (max-width: 767.98px) {
   .account-overview-page .acct-pages-nav,
-  .account-shared-top .acct-pages-nav { display: none; }
+  .account-shared-top .acct-pages-nav {
+    display: none;
+  }
   .account-overview-page .acct,
-  .account-shared-top .acct { padding-top: 8px; font-size: 12px; }
+  .account-shared-top .acct {
+    padding-top: 8px;
+    font-size: 12px;
+  }
   .acct-nav,
   .account-overview-page .acct-nav,
-  .account-shared-top .acct-nav { padding: 6px 10px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--td-shadow); }
-  .who { padding: 4px 6px; margin-bottom: 2px; }
+  .account-shared-top .acct-nav {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: var(--td-shadow);
+  }
+  .who {
+    padding: 4px 6px;
+    margin-bottom: 2px;
+  }
   .acct-nav .tabs a,
   .account-overview-page .acct-nav .tabs a,
-  .account-shared-top .acct-nav .tabs a { flex-direction: column; gap: 2px; padding: 5px 3px; font-size: 10px; min-width: 0; }
-  .tabs li { flex: 1 1 0; }
-  .pg-h h1 { font-size: 22px; line-height: 1.25; }
-  .pg-h p { font-size: 12px; line-height: 1.35; margin: 0; }
-  .account-overview-page .trip-b { padding: 14px 18px 12px; }
-  .account-overview-page .trip-b h2 { font-size: 17px; margin: 8px 0; }
-  .account-overview-page .trip-b h2 i { margin: 0; }
-  .account-overview-page .chips { justify-content: space-between; gap: 4px; font-size: 10px; margin-bottom: 12px; }
-  .account-overview-page .trip-booking-btn { display: block; width: 100%; height: 34px; min-height: 34px; padding: 0; font-size: 12px; }
-  .account-overview-page .trip-i { min-height: 125px; margin: 0; }
-  .account-overview-page .cx:not(.trip):not(.acct-nav) { padding: 12px; }
-  .account-overview-page .sec { margin-top: 12px; }
-  .account-overview-page .stat { padding: 7px 14px !important; gap: 12px; background: var(--tint); }
-  .account-overview-page .stat .ib { width: 30px; height: 30px; background: transparent; }
-  .account-overview-page .stat small { font-size: 10px; }
-  .account-overview-page .stat strong { font-size: 16px; line-height: 1.1; }
-  .account-overview-page .st { font-size: 16px; }
-  .account-overview-page .ss { font-size: 11px; }
-  .account-overview-page .lk { font-size: 10px; }
-  .account-overview-page .acct-destinations { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .account-overview-page .td-dc { aspect-ratio: .72; border-radius: 10px; }
-  .account-overview-page .td-dest-copy { padding: 8px 5px; }
-  .account-overview-page .td-dest-heading { flex-direction: column; align-items: flex-start; gap: 7px; }
-  .account-overview-page .td-dest-heading b { font-size: 12px; }
-  .account-overview-page .td-dest-copy small { display: none; }
-  .account-overview-page .td-dest-explore { font-size: 7px; padding: 3px 4px; letter-spacing: 0; }
+  .account-shared-top .acct-nav .tabs a {
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 3px;
+    font-size: 10px;
+    min-width: 0;
+  }
+  .tabs li {
+    flex: 1 1 0;
+  }
+  .pg-h h1 {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .pg-h p {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .account-overview-page .trip-b {
+    padding: 14px 18px 12px;
+  }
+  .account-overview-page .trip-b h2 {
+    font-size: 17px;
+    margin: 8px 0;
+  }
+  .account-overview-page .trip-b h2 i {
+    margin: 0;
+  }
+  .account-overview-page .chips {
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+  .account-overview-page .trip-booking-btn {
+    display: block;
+    width: 100%;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    font-size: 12px;
+  }
+  .account-overview-page .trip-i {
+    min-height: 125px;
+    margin: 0;
+  }
+  .account-overview-page .cx:not(.trip):not(.acct-nav) {
+    padding: 12px;
+  }
+  .account-overview-page .sec {
+    margin-top: 12px;
+  }
+  .account-overview-page .stat {
+    padding: 7px 14px !important;
+    gap: 12px;
+    background: var(--tint);
+  }
+  .account-overview-page .stat .ib {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+  }
+  .account-overview-page .stat small {
+    font-size: 10px;
+  }
+  .account-overview-page .stat strong {
+    font-size: 16px;
+    line-height: 1.1;
+  }
+  .account-overview-page .st {
+    font-size: 16px;
+  }
+  .account-overview-page .ss {
+    font-size: 11px;
+  }
+  .account-overview-page .lk {
+    font-size: 10px;
+  }
+  .account-overview-page .acct-destinations {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .account-overview-page .td-dc {
+    aspect-ratio: 0.72;
+    border-radius: 10px;
+  }
+  .account-overview-page .td-dest-copy {
+    padding: 8px 5px;
+  }
+  .account-overview-page .td-dest-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .account-overview-page .td-dest-heading b {
+    font-size: 12px;
+  }
+  .account-overview-page .td-dest-copy small {
+    display: none;
+  }
+  .account-overview-page .td-dest-explore {
+    font-size: 7px;
+    padding: 3px 4px;
+    letter-spacing: 0;
+  }
 }
 @media (max-width: 600px) {
-  .account-overview-page { padding-bottom: 62px; }
+  .account-overview-page {
+    padding-bottom: 62px;
+  }
 }
 .tabs li {
   display: flex;

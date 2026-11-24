@@ -82,9 +82,21 @@
   box-shadow: 0 8px 24px rgba(13, 27, 62, 0.12);
 }
 
-.payment-popup-states .tone-blue { --tone: #1347d6; --tone-bg: #e8efff; --tone-line: #b9c9f0; }
-.payment-popup-states .tone-green { --tone: #198f4a; --tone-bg: #e6f5ea; --tone-line: #b7dfc2; }
-.payment-popup-states .tone-red { --tone: #dc3545; --tone-bg: #fdeaea; --tone-line: #f5c2c7; }
+.payment-popup-states .tone-blue {
+  --tone: #1347d6;
+  --tone-bg: #e8efff;
+  --tone-line: #b9c9f0;
+}
+.payment-popup-states .tone-green {
+  --tone: #198f4a;
+  --tone-bg: #e6f5ea;
+  --tone-line: #b7dfc2;
+}
+.payment-popup-states .tone-red {
+  --tone: #dc3545;
+  --tone-bg: #fdeaea;
+  --tone-line: #f5c2c7;
+}
 
 .payment-popup-states .status-head {
   display: flex;
@@ -112,7 +124,7 @@
   border-radius: 999px;
   background: var(--tone-bg);
   color: var(--tone);
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -127,7 +139,7 @@
 .payment-popup-states .status-text {
   margin: 0 0 18px;
   color: var(--muted);
-  font-size: .875rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -152,10 +164,12 @@
   flex-direction: column;
   padding: 0 0 16px 36px;
   color: var(--muted);
-  font-size: .8125rem;
+  font-size: 0.8125rem;
 }
 
-.payment-popup-states .timeline li:last-child { padding-bottom: 0; }
+.payment-popup-states .timeline li:last-child {
+  padding-bottom: 0;
+}
 .payment-popup-states .timeline li::before {
   position: absolute;
   top: 22px;
@@ -165,9 +179,18 @@
   background: #d8e2f2;
   content: "";
 }
-.payment-popup-states .timeline li:last-child::before { display: none; }
-.payment-popup-states .timeline strong { margin-bottom: 2px; font-size: .875rem; font-weight: 600; }
-.payment-popup-states .timeline span:not(.tl-dot) { color: var(--muted); font-size: .8125rem; }
+.payment-popup-states .timeline li:last-child::before {
+  display: none;
+}
+.payment-popup-states .timeline strong {
+  margin-bottom: 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.payment-popup-states .timeline span:not(.tl-dot) {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
 .payment-popup-states .tl-dot {
   position: absolute;
   z-index: 1;
@@ -181,9 +204,22 @@
   border-radius: 50%;
   background: #fff;
 }
-.payment-popup-states .is-done .tl-dot { border-color: var(--tone); background: var(--tone); color: #fff; font-size: .75rem; }
-.payment-popup-states .is-current .tl-dot { border: 2px solid var(--tone); }
-.payment-popup-states .is-current .tl-dot::before { width: 8px; height: 8px; border-radius: 50%; background: var(--tone); content: ""; }
+.payment-popup-states .is-done .tl-dot {
+  border-color: var(--tone);
+  background: var(--tone);
+  color: #fff;
+  font-size: 0.75rem;
+}
+.payment-popup-states .is-current .tl-dot {
+  border: 2px solid var(--tone);
+}
+.payment-popup-states .is-current .tl-dot::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+  content: "";
+}
 
 .payment-popup-states .status-alert {
   display: flex;
@@ -197,11 +233,23 @@
   color: var(--tone);
 }
 .payment-popup-states .status-alert strong,
-.payment-popup-states .status-alert span { display: block; }
-.payment-popup-states .status-alert strong { color: #9b2c2c; font-size: .875rem; }
-.payment-popup-states .status-alert span { margin-top: 2px; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+.payment-popup-states .status-alert span {
+  display: block;
+}
+.payment-popup-states .status-alert strong {
+  color: #9b2c2c;
+  font-size: 0.875rem;
+}
+.payment-popup-states .status-alert span {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
 
-.payment-popup-states .status-foot { margin-top: auto; }
+.payment-popup-states .status-foot {
+  margin-top: auto;
+}
 .payment-popup-states .ref-box {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -211,10 +259,22 @@
   border-radius: 12px;
   background: #f8faff;
 }
-.payment-popup-states .ref-box div { padding: 10px 14px; }
-.payment-popup-states .ref-box div + div { border-left: 1px solid var(--field); }
-.payment-popup-states .ref-box dt { color: var(--muted); font-size: .8125rem; font-weight: 500; }
-.payment-popup-states .ref-box dd { margin: 2px 0 0; font-size: 1.05rem; font-weight: 700; }
+.payment-popup-states .ref-box div {
+  padding: 10px 14px;
+}
+.payment-popup-states .ref-box div + div {
+  border-left: 1px solid var(--field);
+}
+.payment-popup-states .ref-box dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.payment-popup-states .ref-box dd {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
 .payment-popup-states .btn-status {
   box-sizing: border-box;
   display: flex;
@@ -245,22 +305,33 @@
 }
 
 @keyframes payment-status-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes payment-status-card-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 600px) {
-  .payment-process-modal { padding: 16px; }
+  .payment-process-modal {
+    padding: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .payment-popup-states [data-payment-state="processing"] .status-icon i {
     animation-duration: 3s;
   }
-  .payment-popup-states > .tab-pane:not([hidden]) { animation: none; }
+  .payment-popup-states > .tab-pane:not([hidden]) {
+    animation: none;
+  }
 }
-

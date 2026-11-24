@@ -1,111 +1,476 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help and support | TravelDeals</title>
-<link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="css/themes.css" rel="stylesheet">
-<link href="components/header.css?v=20261112-31" rel="stylesheet">
-<link href="css/account.css" rel="stylesheet">
-<link href="css/account-top-shared.css" rel="stylesheet">
-<link href="components/footer.css?v=20261112-31" rel="stylesheet">
-<link href="css/account-buttons.css" rel="stylesheet">
-<link rel="stylesheet" href="components/site-loaders.css">
-<script defer src="components/loader-assets/logo.js"></script>
-<script defer src="components/site-loaders.js"></script>
-</head>
-<body class="help-support-page account-shared-top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help and support | TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/themes.css" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account.css" rel="stylesheet" />
+    <link href="css/account-top-shared.css" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/account-buttons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="components/site-loaders.css" />
+    <script defer src="components/loader-assets/logo.js"></script>
+    <script defer src="components/site-loaders.js"></script>
+  </head>
+  <body class="help-support-page account-shared-top">
+    <div data-component="header"></div>
 
-<div data-component="header"></div>
+    <main class="acct">
+      <nav class="acct-pages-nav d-none" aria-label="Account pages">
+        <a href="account-overview.html">Overview</a
+        ><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a
+        ><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a
+        ><a href="saved-travellers.html">Travelers</a
+        ><a href="payment-methods.html">Payment methods</a
+        ><a href="preferences-notifications.html">Preferences</a
+        ><a href="help-support.html" aria-current="page">Help &amp; support</a
+        ><a href="search-popups.html">Search tools</a>
+      </nav>
+      <div class="container acct-wrap">
+        <!-- Hero Banner (Matches media_1795504369825_5e020fe7.jpg) -->
+        <div class="hero pg-h">
+          <span class="eyebrow">MY ACCOUNT</span>
+          <h1>Your next journey, all in one place.</h1>
+          <p>
+            Manage your bookings, wallet, rewards, and travel details &mdash; so
+            you can spend less time planning and more time exploring.
+          </p>
+        </div>
 
-<main class="acct">
-<nav class="acct-pages-nav d-none" aria-label="Account pages">
-  <a href="account-overview.html">Overview</a><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a><a href="rewards.html">Rewards</a><a href="profile.html">Profile</a><a href="saved-travellers.html">Travelers</a><a href="payment-methods.html">Payment methods</a><a href="preferences-notifications.html">Preferences</a><a href="help-support.html" aria-current="page">Help &amp; support</a><a href="search-popups.html">Search tools</a>
-</nav>
-<div class="container acct-wrap">
-<!-- Hero Banner (Matches media_1795504369825_5e020fe7.jpg) -->
-<div class="hero pg-h">
-  <span class="eyebrow">MY ACCOUNT</span>
-  <h1>Your next journey, all in one place.</h1>
-  <p>Manage your bookings, wallet, rewards, and travel details &mdash; so you can spend less time planning and more time exploring.</p>
-</div>
+        <!-- Floating Navigation Tabs Card -->
+        <div class="cx acct-nav">
+          <div class="who">
+            <img
+              class="av who-profile-img"
+              src="images/profile-img.avif"
+              alt="Ali Khan"
+            />
+            <div>
+              <strong>Ali Khan</strong
+              ><span>My Account <i class="bi bi-chevron-down"></i></span>
+            </div>
+          </div>
+          <ul class="tabs">
+            <li>
+              <a href="profile.html"
+                ><i class="bi bi-person"></i><span>Profile</span></a
+              >
+            </li>
+            <li>
+              <a href="saved-travellers.html"
+                ><i class="bi bi-people"></i><span>Saved Travellers</span></a
+              >
+            </li>
+            <li>
+              <a href="payment-methods.html"
+                ><i class="bi bi-credit-card"></i
+                ><span>Payment Methods</span></a
+              >
+            </li>
+            <li>
+              <a href="preferences-notifications.html"
+                ><i class="bi bi-bell"></i
+                ><span>Preferences &amp; Notifications</span></a
+              >
+            </li>
+            <li>
+              <a href="help-support.html" class="on" aria-current="page"
+                ><i class="bi bi-question-circle"></i
+                ><span>Help &amp; Support</span></a
+              >
+            </li>
+          </ul>
+        </div>
 
-<!-- Floating Navigation Tabs Card -->
-<div class="cx acct-nav"><div class="who"><img class="av who-profile-img" src="images/profile-img.avif" alt="Ali Khan"><div><strong>Ali Khan</strong><span>My Account <i class="bi bi-chevron-down"></i></span></div></div><ul class="tabs"><li><a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a></li><li><a href="saved-travellers.html"><i class="bi bi-people"></i><span>Saved Travellers</span></a></li><li><a href="payment-methods.html"><i class="bi bi-credit-card"></i><span>Payment Methods</span></a></li><li><a href="preferences-notifications.html"><i class="bi bi-bell"></i><span>Preferences &amp; Notifications</span></a></li><li><a href="help-support.html" class="on" aria-current="page"><i class="bi bi-question-circle"></i><span>Help &amp; Support</span></a></li></ul></div>
+        <div class="mb-4">
+          <form
+            class="hs"
+            role="search"
+            action="#"
+            style="max-width: 540px; margin: 0 auto"
+          >
+            <i class="bi bi-search"></i
+            ><label class="visually-hidden" for="q">How can we help?</label
+            ><input
+              id="q"
+              type="search"
+              class="form-control in rounded-pill"
+              placeholder="How can we help?"
+            /><button class="btn-search help-search-btn" type="submit">
+              <span class="td-search-label td-search-label--out">Search</span
+              ><span
+                class="td-search-label td-search-label--in"
+                aria-hidden="true"
+                >Search</span
+              >
+            </button>
+          </form>
+        </div>
 
-<div class="mb-4">
-  <form class="hs" role="search" action="#" style="max-width: 540px; margin: 0 auto;"><i class="bi bi-search"></i><label class="visually-hidden" for="q">How can we help?</label><input id="q" type="search" class="form-control in rounded-pill" placeholder="How can we help?"><button class="btn-search help-search-btn" type="submit"><span class="td-search-label td-search-label--out">Search</span><span class="td-search-label td-search-label--in" aria-hidden="true">Search</span></button></form>
-</div>
+        <div class="row g-2 g-lg-3 mt-1 mb-3">
+          <div class="col-6 col-lg-3">
+            <a href="my-bookings.html" class="cx topic"
+              ><i class="bi bi-calendar3 fs-4 text-primary"></i>
+              <div>
+                <strong>Bookings</strong
+                ><small
+                  >Manage, change, or check your flight, hotel, or visa
+                  booking.</small
+                >
+              </div>
+              <i class="bi bi-chevron-right go"></i
+            ></a>
+          </div>
+          <div class="col-6 col-lg-3">
+            <a href="#" class="cx topic"
+              ><i class="bi bi-arrow-repeat fs-4 text-primary"></i>
+              <div>
+                <strong>Refunds</strong
+                ><small
+                  >Learn about refund eligibility, timelines, and
+                  process.</small
+                >
+              </div>
+              <i class="bi bi-chevron-right go"></i
+            ></a>
+          </div>
+          <div class="col-6 col-lg-3">
+            <a href="#" class="cx topic"
+              ><i class="bi bi-luggage fs-4 text-primary"></i>
+              <div>
+                <strong>Baggage</strong
+                ><small
+                  >Check baggage allowance, fees, and restricted items.</small
+                >
+              </div>
+              <i class="bi bi-chevron-right go"></i
+            ></a>
+          </div>
+          <div class="col-6 col-lg-3">
+            <a href="payment-methods.html" class="cx topic"
+              ><i class="bi bi-credit-card fs-4 text-primary"></i>
+              <div>
+                <strong>Payments</strong
+                ><small
+                  >Get help with payment methods, failed transactions, and
+                  invoices.</small
+                >
+              </div>
+              <i class="bi bi-chevron-right go"></i
+            ></a>
+          </div>
+        </div>
 
-<div class="row g-2 g-lg-3 mt-1 mb-3">
-  <div class="col-6 col-lg-3"><a href="my-bookings.html" class="cx topic"><i class="bi bi-calendar3 fs-4 text-primary"></i><div><strong>Bookings</strong><small>Manage, change, or check your flight, hotel, or visa booking.</small></div><i class="bi bi-chevron-right go"></i></a></div>
-  <div class="col-6 col-lg-3"><a href="#" class="cx topic"><i class="bi bi-arrow-repeat fs-4 text-primary"></i><div><strong>Refunds</strong><small>Learn about refund eligibility, timelines, and process.</small></div><i class="bi bi-chevron-right go"></i></a></div>
-  <div class="col-6 col-lg-3"><a href="#" class="cx topic"><i class="bi bi-luggage fs-4 text-primary"></i><div><strong>Baggage</strong><small>Check baggage allowance, fees, and restricted items.</small></div><i class="bi bi-chevron-right go"></i></a></div>
-  <div class="col-6 col-lg-3"><a href="payment-methods.html" class="cx topic"><i class="bi bi-credit-card fs-4 text-primary"></i><div><strong>Payments</strong><small>Get help with payment methods, failed transactions, and invoices.</small></div><i class="bi bi-chevron-right go"></i></a></div>
-</div>
+        <div class="row g-2 g-lg-3">
+          <div class="col-12 col-lg-6">
+            <section class="cx h-100">
+              <h2 class="st">Frequently asked questions</h2>
+              <p class="ss mb-2">
+                Find quick answers to common questions about bookings, payments,
+                and more.
+              </p>
+              <div class="pills mb-3">
+                <a href="#" class="pill on">All topics</a
+                ><a href="#" class="pill">Bookings</a
+                ><a href="#" class="pill">Refunds</a
+                ><a href="#" class="pill">Baggage</a
+                ><a href="#" class="pill">Payments</a
+                ><a href="#" class="pill">Visa</a>
+              </div>
+              <div class="accordion" id="faq">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#f1"
+                      aria-expanded="true"
+                      aria-controls="f1"
+                    >
+                      How do I book a flight on TravelDeals?
+                    </button>
+                  </h3>
+                  <div
+                    id="f1"
+                    class="accordion-collapse collapse show"
+                    data-bs-parent="#faq"
+                  >
+                    <div class="accordion-body">
+                      Search for your route, choose a flight from the available
+                      options, enter traveler details, and complete your payment
+                      to confirm the booking.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#f2"
+                      aria-expanded="false"
+                      aria-controls="f2"
+                    >
+                      Can I change or cancel my booking?
+                    </button>
+                  </h3>
+                  <div
+                    id="f2"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faq"
+                  >
+                    <div class="accordion-body">
+                      Yes. Open My bookings, choose Manage booking, then pick
+                      Change flight or Cancel booking. Airline rules and fees
+                      apply.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#f3"
+                      aria-expanded="false"
+                      aria-controls="f3"
+                    >
+                      How do refunds work?
+                    </button>
+                  </h3>
+                  <div
+                    id="f3"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faq"
+                  >
+                    <div class="accordion-body">
+                      Eligible refunds are processed within 5&ndash;7 business
+                      days to your original payment method.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#f4"
+                      aria-expanded="false"
+                      aria-controls="f4"
+                    >
+                      What is the baggage allowance?
+                    </button>
+                  </h3>
+                  <div
+                    id="f4"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faq"
+                  >
+                    <div class="accordion-body">
+                      It depends on the airline and fare. Your allowance is
+                      shown in your booking summary and e-ticket.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#f5"
+                      aria-expanded="false"
+                      aria-controls="f5"
+                    >
+                      Which payment methods do you accept?
+                    </button>
+                  </h3>
+                  <div
+                    id="f5"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faq"
+                  >
+                    <div class="accordion-body">
+                      We accept major debit and credit cards, bank transfers and
+                      your TravelDeals wallet.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#f6"
+                      aria-expanded="false"
+                      aria-controls="f6"
+                    >
+                      How do I get a copy of my booking or invoice?
+                    </button>
+                  </h3>
+                  <div
+                    id="f6"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faq"
+                  >
+                    <div class="accordion-body">
+                      Open My bookings and choose View ticket, or download the
+                      receipt from your wallet transactions.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
 
-<div class="row g-2 g-lg-3">
-  <div class="col-12 col-lg-6">
-    <section class="cx h-100">
-      <h2 class="st">Frequently asked questions</h2><p class="ss mb-2">Find quick answers to common questions about bookings, payments, and more.</p>
-      <div class="pills mb-3"><a href="#" class="pill on">All topics</a><a href="#" class="pill">Bookings</a><a href="#" class="pill">Refunds</a><a href="#" class="pill">Baggage</a><a href="#" class="pill">Payments</a><a href="#" class="pill">Visa</a></div>
-      <div class="accordion" id="faq">
-        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1" aria-expanded="true" aria-controls="f1">How do I book a flight on TravelDeals?</button></h3><div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Search for your route, choose a flight from the available options, enter traveler details, and complete your payment to confirm the booking.</div></div></div>
-        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false" aria-controls="f2">Can I change or cancel my booking?</button></h3><div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Yes. Open My bookings, choose Manage booking, then pick Change flight or Cancel booking. Airline rules and fees apply.</div></div></div>
-        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">How do refunds work?</button></h3><div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Eligible refunds are processed within 5&ndash;7 business days to your original payment method.</div></div></div>
-        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false" aria-controls="f4">What is the baggage allowance?</button></h3><div id="f4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">It depends on the airline and fare. Your allowance is shown in your booking summary and e-ticket.</div></div></div>
-        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false" aria-controls="f5">Which payment methods do you accept?</button></h3><div id="f5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">We accept major debit and credit cards, bank transfers and your TravelDeals wallet.</div></div></div>
-        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f6" aria-expanded="false" aria-controls="f6">How do I get a copy of my booking or invoice?</button></h3><div id="f6" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Open My bookings and choose View ticket, or download the receipt from your wallet transactions.</div></div></div>
+          <div class="col-12 col-lg-6">
+            <section class="cx mb-3">
+              <h2 class="st">Contact support</h2>
+              <p class="ss mb-3">
+                Can't find what you're looking for? Send us a request and our
+                team will get back to you soon.
+              </p>
+              <div class="fg">
+                <label class="lb" for="topic">Topic</label
+                ><select id="topic" class="form-select in">
+                  <option>Booking help</option>
+                  <option>Refunds</option>
+                  <option>Payments</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label class="lb" for="ref"
+                  >Reference <span class="mt">(optional)</span></label
+                ><input id="ref" class="form-control in" value="TD-7845213" />
+              </div>
+              <div class="fg">
+                <label class="lb" for="msg">Message</label
+                ><textarea id="msg" class="form-control in" rows="4">
+I need to change the travel date for my Dubai flight (Booking TD-7845213) from Nov 21 to Nov 24.</textarea
+                ><small class="text-end">85 / 500</small>
+              </div>
+              <div class="fg">
+                <span class="lb"
+                  >Upload a file <span class="mt">(optional)</span></span
+                ><span class="file"
+                  ><i class="bi bi-paperclip text-primary"></i
+                  >Booking_Details.pdf (412 KB)
+                  <button
+                    type="button"
+                    class="btn-close ms-2"
+                    aria-label="Remove file"
+                  ></button
+                ></span>
+              </div>
+              <button class="btn-search help-request-btn" type="button">
+                <span class="td-search-label td-search-label--out"
+                  >Send request</span
+                ><span
+                  class="td-search-label td-search-label--in"
+                  aria-hidden="true"
+                  >Send request</span
+                >
+              </button>
+            </section>
+            <section class="cx cx-t">
+              <h2 class="st fs-6 mb-2">Other ways to reach us</h2>
+              <div class="reach">
+                <a href="#" data-bs-toggle="modal" data-bs-target="#chatModal"
+                  ><i class="bi bi-chat-dots"></i><strong>Live chat</strong
+                  ><small>Chat with our team</small></a
+                >
+                <a href="mailto:support@traveldeals.pk"
+                  ><i class="bi bi-envelope"></i><strong>Email</strong
+                  ><small>support@traveldeals.pk</small></a
+                >
+                <a href="tel:+922137128800"
+                  ><i class="bi bi-telephone"></i><strong>Call us</strong
+                  ><small>+92 21 3712 8800</small></a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div
+          class="modal fade"
+          id="chatModal"
+          tabindex="-1"
+          aria-labelledby="chatTitle"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+              <div class="chat-h">
+                <i class="bi bi-envelope-paper fs-5"></i>
+                <div>
+                  <strong id="chatTitle">TravelDeals Support</strong
+                  ><small
+                    >Online &bull; Typically replies in a few minutes</small
+                  >
+                </div>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="msgs">
+                <div class="msg">Hi! How can we help you today?</div>
+                <div class="msg me">
+                  Can you confirm if my refund for booking TD-7845213 has been
+                  processed?
+                </div>
+                <div class="msg">
+                  Yes! Your refund has been processed today. The amount of PKR
+                  58,900 will be credited to your original payment method within
+                  3&ndash;5 business days.
+                </div>
+                <div class="msg me">Great, thank you!</div>
+              </div>
+              <div class="p-3 border-top">
+                <div class="fi">
+                  <label class="visually-hidden" for="cm">Type a message</label
+                  ><input
+                    id="cm"
+                    class="form-control in rounded-pill ps-3"
+                    placeholder="Type a message..."
+                  /><i class="bi bi-send end text-primary"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
-  </div>
+    </main>
 
-  <div class="col-12 col-lg-6">
-    <section class="cx mb-3">
-      <h2 class="st">Contact support</h2><p class="ss mb-3">Can't find what you're looking for? Send us a request and our team will get back to you soon.</p>
-      <div class="fg"><label class="lb" for="topic">Topic</label><select id="topic" class="form-select in"><option>Booking help</option><option>Refunds</option><option>Payments</option></select></div>
-      <div class="fg"><label class="lb" for="ref">Reference <span class="mt">(optional)</span></label><input id="ref" class="form-control in" value="TD-7845213"></div>
-      <div class="fg"><label class="lb" for="msg">Message</label><textarea id="msg" class="form-control in" rows="4">I need to change the travel date for my Dubai flight (Booking TD-7845213) from Nov 21 to Nov 24.</textarea><small class="text-end">85 / 500</small></div>
-      <div class="fg"><span class="lb">Upload a file <span class="mt">(optional)</span></span><span class="file"><i class="bi bi-paperclip text-primary"></i>Booking_Details.pdf (412 KB) <button type="button" class="btn-close ms-2" aria-label="Remove file"></button></span></div>
-      <button class="btn-search help-request-btn" type="button"><span class="td-search-label td-search-label--out">Send request</span><span class="td-search-label td-search-label--in" aria-hidden="true">Send request</span></button>
-    </section>
-    <section class="cx cx-t">
-      <h2 class="st fs-6 mb-2">Other ways to reach us</h2>
-      <div class="reach">
-        <a href="#" data-bs-toggle="modal" data-bs-target="#chatModal"><i class="bi bi-chat-dots"></i><strong>Live chat</strong><small>Chat with our team</small></a>
-        <a href="mailto:support@traveldeals.pk"><i class="bi bi-envelope"></i><strong>Email</strong><small>support@traveldeals.pk</small></a>
-        <a href="tel:+922137128800"><i class="bi bi-telephone"></i><strong>Call us</strong><small>+92 21 3712 8800</small></a>
-      </div>
-    </section>
-  </div>
-</div>
+    <!-- Your existing footer goes here -->
 
-<div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content">
-    <div class="chat-h"><i class="bi bi-envelope-paper fs-5"></i><div><strong id="chatTitle">TravelDeals Support</strong><small>Online &bull; Typically replies in a few minutes</small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-    <div class="msgs">
-      <div class="msg">Hi! How can we help you today?</div>
-      <div class="msg me">Can you confirm if my refund for booking TD-7845213 has been processed?</div>
-      <div class="msg">Yes! Your refund has been processed today. The amount of PKR 58,900 will be credited to your original payment method within 3&ndash;5 business days.</div>
-      <div class="msg me">Great, thank you!</div>
-    </div>
-    <div class="p-3 border-top"><div class="fi"><label class="visually-hidden" for="cm">Type a message</label><input id="cm" class="form-control in rounded-pill ps-3" placeholder="Type a message..."><i class="bi bi-send end text-primary"></i></div></div>
-  </div></div>
-</div>
-
-</div>
-</main>
-
-<!-- Your existing footer goes here -->
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <div data-component="footer"></div>
-  <script src="components/include.js" defer></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <div data-component="footer"></div>
+    <script src="components/include.js" defer></script>
+  </body>
 </html>

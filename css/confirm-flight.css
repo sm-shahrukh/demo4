@@ -4,7 +4,13 @@
    ========================================================= */
 
 .confirm-flight-page .td-page {
-  font-family: var(--td-font-body, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);
+  font-family: var(
+    --td-font-body,
+    "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    sans-serif
+  );
   color: var(--td-navy, #0b2559);
   font-size: 0.875rem; /* 14px */
   line-height: 1.5;
@@ -13,7 +19,10 @@
 
 .confirm-container,
 .confirm-flight-page .td-wrap {
-  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  width: min(
+    calc(var(--td-content-max-width) - 24px),
+    calc(100% - 2 * var(--td-content-gutter))
+  );
   max-width: none;
   margin-inline: auto;
   padding-inline: 0;
@@ -64,7 +73,12 @@
   overflow: hidden;
   border-radius: 24px;
   background:
-    linear-gradient(90deg, rgba(8, 28, 60, 0.88) 0%, rgba(8, 28, 60, 0.52) 50%, rgba(8, 28, 60, 0.08) 100%),
+    linear-gradient(
+      90deg,
+      rgba(8, 28, 60, 0.88) 0%,
+      rgba(8, 28, 60, 0.52) 50%,
+      rgba(8, 28, 60, 0.08) 100%
+    ),
     url("../images/hunza.jpg") center 46% / cover no-repeat,
     linear-gradient(135deg, #0d2c78 0%, #2f6ac5 100%);
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -551,7 +565,9 @@
   width: 16px;
   height: 16px;
   color: var(--td-muted, #56627a);
-  transition: transform 180ms ease, color 180ms ease;
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
 }
 
 .step-card:hover .step-go {
@@ -573,8 +589,9 @@
 
 .stay-photo {
   height: 120px;
-  background: url("../images/dubai.jpg") center / cover no-repeat,
-              linear-gradient(135deg, #2c6e9c, #e3b27a);
+  background:
+    url("../images/dubai.jpg") center / cover no-repeat,
+    linear-gradient(135deg, #2c6e9c, #e3b27a);
 }
 
 .stay-body {
@@ -671,7 +688,9 @@
   z-index: 1090;
 }
 
-.confirm-toast .toast:not(.show):not(.showing) { display: none; }
+.confirm-toast .toast:not(.show):not(.showing) {
+  display: none;
+}
 .confirm-toast .toast {
   display: flex;
   align-items: center;
