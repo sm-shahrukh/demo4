@@ -3814,20 +3814,7 @@ body.sf-drawer-open {
   .sf-multicity-card .sf-card-airline-mark { grid-column: 1 / -1; grid-row: 1; }
   .sf-multicity-card .sf-card-route-copy { grid-column: 1; grid-row: 2; }
   .sf-multicity-card .sf-card-heading::after { grid-column: 3; grid-row: 2; }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg::before { box-sizing: border-box; width: 22px; height: 22px; min-width: 22px; aspect-ratio: 1; padding: 0; line-height: 1; }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-leg-caption { padding-left: 25px; background: none !important; }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg::before {
-    left: 10px;
-    display: grid;
-    width: 20px;
-    height: 20px;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--td-blue);
-    color: var(--td-white);
-    font-size: 10px;
-  }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg.sf-leg-warm::before { background: var(--td-brand-yellow); color: var(--td-text); }
+  .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-leg-caption { padding-left: 0; background: none !important; }
 }
 .sf-search-hero {
   position: relative;
@@ -9622,12 +9609,7 @@ body.sf-filter-open {
   .sf-multicity-card .sf-card-route-copy { min-width: 0; margin: 0; overflow: hidden; font-size: 8px; line-height: 1.15; white-space: normal; }
   .sf-multicity-card .sf-card-heading::after { content: '3 flights'; position: static; display: block; padding: 3px 5px; border-radius: 999px; background: #e5efff; color: #103782; font-size: 8px; white-space: nowrap; }
   .sf-multicity-card .sf-card-itineraries > .sf-leg { grid-template-columns: minmax(75px, 27%) minmax(0, 1fr); min-height: 48px; padding: 4px 8px; }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg::before { content: '1'; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; text-align: center; color: #fff; font-size: 9px; font-weight: 700; }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg.sf-leg-warm::before { content: '2'; color: #071d61; }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg:last-child::before { content: '3'; }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-leg-caption { position: relative; padding-left: 21px; }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-leg-caption { background: radial-gradient(circle at 7px center, #0757ff 0 7px, transparent 8px); }
-  .sf-multicity-card .sf-card-itineraries > .sf-leg.sf-leg-warm .sf-leg-caption { background: radial-gradient(circle at 7px center, #ffb900 0 7px, transparent 8px); }
+  .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-leg-caption { padding-left: 0; background: none; }
   .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-time strong { font-size: 16px; }
   .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-time span, .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-time small { font-size: 9px; }
   .sf-multicity-card .sf-card-itineraries > .sf-leg .sf-flight-path { width: 100%; max-width: 60px; justify-self: center; }
@@ -9984,4 +9966,150 @@ body.search-flight-page {
   height: 37px !important;
   min-height: 37px !important;
   padding-block: 0 !important;
+}
+
+/* Keep mobile flight summaries from competing for the same horizontal space. */
+@media (max-width: 767.98px) {
+  .sf-flight-card .sf-card-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-height: 0;
+    padding: 2px 0 6px;
+    overflow: visible;
+  }
+
+  .sf-flight-card .sf-card-airline-mark {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .sf-flight-card .sf-card-route-copy {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .sf-flight-card .sf-card-heading::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .sf-roundtrip-card .sf-card-airline-mark::before {
+    width: clamp(55px, 16vw, 68px);
+    height: clamp(34px, 10vw, 42px);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  .sf-multicity-card .sf-card-airline-mark > img,
+  .sf-multicity-card .sf-mobile-extra-airlines img {
+    flex: 0 0 auto;
+    width: clamp(48px, 16vw, 64px) !important;
+    max-width: none !important;
+    height: 24px !important;
+  }
+
+  .sf-multicity-card .sf-mobile-extra-airlines {
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .sf-ad-rail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+
+  .sf-ad-rail .sf-ad-card {
+    width: 100%;
+  }
+
+  .sf-ad-rail .sf-ad-banner {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sf-ad-rail .sf-ad-card.sf-ad-protection .sf-ad-banner::after,
+  .sf-ad-rail .sf-ad-card.sf-ad-inspiration .sf-ad-banner::after {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: clamp(14px, 4vw, 16px);
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .sf-ad-rail .sf-ad-card.sf-ad-protection .sf-ad-banner::after {
+    content: "J. Menswear | 40% OFF";
+  }
+
+  .sf-ad-rail .sf-ad-card.sf-ad-inspiration .sf-ad-banner::after {
+    content: "Daraz | Up to 70% OFF";
+  }
+
+  .sf-confidence {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 8px 0;
+    border: 1px solid #dce6f8;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .sf-confidence article {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-right: 0;
+    border-bottom: 1px solid #dce6f8;
+    text-align: left;
+  }
+
+  .sf-confidence article:last-child {
+    border-bottom: 0;
+  }
+
+  .sf-confidence article > i {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 12px;
+    background: #e9f1ff;
+    color: var(--td-brand-blue);
+    font-size: 20px;
+  }
+
+  .sf-confidence article > div {
+    flex: 1;
+    min-width: 0;
+  }
 }

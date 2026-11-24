@@ -45,14 +45,13 @@
   font-size: 14px;
   line-height: 1.5;
 }
-.acct p { font-family: inherit; font-size: 14px !important; line-height: 1.5 !important; }
+.acct p { font-family: inherit; line-height: 1.5 !important; }
 .acct :is(h1, h2, h3, h4, button, input, select, textarea) { font-family: inherit; }
 .acct :is(.hero h1, .pg-h h1) { font-size: 1.85rem; font-weight: 800; line-height: 1.2; }
 .acct :is(.st, .wal-tx-title, .wal-details-title) { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
 .acct :is(.ss, .wal-tx-sub) { font-size: .8125rem; line-height: 1.5; }
 .acct :is(.bb, .bo, .btn-search, .bk-btn-manage, .wal-btn-add, .wal-btn-details, .wal-btn-submit) { font-size: .875rem; font-weight: 600; }
 @media (max-width: 767.98px) {
-  .acct p { font-size: 13px !important; }
   .acct :is(.hero h1, .pg-h h1) { font-size: 22px; }
   .acct :is(.st, .wal-tx-title, .wal-details-title) { font-size: 16px; }
 }

@@ -671,6 +671,7 @@
   z-index: 1090;
 }
 
+.confirm-toast .toast:not(.show):not(.showing) { display: none; }
 .confirm-toast .toast {
   display: flex;
   align-items: center;
