@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight Booking Details | TravelDeals</title>
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/themes.css" rel="stylesheet">
+  <link href="components/header.css?v=20261112-31" rel="stylesheet">
+  <link href="css/account.css" rel="stylesheet">
+  <link href="css/my-bookings.css" rel="stylesheet">
+  <link href="css/account-top-shared.css" rel="stylesheet">
+  <link href="css/account-buttons.css" rel="stylesheet">
+  <link href="css/flight-booking-details.css" rel="stylesheet">
+  <link href="components/footer.css?v=20261112-31" rel="stylesheet">
+  <link rel="stylesheet" href="components/site-loaders.css">
+  <script defer src="components/loader-assets/logo.js"></script>
+  <script defer src="components/site-loaders.js"></script>
+  <script defer src="components/include.js?v=20261112-31"></script>
+</head>
+<body class="my-bookings-page account-shared-top flight-booking-details-page">
+<div data-component="header"></div>
+
+<main class="acct">
+  <div class="container acct-wrap">
+
+    <section class="hero pg-h">
+      <span class="eyebrow">MY ACCOUNT</span>
+      <h1>Your next journey, all in one place.</h1>
+      <p>
+        Manage your bookings, wallet, rewards, and travel details &mdash; so
+        you can spend less time planning and more time exploring.
+      </p>
+    </section>
+
+    <div class="cx acct-nav">
+      <div class="who">
+        <img
+          class="av who-profile-img"
+          src="images/profile-img.avif"
+          alt="Ali Khan"
+        />
+        <div>
+          <strong>Ali Khan</strong>
+          <span>My Account <i class="bi bi-chevron-down"></i></span>
+        </div>
+      </div>
+      <ul class="tabs">
+        <li>
+          <a href="account-overview.html"
+            ><i class="bi bi-house"></i><span>Overview</span></a
+          >
+        </li>
+        <li>
+          <a href="my-bookings.html" class="on" aria-current="page"
+            ><i class="bi bi-calendar3"></i><span>Bookings</span></a
+          >
+        </li>
+        <li>
+          <a href="wallet.html"
+            ><i class="bi bi-wallet2"></i><span>Wallet</span></a
+          >
+        </li>
+        <li>
+          <a href="rewards.html"
+            ><i class="bi bi-gift"></i><span>Rewards</span></a
+          >
+        </li>
+        <li>
+          <a href="profile.html"
+            ><i class="bi bi-person"></i><span>Profile</span></a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <div class="td-title-row">
+      <div>
+        <a href="my-bookings.html" class="td-back"><i class="bi bi-arrow-left"></i> Back to bookings</a>
+        <h2 class="td-title">Flight Booking Details</h2>
+      </div>
+      <div class="td-title-row__meta">
+        <span class="td-chip td-chip--blue"><i class="bi bi-airplane-fill"></i> Flight</span>
+        <span class="td-chip td-chip--warn"><i class="bi bi-clock-fill"></i> Unpaid</span>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- ================= MAIN COLUMN ================= -->
+      <div class="col-lg-8">
+
+        <!-- Payment Information -->
+        <section class="td-card">
+          <header class="td-card__head">
+            <h3>Payment Information</h3>
+            <span class="td-chip td-chip--warn"><i class="bi bi-clock-fill"></i> Unpaid</span>
+          </header>
+          <p class="td-label">Select payment method</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="td-method">
+                <input type="radio" name="paymentMethod" value="cash" checked>
+                <span class="td-method__icon"><i class="bi bi-credit-card-2-front"></i></span>
+                <span class="td-method__text"><strong>Cash / Debit</strong><span>Pay using cash or debit card</span></span>
+                <span class="td-method__radio"></span>
+              </label>
+            </div>
+            <div class="col-md-6">
+              <label class="td-method">
+                <input type="radio" name="paymentMethod" value="branch">
+                <span class="td-method__icon"><i class="bi bi-building"></i></span>
+                <span class="td-method__text"><strong>Pay at Branch</strong><span>Visit a branch to complete payment</span></span>
+                <span class="td-method__radio"></span>
+              </label>
+            </div>
+          </div>
+          <button type="button" class="btn td-btn-primary mt-4">Pay now</button>
+        </section>
+
+        <!-- Booking Information -->
+        <section class="td-card">
+          <header class="td-card__head"><h3>Booking Information</h3></header>
+          <div class="td-info-grid">
+            <div><span>Trip ID</span><strong>150631</strong></div>
+            <div><span>Booking date</span><strong>Thursday, 26 November 2026 17:07:05</strong></div>
+            <div><span>Airline PNR</span><strong>MVNSZU</strong></div>
+            <div><span>Total</span><strong>PKR 23,050.00</strong></div>
+          </div>
+          <div class="td-alert">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <div>
+              <strong>Booking status</strong>
+              <p>Price is changed in PNR. (Supplier not Supported for price update)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Flight Details -->
+        <section class="td-card">
+          <header class="td-card__head"><h3>Flight Details</h3></header>
+          <article class="td-flight">
+            <div class="td-flight__bar">
+              <span><i class="bi bi-airplane-fill"></i>Karachi - Islamabad <small>(Sun, 06 Dec)</small></span>
+              <small>0 Stop(s)</small>
+            </div>
+            <div class="td-flight__body">
+              <div class="td-airline">
+                <span class="td-airline__logo">AB</span>
+                <div><strong>M/S Airblue Ltd</strong><span>PA (200)</span></div>
+              </div>
+              <div class="td-route">
+                <div class="td-route__point"><strong>KHI 07:30</strong><span>Jinnah Intl</span><span>Terminal N/A</span></div>
+                <div class="td-route__line"><span>2h 0m</span><div class="td-route__track"><i class="bi bi-airplane-fill"></i></div></div>
+                <div class="td-route__point td-route__point--end"><strong>09:30 ISB</strong><span>International</span><span>Terminal N/A</span></div>
+              </div>
+              <div class="td-flight__meta">
+                <div><strong><i class="bi bi-airplane-fill"></i> Aircraft A321</strong></div>
+                <div><span>Cabin</span><strong>Economy</strong></div>
+                <div><span>RBD</span><strong>K</strong></div>
+                <hr>
+                <div><strong>Baggage allowance</strong></div>
+                <div><span>Adult</span><strong>0 Nil</strong></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Passengers -->
+        <section class="td-card">
+          <header class="td-card__head td-card__head--wrap">
+            <h3>Passengers</h3>
+            <div class="td-toolbar">
+              <div class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" id="includePrice">
+                <label class="form-check-label" for="includePrice">Include price</label>
+              </div>
+              <select class="form-select td-select" aria-label="Document type">
+                <option selected>Booking</option>
+                <option>E-Ticket</option>
+              </select>
+              <button type="button" class="btn td-btn-outline"><i class="bi bi-download"></i> Download all</button>
+              <button type="button" class="btn td-btn-outline"><i class="bi bi-printer"></i> Print all</button>
+            </div>
+          </header>
+          <div class="table-responsive">
+            <table class="table td-table align-middle">
+              <thead>
+                <tr>
+                  <th>Name</th><th>Type</th><th>DOB</th><th>Doc #</th><th>Document expiry</th><th>E-Ticket number</th>
+                  <th class="text-center">Booking</th><th class="text-center">E-Ticket</th><th class="td-price-col">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-semibold">MR Muhammad Muneeb</td>
+                  <td>Adult</td>
+                  <td>26/03/1990</td>
+                  <td>ABCD1234</td>
+                  <td>26/03/2044</td>
+                  <td>0</td>
+                  <td class="text-center">
+                    <button type="button" class="td-icon-btn" aria-label="Download booking"><i class="bi bi-download"></i></button>
+                    <button type="button" class="td-icon-btn" aria-label="Print booking"><i class="bi bi-printer-fill"></i></button>
+                  </td>
+                  <td class="text-center">
+                    <button type="button" class="td-icon-btn" aria-label="Download e-ticket"><i class="bi bi-download"></i></button>
+                    <button type="button" class="td-icon-btn" aria-label="Print e-ticket"><i class="bi bi-printer-fill"></i></button>
+                  </td>
+                  <td class="td-price-col fw-semibold">PKR 23,050.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Fare Breakup -->
+        <section class="td-card">
+          <header class="td-card__head"><h3>Fare Breakup</h3></header>
+          <div class="table-responsive">
+            <table class="table td-table align-middle">
+              <thead>
+                <tr>
+                  <th>Passenger type</th><th>Basic fare</th><th>Taxes / Fees</th><th>Total</th>
+                  <th>PSF</th><th>WHT</th><th>Discount</th><th>Xtra discount</th><th>Sub total</th><th>Grand total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Adult</td>
+                  <td>PKR 11,030.00</td>
+                  <td>
+                    <div class="td-taxes">
+                      <small>PKR 11,020.00</small>
+                      <span class="td-tax">P2: <b>1,500.00</b></span>
+                      <span class="td-tax">P3: <b>0.00</b></span>
+                      <span class="td-tax">PK: <b>0.00</b></span>
+                      <span class="td-tax">AD: <b>0.00</b></span>
+                      <span class="td-tax">SP: <b>500.00</b></span>
+                      <span class="td-tax">XZ: <b>100.00</b></span>
+                      <span class="td-tax">YI: <b>20.00</b></span>
+                      <span class="td-tax">N9: <b>25.00</b></span>
+                      <span class="td-tax">Q1: <b>8,875.00</b></span>
+                    </div>
+                  </td>
+                  <td>PKR 22,050.00</td>
+                  <td>PKR 1,000.00</td>
+                  <td>PKR 0.00</td>
+                  <td>PKR 0.00</td>
+                  <td>PKR 0.00</td>
+                  <td>PKR 23,050.00</td>
+                  <td class="fw-bold">PKR 23,050.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="td-total-row"><span>Total</span><strong>PKR 23,050.00</strong></div>
+          <div class="td-grand-total"><span>Grand total</span><strong>PKR 23,050.00</strong></div>
+        </section>
+      </div>
+
+      <!-- ================= SIDE COLUMN ================= -->
+      <aside class="col-lg-4">
+        <div class="td-sticky">
+          <section class="td-card td-summary">
+            <h3>Booking summary</h3>
+            <dl>
+              <div><dt>Route</dt><dd>KHI → ISB</dd></div>
+              <div><dt>Date</dt><dd>Sun, 06 Dec 2026</dd></div>
+              <div><dt>Passenger</dt><dd>MR Muhammad Muneeb</dd></div>
+              <div><dt>Airline PNR</dt><dd>MVNSZU</dd></div>
+              <div><dt>Trip ID</dt><dd>150631</dd></div>
+            </dl>
+            <div class="td-summary__total"><span>Total payable</span><strong>PKR 23,050.00</strong></div>
+            <button type="button" class="btn td-btn-primary w-100 mt-3">Pay now</button>
+          </section>
+
+          <section class="td-help">
+            <span class="td-help__icon"><i class="bi bi-headset"></i></span>
+            <div>
+              <h4>Need help with a booking?</h4>
+              <p>Our travel experts are here to help with changes, cancellations and more.</p>
+              <a href="help-support.html" class="btn td-btn-outline btn-sm">Contact us <i class="bi bi-chevron-right"></i></a>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    </div>
+  </main>
+
+  <nav class="td-mobile-navigation" aria-label="Quick navigation">
+    <a href="search-flight.html"
+      ><i class="bi bi-airplane"></i><span>Flights</span></a
+    >
+    <a href="index.html#flight-deals"
+      ><i class="bi bi-building"></i><span>Hotels</span></a
+    >
+    <a href="index.html#help"
+      ><i class="bi bi-passport"></i><span>Visa</span></a
+    >
+    <a href="account-overview.html" aria-current="page" class="active"
+      ><i class="bi bi-person-fill"></i><span>Account</span></a
+    >
+  </nav>
+
+  <div data-component="footer"></div>
+</body>
+</html>

@@ -1,0 +1,761 @@
+.flight-booking-details-page {
+  --fbd-navy: #0f172a;
+  --fbd-blue: #0d6efd;
+  --fbd-blue-soft: #eff6ff;
+  --fbd-yellow: #ffc21c;
+  --fbd-text: #1e293b;
+  --fbd-muted: #64748b;
+  --fbd-line: #e8edf3;
+  --fbd-bg: #f8fafc;
+  --fbd-danger: #ef4444;
+  --fbd-danger-soft: #fef2f2;
+  --fbd-green: #16a34a;
+  --fbd-green-soft: #ebfbf2;
+}
+
+.flight-booking-details-page .td-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.flight-booking-details-page .td-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fbd-muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.flight-booking-details-page .td-back:hover,
+.flight-booking-details-page .td-back:focus-visible {
+  color: var(--fbd-blue);
+}
+
+.flight-booking-details-page .td-title {
+  margin: 6px 0 0;
+  color: var(--fbd-navy);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.flight-booking-details-page .td-title-row__meta {
+  display: flex;
+  gap: 8px;
+}
+
+.flight-booking-details-page .td-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flight-booking-details-page .td-chip--blue {
+  background: var(--fbd-blue-soft);
+  color: var(--fbd-blue);
+}
+
+.flight-booking-details-page .td-chip--warn {
+  background: #fff4d6;
+  color: #7a5200;
+}
+
+.flight-booking-details-page .td-chip--ok {
+  background: var(--fbd-green-soft);
+  color: var(--fbd-green);
+}
+
+.flight-booking-details-page .td-card {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--fbd-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.flight-booking-details-page .td-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.flight-booking-details-page .td-card__head--wrap {
+  flex-wrap: wrap;
+}
+
+.flight-booking-details-page .td-card__head h3 {
+  margin: 0;
+  color: var(--fbd-navy);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.flight-booking-details-page .td-label {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.flight-booking-details-page .td-method {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--fbd-line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.flight-booking-details-page .td-method:hover {
+  border-color: #b9c8f5;
+}
+
+.flight-booking-details-page .td-method:focus-within {
+  outline: 2px solid var(--fbd-blue);
+  outline-offset: 2px;
+}
+
+.flight-booking-details-page .td-method input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flight-booking-details-page .td-method__icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--fbd-blue-soft);
+  color: var(--fbd-blue);
+  font-size: 18px;
+}
+
+.flight-booking-details-page .td-method__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.flight-booking-details-page .td-method__text strong {
+  display: block;
+  font-size: 13px;
+}
+
+.flight-booking-details-page .td-method__text span {
+  color: var(--fbd-muted);
+  font-size: 12px;
+}
+
+.flight-booking-details-page .td-method__radio {
+  display: grid;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 2px solid #c9d1e2;
+  border-radius: 50%;
+}
+
+.flight-booking-details-page .td-method:has(input:checked) {
+  border-color: var(--fbd-blue);
+  background: var(--fbd-blue-soft);
+}
+
+.flight-booking-details-page .td-method:has(input:checked) .td-method__radio {
+  border-color: var(--fbd-blue);
+  background: var(--fbd-blue);
+}
+
+.flight-booking-details-page
+  .td-method:has(input:checked)
+  .td-method__radio::after {
+  color: #fff;
+  font-family: "bootstrap-icons";
+  font-size: 12px;
+  line-height: 1;
+  content: "\F26E";
+}
+
+.flight-booking-details-page .td-btn-primary,
+.flight-booking-details-page .td-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 22px;
+  border: 1px solid var(--td-border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.flight-booking-details-page .td-btn-primary {
+  background: var(--td-search-gradient);
+  color: #fff;
+}
+
+.flight-booking-details-page .td-btn-outline {
+  background: #fff;
+  color: var(--fbd-text);
+}
+
+.flight-booking-details-page .td-btn-primary:hover,
+.flight-booking-details-page .td-btn-primary:focus-visible {
+  border-color: var(--td-brand-yellow);
+  background: var(--td-brand-yellow);
+  color: var(--td-text);
+  box-shadow: var(--td-shadow);
+}
+
+.flight-booking-details-page .td-btn-outline:hover,
+.flight-booking-details-page .td-btn-outline:focus-visible {
+  border-color: var(--td-brand-blue);
+  background: #eaf1ff;
+  color: var(--td-brand-blue);
+}
+
+.flight-booking-details-page .td-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.flight-booking-details-page .td-info-grid span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--fbd-muted);
+  font-size: 12px;
+}
+
+.flight-booking-details-page .td-info-grid strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.flight-booking-details-page .td-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--fbd-danger-soft);
+  color: var(--fbd-danger);
+}
+
+.flight-booking-details-page .td-alert i {
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.flight-booking-details-page .td-alert strong {
+  font-size: 13px;
+}
+
+.flight-booking-details-page .td-alert p {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.flight-booking-details-page .td-alert.is-ok {
+  background: var(--fbd-green-soft);
+  color: var(--fbd-green);
+}
+
+.flight-booking-details-page .td-flight {
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid var(--fbd-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.flight-booking-details-page .td-flight:last-child {
+  margin-bottom: 0;
+}
+
+.flight-booking-details-page .td-flight__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--fbd-bg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flight-booking-details-page .td-flight__bar i {
+  margin-right: 6px;
+  color: var(--fbd-blue);
+}
+
+.flight-booking-details-page .td-flight__bar small {
+  color: var(--fbd-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.flight-booking-details-page .td-flight__body {
+  display: grid;
+  grid-template-columns: minmax(130px, 1.1fr) minmax(220px, 2.2fr) minmax(
+      140px,
+      1.1fr
+    );
+  align-items: center;
+  gap: 20px;
+  padding: 20px 16px;
+}
+
+.flight-booking-details-page .td-airline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flight-booking-details-page .td-airline__logo {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--fbd-blue-soft);
+  color: var(--fbd-blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.flight-booking-details-page .td-airline__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.flight-booking-details-page .td-airline strong {
+  display: block;
+  font-size: 13px;
+}
+
+.flight-booking-details-page .td-airline span {
+  color: var(--fbd-muted);
+  font-size: 12px;
+}
+
+.flight-booking-details-page .td-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.flight-booking-details-page .td-route__point strong {
+  display: block;
+  color: var(--fbd-navy);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.flight-booking-details-page .td-route__point span {
+  display: block;
+  color: var(--fbd-muted);
+  font-size: 11px;
+}
+
+.flight-booking-details-page .td-route__point--end {
+  text-align: right;
+}
+
+.flight-booking-details-page .td-route__line {
+  display: flex;
+  min-width: 82px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--fbd-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.flight-booking-details-page .td-route__track {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #b9c4de 0 5px,
+    transparent 5px 9px
+  );
+}
+
+.flight-booking-details-page .td-route__track i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0 4px;
+  transform: translate(-50%, -50%) rotate(90deg);
+  background: #fff;
+  color: var(--fbd-blue);
+}
+
+.flight-booking-details-page .td-flight__meta {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--fbd-bg);
+  font-size: 12px;
+}
+
+.flight-booking-details-page .td-flight__meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+.flight-booking-details-page .td-flight__meta span {
+  color: var(--fbd-muted);
+}
+
+.flight-booking-details-page .td-flight__meta strong {
+  font-weight: 600;
+}
+
+.flight-booking-details-page .td-flight__meta hr {
+  margin: 8px 0;
+  border-color: var(--fbd-line);
+  opacity: 1;
+}
+
+.flight-booking-details-page .td-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flight-booking-details-page .td-select {
+  width: auto;
+  padding: 8px 32px 8px 12px;
+  border-color: var(--fbd-line);
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.flight-booking-details-page .form-check-input:checked {
+  border-color: var(--fbd-blue);
+  background-color: var(--fbd-blue);
+}
+
+.flight-booking-details-page .form-check-label {
+  font-size: 12px;
+}
+
+.flight-booking-details-page .td-table {
+  margin: 0;
+  font-size: 12px;
+  --bs-table-bg: transparent;
+}
+
+.flight-booking-details-page .td-table thead th {
+  padding: 12px;
+  border-bottom: 1px solid var(--fbd-line);
+  background: var(--fbd-bg);
+  color: var(--fbd-navy);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.flight-booking-details-page .td-table thead th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.flight-booking-details-page .td-table thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.flight-booking-details-page .td-table tbody td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--fbd-line);
+  vertical-align: middle;
+}
+
+.flight-booking-details-page .td-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.flight-booking-details-page .td-icon-btn {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid #f0c2c6;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--fbd-danger);
+  font-size: 14px;
+}
+
+.flight-booking-details-page .td-icon-btn:hover,
+.flight-booking-details-page .td-icon-btn:focus-visible {
+  background: var(--fbd-danger-soft);
+}
+
+.flight-booking-details-page .td-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.flight-booking-details-page .td-price-col {
+  display: none;
+}
+
+.flight-booking-details-page
+  .td-card:has(#includePrice:checked)
+  .td-price-col {
+  display: table-cell;
+}
+
+.flight-booking-details-page .td-taxes {
+  display: flex;
+  max-width: 280px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.flight-booking-details-page .td-taxes small {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.flight-booking-details-page .td-tax {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--fbd-bg);
+  color: var(--fbd-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.flight-booking-details-page .td-tax b {
+  color: var(--fbd-text);
+  font-weight: 600;
+}
+
+.flight-booking-details-page .td-total-row,
+.flight-booking-details-page .td-grand-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flight-booking-details-page .td-total-row {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--fbd-line);
+  border-radius: 10px;
+  background: var(--fbd-bg);
+  font-size: 13px;
+}
+
+.flight-booking-details-page .td-total-row span {
+  color: var(--fbd-muted);
+  font-weight: 600;
+}
+
+.flight-booking-details-page .td-grand-total {
+  margin-top: 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #0f294d, #1e50d2);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.flight-booking-details-page .td-grand-total strong {
+  color: var(--fbd-yellow);
+  font-size: 18px;
+}
+
+.flight-booking-details-page .td-sticky {
+  position: sticky;
+  top: 16px;
+}
+
+.flight-booking-details-page .td-summary h3 {
+  margin-bottom: 14px;
+  color: var(--fbd-navy);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.flight-booking-details-page .td-summary dl {
+  margin: 0;
+}
+
+.flight-booking-details-page .td-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+  font-size: 12px;
+}
+
+.flight-booking-details-page .td-summary dt {
+  color: var(--fbd-muted);
+  font-weight: 500;
+}
+
+.flight-booking-details-page .td-summary dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.flight-booking-details-page .td-summary__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fbd-line);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.flight-booking-details-page .td-summary__total strong {
+  color: var(--fbd-navy);
+  font-size: 16px;
+}
+
+.flight-booking-details-page .td-help {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.flight-booking-details-page .td-help__icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fbd-blue-soft);
+  color: var(--fbd-blue);
+  font-size: 18px;
+}
+
+.flight-booking-details-page .td-help h4 {
+  margin: 0 0 4px;
+  color: var(--fbd-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.flight-booking-details-page .td-help p {
+  margin-bottom: 10px;
+  color: var(--fbd-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 991.98px) {
+  .flight-booking-details-page .td-sticky {
+    position: static;
+  }
+
+  .flight-booking-details-page .td-flight__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .flight-booking-details-page .td-title-row {
+    align-items: flex-start;
+  }
+
+  .flight-booking-details-page .td-title {
+    font-size: 22px;
+  }
+
+  .flight-booking-details-page .td-card {
+    padding: 16px;
+  }
+
+  .flight-booking-details-page .td-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flight-booking-details-page .td-flight__body {
+    gap: 16px;
+    padding: 16px 12px;
+  }
+
+  .flight-booking-details-page .td-route {
+    gap: 8px;
+  }
+
+  .flight-booking-details-page .td-route__line {
+    min-width: 64px;
+  }
+}
+
+@media print {
+  .flight-booking-details-page .acct-nav,
+  .flight-booking-details-page .td-help,
+  .flight-booking-details-page .td-toolbar,
+  .flight-booking-details-page .td-back {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight-booking-details-page *,
+  .flight-booking-details-page *::before,
+  .flight-booking-details-page *::after {
+    transition: none !important;
+  }
+}
