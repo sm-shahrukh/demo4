@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Enter guest and contact details to continue your hotel booking with TravelDeals."
+    />
+    <title>Hotel Booking – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/hotel-shared.css?v=20261215-3" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/hotel-book.css?v=20261215-1" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/hotel-book.js?v=20261215-1"></script>
+  </head>
+  <body class="td-book-page">
+    <a class="td-book-skip" href="#bookForm">Skip to booking form</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <!-- Mobile page bar -->
+    <div class="td-book-mobile-topbar td-book-mobile">
+      <div class="td-book-mobile-topbar__inner">
+        <a
+          class="td-book-mobile-back"
+          data-book-back
+          href="hotel-options.html"
+          aria-label="Back to room options"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Hotel Booking</span>
+        </a>
+        <span class="td-book-timer" data-book-timer>07:52</span>
+      </div>
+    </div>
+
+    <!-- Desktop page bar -->
+    <section class="td-book-subbar td-book-desktop" aria-labelledby="bookDesktopTitle">
+      <svg
+        class="td-book-subbar__art"
+        viewBox="0 0 1280 90"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="bookSubbarArc"
+          d="M-20 75 Q 420 10, 920 55 T 1320 25"
+          stroke="#F5B700"
+          stroke-width="1.5"
+          class="td-book-anim-arc"
+        />
+        <circle cx="0" cy="0" r="3.5" fill="#F5B700">
+          <animateMotion dur="9s" repeatCount="indefinite">
+            <mpath href="#bookSubbarArc" />
+          </animateMotion>
+        </circle>
+      </svg>
+      <div class="td-book-container td-book-subbar__inner">
+        <a
+          class="td-book-back"
+          data-book-back
+          href="hotel-options.html"
+          aria-label="Back to room options"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </a>
+        <h1 id="bookDesktopTitle" class="td-book-subbar__title">Hotel Booking</h1>
+        <div class="td-book-rate-timer">
+          <i class="td-book-beacon" aria-hidden="true"></i>
+          <span>Rate held for</span>
+          <strong class="td-book-timer" data-book-timer>07:52</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="td-book-shell">
+      <main class="td-book-main">
+        <div class="td-book-container">
+          <nav class="td-book-stepper" aria-label="Booking progress">
+            <span class="td-book-step is-active">
+              <span class="td-book-desktop">1. Guest Details</span>
+              <span class="td-book-mobile">1. Guest</span>
+            </span>
+            <span class="td-book-step__arrow" aria-hidden="true">→</span>
+            <span class="td-book-step">
+              <span>2. Payment</span>
+            </span>
+            <span class="td-book-step__arrow" aria-hidden="true">→</span>
+            <span class="td-book-step">
+              <span class="td-book-desktop">3. Confirmation</span>
+              <span class="td-book-mobile">3. Voucher</span>
+            </span>
+          </nav>
+
+          <!-- Mobile booking summary -->
+          <section
+            class="td-book-mobile-summary td-book-mobile"
+            aria-label="Booking summary"
+          >
+            <svg
+              class="td-book-mobile-summary__art"
+              viewBox="0 0 360 80"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <path
+                id="bookMobileArc"
+                d="M-10 65 Q 160 10, 370 40"
+                stroke="#F5B700"
+                stroke-width="1.5"
+                class="td-book-anim-arc"
+              />
+              <circle cx="0" cy="0" r="3" fill="#F5B700">
+                <animateMotion dur="7s" repeatCount="indefinite">
+                  <mpath href="#bookMobileArc" />
+                </animateMotion>
+              </circle>
+            </svg>
+            <div class="td-book-mobile-summary__head">
+              <h1 class="td-book-mobile-summary__title">
+                <i class="td-book-beacon" aria-hidden="true"></i>
+                <span data-book-hotel-name>Mövenpick Hotel Karachi</span>
+              </h1>
+              <strong class="td-book-mobile-summary__price" data-book-total>
+                PKR 59,296
+              </strong>
+            </div>
+            <p class="td-book-mobile-summary__meta" data-book-mobile-meta>
+              15 Dec – 16 Dec 2026 · Deluxe King × 1 · Non-Refundable
+            </p>
+          </section>
+
+          <div class="td-book-layout">
+            <form class="td-book-form-column" id="bookForm" novalidate>
+              <div class="td-book-guests" id="bookGuestCards"></div>
+
+              <section
+                class="td-book-card td-book-anim-stage"
+                style="animation-delay: 80ms"
+                aria-labelledby="bookContactTitle"
+              >
+                <div class="td-book-card__header">
+                  <h2 id="bookContactTitle" class="td-book-card__title">
+                    <span class="material-symbols-outlined" aria-hidden="true">contact_mail</span>
+                    Contact Details
+                  </h2>
+                </div>
+
+                <div class="td-book-contact-grid">
+                  <label class="td-book-field">
+                    <span>Email</span>
+                    <input
+                      class="td-book-input"
+                      data-book-email
+                      type="email"
+                      autocomplete="email"
+                      value="muneebqureshi.work@gmail.com"
+                    />
+                  </label>
+
+                  <div class="td-book-field td-book-field--phone">
+                    <span>Phone</span>
+                    <div class="td-book-phone-group td-book-desktop">
+                      <select
+                        class="td-book-input td-book-phone-country"
+                        data-book-phone-country
+                        aria-label="Phone country code"
+                      >
+                        <option selected>+92 (Pakistan)</option>
+                        <option>+971 (UAE)</option>
+                        <option>+44 (UK)</option>
+                      </select>
+                      <input
+                        class="td-book-input td-book-phone-prefix"
+                        data-book-phone-prefix
+                        type="text"
+                        inputmode="numeric"
+                        value="300"
+                        aria-label="Phone prefix"
+                      />
+                      <input
+                        class="td-book-input td-book-phone-suffix"
+                        data-book-phone-suffix
+                        type="text"
+                        inputmode="numeric"
+                        value="1234567"
+                        aria-label="Phone number"
+                      />
+                    </div>
+                    <input
+                      class="td-book-input td-book-phone-mobile td-book-mobile"
+                      data-book-phone-mobile
+                      type="tel"
+                      autocomplete="tel"
+                      value="+92 300 1234567"
+                      aria-label="Phone number"
+                    />
+                  </div>
+
+                  <label class="td-book-field td-book-field--full">
+                    <span>Reference</span>
+                    <input
+                      class="td-book-input"
+                      data-book-reference
+                      type="text"
+                      placeholder="Optional booking reference or special request"
+                    />
+                  </label>
+                </div>
+              </section>
+
+              <p class="td-book-form-error" data-book-form-error role="alert" hidden></p>
+
+              <div class="td-book-actions">
+                <button class="td-book-continue" type="submit" data-book-continue>
+                  <span>Continue to Payment</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Desktop booking and price summary -->
+            <aside class="td-book-sidebar td-book-desktop" aria-label="Booking and price summary">
+              <section class="td-book-summary-card td-book-anim-stage">
+                <h2 class="td-book-card__title">
+                  <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+                  Booking Summary
+                </h2>
+
+                <div class="td-book-hotel">
+                  <img
+                    class="td-book-hotel__image"
+                    data-book-thumb
+                    src="images/about-hotels.jpg"
+                    alt="Mövenpick Hotel Karachi"
+                  />
+                  <div>
+                    <h3 data-book-hotel-name>Mövenpick Hotel Karachi</h3>
+                    <p data-book-address>Box 3918 Club Road 0 Karachi, Pakistan</p>
+                  </div>
+                </div>
+
+                <div class="td-book-date-grid">
+                  <div class="td-book-date-box">
+                    <span>Check In</span>
+                    <strong data-book-checkin>Tue, 15 Dec 2026</strong>
+                  </div>
+                  <div class="td-book-date-box">
+                    <span>Check Out</span>
+                    <strong data-book-checkout>Wed, 16 Dec 2026</strong>
+                  </div>
+                </div>
+
+                <div class="td-book-facts">
+                  <div class="td-book-fact">
+                    <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                    <span>Adults: <strong data-book-adults>1</strong></span>
+                  </div>
+                  <div class="td-book-fact" data-book-children-row hidden>
+                    <span class="material-symbols-outlined" aria-hidden="true">child_care</span>
+                    <span>Children: <strong data-book-children>0</strong></span>
+                  </div>
+                  <div class="td-book-fact">
+                    <span class="material-symbols-outlined" aria-hidden="true">bed</span>
+                    <span data-book-room-label>Deluxe King × 1</span>
+                  </div>
+                  <div class="td-book-fact td-book-fact--error">
+                    <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                    <span>Non-Refundable</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="td-book-price-card td-book-anim-stage" style="animation-delay: 80ms">
+                <svg
+                  class="td-book-price-card__art"
+                  viewBox="0 0 360 150"
+                  fill="none"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <path
+                    id="bookPriceArc"
+                    d="M-10 120 Q 160 20, 370 60"
+                    stroke="#F5B700"
+                    stroke-width="1.5"
+                    class="td-book-anim-arc"
+                  />
+                  <circle cx="0" cy="0" r="3" fill="#F5B700">
+                    <animateMotion dur="8s" repeatCount="indefinite">
+                      <mpath href="#bookPriceArc" />
+                    </animateMotion>
+                  </circle>
+                </svg>
+                <div class="td-book-price-card__head">
+                  <h2>
+                    <i class="td-book-beacon" aria-hidden="true"></i>
+                    Price Summary
+                  </h2>
+                  <span class="td-book-instant-pill">INSTANT</span>
+                </div>
+                <div class="td-book-price-card__total">
+                  <span>Grand Total</span>
+                  <strong data-book-total>PKR 59,296</strong>
+                </div>
+                <p class="td-book-price-card__trust">
+                  <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                  <span>Best rate guaranteed · Taxes included</span>
+                </p>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div data-component="footer"></div>
+  </body>
+</html>

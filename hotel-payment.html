@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Complete your hotel booking securely with card or branch payment through TravelDeals."
+    />
+    <title>Hotel Payment – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/hotel-shared.css?v=20261215-3" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/hotel-payment.css?v=20261215-1" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/hotel-payment.js?v=20261215-1"></script>
+  </head>
+  <body class="td-pay-page">
+    <a class="td-pay-skip" href="#paymentForm">Skip to payment</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <!-- Mobile page bar -->
+    <div class="td-pay-mobile-topbar td-pay-mobile">
+      <div class="td-pay-mobile-topbar__inner">
+        <a
+          class="td-pay-mobile-back"
+          data-pay-back
+          href="hotel-book.html"
+          aria-label="Back to hotel booking"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Payment</span>
+        </a>
+        <span class="td-pay-timer" data-pay-timer>07:01</span>
+      </div>
+    </div>
+
+    <!-- Desktop page bar -->
+    <section class="td-pay-subbar td-pay-desktop" aria-labelledby="payDesktopTitle">
+      <svg
+        class="td-pay-subbar__art"
+        viewBox="0 0 1280 90"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="paymentSubbarArc"
+          d="M-20 75 Q 420 10, 920 55 T 1320 25"
+          stroke="#F5B700"
+          stroke-width="1.5"
+          class="td-pay-anim-arc"
+        />
+        <circle cx="0" cy="0" r="3.5" fill="#F5B700">
+          <animateMotion dur="9s" repeatCount="indefinite">
+            <mpath href="#paymentSubbarArc" />
+          </animateMotion>
+        </circle>
+      </svg>
+      <div class="td-pay-container td-pay-subbar__inner">
+        <a
+          class="td-pay-back"
+          data-pay-back
+          href="hotel-book.html"
+          aria-label="Back to hotel booking"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </a>
+        <h1 id="payDesktopTitle" class="td-pay-subbar__title">Hotel Booking — Payment</h1>
+        <div class="td-pay-rate-timer">
+          <i class="td-pay-beacon" aria-hidden="true"></i>
+          <span>Rate held for</span>
+          <strong class="td-pay-timer" data-pay-timer>07:01</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="td-pay-shell">
+      <main class="td-pay-main">
+        <div class="td-pay-container">
+          <nav class="td-pay-stepper" aria-label="Booking progress">
+            <span class="td-pay-step">
+              <span class="td-pay-desktop">1. Guest Details</span>
+              <span class="td-pay-mobile">1. Guest</span>
+            </span>
+            <span class="td-pay-step__arrow" aria-hidden="true">→</span>
+            <span class="td-pay-step is-active">
+              <span>2. Payment</span>
+            </span>
+            <span class="td-pay-step__arrow" aria-hidden="true">→</span>
+            <span class="td-pay-step">
+              <span class="td-pay-desktop">3. Confirmation</span>
+              <span class="td-pay-mobile">3. Voucher</span>
+            </span>
+          </nav>
+
+          <!-- Mobile price summary -->
+          <section class="td-pay-mobile-summary td-pay-mobile" aria-label="Price summary">
+            <svg
+              class="td-pay-mobile-summary__art"
+              viewBox="0 0 360 80"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <path
+                id="paymentMobileArc"
+                d="M-10 65 Q 160 10, 370 40"
+                stroke="#F5B700"
+                stroke-width="1.5"
+                class="td-pay-anim-arc"
+              />
+              <circle cx="0" cy="0" r="3" fill="#F5B700">
+                <animateMotion dur="7s" repeatCount="indefinite">
+                  <mpath href="#paymentMobileArc" />
+                </animateMotion>
+              </circle>
+            </svg>
+            <div class="td-pay-mobile-summary__copy">
+              <span class="td-pay-mobile-summary__eyebrow">
+                <i class="td-pay-beacon" aria-hidden="true"></i>
+                <span>
+                  Grand Total · <span data-pay-room-label>Deluxe King × 1</span>
+                </span>
+              </span>
+              <strong class="td-pay-mobile-summary__hotel" data-pay-hotel-name>
+                Mövenpick Hotel Karachi
+              </strong>
+            </div>
+            <strong class="td-pay-mobile-summary__total" data-pay-total>PKR 59,296</strong>
+          </section>
+
+          <div class="td-pay-layout">
+            <form class="td-pay-form-column" id="paymentForm" novalidate>
+              <section class="td-pay-card" aria-labelledby="payMethodsTitle">
+                <h2 id="payMethodsTitle" class="td-pay-card__title">
+                  <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+                  Payment Methods
+                </h2>
+
+                <div class="td-pay-methods" role="radiogroup" aria-label="Payment method">
+                  <label class="td-pay-method is-active" data-pay-method-card>
+                    <span class="td-pay-method__main">
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="card"
+                        data-pay-method
+                        checked
+                      />
+                      <span class="td-pay-method__copy">
+                        <strong>Debit / Credit Card</strong>
+                        <span class="td-pay-method__description td-pay-desktop">
+                          Visa, Mastercard, UnionPay
+                        </span>
+                      </span>
+                    </span>
+                    <span
+                      class="material-symbols-outlined td-pay-method__icon td-pay-method__icon--card"
+                      aria-hidden="true"
+                    >
+                      credit_card
+                    </span>
+                  </label>
+
+                  <label class="td-pay-method" data-pay-method-branch>
+                    <span class="td-pay-method__main">
+                      <input type="radio" name="paymentMethod" value="branch" data-pay-method />
+                      <span class="td-pay-method__copy">
+                        <strong>Pay at Branch</strong>
+                        <span class="td-pay-method__description td-pay-desktop">
+                          Visit TravelDeals office
+                        </span>
+                      </span>
+                    </span>
+                    <span
+                      class="material-symbols-outlined td-pay-method__icon td-pay-method__icon--branch"
+                      aria-hidden="true"
+                    >
+                      storefront
+                    </span>
+                  </label>
+                </div>
+
+                <div class="td-pay-card-fields" id="payCardFields" data-pay-card-fields>
+                  <label class="td-pay-field td-pay-field--number">
+                    <span>Card Number</span>
+                    <input
+                      class="td-pay-input td-pay-input--mono"
+                      data-pay-card-number
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="cc-number"
+                      placeholder="4532 •••• •••• 8891"
+                      maxlength="19"
+                    />
+                  </label>
+                  <label class="td-pay-field td-pay-field--expiry">
+                    <span>Expiry</span>
+                    <input
+                      class="td-pay-input td-pay-input--mono"
+                      data-pay-expiry
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="cc-exp"
+                      placeholder="08 / 29"
+                      maxlength="7"
+                    />
+                  </label>
+                  <label class="td-pay-field td-pay-field--cvv">
+                    <span>CVV</span>
+                    <input
+                      class="td-pay-input td-pay-input--mono"
+                      data-pay-cvv
+                      type="password"
+                      inputmode="numeric"
+                      autocomplete="cc-csc"
+                      placeholder="•••"
+                      maxlength="4"
+                    />
+                  </label>
+                </div>
+
+                <div class="td-pay-branch-info" id="payBranchInfo" data-pay-branch-info hidden>
+                  Complete your payment at any TravelDeals booking office before the hold timer
+                  expires to issue your hotel voucher.
+                </div>
+
+                <p class="td-pay-form-error" data-pay-error role="alert" hidden></p>
+              </section>
+
+              <section class="td-pay-card" aria-labelledby="payTermsTitle">
+                <h2 id="payTermsTitle" class="td-pay-card__title">
+                  <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
+                  Read it
+                </h2>
+                <label class="td-pay-terms">
+                  <input type="checkbox" data-pay-terms />
+                  <span>
+                    I confirm that all information provided is true and accurate, and I agree to
+                    the TravelDeals Terms &amp; Conditions, cancellation, and refund policies.
+                  </span>
+                </label>
+              </section>
+
+              <div class="td-pay-actions">
+                <button
+                  class="td-pay-submit"
+                  type="submit"
+                  data-pay-submit
+                  disabled
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                  <span>Pay Now · <span data-pay-total>PKR 59,296</span></span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Desktop booking and price summary -->
+            <aside class="td-pay-sidebar td-pay-desktop" aria-label="Booking and price summary">
+              <section class="td-pay-summary-card">
+                <h2 class="td-pay-card__title">Booking Summary</h2>
+
+                <div class="td-pay-hotel">
+                  <h3 data-pay-hotel-name>Mövenpick Hotel Karachi</h3>
+                  <p data-pay-address>Box 3918 Club Road 0 Karachi, Pakistan</p>
+                </div>
+
+                <div class="td-pay-date-grid">
+                  <div class="td-pay-date-box">
+                    <span>Check In</span>
+                    <strong data-pay-checkin>Tue, 15 Dec 2026</strong>
+                  </div>
+                  <div class="td-pay-date-box">
+                    <span>Check Out</span>
+                    <strong data-pay-checkout>Wed, 16 Dec 2026</strong>
+                  </div>
+                </div>
+
+                <div class="td-pay-facts">
+                  <span data-pay-lead-guest>Lead Guest: MR Muneeb Qureshi</span>
+                  <span>
+                    Adults: <strong data-pay-adults>1</strong> ·
+                    <span data-pay-room-label>Deluxe King × 1</span>
+                  </span>
+                  <span class="td-pay-fact--error">Non-Refundable</span>
+                </div>
+              </section>
+
+              <section class="td-pay-total-card">
+                <svg
+                  class="td-pay-total-card__art"
+                  viewBox="0 0 360 90"
+                  fill="none"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <path
+                    id="paymentCardArc"
+                    d="M-10 75 Q 160 15, 370 45"
+                    stroke="#F5B700"
+                    stroke-width="1.5"
+                    class="td-pay-anim-arc"
+                  />
+                  <circle cx="0" cy="0" r="3" fill="#F5B700">
+                    <animateMotion dur="7s" repeatCount="indefinite">
+                      <mpath href="#paymentCardArc" />
+                    </animateMotion>
+                  </circle>
+                </svg>
+                <div class="td-pay-total-card__label">
+                  <i class="td-pay-beacon" aria-hidden="true"></i>
+                  <span>Grand Total</span>
+                </div>
+                <strong class="td-pay-total-card__value" data-pay-total>PKR 59,296</strong>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div data-component="footer"></div>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Choose your room and board at Mövenpick Hotel Karachi with TravelDeals."
+    />
+    <title>Hotel Room Options – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/hotel-shared.css?v=20261215-3" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/hotel-options.css?v=20261215-3" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/hotel-options.js?v=20261215-3"></script>
+  </head>
+  <body class="td-opt-page">
+    <a class="td-opt-skip" href="#optionsRoomGrid">Skip to room options</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <div class="td-opt-shell">
+      <main class="td-opt-main">
+        <div class="td-opt-topbar td-opt-desktop">
+          <a class="td-opt-back-link" data-options-back href="hotel-listing.html">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            <span>Back to Hotel Listing</span>
+          </a>
+          <span class="td-opt-date-summary" data-options-date-summary>
+            15 DEC – 16 DEC 2026 · 1 NIGHT
+          </span>
+        </div>
+
+        <!-- Hotel property hero -->
+        <section class="td-opt-hero" aria-labelledby="optionsHotelHeading">
+          <svg
+            class="td-opt-hero__art td-opt-desktop"
+            viewBox="0 0 320 200"
+            fill="none"
+            preserveAspectRatio="xMaxYMin slice"
+            aria-hidden="true"
+          >
+            <g class="td-opt-anim-radar">
+              <circle cx="240" cy="60" r="70" stroke="#93C5FD" stroke-width="1" stroke-dasharray="5 7" />
+              <circle cx="240" cy="60" r="45" stroke="#F5B700" stroke-width="1" stroke-dasharray="3 8" />
+              <line x1="240" y1="0" x2="240" y2="60" stroke="#F5B700" stroke-width="1.3" />
+            </g>
+            <path
+              id="optionsHeroArc"
+              d="M10 175 Q 150 25, 310 90"
+              stroke="#F5B700"
+              stroke-width="1.6"
+              class="td-opt-anim-arc"
+            />
+            <circle cx="0" cy="0" r="3.5" fill="#F5B700">
+              <animateMotion dur="9s" repeatCount="indefinite">
+                <mpath href="#optionsHeroArc" />
+              </animateMotion>
+            </circle>
+          </svg>
+
+          <div class="td-opt-hero__media">
+            <img
+              id="optionsHeroImage"
+              data-options-hero-image
+              src="images/about-hotels.jpg"
+              alt="Mövenpick Hotel Karachi"
+            />
+            <span class="td-opt-hero__media-overlay" aria-hidden="true"></span>
+            <span class="td-opt-hero__stars" data-options-hotel-stars>5-STAR LUXURY</span>
+          </div>
+
+          <div class="td-opt-hero__content">
+            <div>
+              <div class="td-opt-hero__title-row">
+                <h1 id="optionsHotelHeading" data-options-hotel-name>Mövenpick Hotel Karachi</h1>
+                <a class="td-opt-hero__details" data-options-details-link href="hotel-details.html">
+                  <span class="td-opt-desktop">View Details</span>
+                  <span class="td-opt-mobile">Details</span>
+                </a>
+              </div>
+
+              <p class="td-opt-hero__address td-opt-desktop" data-options-hotel-address>
+                Box 3918 Club Road 0 Karachi, Pakistan
+              </p>
+
+              <p class="td-opt-hero__mobile-summary td-opt-mobile">
+                <span data-options-hotel-address-mobile>Box 3918 Club Road 0 Karachi</span>
+                · Starting from
+                <strong data-options-mobile-price>PKR 59,296</strong>
+              </p>
+
+              <p class="td-opt-hero__description td-opt-desktop" data-options-hotel-description>
+                Pamper yourself with a visit to the spa, outdoor pool, spa tub, tennis court,
+                complimentary wifi, concierge services, and dining at The Pakistani across 407
+                air-conditioned rooms.
+              </p>
+            </div>
+
+            <div class="td-opt-hero__bottom td-opt-desktop">
+              <div class="td-opt-hero__starting">
+                <span>Starting from</span>
+                <strong data-options-price>PKR 59,296</strong>
+              </div>
+              <span class="td-opt-options-count">
+                <i aria-hidden="true"></i>
+                <span data-options-count>10 ROOM OPTIONS AVAILABLE</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Desktop board filter header -->
+        <section class="td-opt-board-header td-opt-desktop" aria-label="Filter room options">
+          <h2>Select Your Room &amp; Board</h2>
+          <div class="td-opt-board-pills">
+            <button class="td-opt-board-pill is-active" type="button" data-board-filter="ALL" aria-pressed="true">
+              All Boards
+            </button>
+            <button class="td-opt-board-pill" type="button" data-board-filter="Room Only" aria-pressed="false">
+              Room Only
+            </button>
+            <button class="td-opt-board-pill" type="button" data-board-filter="Breakfast" aria-pressed="false">
+              Breakfast
+            </button>
+            <button class="td-opt-board-pill" type="button" data-board-filter="Half Board" aria-pressed="false">
+              Half Board
+            </button>
+          </div>
+        </section>
+
+        <!-- Mobile board filter pills -->
+        <div class="td-opt-mobile-pills td-opt-mobile" aria-label="Filter room options">
+          <button class="td-opt-board-pill is-active" type="button" data-board-filter="ALL" aria-pressed="true">
+            All Boards
+          </button>
+          <button class="td-opt-board-pill" type="button" data-board-filter="Room Only" aria-pressed="false">
+            Room Only
+          </button>
+          <button class="td-opt-board-pill" type="button" data-board-filter="Breakfast" aria-pressed="false">
+            Breakfast
+          </button>
+          <button class="td-opt-board-pill" type="button" data-board-filter="Half Board" aria-pressed="false">
+            Half Board
+          </button>
+        </div>
+
+        <section class="td-opt-results" aria-label="Room options">
+          <div class="td-opt-room-grid" id="optionsRoomGrid"></div>
+        </section>
+      </main>
+
+    </div>
+
+    <div data-component="footer"></div>
+
+    <!-- Cancellation policy modal -->
+    <div class="td-opt-modal" id="cancellationModal" hidden>
+      <div class="td-opt-modal__backdrop" data-cxl-close></div>
+      <div
+        class="td-opt-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cxlPolicyTitle"
+      >
+        <div class="td-opt-modal__header">
+          <h2 id="cxlPolicyTitle">Cancellation Policy</h2>
+          <button type="button" class="td-opt-modal__icon-close" data-cxl-close aria-label="Close">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="td-opt-modal__room" data-cxl-room></p>
+        <p class="td-opt-modal__text">
+          This rate is <strong>Non-Refundable</strong>. Cancellation, modification, or no-show
+          incurs a 100% charge.
+        </p>
+        <button type="button" class="td-opt-modal__close" data-cxl-close>Close</button>
+      </div>
+    </div>
+  </body>
+</html>

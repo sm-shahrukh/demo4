@@ -1,0 +1,997 @@
+/* ==========================================================================
+   TravelDeals Hotel Payment
+   ========================================================================== */
+
+:root {
+  --tpy-navy: #0a2147;
+  --tpy-cobalt: #1d4ed8;
+  --tpy-gold: #f5b700;
+  --tpy-ice-tint: #eff4fc;
+  --tpy-ice-mist: #f7faff;
+  --tpy-surface: #f7faff;
+  --tpy-white: #ffffff;
+  --tpy-text: #0a2147;
+  --tpy-muted: #334155;
+  --tpy-outline: #cbd5e1;
+  --tpy-error: #ba1a1a;
+  --tpy-font-body: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --tpy-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tpy-radius-md: 12px;
+  --tpy-radius-lg: 16px;
+  --tpy-radius-xl: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.td-pay-page {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--tpy-surface);
+  color: var(--tpy-text);
+  font-family: var(--tpy-font-body);
+  font-size: 12px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
+  direction: ltr;
+  font-size: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.td-pay-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--tpy-gold);
+  color: var(--tpy-navy);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 120ms ease-out;
+}
+
+.td-pay-skip:focus {
+  transform: translateY(0);
+}
+
+.td-pay-page a:focus-visible,
+.td-pay-page button:focus-visible,
+.td-pay-page input:focus-visible {
+  outline: 2px solid var(--tpy-cobalt);
+  outline-offset: 2px;
+}
+
+.td-pay-shell {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+}
+
+.td-pay-main {
+  flex: 1;
+  padding: 16px 0 48px;
+}
+
+.td-pay-container {
+  width: 100%;
+  max-width: 1328px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Responsive visibility */
+.td-pay-desktop {
+  display: none !important;
+}
+
+.td-pay-mobile {
+  display: block;
+}
+
+span.td-pay-mobile {
+  display: inline;
+}
+
+/* ==========================================================================
+   Mobile page bar
+   ========================================================================== */
+
+.td-pay-mobile-topbar {
+  border-bottom: 1px solid var(--tpy-outline);
+  background: var(--tpy-white);
+}
+
+.td-pay-mobile-topbar__inner {
+  display: flex;
+  width: 100%;
+  max-width: 1328px;
+  height: 64px;
+  margin-inline: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 16px;
+}
+
+.td-pay-mobile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tpy-navy);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.td-pay-mobile-back .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.td-pay-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--tpy-navy);
+  color: var(--tpy-gold);
+  font-family: var(--tpy-font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Stepper
+   ========================================================================== */
+
+.td-pay-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.td-pay-step {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--tpy-ice-tint);
+  color: var(--tpy-muted);
+  white-space: nowrap;
+}
+
+.td-pay-step.is-active {
+  background: var(--tpy-navy);
+  color: var(--tpy-gold);
+}
+
+.td-pay-step__arrow {
+  color: var(--tpy-outline);
+}
+
+/* ==========================================================================
+   Mobile price summary
+   ========================================================================== */
+
+.td-pay-mobile-summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--tpy-radius-xl);
+  background: linear-gradient(135deg, var(--tpy-navy), var(--tpy-navy) 48%, var(--tpy-cobalt));
+  color: var(--tpy-white);
+  box-shadow: 0 10px 15px -3px rgba(10, 33, 71, 0.16), 0 4px 6px -4px rgba(10, 33, 71, 0.1);
+}
+
+.td-pay-mobile-summary__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.td-pay-mobile-summary__copy,
+.td-pay-mobile-summary__total {
+  position: relative;
+  z-index: 1;
+}
+
+.td-pay-mobile-summary__copy {
+  min-width: 0;
+}
+
+.td-pay-mobile-summary__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+.td-pay-mobile-summary__hotel {
+  display: block;
+  margin-top: 2px;
+  color: var(--tpy-white);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.td-pay-mobile-summary__total {
+  flex-shrink: 0;
+  color: var(--tpy-gold);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.td-pay-beacon {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--tpy-gold);
+  animation: td-pay-beacon 2.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Payment cards and fields
+   ========================================================================== */
+
+.td-pay-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.td-pay-form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.td-pay-card,
+.td-pay-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--tpy-outline);
+  border-radius: var(--tpy-radius-xl);
+  background: var(--tpy-white);
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+}
+
+.td-pay-card__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--tpy-outline);
+  color: var(--tpy-navy);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.td-pay-card__title .material-symbols-outlined {
+  color: var(--tpy-cobalt);
+  font-size: 16px;
+}
+
+.td-pay-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.td-pay-method {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--tpy-outline);
+  border-radius: var(--tpy-radius-lg);
+  background: var(--tpy-white);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease-out,
+    background-color 180ms ease-out,
+    box-shadow 180ms ease-out,
+    transform 180ms ease-out;
+}
+
+.td-pay-method:hover {
+  border-color: var(--tpy-cobalt);
+}
+
+.td-pay-method.is-active {
+  border-color: var(--tpy-cobalt);
+  background: rgba(239, 244, 252, 0.5);
+  box-shadow: 0 0 0 1px var(--tpy-cobalt);
+}
+
+.td-pay-method__main {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.td-pay-method input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--tpy-cobalt);
+  cursor: pointer;
+}
+
+.td-pay-method__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.td-pay-method__copy strong {
+  color: var(--tpy-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.td-pay-method__description {
+  color: var(--tpy-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+.td-pay-method__icon {
+  font-size: 18px;
+}
+
+.td-pay-method__icon--card {
+  color: var(--tpy-cobalt);
+}
+
+.td-pay-method__icon--branch {
+  color: var(--tpy-navy);
+}
+
+.td-pay-card-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.td-pay-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.td-pay-field--number {
+  grid-column: 1 / -1;
+}
+
+.td-pay-field > span {
+  color: var(--tpy-navy);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.td-pay-input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--tpy-outline);
+  border-radius: var(--tpy-radius-md);
+  background: rgba(247, 250, 255, 0.4);
+  color: var(--tpy-navy);
+  font-family: var(--tpy-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.td-pay-input--mono {
+  font-family: var(--tpy-font-mono);
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.td-pay-input::placeholder {
+  color: rgba(51, 65, 85, 0.58);
+}
+
+.td-pay-input:hover {
+  border-color: #94a3b8;
+}
+
+.td-pay-input:focus {
+  border-color: var(--tpy-cobalt);
+  outline: none;
+  background: var(--tpy-white);
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+}
+
+.td-pay-input.is-invalid {
+  border-color: var(--tpy-error);
+  box-shadow: 0 0 0 2px rgba(186, 26, 26, 0.1);
+}
+
+.td-pay-branch-info {
+  padding: 16px;
+  border: 1px solid var(--tpy-outline);
+  border-radius: var(--tpy-radius-lg);
+  background: var(--tpy-ice-mist);
+  color: var(--tpy-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+.td-pay-form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(186, 26, 26, 0.28);
+  border-radius: var(--tpy-radius-md);
+  background: #fff5f5;
+  color: var(--tpy-error);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.td-pay-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.td-pay-terms input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--tpy-cobalt);
+  cursor: pointer;
+}
+
+.td-pay-terms > span {
+  color: var(--tpy-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.625;
+  letter-spacing: 0.1px;
+}
+
+.td-pay-actions {
+  display: flex;
+  justify-content: stretch;
+}
+
+.td-pay-submit {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tpy-navy), var(--tpy-cobalt));
+  color: var(--tpy-white);
+  font-family: var(--tpy-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  box-shadow: 0 4px 6px -1px rgba(10, 33, 71, 0.16), 0 2px 4px -2px rgba(10, 33, 71, 0.1);
+  cursor: pointer;
+  transition:
+    opacity 170ms ease-out,
+    transform 170ms ease-out,
+    box-shadow 170ms ease-out;
+}
+
+.td-pay-submit .material-symbols-outlined {
+  color: var(--tpy-gold);
+  font-size: 16px;
+}
+
+.td-pay-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.td-pay-submit:not(:disabled):hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 12px -3px rgba(10, 33, 71, 0.2);
+}
+
+.td-pay-submit:not(:disabled):active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes td-pay-beacon {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes td-pay-arc-flow {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.td-pay-anim-arc {
+  stroke-dasharray: 7 6;
+  animation: td-pay-arc-flow 11s linear infinite;
+}
+
+/* ==========================================================================
+   Desktop layout
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+  .td-pay-desktop {
+    display: block !important;
+  }
+
+  span.td-pay-desktop {
+    display: inline !important;
+  }
+
+  .td-pay-mobile {
+    display: none !important;
+  }
+
+  .td-pay-container {
+    padding-inline: 24px;
+  }
+
+  .td-pay-subbar {
+    position: relative;
+    overflow: hidden;
+    padding: 16px 0;
+    background: linear-gradient(90deg, var(--tpy-navy), var(--tpy-cobalt));
+    color: var(--tpy-white);
+  }
+
+  .td-pay-subbar__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .td-pay-subbar__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .td-pay-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--tpy-white);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    transition: background-color 150ms ease-out;
+  }
+
+  .td-pay-back:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .td-pay-back .material-symbols-outlined {
+    font-size: 14px;
+  }
+
+  .td-pay-subbar__title {
+    margin: 0;
+    color: var(--tpy-white);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.2px;
+  }
+
+  .td-pay-rate-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgba(245, 183, 0, 0.4);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .td-pay-rate-timer > span:not(.td-pay-timer) {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .td-pay-rate-timer .td-pay-timer {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .td-pay-main {
+    padding: 32px 0 48px;
+  }
+
+  .td-pay-stepper {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .td-pay-step {
+    padding: 4px 10px;
+  }
+
+  .td-pay-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  .td-pay-form-column {
+    gap: 24px;
+  }
+
+  .td-pay-card,
+  .td-pay-summary-card {
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .td-pay-card__title {
+    gap: 8px;
+    padding-bottom: 8px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .td-pay-card__title .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  .td-pay-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .td-pay-method {
+    padding: 16px;
+  }
+
+  .td-pay-method:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(10, 33, 71, 0.1), 0 2px 4px -2px rgba(10, 33, 71, 0.06);
+  }
+
+  .td-pay-method__description.td-pay-desktop {
+    display: block !important;
+  }
+
+  .td-pay-method__icon {
+    font-size: 18px;
+  }
+
+  .td-pay-card-fields {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .td-pay-field {
+    gap: 6px;
+  }
+
+  .td-pay-field--number {
+    grid-column: span 6;
+  }
+
+  .td-pay-field--expiry {
+    grid-column: span 3;
+  }
+
+  .td-pay-field--cvv {
+    grid-column: span 3;
+  }
+
+  .td-pay-input {
+    height: 42px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .td-pay-terms > span {
+    letter-spacing: 0;
+  }
+
+  .td-pay-actions {
+    justify-content: flex-end;
+  }
+
+  .td-pay-submit {
+    width: auto;
+    padding: 12px 32px;
+  }
+
+  .td-pay-sidebar.td-pay-desktop {
+    position: sticky;
+    top: 104px;
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .td-pay-summary-card {
+    gap: 16px;
+  }
+
+  .td-pay-hotel h3 {
+    margin: 0;
+    color: var(--tpy-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .td-pay-hotel p {
+    margin: 2px 0 0;
+    color: var(--tpy-muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .td-pay-date-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--tpy-outline);
+  }
+
+  .td-pay-date-box {
+    padding: 10px;
+    border-radius: var(--tpy-radius-md);
+    background: var(--tpy-ice-mist);
+  }
+
+  .td-pay-date-box span {
+    display: block;
+    color: var(--tpy-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+  }
+
+  .td-pay-date-box strong {
+    display: block;
+    color: var(--tpy-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .td-pay-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--tpy-outline);
+    color: var(--tpy-navy);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .td-pay-facts strong {
+    font-weight: 500;
+  }
+
+  .td-pay-fact--error {
+    color: var(--tpy-error);
+  }
+
+  .td-pay-total-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
+    padding: 24px;
+    border-radius: var(--tpy-radius-xl);
+    background: linear-gradient(135deg, var(--tpy-navy), var(--tpy-cobalt));
+    color: var(--tpy-white);
+    box-shadow: 0 20px 25px -5px rgba(10, 33, 71, 0.28), 0 8px 10px -6px rgba(10, 33, 71, 0.12);
+  }
+
+  .td-pay-total-card__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .td-pay-total-card__label,
+  .td-pay-total-card__value {
+    position: relative;
+    z-index: 1;
+  }
+
+  .td-pay-total-card__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .td-pay-total-card__value {
+    color: var(--tpy-gold);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.1px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .td-pay-anim-arc,
+  .td-pay-beacon {
+    animation: none !important;
+  }
+
+  .td-pay-method,
+  .td-pay-input,
+  .td-pay-submit {
+    transition: none;
+  }
+}

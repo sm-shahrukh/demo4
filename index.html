@@ -27,8 +27,8 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
-    <link href="css/homepage.css?v=20261215-home-redesign" rel="stylesheet" />
-    <script defer src="js/homepage.js?v=20261215-home-redesign"></script>
+    <link href="css/homepage.css?v=20261215-hotel-form-2" rel="stylesheet" />
+    <script defer src="js/homepage.js?v=20261215-hotel-form-2"></script>
   </head>
   <body>
     <div class="td-home-desktop" data-home-view="desktop">
@@ -961,185 +961,311 @@
                       </div>
                     </div>
 
-                    <!-- Hotels Panel (Standardized 2-Row Layout Matching Flights) -->
+                    <!-- Hotels Panel -->
                     <div
                       role="tabpanel"
                       id="panel-hotels"
                       hidden
-                      class="search-panel flex flex-col gap-gutter-sm"
+                      class="search-panel td-hf-panel td-hf-panel--desktop"
                     >
-                      <div
-                        class="flex items-center justify-between gap-gutter-md"
+                      <form
+                        class="td-hf-form td-hf-form--desktop flex flex-col gap-gutter-sm"
+                        data-hf-form="desktop"
+                        action="hotel-listing.html"
+                        method="get"
+                        novalidate
                       >
-                        <div class="flex items-center gap-gutter-md">
+                        <div
+                          class="flex items-center justify-between gap-gutter-md"
+                        >
+                          <div
+                            class="td-hf-stay-types flex items-center gap-gutter-md"
+                            role="radiogroup"
+                            aria-label="Stay type"
+                          >
+                            <label
+                              class="td-hf-radio inline-flex items-center gap-gutter-xs cursor-pointer"
+                            >
+                              <input
+                                type="radio"
+                                name="hfStayType"
+                                value="all"
+                                checked
+                                data-hf-stay-type
+                                class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                              />
+                              <span
+                                data-design-text-token="label-md"
+                                class="font-label text-label-md text-logo-navy"
+                                >All stays</span
+                              >
+                            </label>
+                            <label
+                              class="td-hf-radio inline-flex items-center gap-gutter-xs cursor-pointer"
+                            >
+                              <input
+                                type="radio"
+                                name="hfStayType"
+                                value="hotels"
+                                data-hf-stay-type
+                                class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                              />
+                              <span
+                                data-design-text-token="label-md"
+                                class="font-label text-label-md text-light-on-surface-variant"
+                                >Hotels</span
+                              >
+                            </label>
+                            <label
+                              class="td-hf-radio inline-flex items-center gap-gutter-xs cursor-pointer"
+                            >
+                              <input
+                                type="radio"
+                                name="hfStayType"
+                                value="resorts"
+                                data-hf-stay-type
+                                class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                              />
+                              <span
+                                data-design-text-token="label-md"
+                                class="font-label text-label-md text-light-on-surface-variant"
+                                >Resorts</span
+                              >
+                            </label>
+                          </div>
+                          <select
+                            data-hf-nights
+                            aria-label="Nights"
+                            class="td-hf-select td-hf-select--pill font-label text-label-md text-logo-navy"
+                          >
+                            <option value="1" selected>1 Night</option>
+                            <option value="2">2 Nights</option>
+                            <option value="3">3 Nights</option>
+                            <option value="5">5 Nights</option>
+                          </select>
+                        </div>
+
+                        <div
+                          class="grid grid-cols-12 gap-gutter-sm items-center td-hf-row"
+                        >
+                          <div class="col-span-6 td-hf-relative">
+                            <label
+                              class="td-hf-field td-hf-destination-field flex items-center gap-gutter-xs p-3 rounded-md bg-light-surface-container-lowest"
+                            >
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt"
+                                aria-hidden="true"
+                                >location_on</span
+                              >
+                              <input
+                                data-hf-destination
+                                type="text"
+                                value="Karachi, Pakistan"
+                                placeholder="Destination, Hotel, Location"
+                                autocomplete="off"
+                                role="combobox"
+                                aria-autocomplete="list"
+                                aria-expanded="false"
+                                aria-label="Destination, Hotel, Location"
+                                class="td-hf-input w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
+                              />
+                            </label>
+                            <div
+                              class="td-hf-suggestions"
+                              data-hf-suggestions
+                              role="listbox"
+                              aria-label="Destination suggestions"
+                              hidden
+                            ></div>
+                          </div>
+
+                          <div
+                            class="col-span-3 td-hf-relative td-hf-date-control"
+                            data-hf-date-control="checkin"
+                          >
+                            <button
+                              type="button"
+                              data-hf-date-trigger="checkin"
+                              aria-haspopup="dialog"
+                              aria-expanded="false"
+                              class="td-hf-field td-hf-date-trigger flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
+                            >
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt"
+                                aria-hidden="true"
+                                >calendar_today</span
+                              >
+                              <span
+                                data-hf-date-label="checkin"
+                                class="td-hf-date-value font-body text-body-md text-logo-navy tabular-nums"
+                                >15 Dec 2026</span
+                              >
+                              <span class="visually-hidden"
+                                >Check-in date</span
+                              >
+                            </button>
+                            <input
+                              data-hf-date-input="checkin"
+                              type="hidden"
+                              value="2026-12-15"
+                            />
+                            <div
+                              class="td-hf-calendar"
+                              data-hf-calendar="checkin"
+                              role="dialog"
+                              aria-label="Choose check-in date"
+                              hidden
+                            ></div>
+                          </div>
+
+                          <div
+                            class="col-span-3 td-hf-relative td-hf-date-control"
+                            data-hf-date-control="checkout"
+                          >
+                            <button
+                              type="button"
+                              data-hf-date-trigger="checkout"
+                              aria-haspopup="dialog"
+                              aria-expanded="false"
+                              class="td-hf-field td-hf-date-trigger flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
+                            >
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt"
+                                aria-hidden="true"
+                                >event</span
+                              >
+                              <span
+                                data-hf-date-label="checkout"
+                                class="td-hf-date-value font-body text-body-md text-logo-navy tabular-nums"
+                                >16 Dec 2026</span
+                              >
+                              <span class="visually-hidden"
+                                >Check-out date</span
+                              >
+                            </button>
+                            <input
+                              data-hf-date-input="checkout"
+                              type="hidden"
+                              value="2026-12-16"
+                            />
+                            <div
+                              class="td-hf-calendar"
+                              data-hf-calendar="checkout"
+                              role="dialog"
+                              aria-label="Choose check-out date"
+                              hidden
+                            ></div>
+                          </div>
+                        </div>
+
+                        <div
+                          class="grid grid-cols-12 gap-gutter-sm items-stretch td-hf-row"
+                        >
+                          <div
+                            class="col-span-8 td-hf-relative td-hf-rooms-wrap"
+                          >
+                            <button
+                              type="button"
+                              data-hf-rooms-trigger
+                              aria-expanded="false"
+                              aria-haspopup="dialog"
+                              class="td-hf-field td-hf-rooms-trigger w-full h-full flex items-center justify-between gap-2 p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-logo-cobalt focus:border-logo-cobalt text-left"
+                            >
+                              <span
+                                class="flex items-center gap-gutter-xs min-w-0"
+                              >
+                                <span
+                                  class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                  aria-hidden="true"
+                                  >group</span
+                                >
+                                <span
+                                  data-hf-rooms-summary
+                                  class="td-hf-rooms-summary font-body text-body-md text-logo-navy truncate"
+                                  >1 Room, 1 Guest · Pakistan</span
+                                >
+                              </span>
+                              <span
+                                class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0 td-hf-rooms-chevron"
+                                aria-hidden="true"
+                                >expand_more</span
+                              >
+                            </button>
+
+                            <div
+                              class="td-hf-rooms-drawer"
+                              data-hf-rooms-drawer
+                              role="dialog"
+                              aria-label="Rooms and guests"
+                              hidden
+                            >
+                              <div
+                                class="td-hf-rooms-list flex flex-col gap-2"
+                                data-hf-rooms-list
+                              ></div>
+                              <div class="td-hf-rooms-footer">
+                                <button
+                                  type="button"
+                                  data-hf-add-room
+                                  class="td-hf-add-room inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-logo-navy text-light-on-primary hover:bg-logo-cobalt transition-colors font-label text-label-md"
+                                >
+                                  <span data-hf-add-room-label>Add Room</span>
+                                  <span
+                                    class="material-symbols-outlined text-title-sm"
+                                    aria-hidden="true"
+                                    >add</span
+                                  >
+                                </button>
+                                <span
+                                  class="td-hf-rooms-limit"
+                                  data-hf-rooms-limit
+                                  >Up to 4 rooms</span
+                                >
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="col-span-4">
+                            <button
+                              type="submit"
+                              data-hf-submit
+                              class="td-hf-submit w-full h-full py-3 px-gutter-lg rounded-md bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary hover:opacity-95 transition-opacity duration-state-change font-label text-label-lg"
+                            >
+                              Search Hotels
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
                           <label
-                            class="inline-flex items-center gap-gutter-xs cursor-pointer"
+                            class="td-hf-checkbox inline-flex items-center gap-gutter-sm cursor-pointer"
                           >
                             <input
-                              type="radio"
-                              name="stayType"
-                              value="all"
+                              type="checkbox"
+                              data-hf-free-cancellation
                               checked
-                              class="text-logo-cobalt focus:ring-logo-cobalt"
+                              class="rounded border-light-outline-variant text-logo-cobalt focus:ring-logo-cobalt"
                             />
                             <span
-                              data-design-text-token="label-md"
-                              class="font-label text-label-md text-logo-navy"
-                              >All stays</span
+                              data-design-text-token="body-sm"
+                              class="font-body text-body-sm text-light-on-surface-variant"
+                              >Free cancellation available</span
                             >
                           </label>
-                          <label
-                            class="inline-flex items-center gap-gutter-xs cursor-pointer"
-                          >
-                            <input
-                              type="radio"
-                              name="stayType"
-                              value="hotels"
-                              class="text-logo-cobalt focus:ring-logo-cobalt"
-                            />
-                            <span
-                              data-design-text-token="label-md"
-                              class="font-label text-label-md text-light-on-surface-variant"
-                              >Hotels</span
-                            >
-                          </label>
-                          <label
-                            class="inline-flex items-center gap-gutter-xs cursor-pointer"
-                          >
-                            <input
-                              type="radio"
-                              name="stayType"
-                              value="resorts"
-                              class="text-logo-cobalt focus:ring-logo-cobalt"
-                            />
-                            <span
-                              data-design-text-token="label-md"
-                              class="font-label text-label-md text-light-on-surface-variant"
-                              >Resorts</span
-                            >
-                          </label>
-                        </div>
-                        <select
-                          aria-label="Hotel rating"
-                          class="rounded-full border border-light-outline-variant bg-ice-tint px-gutter-md py-1 font-label text-label-md text-logo-navy focus:border-logo-cobalt focus:ring-logo-cobalt"
-                        >
-                          <option>4+ Stars</option>
-                          <option>5 Stars</option>
-                          <option>All ratings</option>
-                        </select>
-                      </div>
-                      <div class="grid grid-cols-12 gap-gutter-sm items-center">
-                        <div class="col-span-7">
-                          <label
-                            class="flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
-                          >
-                            <span
-                              class="material-symbols-outlined text-title-md text-logo-cobalt"
-                              aria-hidden="true"
-                              >location_on</span
-                            >
-                            <input
-                              id="hotel-dest"
-                              list="city-options"
-                              type="text"
-                              value="Dubai Marina, UAE"
-                              oninput="syncHeroCard()"
-                              onchange="syncHeroCard()"
-                              aria-label="Destination or hotel"
-                              class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
-                            />
-                          </label>
-                        </div>
-                        <div class="col-span-5">
-                          <label
-                            class="flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
-                          >
-                            <span
-                              class="material-symbols-outlined text-title-md text-logo-cobalt"
-                              aria-hidden="true"
-                              >date_range</span
-                            >
-                            <input
-                              id="hotel-dates"
-                              type="text"
-                              value="Nov 21 – Nov 25"
-                              oninput="syncHeroCard()"
-                              aria-label="Check-in — Check-out"
-                              class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy tabular-nums focus:ring-0"
-                            />
-                          </label>
-                        </div>
-                      </div>
-                      <div
-                        class="grid grid-cols-12 gap-gutter-sm items-stretch"
-                      >
-                        <div class="col-span-4">
-                          <label
-                            class="h-full flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
-                          >
-                            <span
-                              class="material-symbols-outlined text-title-md text-logo-cobalt"
-                              aria-hidden="true"
-                              >group</span
-                            >
-                            <input
-                              id="hotel-guests"
-                              type="text"
-                              value="2 adults · 1 room"
-                              oninput="syncHeroCard()"
-                              aria-label="Guests"
-                              class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
-                            />
-                          </label>
-                        </div>
-                        <div class="col-span-4">
-                          <label
-                            class="h-full flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
-                          >
-                            <span
-                              class="material-symbols-outlined text-title-md text-logo-cobalt"
-                              aria-hidden="true"
-                              >bed</span
-                            >
-                            <input
-                              type="text"
-                              value="Deluxe King · Breakfast"
-                              aria-label="Room preference"
-                              class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
-                            />
-                          </label>
-                        </div>
-                        <div class="col-span-4">
-                          <button
-                            type="button"
-                            class="w-full h-full py-3 px-gutter-lg rounded-md bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary hover:opacity-95 transition-opacity duration-state-change font-label text-label-lg"
-                            data-design-text-token="label-lg"
-                          >
-                            Search stays
-                          </button>
-                        </div>
-                      </div>
-                      <div class="flex items-center justify-between pt-1">
-                        <label
-                          class="inline-flex items-center gap-gutter-sm cursor-pointer"
-                        >
-                          <input
-                            type="checkbox"
-                            checked
-                            class="rounded border-light-outline-variant text-logo-cobalt focus:ring-logo-cobalt"
-                          />
                           <span
-                            data-design-text-token="body-sm"
-                            class="font-body text-body-sm text-light-on-surface-variant"
-                            >Free cancellation available</span
+                            data-design-text-token="mono-sm"
+                            class="font-mono text-mono-sm text-logo-cobalt"
+                            >Verified properties · Best rate guarantee</span
                           >
-                        </label>
-                        <span
-                          data-design-text-token="mono-sm"
-                          class="font-mono text-mono-sm text-logo-cobalt"
-                          >Verified properties · Best rate guarantee</span
-                        >
-                      </div>
+                        </div>
+
+                        <p
+                          class="td-hf-error"
+                          data-hf-error
+                          role="alert"
+                          hidden
+                        ></p>
+                      </form>
                     </div>
 
                     <!-- Visa Panel (Standardized 2-Row Layout Matching Flights) -->
@@ -5777,123 +5903,272 @@
                   role="tabpanel"
                   id="m-panel-hotels"
                   hidden
-                  class="m-spanel flex flex-col gap-2"
+                  class="m-spanel td-hf-panel td-hf-panel--mobile"
                 >
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-3">
-                      <label
-                        class="inline-flex items-center gap-1 cursor-pointer"
+                  <form
+                    class="td-hf-form td-hf-form--mobile flex flex-col gap-2"
+                    data-hf-form="mobile"
+                    action="hotel-listing.html"
+                    method="get"
+                    novalidate
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <div
+                        class="td-hf-stay-types flex items-center gap-3"
+                        role="radiogroup"
+                        aria-label="Stay type"
                       >
-                        <input
-                          type="radio"
-                          name="mStayType"
-                          value="all"
-                          checked
-                          class="text-logo-cobalt focus:ring-logo-cobalt"
-                        />
-                        <span
-                          data-design-text-token="label-md"
-                          class="font-label text-label-md text-logo-navy"
-                          >All stays</span
+                        <label
+                          class="td-hf-radio inline-flex items-center gap-1 cursor-pointer"
                         >
-                      </label>
-                      <label
-                        class="inline-flex items-center gap-1 cursor-pointer"
+                          <input
+                            type="radio"
+                            name="mhfStayType"
+                            value="all"
+                            checked
+                            data-hf-stay-type
+                            class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                          />
+                          <span
+                            data-design-text-token="label-md"
+                            class="font-label text-label-md text-logo-navy"
+                            >All stays</span
+                          >
+                        </label>
+                        <label
+                          class="td-hf-radio inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <input
+                            type="radio"
+                            name="mhfStayType"
+                            value="hotels"
+                            data-hf-stay-type
+                            class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                          />
+                          <span
+                            data-design-text-token="label-md"
+                            class="font-label text-label-md text-light-on-surface-variant"
+                            >Hotels</span
+                          >
+                        </label>
+                      </div>
+                      <select
+                        data-hf-nights
+                        aria-label="Nights"
+                        class="td-hf-select td-hf-select--pill font-label text-label-sm text-logo-navy"
                       >
-                        <input
-                          type="radio"
-                          name="mStayType"
-                          value="hotels"
-                          class="text-logo-cobalt focus:ring-logo-cobalt"
-                        />
-                        <span
-                          data-design-text-token="label-md"
-                          class="font-label text-label-md text-light-on-surface-variant"
-                          >Hotels</span
-                        >
-                      </label>
+                        <option value="1" selected>1 Night</option>
+                        <option value="2">2 Nights</option>
+                        <option value="3">3 Nights</option>
+                        <option value="5">5 Nights</option>
+                      </select>
                     </div>
-                    <select
-                      aria-label="Hotel rating"
-                      class="rounded-full border border-light-outline-variant bg-ice-tint px-2.5 py-0.5 font-label text-label-sm text-logo-navy"
-                    >
-                      <option>4+ Stars</option>
-                      <option>5 Stars</option>
-                    </select>
-                  </div>
-                  <label
-                    class="flex items-center gap-gutter-xs p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest"
-                  >
-                    <span
-                      class="material-symbols-outlined text-title-md text-logo-cobalt"
-                      aria-hidden="true"
-                      >location_on</span
-                    >
-                    <input
-                      id="m-hotel-dest"
-                      list="m-city-options"
-                      type="text"
-                      value="Dubai Marina, UAE"
-                      oninput="syncMobileHeroCard()"
-                      aria-label="Destination or hotel"
-                      class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
-                    />
-                  </label>
-                  <div class="grid grid-cols-2 gap-2">
-                    <label
-                      class="flex items-center gap-gutter-xs p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest"
-                    >
-                      <span
-                        class="material-symbols-outlined text-title-md text-logo-cobalt"
-                        aria-hidden="true"
-                        >date_range</span
+
+                    <div class="td-hf-relative">
+                      <label
+                        class="td-hf-field td-hf-destination-field flex items-center gap-gutter-xs p-2 rounded-md bg-light-surface-container-lowest"
                       >
-                      <input
-                        id="m-hotel-dates"
-                        type="text"
-                        value="Nov 21 – Nov 25"
-                        oninput="syncMobileHeroCard()"
-                        aria-label="Check-in — Check-out"
-                        class="w-full border-0 p-0 bg-transparent font-body text-body-sm text-logo-navy tabular-nums focus:ring-0"
-                      />
-                    </label>
-                    <label
-                      class="flex items-center gap-gutter-xs p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest"
-                    >
-                      <span
-                        class="material-symbols-outlined text-title-md text-logo-cobalt"
-                        aria-hidden="true"
-                        >group</span
+                        <span
+                          class="material-symbols-outlined text-title-md text-logo-cobalt"
+                          aria-hidden="true"
+                          >location_on</span
+                        >
+                        <input
+                          data-hf-destination
+                          type="text"
+                          value="Karachi, Pakistan"
+                          placeholder="Destination, Hotel, Location"
+                          autocomplete="off"
+                          role="combobox"
+                          aria-autocomplete="list"
+                          aria-expanded="false"
+                          aria-label="Destination, Hotel, Location"
+                          class="td-hf-input w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
+                        />
+                      </label>
+                      <div
+                        class="td-hf-suggestions"
+                        data-hf-suggestions
+                        role="listbox"
+                        aria-label="Destination suggestions"
+                        hidden
+                      ></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <div
+                        class="td-hf-relative td-hf-date-control"
+                        data-hf-date-control="checkin"
                       >
-                      <input
-                        id="m-hotel-guests"
-                        type="text"
-                        value="2 adults · 1 room"
-                        oninput="syncMobileHeroCard()"
-                        aria-label="Guests"
-                        class="w-full border-0 p-0 bg-transparent font-body text-body-sm text-logo-navy focus:ring-0"
-                      />
-                    </label>
-                  </div>
-                  <button
-                    type="button"
-                    class="w-full py-2 px-gutter-lg rounded-md bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary font-label text-label-lg"
-                    data-design-text-token="label-lg"
-                  >
-                    Search stays
-                  </button>
-                  <div class="flex items-center justify-between">
-                    <span
-                      data-design-text-token="body-sm"
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Free cancellation</span
+                        <button
+                          type="button"
+                          data-hf-date-trigger="checkin"
+                          aria-haspopup="dialog"
+                          aria-expanded="false"
+                          class="td-hf-field td-hf-date-trigger flex items-center gap-gutter-xs p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
+                        >
+                          <span
+                            class="material-symbols-outlined text-title-md text-logo-cobalt"
+                            aria-hidden="true"
+                            >calendar_today</span
+                          >
+                          <span
+                            data-hf-date-label="checkin"
+                            class="td-hf-date-value font-body text-body-sm text-logo-navy tabular-nums"
+                            >15 Dec 2026</span
+                          >
+                          <span class="visually-hidden">Check-in date</span>
+                        </button>
+                        <input
+                          data-hf-date-input="checkin"
+                          type="hidden"
+                          value="2026-12-15"
+                        />
+                        <div
+                          class="td-hf-calendar"
+                          data-hf-calendar="checkin"
+                          role="dialog"
+                          aria-label="Choose check-in date"
+                          hidden
+                        ></div>
+                      </div>
+
+                      <div
+                        class="td-hf-relative td-hf-date-control"
+                        data-hf-date-control="checkout"
+                      >
+                        <button
+                          type="button"
+                          data-hf-date-trigger="checkout"
+                          aria-haspopup="dialog"
+                          aria-expanded="false"
+                          class="td-hf-field td-hf-date-trigger flex items-center gap-gutter-xs p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
+                        >
+                          <span
+                            class="material-symbols-outlined text-title-md text-logo-cobalt"
+                            aria-hidden="true"
+                            >event</span
+                          >
+                          <span
+                            data-hf-date-label="checkout"
+                            class="td-hf-date-value font-body text-body-sm text-logo-navy tabular-nums"
+                            >16 Dec 2026</span
+                          >
+                          <span class="visually-hidden">Check-out date</span>
+                        </button>
+                        <input
+                          data-hf-date-input="checkout"
+                          type="hidden"
+                          value="2026-12-16"
+                        />
+                        <div
+                          class="td-hf-calendar"
+                          data-hf-calendar="checkout"
+                          role="dialog"
+                          aria-label="Choose check-out date"
+                          hidden
+                        ></div>
+                      </div>
+                    </div>
+
+                    <div class="td-hf-relative td-hf-rooms-wrap">
+                      <button
+                        type="button"
+                        data-hf-rooms-trigger
+                        aria-expanded="false"
+                        aria-haspopup="dialog"
+                        class="td-hf-field td-hf-rooms-trigger w-full flex items-center justify-between gap-2 p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-logo-cobalt text-left"
+                      >
+                        <span class="flex items-center gap-gutter-xs min-w-0">
+                          <span
+                            class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                            aria-hidden="true"
+                            >group</span
+                          >
+                          <span
+                            data-hf-rooms-summary
+                            class="td-hf-rooms-summary font-body text-body-sm text-logo-navy truncate"
+                            >1 Room, 1 Guest · Pakistan</span
+                          >
+                        </span>
+                        <span
+                          class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0 td-hf-rooms-chevron"
+                          aria-hidden="true"
+                          >expand_more</span
+                        >
+                      </button>
+
+                      <div
+                        class="td-hf-rooms-drawer"
+                        data-hf-rooms-drawer
+                        role="dialog"
+                        aria-label="Rooms and guests"
+                        hidden
+                      >
+                        <div
+                          class="td-hf-rooms-list flex flex-col gap-2"
+                          data-hf-rooms-list
+                        ></div>
+                        <div class="td-hf-rooms-footer">
+                          <button
+                            type="button"
+                            data-hf-add-room
+                            class="td-hf-add-room inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-logo-navy text-light-on-primary hover:bg-logo-cobalt transition-colors font-label text-label-sm"
+                          >
+                            <span data-hf-add-room-label>Add Room</span>
+                            <span
+                              class="material-symbols-outlined text-title-sm"
+                              aria-hidden="true"
+                              >add</span
+                            >
+                          </button>
+                          <span
+                            class="td-hf-rooms-limit"
+                            data-hf-rooms-limit
+                            >Up to 4 rooms</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      data-hf-submit
+                      class="td-hf-submit w-full py-2 px-gutter-lg rounded-md bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary font-label text-label-lg"
                     >
-                    <span
-                      data-design-text-token="mono-sm"
-                      class="font-mono text-mono-sm text-logo-cobalt"
-                      >Verified properties</span
-                    >
-                  </div>
+                      Search Hotels
+                    </button>
+
+                    <div class="flex items-center justify-between gap-2">
+                      <label
+                        class="td-hf-checkbox inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          data-hf-free-cancellation
+                          checked
+                          class="td-hf-checkbox-input rounded border-light-outline-variant text-logo-cobalt focus:ring-logo-cobalt"
+                        />
+                        <span
+                          data-design-text-token="body-sm"
+                          class="font-body text-body-sm text-light-on-surface-variant"
+                          >Free cancellation</span
+                        >
+                      </label>
+                      <span
+                        data-design-text-token="mono-sm"
+                        class="font-mono text-mono-sm text-logo-cobalt"
+                        >Best rate guarantee</span
+                      >
+                    </div>
+
+                    <p
+                      class="td-hf-error"
+                      data-hf-error
+                      role="alert"
+                      hidden
+                    ></p>
+                  </form>
                 </div>
 
                 <!-- 3. Visa Mobile Panel -->

@@ -398,22 +398,39 @@ document.addEventListener('DOMContentLoaded', () => {
           landmarkEl.textContent = o.city + ' → ' + d.city + ' · ' + vis.landmark;
         }
       } else if (activeHeroTab === 'hotels') {
-        const dest = document.getElementById('hotel-dest')?.value || 'Dubai Marina, UAE';
-        const dates = document.getElementById('hotel-dates')?.value || 'Nov 21 – Nov 25';
-        const guests = document.getElementById('hotel-guests')?.value || '2 adults · 1 room';
-        const vis = getCityVisual(dest);
-        updateCardBackdrop(vis.img);
-        icon.textContent = 'hotel';
-        label.textContent = 'LIVE STAY RADAR';
-        badge.textContent = 'Verified';
-        if (landmarkEl) landmarkEl.textContent = dest.split(',')[0] + ' · ' + vis.landmark;
-        lCode.textContent = 'IN';
-        lSub.textContent = dest.split(',')[0];
-        rCode.textContent = '4 ★';
-        rSub.textContent = 'Luxury Stays';
-        mid.textContent = dates;
-        mLeft.textContent = guests;
-        mRight.textContent = 'From PKR 189/nt';
+        const hotelState = window.TD_HOTEL_FORMS?.getState('desktop');
+        if (hotelState) {
+          const info = hotelState.info;
+          updateCardBackdrop(info.image);
+          icon.textContent = 'hotel';
+          label.textContent = 'LIVE HOTEL RADAR';
+          badge.textContent = hotelState.nightsBadge;
+          if (landmarkEl) landmarkEl.textContent = `${hotelState.dateRangeFull} · Verified Stays`;
+          lCode.textContent = info.code;
+          lSub.textContent = info.city;
+          mid.textContent = '5★ Stays';
+          rCode.textContent = 'PKR';
+          rSub.textContent = 'Instant';
+          mLeft.textContent = hotelState.occupancyText;
+          mRight.textContent = `From ${hotelState.priceText}`;
+        } else {
+          const dest = 'Karachi, Pakistan';
+          const dates = '15 Dec 2026 – 16 Dec 2026';
+          const guests = '1 Room · 1 Adult';
+          const vis = getCityVisual(dest);
+          updateCardBackdrop(vis.img);
+          icon.textContent = 'hotel';
+          label.textContent = 'LIVE HOTEL RADAR';
+          badge.textContent = '1 Night';
+          if (landmarkEl) landmarkEl.textContent = `${dates} · Verified Stays`;
+          lCode.textContent = 'KHI';
+          lSub.textContent = dest.split(',')[0];
+          mid.textContent = '5★ Stays';
+          rCode.textContent = 'PKR';
+          rSub.textContent = 'Instant';
+          mLeft.textContent = guests;
+          mRight.textContent = 'From PKR 59,296';
+        }
       } else if (activeHeroTab === 'visa') {
         const vFrom = document.getElementById('visa-from')?.value || 'Pakistan';
         const vTo = document.getElementById('visa-to')?.value || 'United Arab Emirates';
@@ -472,6 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
           else stage.setAttribute('hidden', '');
         }
       });
+      if (tabName !== 'hotels') window.TD_HOTEL_FORMS?.closePopovers('desktop');
       syncHeroCard();
     }
 
@@ -869,16 +887,28 @@ let mActiveTab = 'flights';
         if (rtF) rtF.textContent = o.code;
         if (rtT) rtT.textContent = d.code;
       } else if (mActiveTab === 'hotels') {
-        const dest = document.getElementById('m-hotel-dest')?.value || 'Dubai Marina, UAE';
-        const guests = document.getElementById('m-hotel-guests')?.value || '2 adults · 1 room';
-        const vis = mGetCityVisual(dest);
-        if (photo) photo.src = vis.img;
-        icon.textContent = 'hotel';
-        label.textContent = 'LIVE STAY RADAR';
-        badge.textContent = 'Verified';
-        landmarkEl.textContent = dest.split(',')[0] + ' · ' + vis.landmark;
-        mLeft.textContent = guests;
-        mRight.textContent = 'From PKR 189/nt';
+        const hotelState = window.TD_HOTEL_FORMS?.getState('mobile');
+        if (hotelState) {
+          const info = hotelState.info;
+          if (photo) photo.src = info.image;
+          icon.textContent = 'hotel';
+          label.textContent = 'LIVE HOTEL RADAR';
+          badge.textContent = hotelState.nightsBadge;
+          landmarkEl.textContent = `${info.city} · ${hotelState.dateRangeCompact}`;
+          mLeft.textContent = hotelState.occupancyText;
+          mRight.textContent = `${hotelState.priceText}+`;
+        } else {
+          const dest = 'Karachi, Pakistan';
+          const guests = '1 Room · 1 Adult';
+          const vis = mGetCityVisual(dest);
+          if (photo) photo.src = vis.img;
+          icon.textContent = 'hotel';
+          label.textContent = 'LIVE HOTEL RADAR';
+          badge.textContent = '1 Night';
+          landmarkEl.textContent = `${dest.split(',')[0]} · 15 Dec – 16 Dec 2026`;
+          mLeft.textContent = guests;
+          mRight.textContent = 'PKR 59,296+';
+        }
       } else if (mActiveTab === 'visa') {
         const vFrom = document.getElementById('m-visa-from')?.value || 'Pakistan';
         const vTo = document.getElementById('m-visa-to')?.value || 'UAE';
@@ -934,6 +964,7 @@ let mActiveTab = 'flights';
           else stage.setAttribute('hidden', '');
         }
       });
+      if (tab !== 'hotels') window.TD_HOTEL_FORMS?.closePopovers('mobile');
       syncMobileHeroCard();
     }
 
@@ -1033,3 +1064,815 @@ let mActiveTab = 'flights';
         }
       });
     }
+
+    /* ======================================================================
+       Hotel search form inside the existing homepage
+       ====================================================================== */
+    (() => {
+      'use strict';
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+      const NATIONALITIES = ['Pakistan', 'UAE', 'Saudi Arabia', 'United Kingdom', 'United States', 'Åland Islands'];
+      const STAY_TYPES = ['all', 'hotels', 'resorts'];
+      const DESTINATIONS = [
+        { value: 'Karachi, Pakistan', city: 'Karachi', country: 'Pakistan', code: 'KHI', price: 59296, image: 'images/about-hotels.jpg' },
+        { value: 'Dubai, UAE', city: 'Dubai', country: 'UAE', code: 'DXB', price: 82400, image: 'images/dubai.jpg' },
+        { value: 'Istanbul, Türkiye', city: 'Istanbul', country: 'Türkiye', code: 'IST', price: 64150, image: 'images/istanbul.jpg' },
+        { value: 'Jeddah, Saudi Arabia', city: 'Jeddah', country: 'Saudi Arabia', code: 'JED', price: 71900, image: 'images/mosque.jpg' },
+        { value: 'Makkah, Saudi Arabia', city: 'Makkah', country: 'Saudi Arabia', code: 'JED', price: 78400, image: 'images/kaaba.jpg' },
+        { value: 'Islamabad, Pakistan', city: 'Islamabad', country: 'Pakistan', code: 'ISB', price: 48900, image: 'images/islamabad.jpg' },
+        { value: 'Maldives', city: 'Maldives', country: 'Maldives', code: 'MLE', price: 118500, image: 'images/hero-coast-wing.jpg' },
+      ];
+
+      function startOfDay(date) {
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      }
+
+      function addDays(date, days) {
+        const next = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        next.setDate(next.getDate() + days);
+        return next;
+      }
+
+      function compareDates(a, b) {
+        return startOfDay(a).getTime() - startOfDay(b).getTime();
+      }
+
+      function sameDay(a, b) {
+        return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+      }
+
+      function diffDays(start, end) {
+        return Math.round((startOfDay(end) - startOfDay(start)) / 86400000);
+      }
+
+      function toISO(date) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      }
+
+      function fromISO(value) {
+        const parts = String(value || '').split('-').map(Number);
+        if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) return null;
+        const date = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 || date.getDate() !== parts[2]) return null;
+        return startOfDay(date);
+      }
+
+      function formatDisplay(date) {
+        return `${String(date.getDate()).padStart(2, '0')} ${MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+      }
+
+      function formatLongDisplay(date) {
+        return `${date.getDate()} ${MONTHS_LONG[date.getMonth()]} ${date.getFullYear()}`;
+      }
+
+      function formatRangeCompact(start, end) {
+        if (start.getFullYear() === end.getFullYear()) {
+          return `${String(start.getDate()).padStart(2, '0')} ${MONTHS_SHORT[start.getMonth()]} – ${String(end.getDate()).padStart(2, '0')} ${MONTHS_SHORT[end.getMonth()]} ${end.getFullYear()}`;
+        }
+        return `${formatDisplay(start)} – ${formatDisplay(end)}`;
+      }
+
+      function formatMoney(value) {
+        return `PKR ${Number(value).toLocaleString('en-US')}`;
+      }
+
+      function normalize(value) {
+        return String(value || '').trim().toLowerCase();
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#39;');
+      }
+
+      function getDestinationInfo(value) {
+        const normalized = normalize(value);
+        const match = DESTINATIONS.find((destination) => {
+          const city = normalize(destination.city);
+          const full = normalize(destination.value);
+          const country = normalize(destination.country);
+          return (
+            full === normalized ||
+            city === normalized ||
+            (normalized && full.startsWith(normalized)) ||
+            (normalized && normalized.startsWith(city)) ||
+            (normalized.length >= 3 && country && normalized === country)
+          );
+        });
+        if (match) return match;
+
+        const city = String(value || '').split(',')[0].trim() || 'Karachi';
+        const country = String(value || '').includes(',') ? String(value).split(',').slice(1).join(',').trim() : '';
+        return {
+          value,
+          city,
+          country,
+          code: (city.replace(/[^a-z]/gi, '').slice(0, 3) || 'HTL').toUpperCase(),
+          price: 59296,
+          image: 'images/about-hotels.jpg',
+        };
+      }
+
+      function filterDestinations(query) {
+        const normalized = normalize(query);
+        if (!normalized) return DESTINATIONS;
+        return DESTINATIONS.map((destination, index) => {
+          const city = normalize(destination.city);
+          const country = normalize(destination.country);
+          const code = normalize(destination.code);
+          const full = normalize(destination.value);
+          let score = null;
+          if (city.startsWith(normalized)) score = 0;
+          else if (full.startsWith(normalized)) score = 1;
+          else if (city.includes(normalized)) score = 2;
+          else if (code === normalized || code.startsWith(normalized)) score = 2;
+          else if (country.includes(normalized) || full.includes(normalized)) score = 3;
+          return score === null ? null : { destination, score, index };
+        })
+          .filter(Boolean)
+          .sort((a, b) => a.score - b.score || a.index - b.index)
+          .map((entry) => entry.destination);
+      }
+
+      function optionsMarkup(values, selected) {
+        return values
+          .map((value) => `<option value="${escapeHtml(value)}"${Number(value) === Number(selected) || value === selected ? ' selected' : ''}>${escapeHtml(value)}</option>`)
+          .join('');
+      }
+
+      const actualToday = startOfDay(new Date());
+      const designDate = startOfDay(new Date(2026, 11, 15));
+      const MIN_DATE = actualToday > designDate ? actualToday : designDate;
+      const DEFAULT_CHECKIN = MIN_DATE;
+      const DEFAULT_CHECKOUT = addDays(DEFAULT_CHECKIN, 1);
+
+      function createHotelFormController(root) {
+        const mode = root.dataset.hfForm || 'desktop';
+        const heroGrid = root.closest('.grid.grid-cols-12');
+        const heroSection = root.closest('section');
+        const state = {
+          destination: 'Karachi, Pakistan',
+          checkin: new Date(DEFAULT_CHECKIN),
+          checkout: new Date(DEFAULT_CHECKOUT),
+          nights: 1,
+          stayType: 'all',
+          rooms: [{ adults: 1, children: 0, nationality: 'Pakistan', expanded: true }],
+          freeCancellation: true,
+          openPopover: null,
+          calendarView: { year: DEFAULT_CHECKIN.getFullYear(), month: DEFAULT_CHECKIN.getMonth() },
+          suggestionIndex: -1,
+          filteredSuggestions: [],
+        };
+        let suppressSuggestionOpen = false;
+
+        const q = (selector) => root.querySelector(selector);
+        const qa = (selector) => [...root.querySelectorAll(selector)];
+        const dom = {
+          form: root,
+          destination: q('[data-hf-destination]'),
+          suggestions: q('[data-hf-suggestions]'),
+          nights: q('[data-hf-nights]'),
+          stayRadios: qa('[data-hf-stay-type]'),
+          freeCancellation: q('[data-hf-free-cancellation]'),
+          error: q('[data-hf-error]'),
+          date: {
+            checkin: {
+              control: q('[data-hf-date-control="checkin"]'),
+              trigger: q('[data-hf-date-trigger="checkin"]'),
+              calendar: q('[data-hf-calendar="checkin"]'),
+              hidden: q('[data-hf-date-input="checkin"]'),
+              label: q('[data-hf-date-label="checkin"]'),
+            },
+            checkout: {
+              control: q('[data-hf-date-control="checkout"]'),
+              trigger: q('[data-hf-date-trigger="checkout"]'),
+              calendar: q('[data-hf-calendar="checkout"]'),
+              hidden: q('[data-hf-date-input="checkout"]'),
+              label: q('[data-hf-date-label="checkout"]'),
+            },
+          },
+          roomsWrap: q('.td-hf-rooms-wrap'),
+          roomsTrigger: q('[data-hf-rooms-trigger]'),
+          roomsDrawer: q('[data-hf-rooms-drawer]'),
+          roomsList: q('[data-hf-rooms-list]'),
+          roomsSummary: q('[data-hf-rooms-summary]'),
+          addRoomButton: q('[data-hf-add-room]'),
+          addRoomLabel: q('[data-hf-add-room-label]'),
+          roomsLimit: q('[data-hf-rooms-limit]'),
+        };
+        dom.destinationWrap = dom.destination.closest('.td-hf-relative');
+
+        function getTotals() {
+          return state.rooms.reduce(
+            (totals, room) => ({
+              adults: totals.adults + room.adults,
+              children: totals.children + room.children,
+            }),
+            { adults: 0, children: 0 }
+          );
+        }
+
+        function getRoomSummary() {
+          const totals = getTotals();
+          const guests = totals.adults + totals.children;
+          const roomCount = state.rooms.length;
+          return `${roomCount} Room${roomCount === 1 ? '' : 's'}, ${guests} Guest${guests === 1 ? '' : 's'} · ${state.rooms[0]?.nationality || 'Pakistan'}`;
+        }
+
+        function getOccupancyText() {
+          const totals = getTotals();
+          const roomCount = state.rooms.length;
+          let text = `${roomCount} Room${roomCount === 1 ? '' : 's'} · ${totals.adults} Adult${totals.adults === 1 ? '' : 's'}`;
+          if (totals.children > 0) text += `, ${totals.children} Child${totals.children === 1 ? '' : 'ren'}`;
+          return text;
+        }
+
+        function getState() {
+          return {
+            destination: state.destination,
+            info: getDestinationInfo(state.destination),
+            checkin: toISO(state.checkin),
+            checkout: toISO(state.checkout),
+            nights: state.nights,
+            nightsBadge: `${state.nights} Night${state.nights === 1 ? '' : 's'}`,
+            dateRangeFull: `${formatDisplay(state.checkin)} – ${formatDisplay(state.checkout)}`,
+            dateRangeCompact: formatRangeCompact(state.checkin, state.checkout),
+            stayType: state.stayType,
+            roomsSummary: getRoomSummary(),
+            occupancyText: getOccupancyText(),
+            priceText: formatMoney(getDestinationInfo(state.destination).price),
+            freeCancellation: state.freeCancellation,
+          };
+        }
+
+        function refreshPopoverLayer() {
+          const open = Boolean(state.openPopover);
+          if (heroGrid) heroGrid.classList.toggle('td-hf-hero-grid-open', open);
+          if (heroSection) heroSection.classList.toggle('td-hf-hero-open', open);
+          root.classList.toggle('td-hf-popover-open', open);
+        }
+
+        function closeSuggestions(returnFocus = false) {
+          dom.suggestions.hidden = true;
+          dom.destination.setAttribute('aria-expanded', 'false');
+          dom.destination.removeAttribute('aria-activedescendant');
+          if (state.openPopover === 'suggestions') {
+            state.openPopover = null;
+            refreshPopoverLayer();
+          }
+          if (returnFocus) dom.destination.focus();
+        }
+
+        function closeCalendars(returnFocusType = null) {
+          ['checkin', 'checkout'].forEach((type) => {
+            const control = dom.date[type];
+            control.calendar.hidden = true;
+            control.control.classList.remove('is-open');
+            control.trigger.classList.remove('is-open');
+            control.trigger.setAttribute('aria-expanded', 'false');
+            if (returnFocusType === type) control.trigger.focus();
+          });
+          if (state.openPopover === 'calendar') {
+            state.openPopover = null;
+            refreshPopoverLayer();
+          }
+        }
+
+        function closeRooms(returnFocus = false) {
+          dom.roomsDrawer.hidden = true;
+          dom.roomsTrigger.setAttribute('aria-expanded', 'false');
+          dom.roomsWrap.classList.remove('is-open');
+          dom.roomsTrigger.classList.remove('is-open');
+          if (state.openPopover === 'rooms') {
+            state.openPopover = null;
+            refreshPopoverLayer();
+          }
+          if (returnFocus) dom.roomsTrigger.focus();
+        }
+
+        function closeAllPopovers() {
+          closeSuggestions();
+          closeCalendars();
+          closeRooms();
+        }
+
+        function ensureNightsOption(nights) {
+          dom.nights.querySelectorAll('option[data-custom-nights]').forEach((option) => {
+            if (Number(option.value) !== nights) option.remove();
+          });
+          const exists = [...dom.nights.options].some((option) => Number(option.value) === nights);
+          if (!exists) {
+            const option = document.createElement('option');
+            option.value = String(nights);
+            option.dataset.customNights = 'true';
+            option.textContent = `${nights} Night${nights === 1 ? '' : 's'}`;
+            dom.nights.append(option);
+          }
+          dom.nights.value = String(nights);
+        }
+
+        function syncCard() {
+          if (root.hidden) return;
+          if (mode === 'desktop' && typeof window.syncHeroCard === 'function') window.syncHeroCard();
+          if (mode === 'mobile' && typeof window.syncMobileHeroCard === 'function') window.syncMobileHeroCard();
+        }
+
+        function syncUI() {
+          if (dom.destination.value !== state.destination) dom.destination.value = state.destination;
+          dom.date.checkin.hidden.value = toISO(state.checkin);
+          dom.date.checkout.hidden.value = toISO(state.checkout);
+          dom.date.checkin.label.textContent = formatDisplay(state.checkin);
+          dom.date.checkout.label.textContent = formatDisplay(state.checkout);
+          ensureNightsOption(state.nights);
+          dom.stayRadios.forEach((radio) => {
+            radio.checked = radio.value === state.stayType;
+          });
+          dom.freeCancellation.checked = state.freeCancellation;
+          dom.roomsSummary.textContent = getRoomSummary();
+          const atLimit = state.rooms.length >= 4;
+          dom.addRoomButton.disabled = atLimit;
+          dom.addRoomLabel.textContent = atLimit ? '4 Rooms Added' : 'Add Room';
+          dom.roomsLimit.textContent = atLimit ? 'Maximum 4 rooms' : 'Up to 4 rooms';
+          syncCard();
+        }
+
+        function clearError() {
+          dom.error.hidden = true;
+          dom.error.textContent = '';
+        }
+
+        function showError(message, focusTarget) {
+          dom.error.textContent = message;
+          dom.error.hidden = false;
+          focusTarget?.focus();
+        }
+
+        function renderRooms() {
+          dom.roomsList.innerHTML = state.rooms
+            .map((room, index) => {
+              const expanded = room.expanded !== false;
+              return `
+                <section class="td-hf-room${expanded ? ' is-expanded' : ''}" data-hf-room-index="${index}">
+                  <div class="td-hf-room__header">
+                    <button class="td-hf-room__toggle" type="button" data-hf-toggle-room="${index}" aria-expanded="${expanded}">
+                      <span class="material-symbols-outlined" aria-hidden="true">${expanded ? 'expand_less' : 'expand_more'}</span>
+                      <span>Room ${index + 1}</span>
+                    </button>
+                    ${
+                      state.rooms.length > 1
+                        ? `<button class="td-hf-room__remove" type="button" data-hf-remove-room="${index}" aria-label="Remove Room ${index + 1}"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>`
+                        : ''
+                    }
+                  </div>
+                  <div class="td-hf-room__fields"${expanded ? '' : ' hidden'}>
+                    <label class="td-hf-room__field">
+                      <span>Adult(s)</span>
+                      <select class="td-hf-select td-hf-select--room" data-hf-room-index="${index}" data-hf-room-field="adults" aria-label="Room ${index + 1} adults">
+                        ${optionsMarkup([1, 2, 3, 4], room.adults)}
+                      </select>
+                    </label>
+                    <label class="td-hf-room__field">
+                      <span>Child(ren)</span>
+                      <select class="td-hf-select td-hf-select--room" data-hf-room-index="${index}" data-hf-room-field="children" aria-label="Room ${index + 1} children">
+                        ${optionsMarkup([0, 1, 2, 3], room.children)}
+                      </select>
+                    </label>
+                    <label class="td-hf-room__field">
+                      <span>Nationality</span>
+                      <select class="td-hf-select td-hf-select--room" data-hf-room-index="${index}" data-hf-room-field="nationality" aria-label="Room ${index + 1} nationality">
+                        ${NATIONALITIES.map((nationality) => `<option value="${escapeHtml(nationality)}"${nationality === room.nationality ? ' selected' : ''}>${escapeHtml(nationality)}</option>`).join('')}
+                      </select>
+                    </label>
+                  </div>
+                </section>
+              `;
+            })
+            .join('');
+        }
+
+        function openRooms() {
+          closeSuggestions();
+          closeCalendars();
+          state.openPopover = 'rooms';
+          dom.roomsDrawer.hidden = false;
+          dom.roomsTrigger.setAttribute('aria-expanded', 'true');
+          dom.roomsWrap.classList.add('is-open');
+          dom.roomsTrigger.classList.add('is-open');
+          refreshPopoverLayer();
+          window.requestAnimationFrame(() => {
+            dom.roomsList.querySelector('select')?.focus({ preventScroll: true });
+          });
+        }
+
+        function renderSuggestions() {
+          const items = state.filteredSuggestions;
+          dom.suggestions.innerHTML = items.length
+            ? items
+                .map(
+                  (destination, index) => `
+                    <button class="td-hf-suggestion${index === state.suggestionIndex ? ' is-active' : ''}" type="button" role="option" aria-selected="${index === state.suggestionIndex ? 'true' : 'false'}" data-hf-suggestion-index="${index}">
+                      <span class="td-hf-suggestion__main">
+                        <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                        <span class="td-hf-suggestion__copy">
+                          <strong>${escapeHtml(destination.city)}</strong>
+                          <small>${escapeHtml(destination.country)} · ${escapeHtml(destination.code)}</small>
+                        </span>
+                      </span>
+                      <span class="td-hf-suggestion__price">From ${escapeHtml(formatMoney(destination.price))}</span>
+                    </button>
+                  `
+                )
+                .join('')
+            : `<p class="td-hf-suggestion-empty">No saved destination matches “${escapeHtml(dom.destination.value)}”. You can still search this location.</p>`;
+        }
+
+        function openSuggestions() {
+          closeRooms();
+          closeCalendars();
+          state.openPopover = 'suggestions';
+          state.filteredSuggestions = filterDestinations(dom.destination.value);
+          state.suggestionIndex = -1;
+          renderSuggestions();
+          dom.suggestions.hidden = false;
+          dom.destination.setAttribute('aria-expanded', 'true');
+          refreshPopoverLayer();
+        }
+
+        function setSuggestionActive(index) {
+          if (!state.filteredSuggestions.length) return;
+          const count = state.filteredSuggestions.length;
+          state.suggestionIndex = (index + count) % count;
+          dom.suggestions.querySelectorAll('.td-hf-suggestion').forEach((button, buttonIndex) => {
+            const active = buttonIndex === state.suggestionIndex;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) button.scrollIntoView({ block: 'nearest' });
+          });
+        }
+
+        function chooseSuggestion(index) {
+          const destination = state.filteredSuggestions[index];
+          if (!destination) return;
+          state.destination = destination.value;
+          dom.destination.value = destination.value;
+          closeSuggestions();
+          clearError();
+          syncUI();
+          if (document.activeElement !== dom.destination) {
+            suppressSuggestionOpen = true;
+            dom.destination.focus();
+            suppressSuggestionOpen = false;
+          }
+        }
+
+        function renderCalendar(type) {
+          const control = dom.date[type];
+          const year = state.calendarView.year;
+          const month = state.calendarView.month;
+          const firstDay = new Date(year, month, 1);
+          const daysInMonth = new Date(year, month + 1, 0).getDate();
+          const leadingBlanks = firstDay.getDay();
+          const totalCells = Math.ceil((leadingBlanks + daysInMonth) / 7) * 7;
+          const minMonth = new Date(MIN_DATE.getFullYear(), MIN_DATE.getMonth(), 1);
+          const previousDisabled = compareDates(new Date(year, month, 1), minMonth) <= 0;
+          let cells = '';
+          for (let cell = 0; cell < totalCells; cell += 1) {
+            const dayNumber = cell - leadingBlanks + 1;
+            if (dayNumber < 1 || dayNumber > daysInMonth) {
+              cells += '<span class="td-hf-calendar__blank" aria-hidden="true"></span>';
+              continue;
+            }
+            const date = new Date(year, month, dayNumber);
+            const iso = toISO(date);
+            const disabled =
+              compareDates(date, MIN_DATE) < 0 ||
+              (type === 'checkout' && compareDates(date, state.checkin) <= 0);
+            const selected = sameDay(date, state[type]);
+            const inRange = compareDates(date, state.checkin) > 0 && compareDates(date, state.checkout) < 0;
+            const classes = ['td-hf-calendar__day', selected ? 'is-selected' : '', inRange ? 'is-range' : '', sameDay(date, MIN_DATE) ? 'is-today' : '']
+              .filter(Boolean)
+              .join(' ');
+            cells += `<button class="${classes}" type="button" data-hf-calendar-day="${iso}" aria-label="${formatLongDisplay(date)}" aria-selected="${selected ? 'true' : 'false'}"${disabled ? ' disabled' : ''}>${dayNumber}</button>`;
+          }
+          control.calendar.innerHTML = `
+            <div class="td-hf-calendar__header">
+              <button class="td-hf-calendar__nav" type="button" data-hf-calendar-nav="-1" aria-label="Previous month"${previousDisabled ? ' disabled' : ''}><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+              <strong class="td-hf-calendar__title" aria-live="polite">${MONTHS_LONG[month]} ${year}</strong>
+              <button class="td-hf-calendar__nav" type="button" data-hf-calendar-nav="1" aria-label="Next month"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+            </div>
+            <div class="td-hf-calendar__weekdays" aria-hidden="true">${WEEKDAYS.map((day) => `<span class="td-hf-calendar__weekday">${day}</span>`).join('')}</div>
+            <div class="td-hf-calendar__days" role="grid">${cells}</div>
+          `;
+        }
+
+        function openCalendar(type) {
+          closeRooms();
+          closeSuggestions();
+          closeCalendars();
+          state.openPopover = 'calendar';
+          state.calendarView = { year: state[type].getFullYear(), month: state[type].getMonth() };
+          const control = dom.date[type];
+          control.calendar.hidden = false;
+          control.control.classList.add('is-open');
+          control.trigger.classList.add('is-open');
+          control.trigger.setAttribute('aria-expanded', 'true');
+          refreshPopoverLayer();
+          renderCalendar(type);
+          window.requestAnimationFrame(() => {
+            const selected =
+              control.calendar.querySelector('.td-hf-calendar__day.is-selected:not(:disabled)') ||
+              control.calendar.querySelector('.td-hf-calendar__day:not(:disabled)');
+            selected?.focus({ preventScroll: true });
+          });
+        }
+
+        function selectDate(type, iso) {
+          const date = fromISO(iso);
+          if (!date) return;
+          if (type === 'checkin') {
+            state.checkin = date;
+            if (compareDates(state.checkout, state.checkin) <= 0) {
+              state.checkout = addDays(state.checkin, state.nights);
+            } else {
+              state.nights = diffDays(state.checkin, state.checkout);
+            }
+          } else {
+            if (compareDates(date, state.checkin) <= 0) return;
+            state.checkout = date;
+            state.nights = diffDays(state.checkin, state.checkout);
+          }
+          closeCalendars();
+          clearError();
+          syncUI();
+        }
+
+        function moveCalendar(delta) {
+          if (state.openPopover !== 'calendar') return;
+          const next = new Date(state.calendarView.year, state.calendarView.month + delta, 1);
+          const minMonth = new Date(MIN_DATE.getFullYear(), MIN_DATE.getMonth(), 1);
+          if (compareDates(next, minMonth) < 0) return;
+          state.calendarView = { year: next.getFullYear(), month: next.getMonth() };
+          renderCalendar(dom.date.checkin.calendar.hidden ? 'checkout' : 'checkin');
+        }
+
+        function handleCalendarKeyboard(event, type) {
+          if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+          const focused = document.activeElement;
+          if (!focused?.matches?.('[data-hf-calendar-day]')) return;
+          event.preventDefault();
+          const current = fromISO(focused.dataset.hfCalendarDay);
+          if (!current) return;
+          const delta = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : event.key === 'ArrowUp' ? -7 : 7;
+          const next = addDays(current, delta);
+          if (compareDates(next, MIN_DATE) < 0) return;
+          if (next.getMonth() !== state.calendarView.month || next.getFullYear() !== state.calendarView.year) {
+            state.calendarView = { year: next.getFullYear(), month: next.getMonth() };
+            renderCalendar(type);
+          }
+          dom.date[type].calendar.querySelector(`[data-hf-calendar-day="${toISO(next)}"]:not(:disabled)`)?.focus();
+        }
+
+        function buildSearchParams() {
+          const totals = getTotals();
+          const params = new URLSearchParams();
+          params.set('destination', state.destination.trim());
+          params.set('checkin', toISO(state.checkin));
+          params.set('checkout', toISO(state.checkout));
+          params.set('nights', String(state.nights));
+          params.set('stayType', state.stayType);
+          params.set('rooms', String(state.rooms.length));
+          params.set('adults', String(totals.adults));
+          params.set('children', String(totals.children));
+          params.set('nationality', state.rooms[0]?.nationality || 'Pakistan');
+          params.set('roomConfig', JSON.stringify(state.rooms.map(({ adults, children, nationality }) => ({ adults, children, nationality }))));
+          params.set('freeCancellation', state.freeCancellation ? '1' : '0');
+          return params;
+        }
+
+        function submitSearch(event) {
+          event.preventDefault();
+          clearError();
+          const destination = dom.destination.value.trim();
+          if (!destination) {
+            showError('Enter a destination, hotel, or location to search.', dom.destination);
+            return;
+          }
+          if (compareDates(state.checkout, state.checkin) <= 0) {
+            showError('Check-out date must be after your check-in date.', dom.date.checkout.trigger);
+            return;
+          }
+          state.destination = destination;
+          const params = buildSearchParams();
+          const url = `hotel-listing.html?${params.toString()}`;
+          const searchEvent = new CustomEvent('hotel-search', {
+            bubbles: true,
+            cancelable: true,
+            detail: { url, params, mode },
+          });
+          if (dom.form.dispatchEvent(searchEvent)) window.location.assign(url);
+        }
+
+        function bindEvents() {
+          dom.form.addEventListener('submit', submitSearch);
+          dom.destination.addEventListener('focus', () => {
+            if (!suppressSuggestionOpen) openSuggestions();
+          });
+          dom.destination.addEventListener('click', () => {
+            if (!suppressSuggestionOpen) openSuggestions();
+          });
+          dom.destination.addEventListener('input', () => {
+            state.destination = dom.destination.value;
+            clearError();
+            syncUI();
+            openSuggestions();
+          });
+          dom.destination.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowDown') {
+              event.preventDefault();
+              if (dom.suggestions.hidden) openSuggestions();
+              setSuggestionActive(state.suggestionIndex + 1);
+            } else if (event.key === 'ArrowUp') {
+              if (dom.suggestions.hidden) return;
+              event.preventDefault();
+              setSuggestionActive(state.suggestionIndex - 1);
+            } else if (event.key === 'Enter' && !dom.suggestions.hidden && state.suggestionIndex >= 0) {
+              event.preventDefault();
+              chooseSuggestion(state.suggestionIndex);
+            } else if (event.key === 'Escape' && !dom.suggestions.hidden) {
+              event.preventDefault();
+              closeSuggestions(true);
+            }
+          });
+          dom.destinationWrap.addEventListener('focusout', (event) => {
+            if (!dom.destinationWrap.contains(event.relatedTarget)) closeSuggestions();
+          });
+          dom.suggestions.addEventListener('pointerdown', (event) => event.preventDefault());
+          dom.suggestions.addEventListener('click', (event) => {
+            const option = event.target.closest('[data-hf-suggestion-index]');
+            if (option) chooseSuggestion(Number(option.dataset.hfSuggestionIndex));
+          });
+
+          dom.nights.addEventListener('change', () => {
+            state.nights = Math.max(1, Number(dom.nights.value) || 1);
+            state.checkout = addDays(state.checkin, state.nights);
+            clearError();
+            syncUI();
+          });
+
+          ['checkin', 'checkout'].forEach((type) => {
+            const control = dom.date[type];
+            control.trigger.addEventListener('click', () => {
+              if (state.openPopover === 'calendar' && !control.calendar.hidden) closeCalendars(type);
+              else openCalendar(type);
+            });
+            control.calendar.addEventListener('click', (event) => {
+              const nav = event.target.closest('[data-hf-calendar-nav]');
+              if (nav) {
+                event.stopPropagation();
+                moveCalendar(Number(nav.dataset.hfCalendarNav));
+                return;
+              }
+              const day = event.target.closest('[data-hf-calendar-day]');
+              if (day && !day.disabled) selectDate(type, day.dataset.hfCalendarDay);
+            });
+            control.calendar.addEventListener('keydown', (event) => handleCalendarKeyboard(event, type));
+          });
+
+          dom.roomsTrigger.addEventListener('click', () => {
+            if (state.openPopover === 'rooms') closeRooms(true);
+            else openRooms();
+          });
+          dom.roomsList.addEventListener('change', (event) => {
+            const select = event.target.closest('[data-hf-room-field]');
+            if (!select) return;
+            const room = state.rooms[Number(select.dataset.hfRoomIndex)];
+            if (!room) return;
+            if (select.dataset.hfRoomField === 'nationality') room.nationality = select.value;
+            else room[select.dataset.hfRoomField] = Number(select.value);
+            clearError();
+            syncUI();
+          });
+          dom.roomsList.addEventListener('click', (event) => {
+            const remove = event.target.closest('[data-hf-remove-room]');
+            if (remove) {
+              const index = Number(remove.dataset.hfRemoveRoom);
+              if (state.rooms.length > 1) {
+                state.rooms.splice(index, 1);
+                renderRooms();
+                syncUI();
+              }
+              return;
+            }
+            const toggle = event.target.closest('[data-hf-toggle-room]');
+            if (toggle) {
+              const room = state.rooms[Number(toggle.dataset.hfToggleRoom)];
+              if (!room) return;
+              room.expanded = room.expanded === false;
+              renderRooms();
+              syncUI();
+              dom.roomsList.querySelector(`[data-hf-toggle-room="${toggle.dataset.hfToggleRoom}"]`)?.focus({ preventScroll: true });
+            }
+          });
+          dom.roomsDrawer.addEventListener('click', (event) => event.stopPropagation());
+          dom.addRoomButton.addEventListener('click', () => {
+            if (state.rooms.length >= 4) return;
+            state.rooms.push({
+              adults: 2,
+              children: 0,
+              nationality: state.rooms[0]?.nationality || 'Pakistan',
+              expanded: true,
+            });
+            renderRooms();
+            syncUI();
+            window.requestAnimationFrame(() => {
+              dom.roomsList.querySelector(`[data-hf-room-index="${state.rooms.length - 1}"] select`)?.focus({ preventScroll: true });
+            });
+          });
+
+          dom.stayRadios.forEach((radio) => {
+            radio.addEventListener('change', () => {
+              if (radio.checked) {
+                state.stayType = radio.value;
+                syncCard();
+              }
+            });
+          });
+          dom.freeCancellation.addEventListener('change', () => {
+            state.freeCancellation = dom.freeCancellation.checked;
+          });
+
+          document.addEventListener('click', (event) => {
+            if (state.openPopover === 'rooms' && !dom.roomsWrap.contains(event.target)) closeRooms();
+            if (state.openPopover === 'suggestions' && !dom.destinationWrap.contains(event.target)) closeSuggestions();
+            if (
+              state.openPopover === 'calendar' &&
+              !dom.date.checkin.control.contains(event.target) &&
+              !dom.date.checkout.control.contains(event.target)
+            ) {
+              closeCalendars();
+            }
+          });
+
+          document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            if (state.openPopover === 'rooms') closeRooms(true);
+            else if (state.openPopover === 'suggestions') closeSuggestions(true);
+            else if (state.openPopover === 'calendar') {
+              closeCalendars(dom.date.checkin.calendar.hidden ? 'checkout' : 'checkin');
+            }
+          });
+        }
+
+        function init() {
+          renderRooms();
+          syncUI();
+          bindEvents();
+        }
+
+        return {
+          mode,
+          init,
+          getState,
+          closeAllPopovers,
+          syncUI,
+        };
+      }
+
+      function initHotelForms() {
+        const controllers = {};
+        const roots = document.querySelectorAll('[data-hf-form]');
+        roots.forEach((root) => {
+          const mode = root.dataset.hfForm;
+          if (mode) controllers[mode] = createHotelFormController(root);
+        });
+
+        window.TD_HOTEL_FORMS = {
+          getState(mode) {
+            return controllers[mode]?.getState();
+          },
+          closePopovers(mode) {
+            if (mode) controllers[mode]?.closeAllPopovers();
+            else Object.values(controllers).forEach((controller) => controller.closeAllPopovers());
+          },
+          sync(mode) {
+            if (mode) controllers[mode]?.syncUI();
+            else Object.values(controllers).forEach((controller) => controller.syncUI());
+          },
+        };
+
+        Object.values(controllers).forEach((controller) => controller.init());
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHotelForms, { once: true });
+      } else {
+        initHotelForms();
+      }
+    })();

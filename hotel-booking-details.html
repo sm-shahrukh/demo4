@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review your hotel booking details, payment status, accommodation information and voucher options with TravelDeals."
+    />
+    <title>Hotel Booking Details – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/hotel-shared.css?v=20261215-3" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/hotel-booking-details.css?v=20261215-1" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/hotel-booking-details.js?v=20261215-1"></script>
+  </head>
+  <body class="td-confirm-page">
+    <a class="td-confirm-skip" href="#bookingDetailsMain">Skip to booking details</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <!-- Mobile status bar -->
+    <div class="td-confirm-mobile-bar td-confirm-mobile">
+      <span class="td-confirm-status-pill" data-booking-status-pill>Unpaid</span>
+    </div>
+
+    <!-- Desktop hero -->
+    <section class="td-confirm-hero td-confirm-desktop" aria-labelledby="confirmDesktopTitle">
+      <svg
+        class="td-confirm-hero__art"
+        viewBox="0 0 1280 200"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g class="td-confirm-anim-radar" opacity="0.3">
+          <circle
+            cx="1150"
+            cy="70"
+            r="65"
+            stroke="#93C5FD"
+            stroke-width="1"
+            stroke-dasharray="5 7"
+          />
+          <circle
+            cx="1150"
+            cy="70"
+            r="40"
+            stroke="#F5B700"
+            stroke-width="1"
+            stroke-dasharray="3 8"
+          />
+        </g>
+        <path
+          id="confirmHeroArc"
+          d="M-20 160 Q 440 20, 960 110 T 1320 40"
+          stroke="#F5B700"
+          stroke-width="1.8"
+          class="td-confirm-anim-arc"
+        />
+        <circle
+          cx="960"
+          cy="110"
+          r="8"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="td-confirm-anim-beacon"
+        />
+        <circle cx="960" cy="110" r="3.5" fill="#F5B700" />
+        <g>
+          <path
+            d="M10 0 L3 -1.8 L-1.5 -8 L-3.5 -8 L-1 -1.5 L-6 -1.2 L-8.5 -3.5 L-10 -3.5 L-8.5 0 L-10 3.5 L-8.5 3.5 L-6 1.2 L-1 1.5 L-3.5 8 L-1.5 8 L3 1.8 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="11s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#confirmHeroArc" />
+          </animateMotion>
+        </g>
+      </svg>
+
+      <div class="td-confirm-container td-confirm-hero__inner">
+        <div>
+          <span class="td-confirm-hero__eyebrow">
+            <i class="td-confirm-beacon" aria-hidden="true"></i>
+            BOOKING ID · <span data-booking-id>74804E</span>
+          </span>
+          <h1 id="confirmDesktopTitle" class="td-confirm-hero__title">Hotel Confirmation</h1>
+          <p class="td-confirm-hero__meta" data-booking-hero-meta>
+            Mövenpick Hotel Karachi · 15/12/2026 – 16/12/2026 · 1 Night
+          </p>
+        </div>
+        <div class="td-confirm-hero__actions">
+          <span class="td-confirm-status-pill" data-booking-status-pill>Unpaid</span>
+          <button class="td-confirm-pdf" type="button" data-booking-pdf>
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="td-confirm-shell">
+      <main class="td-confirm-main" id="bookingDetailsMain">
+        <!-- Mobile hero -->
+        <div class="td-confirm-mobile-hero-wrap td-confirm-mobile">
+          <section class="td-confirm-mobile-hero" aria-labelledby="confirmMobileTitle">
+            <svg
+              class="td-confirm-mobile-hero__art"
+              viewBox="0 0 360 80"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <path
+                id="confirmMobileArc"
+                d="M-10 65 Q 160 10, 370 40"
+                stroke="#F5B700"
+                stroke-width="1.5"
+                class="td-confirm-anim-arc"
+              />
+              <circle cx="0" cy="0" r="3" fill="#F5B700">
+                <animateMotion dur="8s" repeatCount="indefinite">
+                  <mpath href="#confirmMobileArc" />
+                </animateMotion>
+              </circle>
+            </svg>
+            <div class="td-confirm-mobile-hero__copy">
+              <span class="td-confirm-mobile-hero__eyebrow">
+                <i class="td-confirm-beacon" aria-hidden="true"></i>
+                BOOKING ID · <span data-booking-id>74804E</span>
+              </span>
+              <h1 id="confirmMobileTitle">Hotel Confirmation</h1>
+            </div>
+            <button
+              class="td-confirm-mobile-pdf"
+              type="button"
+              data-booking-pdf
+              aria-label="Download booking voucher PDF"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              <span>PDF</span>
+            </button>
+          </section>
+        </div>
+
+        <div class="td-confirm-container">
+          <div class="td-confirm-toast" data-booking-toast role="status" aria-live="polite" hidden>
+            Voucher PDF prepared for Booking ID 74804E.
+          </div>
+
+          <!-- Mobile content -->
+          <div class="td-confirm-mobile-content td-confirm-mobile">
+            <section class="td-confirm-card td-confirm-payment-mobile" aria-labelledby="mobilePaymentTitle">
+              <h2
+                id="mobilePaymentTitle"
+                class="td-confirm-card__title td-confirm-card__title--plain"
+              >
+                Payment Information
+              </h2>
+              <div class="td-confirm-mobile-methods" role="radiogroup" aria-label="Payment method">
+                <label
+                  class="td-confirm-mobile-method is-active"
+                  data-confirm-method-card="debit"
+                >
+                  <span>Cash / Debit</span>
+                  <input
+                    type="radio"
+                    name="confirmPayMobile"
+                    value="debit"
+                    data-confirm-method
+                    checked
+                  />
+                </label>
+                <label
+                  class="td-confirm-mobile-method"
+                  data-confirm-method-card="branch"
+                >
+                  <span>Pay at Branch</span>
+                  <input
+                    type="radio"
+                    name="confirmPayMobile"
+                    value="branch"
+                    data-confirm-method
+                  />
+                </label>
+              </div>
+              <button class="td-confirm-pay td-confirm-mobile-pay" type="button" data-confirm-pay>
+                Pay Now
+              </button>
+            </section>
+
+            <section class="td-confirm-card" aria-labelledby="mobileHotelDetailsTitle">
+              <h2
+                id="mobileHotelDetailsTitle"
+                class="td-confirm-card__title td-confirm-card__title--bordered"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+                Hotel Details
+              </h2>
+              <div class="td-confirm-hotel-grid">
+                <div>
+                  <span>Hotel Name</span>
+                  <strong data-booking-hotel-name>Mövenpick Hotel Karachi</strong>
+                </div>
+                <div>
+                  <span>Hotel Status</span>
+                  <strong class="td-confirm-error-text" data-booking-status-label>
+                    Not Booked
+                  </strong>
+                </div>
+                <div>
+                  <span>Check In</span>
+                  <strong class="td-confirm-mono" data-booking-checkin>15/12/2026</strong>
+                </div>
+                <div>
+                  <span>Check Out</span>
+                  <strong class="td-confirm-mono" data-booking-checkout>16/12/2026</strong>
+                </div>
+                <div>
+                  <span>Total Nights</span>
+                  <strong class="td-confirm-mono" data-booking-nights-count>1</strong>
+                </div>
+                <div>
+                  <span>Total Price</span>
+                  <strong class="td-confirm-total-inline" data-booking-total>
+                    PKR 59,296.00
+                  </strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="td-confirm-card" aria-labelledby="mobileRoomDetailsTitle">
+              <h2
+                id="mobileRoomDetailsTitle"
+                class="td-confirm-card__title td-confirm-card__title--bordered"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">king_bed</span>
+                Room &amp; Guest Details
+              </h2>
+              <p class="td-confirm-room-summary" data-booking-room-summary>
+                Deluxe King Non Refundable · Room Only
+              </p>
+              <p class="td-confirm-copy" data-booking-guest-summary>
+                MR Muneeb Qureshi (Lead) · 1 Adult · 0 Childs
+              </p>
+              <p class="td-confirm-copy" data-booking-contact-summary>
+                muneebqureshi.work@gmail.com · 92412341234
+              </p>
+            </section>
+
+            <section class="td-confirm-contact-card td-confirm-contact-card--mobile">
+              <svg
+                class="td-confirm-contact-card__art"
+                viewBox="0 0 360 80"
+                fill="none"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+              >
+                <path
+                  id="confirmContactMobileArc"
+                  d="M-10 65 Q 160 10, 370 40"
+                  stroke="#F5B700"
+                  stroke-width="1.5"
+                  class="td-confirm-anim-arc"
+                />
+                <circle cx="0" cy="0" r="3" fill="#F5B700">
+                  <animateMotion dur="7s" repeatCount="indefinite">
+                    <mpath href="#confirmContactMobileArc" />
+                  </animateMotion>
+                </circle>
+              </svg>
+              <h2>
+                <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+                Booking Office Contact Number
+              </h2>
+              <p>
+                In case of emergency, call B2C on <strong>111 123 456</strong>. Tourism Dirham
+                Fee: Rs 11500 payable at property.
+              </p>
+            </section>
+          </div>
+
+          <!-- Desktop content -->
+          <div class="td-confirm-desktop-content td-confirm-desktop">
+            <section class="td-confirm-payment-row" aria-label="Payment information and total price">
+              <div class="td-confirm-card td-confirm-payment-card">
+                <div class="td-confirm-payment-card__head">
+                  <h2 class="td-confirm-card__title">Payment Information</h2>
+                  <span>Select Payment Method</span>
+                </div>
+                <div class="td-confirm-methods" role="radiogroup" aria-label="Payment method">
+                  <label class="td-confirm-method is-active" data-confirm-method-card="debit">
+                    <span class="td-confirm-method__main">
+                      <span class="td-confirm-method__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">credit_card</span>
+                      </span>
+                      <span class="td-confirm-method__copy">
+                        <strong>Cash / Debit</strong>
+                        <span>Pay using cash or debit card</span>
+                      </span>
+                    </span>
+                    <input
+                      type="radio"
+                      name="confirmPayDesktop"
+                      value="debit"
+                      data-confirm-method
+                      checked
+                    />
+                  </label>
+                  <label class="td-confirm-method" data-confirm-method-card="branch">
+                    <span class="td-confirm-method__main">
+                      <span class="td-confirm-method__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">storefront</span>
+                      </span>
+                      <span class="td-confirm-method__copy">
+                        <strong>Pay at Branch</strong>
+                        <span>Visit a branch to complete payment</span>
+                      </span>
+                    </span>
+                    <input
+                      type="radio"
+                      name="confirmPayDesktop"
+                      value="branch"
+                      data-confirm-method
+                    />
+                  </label>
+                </div>
+                <div class="td-confirm-payment-card__actions">
+                  <button class="td-confirm-pay" type="button" data-confirm-pay>Pay Now</button>
+                </div>
+              </div>
+
+              <aside class="td-confirm-price-card" aria-label="Total price">
+                <svg
+                  class="td-confirm-price-card__art"
+                  viewBox="0 0 360 160"
+                  fill="none"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <path
+                    id="confirmPriceArc"
+                    d="M-10 130 Q 160 20, 370 70"
+                    stroke="#F5B700"
+                    stroke-width="1.5"
+                    class="td-confirm-anim-arc"
+                  />
+                  <circle cx="0" cy="0" r="3" fill="#F5B700">
+                    <animateMotion dur="8s" repeatCount="indefinite">
+                      <mpath href="#confirmPriceArc" />
+                    </animateMotion>
+                  </circle>
+                </svg>
+                <div class="td-confirm-price-card__main">
+                  <span class="td-confirm-price-card__eyebrow">
+                    <i class="td-confirm-beacon" aria-hidden="true"></i>
+                    TOTAL PRICE
+                  </span>
+                  <strong class="td-confirm-price-card__value" data-booking-total>
+                    PKR 59,296.00
+                  </strong>
+                  <span class="td-confirm-price-card__meta" data-booking-price-meta>
+                    1 Night · Deluxe King Non Refundable
+                  </span>
+                </div>
+                <div class="td-confirm-price-card__status">
+                  Status: <strong data-booking-status-label>Not Booked</strong>
+                  <span data-booking-status-note>(Pending Payment)</span>
+                </div>
+              </aside>
+            </section>
+
+            <section class="td-confirm-bento" aria-label="Stay details">
+              <article class="td-confirm-card td-confirm-bento-card">
+                <h2 class="td-confirm-card__title td-confirm-card__title--bordered">
+                  <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+                  Hotel Details
+                </h2>
+                <div>
+                  <span class="td-confirm-field-label">Hotel Name</span>
+                  <strong class="td-confirm-field-title" data-booking-hotel-name>
+                    Mövenpick Hotel Karachi
+                  </strong>
+                </div>
+                <div>
+                  <span class="td-confirm-field-label">Hotel Address</span>
+                  <span class="td-confirm-copy" data-booking-hotel-address>
+                    Box 3918 Club Road 0 Karachi
+                  </span>
+                </div>
+                <div class="td-confirm-date-grid">
+                  <div>
+                    <span class="td-confirm-field-label">Check In</span>
+                    <strong class="td-confirm-mono" data-booking-checkin>15/12/2026</strong>
+                  </div>
+                  <div>
+                    <span class="td-confirm-field-label">Check Out</span>
+                    <strong class="td-confirm-mono" data-booking-checkout>16/12/2026</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="td-confirm-card td-confirm-bento-card">
+                <h2 class="td-confirm-card__title td-confirm-card__title--bordered">
+                  <span class="material-symbols-outlined" aria-hidden="true">
+                    confirmation_number
+                  </span>
+                  Accommodation Details
+                </h2>
+                <div>
+                  <span class="td-confirm-field-label">Booking ID</span>
+                  <strong class="td-confirm-booking-id" data-booking-id>74804E</strong>
+                </div>
+                <div>
+                  <span class="td-confirm-field-label">Booking Time</span>
+                  <span class="td-confirm-copy td-confirm-tabular" data-booking-time>
+                    Friday, 30 October 2026 19:58:07
+                  </span>
+                </div>
+                <div>
+                  <span class="td-confirm-field-label">Contact Email</span>
+                  <span class="td-confirm-copy" data-booking-email>
+                    muneebqureshi.work@gmail.com
+                  </span>
+                </div>
+                <div>
+                  <span class="td-confirm-field-label">Contact Phone</span>
+                  <span class="td-confirm-mono" data-booking-phone>92412341234</span>
+                </div>
+              </article>
+
+              <article class="td-confirm-card td-confirm-bento-card">
+                <h2 class="td-confirm-card__title td-confirm-card__title--bordered">
+                  <span class="material-symbols-outlined" aria-hidden="true">king_bed</span>
+                  Room Details
+                </h2>
+                <div>
+                  <span class="td-confirm-field-label">Room Name</span>
+                  <strong class="td-confirm-field-title" data-booking-room-name>
+                    Deluxe King Non Refundable
+                  </strong>
+                </div>
+                <div>
+                  <span class="td-confirm-field-label">Board Type</span>
+                  <span class="td-confirm-board-pill" data-booking-board>Room Only</span>
+                </div>
+                <div>
+                  <span class="td-confirm-field-label">Guests</span>
+                  <span class="td-confirm-copy" data-booking-guest-name>
+                    MR Muneeb Qureshi (Lead)
+                  </span>
+                </div>
+                <div>
+                  <span class="td-confirm-field-label">Occupancy</span>
+                  <span class="td-confirm-mono" data-booking-occupancy>1 Adult · 0 Childs</span>
+                </div>
+              </article>
+            </section>
+
+            <section class="td-confirm-info-grid" aria-label="Payment policies and additional information">
+              <article class="td-confirm-card td-confirm-info-card">
+                <h2>Payment &amp; Important Information</h2>
+                <div class="td-confirm-info-box">
+                  <p class="td-confirm-info-box__title">PAYMENT BY BOOKING OFFICE</p>
+                  <p>
+                    This voucher is valid as payment only for the above mentioned services. Any
+                    extra cost will be paid directly by the client.
+                  </p>
+                </div>
+                <div class="td-confirm-info-box td-confirm-info-box--stack">
+                  <p>
+                    Should be paid to the hotel directly:
+                    <strong>Tourism Dirham Fee - Rs 11500</strong>
+                  </p>
+                  <p>
+                    Infants 0-2 year(s) stay for free if using existing bedding. Children 3-6
+                    year(s) stay for free if using existing bedding. Guests 7 years and older are
+                    considered adults.
+                  </p>
+                </div>
+              </article>
+
+              <article class="td-confirm-card td-confirm-info-card td-confirm-info-card--spread">
+                <div class="td-confirm-info-list">
+                  <h2>Additional Information</h2>
+                  <p>
+                    <strong>Late Check-in:</strong> Inform the booking office if arriving after
+                    21:00 hours.
+                  </p>
+                  <p>
+                    <strong>Requests &amp; Charges:</strong> Bedding/smoking requests subject to
+                    availability. Resort fees and city taxes payable directly.
+                  </p>
+                  <p>
+                    <strong>Early Check-out:</strong> Liable to full charges; obtain an early
+                    check-out slip from the hotel.
+                  </p>
+                </div>
+                <div class="td-confirm-support-box">
+                  <strong>Booking Office B2C Support:</strong> Call
+                  <span>111 123 456</span> in case of any booking emergency.
+                </div>
+              </article>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div data-component="footer"></div>
+  </body>
+</html>
