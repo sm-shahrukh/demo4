@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review confirmed and released Umrah package reservations and manage passenger details with TravelDeals."
+    />
+    <title>Umrah Package Bookings – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/umrah-shared.css?v=20261215-1" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/umrah-bookings.css?v=20261215-1" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/umrah-bookings.js?v=20261215-1"></script>
+  </head>
+  <body class="td-umrah-page bud-page">
+    <a class="bud-skip" href="#budMain">Skip to Umrah bookings</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <!-- Mobile page bar -->
+    <div class="bud-mobile-bar bud-mobile">
+      <a class="bud-mobile-back" href="index.html#umrah">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Umrah</span>
+      </a>
+      <a class="bud-mobile-packages" href="umrah-listing.html">Packages</a>
+    </div>
+
+    <!-- Mobile hero -->
+    <div class="bud-mobile-hero-wrap bud-mobile">
+      <section class="bud-mobile-hero" aria-labelledby="budMobileTitle">
+        <span class="bud-mobile-hero__eyebrow">UMRAH RESERVATIONS</span>
+        <h1 id="budMobileTitle">Umrah Package Bookings</h1>
+        <p>Review reservations or add passenger passport details.</p>
+      </section>
+    </div>
+
+    <!-- Desktop hero -->
+    <section class="bud-hero bud-desktop" aria-labelledby="budDesktopTitle">
+      <img
+        class="bud-hero__bg"
+        src="images/kaaba.jpg"
+        alt=""
+        aria-hidden="true"
+      />
+      <svg
+        class="bud-hero__art"
+        viewBox="0 0 400 220"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          d="M20 180 Q 180 20, 380 80"
+          stroke="#F5B700"
+          stroke-width="2"
+          class="bud-anim-arc"
+        />
+        <circle
+          cx="380"
+          cy="80"
+          r="10"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="bud-anim-beacon"
+        />
+      </svg>
+
+      <div class="bud-container bud-hero__inner">
+        <div class="bud-hero__copy">
+          <span class="bud-hero__eyebrow">
+            <span class="material-symbols-outlined" aria-hidden="true">mosque</span>
+            UMRAH RESERVATIONS
+          </span>
+          <h1 id="budDesktopTitle">Umrah Package Bookings</h1>
+          <p>
+            Review confirmed and released Umrah package reservations or add passenger passport
+            details.
+          </p>
+        </div>
+        <a class="bud-browse-btn" href="umrah-listing.html">
+          <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+          <span>Browse Packages</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="bud-shell">
+      <main class="bud-main" id="budMain">
+        <p class="bud-visually-hidden" aria-live="polite" data-bud-status></p>
+
+        <div class="bud-container bud-content">
+          <!-- Mobile content -->
+          <div class="bud-mobile-content bud-mobile">
+            <div class="bud-mobile-tabs" role="group" aria-label="Filter bookings">
+              <button
+                class="bud-tab is-active"
+                type="button"
+                data-bud-filter="ALL"
+                aria-pressed="true"
+              >
+                All (<span data-bud-count="all">2</span>)
+              </button>
+              <button
+                class="bud-tab"
+                type="button"
+                data-bud-filter="CONFIRMED"
+                aria-pressed="false"
+              >
+                Confirmed (<span data-bud-count="confirmed">1</span>)
+              </button>
+              <button
+                class="bud-tab"
+                type="button"
+                data-bud-filter="RELEASED"
+                aria-pressed="false"
+              >
+                Released (<span data-bud-count="released">1</span>)
+              </button>
+            </div>
+            <div class="bud-mobile-list" data-bud-mobile-list></div>
+          </div>
+
+          <!-- Desktop content -->
+          <div class="bud-desktop-content bud-desktop">
+            <div class="bud-filter-bar">
+              <div class="bud-tabs" role="group" aria-label="Filter bookings">
+                <button
+                  class="bud-tab is-active"
+                  type="button"
+                  data-bud-filter="ALL"
+                  aria-pressed="true"
+                >
+                  All Bookings ( <span data-bud-count="all">2</span> )
+                </button>
+                <button
+                  class="bud-tab"
+                  type="button"
+                  data-bud-filter="CONFIRMED"
+                  aria-pressed="false"
+                >
+                  Confirmed ( <span data-bud-count="confirmed">1</span> )
+                </button>
+                <button
+                  class="bud-tab"
+                  type="button"
+                  data-bud-filter="RELEASED"
+                  aria-pressed="false"
+                >
+                  Released ( <span data-bud-count="released">1</span> )
+                </button>
+              </div>
+              <span class="bud-filter-hint">
+                Compact reservation view · Click to add passenger details
+              </span>
+            </div>
+
+            <div class="bud-desktop-list" data-bud-desktop-list></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div data-component="footer"></div>
+  </body>
+</html>

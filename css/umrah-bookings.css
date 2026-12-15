@@ -1,0 +1,1105 @@
+/* ==========================================================================
+   TravelDeals Umrah Bookings
+   ========================================================================== */
+
+:root {
+  --bud-navy: #0a2147;
+  --bud-cobalt: #1d4ed8;
+  --bud-gold: #f5b700;
+  --bud-gold-soft: #fef3c7;
+  --bud-ice-tint: #eff4fc;
+  --bud-ice-mist: #f7faff;
+  --bud-surface: #f7faff;
+  --bud-white: #ffffff;
+  --bud-text: #0a2147;
+  --bud-muted: #334155;
+  --bud-outline: #cbd5e1;
+  --bud-error: #ba1a1a;
+  --bud-font-body: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bud-font-display: "Bodoni Moda", Georgia, serif;
+  --bud-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bud-radius-md: 12px;
+  --bud-radius-lg: 16px;
+  --bud-radius-xl: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.bud-page {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--bud-surface);
+  color: var(--bud-text);
+  font-family: var(--bud-font-body);
+  font-size: 12px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
+  direction: ltr;
+  font-size: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.bud-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bud-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--bud-gold);
+  color: var(--bud-navy);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 120ms ease-out;
+}
+
+.bud-skip:focus {
+  transform: translateY(0);
+}
+
+.bud-page a:focus-visible,
+.bud-page button:focus-visible {
+  outline: 2px solid var(--bud-cobalt);
+  outline-offset: 2px;
+}
+
+.bud-shell {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+}
+
+.bud-main {
+  flex: 1;
+}
+
+.bud-container {
+  width: 100%;
+  max-width: 1328px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Responsive visibility */
+.bud-desktop {
+  display: none !important;
+}
+
+.bud-mobile {
+  display: block;
+}
+
+span.bud-mobile {
+  display: inline;
+}
+
+/* ==========================================================================
+   Mobile header and hero
+   ========================================================================== */
+
+.bud-mobile-bar {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--bud-outline);
+  background: var(--bud-white);
+}
+
+.bud-mobile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--bud-cobalt);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.bud-mobile-back .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.bud-mobile-packages {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bud-gold);
+  color: var(--bud-navy);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.bud-mobile-hero {
+  padding: 16px;
+  background: linear-gradient(135deg, var(--bud-navy), var(--bud-navy) 46%, var(--bud-cobalt));
+  color: var(--bud-white);
+}
+
+.bud-mobile-hero__eyebrow {
+  display: block;
+  color: var(--bud-gold);
+  font-family: var(--bud-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.bud-mobile-hero h1 {
+  margin: 2px 0 0;
+  color: var(--bud-white);
+  font-family: var(--bud-font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+}
+
+.bud-mobile-hero p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+.bud-content {
+  padding-top: 16px;
+  padding-bottom: 48px;
+}
+
+.bud-mobile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bud-mobile-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.bud-mobile-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.bud-tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 1px solid var(--bud-outline);
+  border-radius: 999px;
+  background: var(--bud-white);
+  color: var(--bud-navy);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.bud-tab:hover {
+  border-color: var(--bud-cobalt);
+}
+
+.bud-tab.is-active {
+  border-color: var(--bud-navy);
+  background: var(--bud-navy);
+  color: var(--bud-white);
+}
+
+/* ==========================================================================
+   Mobile cards
+   ========================================================================== */
+
+.bud-mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bud-mobile-card {
+  overflow: hidden;
+  border: 1px solid var(--bud-outline);
+  border-radius: var(--bud-radius-xl);
+  background: var(--bud-white);
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+}
+
+.bud-mobile-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  background: linear-gradient(90deg, var(--bud-navy), var(--bud-navy) 45%, var(--bud-cobalt));
+  color: var(--bud-white);
+}
+
+.bud-mobile-booking {
+  color: var(--bud-gold);
+  font-family: var(--bud-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.bud-status-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.bud-status-pill.is-confirmed {
+  background: var(--bud-gold);
+  color: var(--bud-navy);
+}
+
+.bud-status-pill.is-released {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--bud-white);
+}
+
+.bud-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--bud-navy);
+  animation: bud-beacon 2.4s ease-in-out infinite;
+}
+
+.bud-status-pill.is-released .bud-dot {
+  background: var(--bud-error);
+  animation: none;
+}
+
+.bud-mobile-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.bud-mobile-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bud-mobile-card__top h2 {
+  margin: 0;
+  color: var(--bud-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.bud-mobile-card__top p {
+  margin: 2px 0 0;
+  color: var(--bud-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+}
+
+.bud-mobile-flight {
+  width: 48px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.bud-mobile-hotels {
+  padding: 10px;
+  border-radius: var(--bud-radius-lg);
+  background: var(--bud-ice-mist);
+}
+
+.bud-mobile-hotels p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--bud-navy);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bud-mobile-hotels strong {
+  font-weight: 600;
+}
+
+.bud-mobile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.bud-mobile-total {
+  color: var(--bud-cobalt);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bud-mobile-cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bud-navy), var(--bud-cobalt));
+  color: var(--bud-white);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.14);
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.bud-mobile-cta:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.bud-mobile-cta .material-symbols-outlined {
+  color: var(--bud-gold);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Empty state
+   ========================================================================== */
+
+.bud-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 20px;
+  border: 1px solid var(--bud-outline);
+  border-radius: var(--bud-radius-xl);
+  background: var(--bud-white);
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+}
+
+.bud-empty > .material-symbols-outlined {
+  color: var(--bud-cobalt);
+  font-size: 40px;
+}
+
+.bud-empty h2 {
+  margin: 0;
+  color: var(--bud-navy);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.bud-empty p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--bud-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes bud-beacon {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes bud-arc-flow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bud-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bud-anim-arc {
+  animation: bud-arc-flow 10s linear infinite;
+}
+
+.bud-anim-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bud-beacon 2.4s ease-in-out infinite;
+}
+
+.bud-enter {
+  animation: bud-enter 380ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* ==========================================================================
+   Desktop layout
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+  .bud-desktop {
+    display: block !important;
+  }
+
+  span.bud-desktop {
+    display: inline !important;
+  }
+
+  .bud-mobile {
+    display: none !important;
+  }
+
+  .bud-container {
+    padding-inline: 24px;
+  }
+
+  .bud-hero.bud-desktop {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--bud-navy), var(--bud-navy) 46%, var(--bud-cobalt));
+    color: var(--bud-white);
+  }
+
+  .bud-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .bud-hero__art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 100%;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .bud-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 32px;
+  }
+
+  .bud-hero__copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bud-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--bud-gold);
+    font-family: var(--bud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .bud-hero__eyebrow .material-symbols-outlined {
+    font-size: 14px;
+  }
+
+  .bud-hero h1 {
+    margin: 0;
+    color: var(--bud-white);
+    font-family: var(--bud-font-display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 48px;
+    letter-spacing: -0.5px;
+  }
+
+  .bud-hero__copy p {
+    max-width: 600px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 22px;
+  }
+
+  .bud-browse-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--bud-gold);
+    color: var(--bud-navy);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.18), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    transition:
+      background-color 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  .bud-browse-btn:hover {
+    background: var(--bud-gold-soft);
+    transform: translateY(-1px);
+  }
+
+  .bud-browse-btn .material-symbols-outlined {
+    font-size: 14px;
+  }
+
+  .bud-content {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .bud-desktop-content.bud-desktop {
+    display: flex !important;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .bud-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px;
+    border: 1px solid var(--bud-outline);
+    border-radius: var(--bud-radius-xl);
+    background: var(--bud-white);
+    box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+  }
+
+  .bud-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bud-tab {
+    padding: 6px 16px;
+  }
+
+  .bud-filter-hint {
+    color: var(--bud-muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .bud-desktop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bud-card {
+    overflow: hidden;
+    border: 1px solid var(--bud-outline);
+    border-radius: var(--bud-radius-xl);
+    background: var(--bud-white);
+    box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+    transition:
+      box-shadow 180ms ease-out,
+      border-color 180ms ease-out,
+      transform 180ms ease-out;
+  }
+
+  .bud-card:hover {
+    border-color: var(--bud-cobalt);
+    box-shadow: 0 20px 25px -5px rgba(10, 33, 71, 0.1), 0 8px 10px -6px rgba(10, 33, 71, 0.06);
+    transform: translateY(-2px);
+  }
+
+  .bud-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    background: linear-gradient(90deg, var(--bud-navy), var(--bud-navy) 45%, var(--bud-cobalt));
+    color: var(--bud-white);
+  }
+
+  .bud-card__meta {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bud-booking-pill,
+  .bud-airline-pill,
+  .bud-pnr-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  .bud-booking-pill {
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--bud-white);
+    font-family: var(--bud-font-mono);
+    letter-spacing: 0.4px;
+  }
+
+  .bud-airline-pill {
+    padding: 2px 10px;
+    background: var(--bud-gold);
+    color: var(--bud-navy);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  .bud-pnr-pill {
+    padding: 2px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(10, 33, 71, 0.9);
+    color: var(--bud-gold);
+    font-family: var(--bud-font-mono);
+    letter-spacing: 0.4px;
+  }
+
+  .bud-created {
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--bud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  .bud-card__cta {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  .bud-card__cta:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+  }
+
+  .bud-card__cta.is-confirmed {
+    background: var(--bud-gold);
+    color: var(--bud-navy);
+  }
+
+  .bud-card__cta.is-released {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--bud-white);
+  }
+
+  .bud-card__cta .material-symbols-outlined {
+    font-size: 14px;
+  }
+
+  .bud-card__body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .bud-card__left {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bud-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bud-sector {
+    color: var(--bud-navy);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.1px;
+  }
+
+  .bud-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: var(--bud-navy);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .bud-pill--days {
+    background: var(--bud-ice-tint);
+  }
+
+  .bud-pill--room {
+    background: var(--bud-gold-soft);
+  }
+
+  .bud-pill--meal {
+    border: 1px solid var(--bud-outline);
+    background: var(--bud-ice-mist);
+    color: var(--bud-muted);
+    font-weight: 400;
+  }
+
+  .bud-baggage {
+    margin: 0;
+    color: var(--bud-muted);
+    font-family: var(--bud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .bud-flight-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--bud-outline);
+    border-radius: var(--bud-radius-lg);
+    background: var(--bud-ice-mist);
+    font-family: var(--bud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .bud-flight-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .bud-flight-row + .bud-flight-row {
+    padding-top: 6px;
+    border-top: 1px solid var(--bud-outline);
+  }
+
+  .bud-flight-route {
+    flex-shrink: 0;
+    color: var(--bud-cobalt);
+    font-weight: 700;
+  }
+
+  .bud-flight-row--inbound .bud-flight-route {
+    color: var(--bud-navy);
+  }
+
+  .bud-flight-mini {
+    width: 56px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .bud-flight-no {
+    flex-shrink: 0;
+    color: var(--bud-navy);
+  }
+
+  .bud-flight-time {
+    flex-shrink: 0;
+    color: var(--bud-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bud-card__middle {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bud-hotel-row {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bud-hotel-row .material-symbols-outlined {
+    color: var(--bud-cobalt);
+    font-size: 14px;
+  }
+
+  .bud-hotel-row__label {
+    flex-shrink: 0;
+    color: var(--bud-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+  }
+
+  .bud-hotel-row__value {
+    overflow: hidden;
+    color: var(--bud-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bud-pax-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 4px;
+  }
+
+  .bud-pax-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--bud-ice-tint);
+    color: var(--bud-navy);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .bud-pax-pill.is-seats {
+    background: var(--bud-navy);
+    color: var(--bud-white);
+  }
+
+  .bud-price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--bud-outline);
+    border-radius: var(--bud-radius-lg);
+    background: var(--bud-ice-mist);
+  }
+
+  .bud-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--bud-muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .bud-price-row strong {
+    color: var(--bud-navy);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bud-price-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--bud-outline);
+  }
+
+  .bud-price-total span {
+    color: var(--bud-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .bud-price-total strong {
+    color: var(--bud-cobalt);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    letter-spacing: -0.1px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bud-dot,
+  .bud-anim-beacon,
+  .bud-anim-arc,
+  .bud-enter {
+    animation: none !important;
+  }
+
+  .bud-tab,
+  .bud-card,
+  .bud-card__cta,
+  .bud-mobile-cta,
+  .bud-browse-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,1297 @@
+/* ==========================================================================
+   TravelDeals Umrah Booking Details
+   ========================================================================== */
+
+:root {
+  --tud-navy: #0a2147;
+  --tud-cobalt: #1d4ed8;
+  --tud-gold: #f5b700;
+  --tud-gold-soft: #fef3c7;
+  --tud-ice-tint: #eff4fc;
+  --tud-ice-mist: #f7faff;
+  --tud-surface: #f7faff;
+  --tud-white: #ffffff;
+  --tud-text: #0a2147;
+  --tud-muted: #334155;
+  --tud-outline: #cbd5e1;
+  --tud-error: #ba1a1a;
+  --tud-font-body: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --tud-font-display: "Bodoni Moda", Georgia, serif;
+  --tud-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tud-radius-sm: 8px;
+  --tud-radius-md: 12px;
+  --tud-radius-lg: 16px;
+  --tud-radius-xl: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.tud-page {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--tud-surface);
+  color: var(--tud-text);
+  font-family: var(--tud-font-body);
+  font-size: 12px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
+  direction: ltr;
+  font-size: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.tud-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--tud-gold);
+  color: var(--tud-navy);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 120ms ease-out;
+}
+
+.tud-skip:focus {
+  transform: translateY(0);
+}
+
+.tud-page a:focus-visible,
+.tud-page button:focus-visible,
+.tud-page input:focus-visible,
+.tud-page label:focus-within {
+  outline: 2px solid var(--tud-cobalt);
+  outline-offset: 2px;
+}
+
+.tud-page input:focus {
+  outline: none;
+}
+
+.tud-shell {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+}
+
+.tud-main {
+  flex: 1;
+}
+
+.tud-container {
+  width: 100%;
+  max-width: 1328px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Responsive visibility */
+.tud-desktop {
+  display: none !important;
+}
+
+.tud-mobile {
+  display: block;
+}
+
+span.tud-mobile {
+  display: inline;
+}
+
+/* ==========================================================================
+   Mobile header, hero and content
+   ========================================================================== */
+
+.tud-mobile-bar {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--tud-outline);
+  background: var(--tud-white);
+}
+
+.tud-mobile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tud-cobalt);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.tud-mobile-back .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.tud-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(245, 183, 0, 0.25);
+  color: var(--tud-navy);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.tud-status-pill--mobile {
+  background: var(--tud-gold);
+}
+
+.tud-status-pill i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--tud-navy);
+  animation: tud-beacon 2.4s ease-in-out infinite;
+}
+
+.tud-status-pill.is-released {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--tud-white);
+}
+
+.tud-status-pill.is-released i {
+  background: var(--tud-error);
+  animation: none;
+}
+
+.tud-status-pill--mobile.is-released {
+  background: var(--tud-ice-tint);
+  color: var(--tud-navy);
+}
+
+.tud-mobile-hero {
+  padding: 16px;
+  background: linear-gradient(135deg, var(--tud-navy), var(--tud-navy) 46%, var(--tud-cobalt));
+  color: var(--tud-white);
+}
+
+.tud-mobile-hero__eyebrow {
+  display: block;
+  color: var(--tud-gold);
+  font-family: var(--tud-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.tud-mobile-hero h1 {
+  margin: 2px 0 0;
+  color: var(--tud-white);
+  font-family: var(--tud-font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+}
+
+.tud-mobile-hero p {
+  margin: 2px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--tud-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.tud-content {
+  padding-top: 16px;
+  padding-bottom: 48px;
+}
+
+.tud-mobile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tud-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--tud-outline);
+  border-radius: var(--tud-radius-xl);
+  background: var(--tud-white);
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+}
+
+.tud-small-title {
+  margin: 0;
+  color: var(--tud-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tud-mobile-flight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tud-soft-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tud-gold-soft);
+  color: var(--tud-navy);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.tud-mobile-flight-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: var(--tud-radius-lg);
+  background: var(--tud-ice-mist);
+}
+
+.tud-mobile-flight-box > span {
+  color: var(--tud-navy);
+  font-family: var(--tud-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.tud-mobile-flight-box--outbound > span {
+  color: var(--tud-cobalt);
+}
+
+.tud-mobile-flight-box strong {
+  color: var(--tud-navy);
+  font-family: var(--tud-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tud-mobile-hotel > span {
+  display: block;
+  color: var(--tud-cobalt);
+  font-family: var(--tud-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.tud-mobile-hotel p {
+  margin: 2px 0 0;
+  color: var(--tud-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tud-mobile-hotel--divided {
+  padding-top: 8px;
+  border-top: 1px solid var(--tud-outline);
+}
+
+.tud-passengers-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tud-passenger-card {
+  gap: 10px;
+}
+
+.tud-passenger-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tud-passenger-card__head h2 {
+  margin: 0;
+  color: var(--tud-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tud-beacon-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--tud-gold);
+  animation: tud-beacon 2.4s ease-in-out infinite;
+}
+
+.tud-passenger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tud-input,
+.tud-table-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--tud-outline);
+  color: var(--tud-navy);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.tud-input {
+  height: 38px;
+  padding: 8px 12px;
+  border-radius: var(--tud-radius-md);
+  background: rgba(247, 250, 255, 0.4);
+}
+
+.tud-input--mono,
+.tud-table-input--mono {
+  font-family: var(--tud-font-mono);
+  letter-spacing: 0.4px;
+}
+
+.tud-input::placeholder,
+.tud-table-input::placeholder {
+  color: rgba(51, 65, 85, 0.58);
+}
+
+.tud-input:focus,
+.tud-table-input:focus {
+  border-color: var(--tud-cobalt);
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+}
+
+.tud-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tud-navy), var(--tud-cobalt));
+  color: var(--tud-white);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.14);
+  cursor: pointer;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.tud-save-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.tud-save-btn.is-saved {
+  background: linear-gradient(90deg, #0f766e, #047857);
+}
+
+.tud-save-btn--full {
+  width: 100%;
+  padding: 8px 16px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes tud-beacon {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes tud-arc-flow {
+  0% {
+    stroke-dashoffset: 260;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tud-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tud-anim-arc {
+  animation: tud-arc-flow 10s linear infinite;
+}
+
+.tud-anim-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tud-beacon 2.4s ease-in-out infinite;
+}
+
+.tud-enter {
+  animation: tud-enter 380ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* ==========================================================================
+   Desktop layout
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+  .tud-desktop {
+    display: block !important;
+  }
+
+  span.tud-desktop {
+    display: inline !important;
+  }
+
+  .tud-mobile {
+    display: none !important;
+  }
+
+  .tud-container {
+    padding-inline: 24px;
+  }
+
+  .tud-hero.tud-desktop {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 0 48px;
+    background: linear-gradient(135deg, var(--tud-navy), var(--tud-navy) 46%, var(--tud-cobalt));
+    color: var(--tud-white);
+  }
+
+  .tud-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .tud-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .tud-hero__copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tud-hero__back {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+    color: var(--tud-gold);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+  }
+
+  .tud-hero__back:hover {
+    text-decoration: underline;
+  }
+
+  .tud-hero__back .material-symbols-outlined {
+    font-size: 14px;
+  }
+
+  .tud-hero__eyebrow {
+    color: var(--tud-gold);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .tud-hero__copy h1 {
+    margin: 0;
+    color: var(--tud-white);
+    font-family: var(--tud-font-display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 48px;
+    letter-spacing: -0.5px;
+  }
+
+  .tud-hero__copy p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .tud-hero__status {
+    gap: 8px;
+    padding: 6px 16px;
+    background: var(--tud-gold);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.18), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  }
+
+  .tud-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 0;
+    padding-bottom: 48px;
+    margin-top: -24px;
+  }
+
+  .tud-desktop-content.tud-desktop {
+    display: flex !important;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .tud-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--tud-outline);
+    border-radius: var(--tud-radius-xl);
+    background: var(--tud-white);
+    box-shadow: 0 10px 15px -3px rgba(10, 33, 71, 0.12), 0 4px 6px -4px rgba(10, 33, 71, 0.08);
+  }
+
+  .tud-metric {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tud-metric__icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--tud-radius-sm);
+    background: var(--tud-ice-tint);
+    color: var(--tud-cobalt);
+  }
+
+  .tud-metric__icon--navy {
+    background: var(--tud-navy);
+    color: var(--tud-gold);
+  }
+
+  .tud-metric__icon .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .tud-metric__label {
+    display: block;
+    color: var(--tud-muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .tud-metric strong {
+    display: block;
+    color: var(--tud-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .tud-metric__mono {
+    font-family: var(--tud-font-mono);
+    font-size: 12px !important;
+    line-height: 16px !important;
+    letter-spacing: 0.4px;
+  }
+
+  .tud-metric--total {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .tud-metric__total {
+    color: var(--tud-cobalt) !important;
+    font-size: 18px !important;
+    line-height: 26px !important;
+    letter-spacing: -0.1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tud-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .tud-left-column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tud-card {
+    gap: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+  }
+
+  .tud-flight-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--tud-outline);
+  }
+
+  .tud-flight-head__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tud-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--tud-navy);
+    color: var(--tud-white);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .tud-flight-meta {
+    color: var(--tud-muted);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .tud-flight-head__pills {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tud-meal-pill,
+  .tud-transport-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    color: var(--tud-navy);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .tud-meal-pill {
+    background: var(--tud-ice-tint);
+  }
+
+  .tud-transport-pill {
+    background: var(--tud-gold-soft);
+  }
+
+  .tud-flight-segment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--tud-outline);
+    border-radius: var(--tud-radius-lg);
+    background: var(--tud-ice-mist);
+  }
+
+  .tud-flight-segment__point {
+    display: flex;
+    min-width: 70px;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tud-flight-segment__point--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .tud-flight-segment__eyebrow {
+    color: var(--tud-cobalt);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  .tud-flight-segment__eyebrow--navy {
+    color: var(--tud-navy);
+  }
+
+  .tud-flight-segment__eyebrow--muted {
+    color: var(--tud-muted);
+  }
+
+  .tud-flight-segment__point strong {
+    color: var(--tud-navy);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.1px;
+  }
+
+  .tud-flight-segment__time {
+    color: var(--tud-muted);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tud-flight-segment__center {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-inline: 16px;
+    color: var(--tud-navy);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .tud-flight-segment__center svg {
+    width: 100%;
+    height: 28px;
+  }
+
+  .tud-flight-segment__route {
+    color: var(--tud-muted);
+  }
+
+  .tud-hotel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .tud-hotel-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--tud-outline);
+    border-radius: var(--tud-radius-xl);
+    background: var(--tud-white);
+    box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+  }
+
+  .tud-hotel-card__icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--tud-radius-sm);
+    background: var(--tud-ice-tint);
+    color: var(--tud-cobalt);
+  }
+
+  .tud-hotel-card__icon .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  .tud-hotel-card__label {
+    display: block;
+    color: var(--tud-muted);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .tud-hotel-card strong {
+    display: block;
+    margin-top: 2px;
+    color: var(--tud-navy);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.1px;
+  }
+
+  .tud-hotel-card__sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--tud-muted);
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .tud-summary.tud-desktop {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+    padding: 24px;
+    border-radius: var(--tud-radius-xl);
+    background: linear-gradient(135deg, var(--tud-navy), var(--tud-navy) 48%, var(--tud-cobalt));
+    color: var(--tud-white);
+    box-shadow: 0 25px 50px -12px rgba(10, 33, 71, 0.34);
+  }
+
+  .tud-summary__art {
+    position: absolute;
+    top: -32px;
+    right: -32px;
+    width: 176px;
+    height: 176px;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .tud-summary__head,
+  .tud-summary__stats,
+  .tud-summary__prices,
+  .tud-summary__jump {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tud-summary__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tud-summary__booking {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--tud-gold);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .tud-status-pill--summary {
+    gap: 6px;
+    background: var(--tud-gold);
+  }
+
+  .tud-summary__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    text-align: center;
+  }
+
+  .tud-summary__stats > div {
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--tud-radius-md);
+    background: rgba(10, 33, 71, 0.8);
+  }
+
+  .tud-summary__stats strong {
+    display: block;
+    color: var(--tud-white);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tud-summary__stats span {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .tud-summary__stats .tud-summary__seats {
+    border-color: var(--tud-gold);
+    background: var(--tud-gold);
+  }
+
+  .tud-summary__stats .tud-summary__seats strong,
+  .tud-summary__stats .tud-summary__seats span {
+    color: var(--tud-navy);
+  }
+
+  .tud-summary__seats span {
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+  }
+
+  .tud-summary__prices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .tud-summary__prices > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tud-summary__prices > div > span {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .tud-summary__prices > div > strong {
+    color: var(--tud-white);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tud-summary__prices .tud-summary__total {
+    align-items: baseline;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .tud-summary__total > span {
+    color: var(--tud-white) !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .tud-summary__total > strong {
+    color: var(--tud-gold) !important;
+    font-family: var(--tud-font-body) !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    line-height: 28px !important;
+    letter-spacing: -0.1px !important;
+  }
+
+  .tud-summary__jump {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--tud-gold);
+    color: var(--tud-navy);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    transition: background-color 150ms ease-out;
+  }
+
+  .tud-summary__jump:hover {
+    background: var(--tud-gold-soft);
+  }
+
+  .tud-passengers-card {
+    gap: 16px;
+  }
+
+  .tud-passengers-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--tud-outline);
+  }
+
+  .tud-passengers-head > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tud-passengers-head h2 {
+    margin: 0;
+    color: var(--tud-navy);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .tud-passengers-head > span {
+    color: var(--tud-muted);
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+  }
+
+  .tud-table-wrap {
+    overflow-x: auto;
+  }
+
+  .tud-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .tud-table th {
+    padding: 8px 8px 8px 0;
+    border-bottom: 1px solid var(--tud-outline);
+    color: var(--tud-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .tud-table td {
+    padding: 12px 8px 12px 0;
+    border-bottom: 1px solid var(--tud-outline);
+    vertical-align: middle;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .tud-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .tud-passenger-id {
+    color: var(--tud-navy);
+    font-family: var(--tud-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .tud-table-input {
+    height: 32px;
+    padding: 4px 8px;
+    border-radius: var(--tud-radius-sm);
+    background: var(--tud-white);
+  }
+
+  .tud-table-input--date {
+    min-width: 96px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tud-table-input--name {
+    min-width: 104px;
+  }
+
+  .tud-table-input--age {
+    min-width: 82px;
+  }
+
+  .tud-table-input--passport {
+    min-width: 108px;
+    font-family: var(--tud-font-mono);
+    letter-spacing: 0.4px;
+  }
+
+  .tud-file-label {
+    position: relative;
+    display: inline-flex;
+    max-width: 120px;
+    cursor: pointer;
+  }
+
+  .tud-file-label input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .tud-file-label > span {
+    display: inline-block;
+    max-width: 120px;
+    overflow: hidden;
+    padding: 4px 10px;
+    border: 1px solid var(--tud-outline);
+    border-radius: var(--tud-radius-sm);
+    background: var(--tud-ice-mist);
+    color: var(--tud-navy);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: border-color 150ms ease-out;
+  }
+
+  .tud-file-label:hover > span {
+    border-color: var(--tud-cobalt);
+  }
+
+  .tud-align-right {
+    text-align: right !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tud-anim-beacon,
+  .tud-anim-arc,
+  .tud-beacon-dot,
+  .tud-enter,
+  .tud-status-pill i {
+    animation: none !important;
+  }
+
+  .tud-save-btn,
+  .tud-summary__jump,
+  .tud-file-label > span,
+  .tud-input,
+  .tud-table-input {
+    transition: none;
+  }
+}

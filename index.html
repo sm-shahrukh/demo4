@@ -27,8 +27,8 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
-    <link href="css/homepage.css?v=20261215-hotel-form-2" rel="stylesheet" />
-    <script defer src="js/homepage.js?v=20261215-hotel-form-2"></script>
+    <link href="css/homepage.css?v=20261215-umrah-search-2" rel="stylesheet" />
+    <script defer src="js/homepage.js?v=20261215-umrah-search-2"></script>
   </head>
   <body>
     <div class="td-home-desktop" data-home-view="desktop">
@@ -652,6 +652,20 @@
                       </button>
                       <button
                         role="tab"
+                        id="tab-umrah"
+                        aria-selected="false"
+                        onclick="switchSearchTab(&#39;umrah&#39;)"
+                        class="search-tab inline-flex items-center gap-gutter-sm pb-1.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-logo-cobalt font-label text-label-lg transition-colors duration-state-change"
+                      >
+                        <span
+                          class="material-symbols-outlined text-title-lg"
+                          aria-hidden="true"
+                          >mosque</span
+                        >
+                        <span data-design-text-token="label-lg">Umrah</span>
+                      </button>
+                      <button
+                        role="tab"
                         id="tab-visa"
                         aria-selected="false"
                         onclick="switchSearchTab(&#39;visa&#39;)"
@@ -1262,6 +1276,372 @@
                         <p
                           class="td-hf-error"
                           data-hf-error
+                          role="alert"
+                          hidden
+                        ></p>
+                      </form>
+                    </div>
+
+                    <!-- Umrah Panel -->
+                    <div
+                      role="tabpanel"
+                      id="panel-umrah"
+                      hidden
+                      class="search-panel td-us-panel td-us-panel--desktop"
+                    >
+                      <form
+                        class="td-us-form td-us-form--desktop flex flex-col gap-gutter-sm"
+                        data-us-form="desktop"
+                        action="umrah-listing.html"
+                        method="get"
+                        novalidate
+                      >
+                        <div
+                          class="grid grid-cols-12 gap-gutter-sm items-stretch"
+                        >
+                          <div class="col-span-5 td-us-relative">
+                            <label class="td-hf-field td-us-field">
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                aria-hidden="true"
+                                >flight_takeoff</span
+                              >
+                              <span class="td-us-field__body">
+                                <span class="td-us-field__label"
+                                  >Flying From</span
+                                >
+                                <select
+                                  data-us-origin
+                                  aria-label="Flying from"
+                                  class="td-us-select"
+                                >
+                                  <option
+                                    value="Karachi"
+                                    data-code="KHI"
+                                    data-airport="KHI, Jinnah International Airport"
+                                  >
+                                    Karachi (KHI)
+                                  </option>
+                                  <option
+                                    value="Lahore"
+                                    data-code="LHE"
+                                    data-airport="LHE, Allama Iqbal International Airport"
+                                  >
+                                    Lahore (LHE)
+                                  </option>
+                                  <option
+                                    value="Islamabad"
+                                    data-code="ISB"
+                                    data-airport="ISB, Islamabad International Airport"
+                                  >
+                                    Islamabad (ISB)
+                                  </option>
+                                  <option
+                                    value="Sialkot"
+                                    data-code="SKT"
+                                    data-airport="SKT, Sialkot International Airport"
+                                  >
+                                    Sialkot (SKT)
+                                  </option>
+                                  <option
+                                    value="Multan"
+                                    data-code="MUX"
+                                    data-airport="MUX, Multan International Airport"
+                                  >
+                                    Multan (MUX)
+                                  </option>
+                                  <option
+                                    value="Peshawar"
+                                    data-code="PEW"
+                                    data-airport="PEW, Bacha Khan International Airport"
+                                  >
+                                    Peshawar (PEW)
+                                  </option>
+                                </select>
+                                <span
+                                  data-us-origin-note
+                                  class="td-us-field__note"
+                                  >KHI, Jinnah International Airport</span
+                                >
+                              </span>
+                            </label>
+                          </div>
+
+                          <div class="col-span-4">
+                            <label class="td-hf-field td-us-field">
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                aria-hidden="true"
+                                >calendar_month</span
+                              >
+                              <span class="td-us-field__body">
+                                <span class="td-us-field__label"
+                                  >Travel Date</span
+                                >
+                                <span class="td-us-date-control">
+                                  <button
+                                    type="button"
+                                    data-us-date-trigger
+                                    aria-label="Choose travel date"
+                                    class="td-us-date-trigger"
+                                  >
+                                    <span data-us-date-display
+                                      >24 Nov '26</span
+                                    >
+                                  </button>
+                                  <input
+                                    data-us-date
+                                    type="date"
+                                    value="2026-11-24"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                    class="td-us-date-native"
+                                  />
+                                </span>
+                                <span
+                                  data-us-date-day
+                                  class="td-us-field__note"
+                                  >Tuesday</span
+                                >
+                              </span>
+                            </label>
+                          </div>
+
+                          <div
+                            class="col-span-3 td-us-relative td-us-travelers-wrap"
+                          >
+                            <button
+                              type="button"
+                              data-us-travelers-trigger
+                              aria-expanded="false"
+                              aria-haspopup="dialog"
+                              class="td-hf-field td-us-field td-us-travelers-trigger w-full"
+                            >
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                aria-hidden="true"
+                                >group</span
+                              >
+                              <span class="td-us-field__body">
+                                <span class="td-us-field__label"
+                                  >Travellers</span
+                                >
+                                <span
+                                  data-us-travelers-summary
+                                  class="td-us-travelers-summary"
+                                  >1 Traveler</span
+                                >
+                              </span>
+                              <span
+                                class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0 td-us-chevron"
+                                aria-hidden="true"
+                                >expand_more</span
+                              >
+                            </button>
+
+                            <div
+                              class="td-us-travelers-drawer"
+                              data-us-travelers-drawer
+                              role="dialog"
+                              aria-label="Select travellers"
+                              hidden
+                            >
+                              <div class="td-us-pax-row">
+                                <span class="td-us-pax-copy">
+                                  <strong>Adults</strong>
+                                  <small>Age 12+</small>
+                                </span>
+                                <span class="td-us-stepper">
+                                  <button
+                                    type="button"
+                                    data-us-pax="adults"
+                                    data-us-delta="-1"
+                                    aria-label="Remove one adult"
+                                  >
+                                    -
+                                  </button>
+                                  <span data-us-pax-value="adults">1</span>
+                                  <button
+                                    type="button"
+                                    data-us-pax="adults"
+                                    data-us-delta="1"
+                                    aria-label="Add one adult"
+                                  >
+                                    +
+                                  </button>
+                                </span>
+                              </div>
+                              <div class="td-us-pax-row">
+                                <span class="td-us-pax-copy">
+                                  <strong>Children</strong>
+                                  <small>Age 2-11</small>
+                                </span>
+                                <span class="td-us-stepper">
+                                  <button
+                                    type="button"
+                                    data-us-pax="children"
+                                    data-us-delta="-1"
+                                    aria-label="Remove one child"
+                                  >
+                                    -
+                                  </button>
+                                  <span data-us-pax-value="children">0</span>
+                                  <button
+                                    type="button"
+                                    data-us-pax="children"
+                                    data-us-delta="1"
+                                    aria-label="Add one child"
+                                  >
+                                    +
+                                  </button>
+                                </span>
+                              </div>
+                              <div class="td-us-pax-row">
+                                <span class="td-us-pax-copy">
+                                  <strong>Infants</strong>
+                                  <small>Under 2</small>
+                                </span>
+                                <span class="td-us-stepper">
+                                  <button
+                                    type="button"
+                                    data-us-pax="infants"
+                                    data-us-delta="-1"
+                                    aria-label="Remove one infant"
+                                  >
+                                    -
+                                  </button>
+                                  <span data-us-pax-value="infants">0</span>
+                                  <button
+                                    type="button"
+                                    data-us-pax="infants"
+                                    data-us-delta="1"
+                                    aria-label="Add one infant"
+                                  >
+                                    +
+                                  </button>
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="td-us-nights-block">
+                          <div class="td-us-nights-heading">
+                            <span>Number of nights</span>
+                            <span data-us-night-summary
+                              >7 Nights · Short stay</span
+                            >
+                          </div>
+                          <div
+                            class="td-us-night-grid"
+                            role="group"
+                            aria-label="Number of nights"
+                          >
+                            <button
+                              type="button"
+                              data-us-nights="7"
+                              data-us-night-note="Short stay"
+                              aria-pressed="true"
+                              class="td-us-night-btn is-active"
+                            >
+                              <span class="td-us-night-btn__main"
+                                >7 Nights</span
+                              >
+                              <span class="td-us-night-btn__note"
+                                >Short stay</span
+                              >
+                            </button>
+                            <button
+                              type="button"
+                              data-us-nights="10"
+                              data-us-night-note="Flexible stay"
+                              aria-pressed="false"
+                              class="td-us-night-btn"
+                            >
+                              <span class="td-us-night-btn__main"
+                                >10 Nights</span
+                              >
+                              <span class="td-us-night-btn__note"
+                                >Flexible stay</span
+                              >
+                            </button>
+                            <button
+                              type="button"
+                              data-us-nights="14"
+                              data-us-night-note="Two-week stay"
+                              aria-pressed="false"
+                              class="td-us-night-btn"
+                            >
+                              <span class="td-us-night-btn__main"
+                                >14 Nights</span
+                              >
+                              <span class="td-us-night-btn__note"
+                                >Two-week stay</span
+                              >
+                            </button>
+                            <button
+                              type="button"
+                              data-us-nights="21"
+                              data-us-night-note="Extended stay"
+                              aria-pressed="false"
+                              class="td-us-night-btn"
+                            >
+                              <span class="td-us-night-btn__main"
+                                >21 Nights</span
+                              >
+                              <span class="td-us-night-btn__note"
+                                >Extended stay</span
+                              >
+                            </button>
+                            <button
+                              type="button"
+                              data-us-nights="28"
+                              data-us-night-note="Full four weeks"
+                              aria-pressed="false"
+                              class="td-us-night-btn"
+                            >
+                              <span class="td-us-night-btn__main"
+                                >28 Nights</span
+                              >
+                              <span class="td-us-night-btn__note"
+                                >Full four weeks</span
+                              >
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="td-us-actions">
+                          <label class="td-us-transfers">
+                            <input
+                              type="checkbox"
+                              data-us-transfers
+                              checked
+                            />
+                            <span class="td-us-transfers__copy">
+                              <strong>Include airport transfers</strong>
+                              <small
+                                >Add transport between the airport and your
+                                hotel.</small
+                              >
+                            </span>
+                          </label>
+                          <button
+                            type="submit"
+                            data-us-submit
+                            class="td-us-submit"
+                          >
+                            <span
+                              class="material-symbols-outlined text-title-md"
+                              aria-hidden="true"
+                              >search</span
+                            >
+                            <span>Search Umrah</span>
+                          </button>
+                        </div>
+
+                        <p
+                          class="td-hf-error"
+                          data-us-error
                           role="alert"
                           hidden
                         ></p>
@@ -2210,6 +2590,95 @@
                             <circle cx="0" cy="0" r="4" fill="#FFFFFF"></circle>
                             <animateMotion dur="5s" repeatCount="indefinite">
                               <mpath href="#ins-orbit"></mpath>
+                            </animateMotion>
+                          </g>
+                        </svg>
+                      </div>
+
+                      <!-- 5. UMRAH STAGE (Departure Arc & Sacred Sanctuary) -->
+                      <div id="anim-stage-umrah" hidden>
+                        <svg
+                          viewBox="0 0 360 155"
+                          class="w-full h-32"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <line
+                            x1="20"
+                            y1="130"
+                            x2="340"
+                            y2="130"
+                            stroke="#93C5FD"
+                            stroke-opacity="0.35"
+                            stroke-width="1.5"
+                            stroke-dasharray="4 6"
+                          ></line>
+                          <path
+                            id="umrah-desktop-arc"
+                            d="M34 110 Q 174 24, 300 68"
+                            stroke="#F5B700"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            class="anim-arc"
+                          ></path>
+                          <circle
+                            cx="34"
+                            cy="110"
+                            r="10"
+                            fill="#93C5FD"
+                            fill-opacity="0.28"
+                            class="anim-beacon"
+                          ></circle>
+                          <circle cx="34" cy="110" r="4" fill="#93C5FD"></circle>
+
+                          <!-- Kaaba Silhouette -->
+                          <rect
+                            x="274"
+                            y="62"
+                            width="48"
+                            height="46"
+                            rx="4"
+                            fill="#0A2147"
+                            fill-opacity="0.9"
+                            stroke="#F5B700"
+                            stroke-width="1.8"
+                          ></rect>
+                          <rect
+                            x="274"
+                            y="75"
+                            width="48"
+                            height="7"
+                            fill="#F5B700"
+                            fill-opacity="0.92"
+                          ></rect>
+                          <rect
+                            x="291"
+                            y="91"
+                            width="12"
+                            height="17"
+                            rx="1.5"
+                            fill="#F5B700"
+                            fill-opacity="0.72"
+                          ></rect>
+                          <path
+                            d="M253 108 V84 M260 108 V70 M267 108 V84"
+                            stroke="#93C5FD"
+                            stroke-opacity="0.65"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                          ></path>
+
+                          <g>
+                            <path
+                              d="M10 0 L3 -1.8 L-1.5 -8 L-3.5 -8 L-1 -1.5 L-6 -1.2 L-8.5 -3.5 L-10 -3.5 L-8.5 0 L-10 3.5 L-8.5 3.5 L-6 1.2 L-1 1.5 L-3.5 8 L-1.5 8 L3 1.8 Z"
+                              fill="#F5B700"
+                            ></path>
+                            <animateMotion
+                              dur="6.5s"
+                              repeatCount="indefinite"
+                              rotate="auto"
+                            >
+                              <mpath href="#umrah-desktop-arc"></mpath>
                             </animateMotion>
                           </g>
                         </svg>
@@ -5560,7 +6029,7 @@
               id="m-search"
               class="relative z-10 px-gutter-md pt-10 flex flex-col gap-gutter-md"
             >
-              <!-- 4-Tab Compact Search Console -->
+              <!-- 5-Tab Compact Search Console -->
               <div
                 class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant ring-1 ring-logo-navy/10 shadow-xl p-3.5 flex flex-col gap-3 anim-hero-1"
               >
@@ -5575,11 +6044,11 @@
                   <option value="Kyoto (KIX)"></option>
                 </datalist>
 
-                <!-- 4 Service Tabs -->
+                <!-- 5 Service Tabs -->
                 <div
                   role="tablist"
                   aria-label="Booking services"
-                  class="grid grid-cols-4 gap-1 border-b border-light-outline-variant pb-2"
+                  class="grid grid-cols-5 gap-1 border-b border-light-outline-variant pb-2"
                 >
                   <button
                     id="m-tab-flights"
@@ -5610,6 +6079,21 @@
                       >hotel</span
                     >
                     <span>Hotels</span>
+                  </button>
+                  <button
+                    id="m-tab-umrah"
+                    role="tab"
+                    aria-selected="false"
+                    onclick="switchMobileSearch(&#39;umrah&#39;)"
+                    class="m-stab flex flex-col items-center gap-0.5 pb-1 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-sm"
+                    data-design-text-token="label-sm"
+                  >
+                    <span
+                      class="material-symbols-outlined text-title-md"
+                      aria-hidden="true"
+                      >mosque</span
+                    >
+                    <span>Umrah</span>
                   </button>
                   <button
                     id="m-tab-visa"
@@ -6165,6 +6649,340 @@
                     <p
                       class="td-hf-error"
                       data-hf-error
+                      role="alert"
+                      hidden
+                    ></p>
+                  </form>
+                </div>
+
+                <!-- 3. Umrah Mobile Panel -->
+                <div
+                  role="tabpanel"
+                  id="m-panel-umrah"
+                  hidden
+                  class="m-spanel td-us-panel td-us-panel--mobile"
+                >
+                  <form
+                    class="td-us-form td-us-form--mobile flex flex-col gap-2"
+                    data-us-form="mobile"
+                    action="umrah-listing.html"
+                    method="get"
+                    novalidate
+                  >
+                    <label class="td-hf-field td-us-field">
+                      <span
+                        class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                        aria-hidden="true"
+                        >flight_takeoff</span
+                      >
+                      <span class="td-us-field__body">
+                        <span class="td-us-field__label">Flying From</span>
+                        <select
+                          data-us-origin
+                          aria-label="Flying from"
+                          class="td-us-select"
+                        >
+                          <option
+                            value="Karachi"
+                            data-code="KHI"
+                            data-airport="KHI, Jinnah International Airport"
+                          >
+                            Karachi (KHI)
+                          </option>
+                          <option
+                            value="Lahore"
+                            data-code="LHE"
+                            data-airport="LHE, Allama Iqbal International Airport"
+                          >
+                            Lahore (LHE)
+                          </option>
+                          <option
+                            value="Islamabad"
+                            data-code="ISB"
+                            data-airport="ISB, Islamabad International Airport"
+                          >
+                            Islamabad (ISB)
+                          </option>
+                          <option
+                            value="Sialkot"
+                            data-code="SKT"
+                            data-airport="SKT, Sialkot International Airport"
+                          >
+                            Sialkot (SKT)
+                          </option>
+                          <option
+                            value="Multan"
+                            data-code="MUX"
+                            data-airport="MUX, Multan International Airport"
+                          >
+                            Multan (MUX)
+                          </option>
+                          <option
+                            value="Peshawar"
+                            data-code="PEW"
+                            data-airport="PEW, Bacha Khan International Airport"
+                          >
+                            Peshawar (PEW)
+                          </option>
+                        </select>
+                        <span
+                          data-us-origin-note
+                          class="td-us-field__note"
+                          >KHI, Jinnah International Airport</span
+                        >
+                      </span>
+                    </label>
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <label class="td-hf-field td-us-field min-w-0">
+                        <span
+                          class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                          aria-hidden="true"
+                          >calendar_month</span
+                        >
+                        <span class="td-us-field__body">
+                          <span class="td-us-field__label">Travel Date</span>
+                          <span class="td-us-date-control">
+                            <button
+                              type="button"
+                              data-us-date-trigger
+                              aria-label="Choose travel date"
+                              class="td-us-date-trigger"
+                            >
+                              <span data-us-date-display>24 Nov '26</span>
+                            </button>
+                            <input
+                              data-us-date
+                              type="date"
+                              value="2026-11-24"
+                              tabindex="-1"
+                              aria-hidden="true"
+                              class="td-us-date-native"
+                            />
+                          </span>
+                        </span>
+                      </label>
+
+                      <div class="td-us-relative td-us-travelers-wrap min-w-0">
+                        <button
+                          type="button"
+                          data-us-travelers-trigger
+                          aria-expanded="false"
+                          aria-haspopup="dialog"
+                          class="td-hf-field td-us-field td-us-travelers-trigger w-full"
+                        >
+                          <span
+                            class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                            aria-hidden="true"
+                            >group</span
+                          >
+                          <span class="td-us-field__body">
+                            <span class="td-us-field__label">Travellers</span>
+                            <span
+                              data-us-travelers-summary
+                              class="td-us-travelers-summary"
+                              >1 Traveler</span
+                            >
+                          </span>
+                          <span
+                            class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0 td-us-chevron"
+                            aria-hidden="true"
+                            >expand_more</span
+                          >
+                        </button>
+
+                        <div
+                          class="td-us-travelers-drawer"
+                          data-us-travelers-drawer
+                          role="dialog"
+                          aria-label="Select travellers"
+                          hidden
+                        >
+                          <div class="td-us-pax-row">
+                            <span class="td-us-pax-copy">
+                              <strong>Adults</strong>
+                              <small>Age 12+</small>
+                            </span>
+                            <span class="td-us-stepper">
+                              <button
+                                type="button"
+                                data-us-pax="adults"
+                                data-us-delta="-1"
+                                aria-label="Remove one adult"
+                              >
+                                -
+                              </button>
+                              <span data-us-pax-value="adults">1</span>
+                              <button
+                                type="button"
+                                data-us-pax="adults"
+                                data-us-delta="1"
+                                aria-label="Add one adult"
+                              >
+                                +
+                              </button>
+                            </span>
+                          </div>
+                          <div class="td-us-pax-row">
+                            <span class="td-us-pax-copy">
+                              <strong>Children</strong>
+                              <small>Age 2-11</small>
+                            </span>
+                            <span class="td-us-stepper">
+                              <button
+                                type="button"
+                                data-us-pax="children"
+                                data-us-delta="-1"
+                                aria-label="Remove one child"
+                              >
+                                -
+                              </button>
+                              <span data-us-pax-value="children">0</span>
+                              <button
+                                type="button"
+                                data-us-pax="children"
+                                data-us-delta="1"
+                                aria-label="Add one child"
+                              >
+                                +
+                              </button>
+                            </span>
+                          </div>
+                          <div class="td-us-pax-row">
+                            <span class="td-us-pax-copy">
+                              <strong>Infants</strong>
+                              <small>Under 2</small>
+                            </span>
+                            <span class="td-us-stepper">
+                              <button
+                                type="button"
+                                data-us-pax="infants"
+                                data-us-delta="-1"
+                                aria-label="Remove one infant"
+                              >
+                                -
+                              </button>
+                              <span data-us-pax-value="infants">0</span>
+                              <button
+                                type="button"
+                                data-us-pax="infants"
+                                data-us-delta="1"
+                                aria-label="Add one infant"
+                              >
+                                +
+                              </button>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="td-us-nights-block">
+                      <div class="td-us-nights-heading">
+                        <span>Number of nights</span>
+                        <span data-us-night-summary
+                          >7 Nights · Short stay</span
+                        >
+                      </div>
+                      <div
+                        class="td-us-night-grid"
+                        role="group"
+                        aria-label="Number of nights"
+                      >
+                        <button
+                          type="button"
+                          data-us-nights="7"
+                          data-us-night-note="Short stay"
+                          aria-pressed="true"
+                          class="td-us-night-btn is-active"
+                        >
+                          <span class="td-us-night-btn__main"
+                            >7 Nights</span
+                          >
+                          <span class="td-us-night-btn__note">Short stay</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-us-nights="10"
+                          data-us-night-note="Flexible stay"
+                          aria-pressed="false"
+                          class="td-us-night-btn"
+                        >
+                          <span class="td-us-night-btn__main"
+                            >10 Nights</span
+                          >
+                          <span class="td-us-night-btn__note"
+                            >Flexible stay</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          data-us-nights="14"
+                          data-us-night-note="Two-week stay"
+                          aria-pressed="false"
+                          class="td-us-night-btn"
+                        >
+                          <span class="td-us-night-btn__main"
+                            >14 Nights</span
+                          >
+                          <span class="td-us-night-btn__note"
+                            >Two-week stay</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          data-us-nights="21"
+                          data-us-night-note="Extended stay"
+                          aria-pressed="false"
+                          class="td-us-night-btn"
+                        >
+                          <span class="td-us-night-btn__main"
+                            >21 Nights</span
+                          >
+                          <span class="td-us-night-btn__note"
+                            >Extended stay</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          data-us-nights="28"
+                          data-us-night-note="Full four weeks"
+                          aria-pressed="false"
+                          class="td-us-night-btn"
+                        >
+                          <span class="td-us-night-btn__main"
+                            >28 Nights</span
+                          >
+                          <span class="td-us-night-btn__note"
+                            >Full four weeks</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+
+                    <label class="td-us-transfers">
+                      <input type="checkbox" data-us-transfers checked />
+                      <span class="td-us-transfers__copy">
+                        <strong>Include airport transfers</strong>
+                      </span>
+                    </label>
+
+                    <button
+                      type="submit"
+                      data-us-submit
+                      class="td-us-submit w-full"
+                    >
+                      <span
+                        class="material-symbols-outlined text-title-md"
+                        aria-hidden="true"
+                        >search</span
+                      >
+                      <span>Search Umrah</span>
+                    </button>
+
+                    <p
+                      class="td-hf-error"
+                      data-us-error
                       role="alert"
                       hidden
                     ></p>
@@ -6820,6 +7638,74 @@
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       ></path>
+                    </svg>
+                  </div>
+
+                  <div id="m-anim-stage-umrah" hidden>
+                    <svg
+                      viewBox="0 0 340 105"
+                      class="w-full h-20"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        id="umrah-mobile-arc"
+                        d="M28 78 Q 164 14, 282 50"
+                        stroke="#F5B700"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        class="anim-arc"
+                      ></path>
+                      <circle
+                        cx="28"
+                        cy="78"
+                        r="8"
+                        fill="#93C5FD"
+                        fill-opacity="0.28"
+                        class="anim-beacon"
+                      ></circle>
+                      <circle cx="28" cy="78" r="3.5" fill="#93C5FD"></circle>
+                      <rect
+                        x="262"
+                        y="56"
+                        width="42"
+                        height="39"
+                        rx="4"
+                        fill="#0A2147"
+                        fill-opacity="0.9"
+                        stroke="#F5B700"
+                        stroke-width="1.6"
+                      ></rect>
+                      <rect
+                        x="262"
+                        y="67"
+                        width="42"
+                        height="6"
+                        fill="#F5B700"
+                        fill-opacity="0.92"
+                      ></rect>
+                      <rect
+                        x="277"
+                        y="80"
+                        width="11"
+                        height="15"
+                        rx="1.5"
+                        fill="#F5B700"
+                        fill-opacity="0.72"
+                      ></rect>
+                      <g>
+                        <path
+                          d="M8.5 0 L2.5 -1.5 L-1.2 -7 L-3 -7 L-1 -1.2 L-5 -1 L-7 -3 L-8.5 -3 L-7 0 L-8.5 3 L-7 3 L-5 1 L-1 1.2 L-3 7 L-1.2 7 L2.5 1.5 Z"
+                          fill="#F5B700"
+                        ></path>
+                        <animateMotion
+                          dur="6s"
+                          repeatCount="indefinite"
+                          rotate="auto"
+                        >
+                          <mpath href="#umrah-mobile-arc"></mpath>
+                        </animateMotion>
+                      </g>
                     </svg>
                   </div>
                 </div>

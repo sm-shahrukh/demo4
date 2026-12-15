@@ -366,7 +366,7 @@
     return true;
   }
 
-  function buildBookingDetailsUrl() {
+  function buildPaymentLoadingUrl() {
     const extra = {
       room: state.room.slug,
       board: state.room.board,
@@ -380,7 +380,7 @@
     if (state.paymentMethod === "card") {
       extra.cardLast4 = dom.cardNumber.value.replace(/\D/g, "").slice(-4);
     }
-    return buildPageUrl("hotel-booking-details.html", extra);
+    return buildPageUrl("hotel-payment-loading.html", extra);
   }
 
   function bindEvents() {
@@ -409,7 +409,7 @@
     dom.form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!validatePayment()) return;
-      window.location.assign(buildBookingDetailsUrl());
+      window.location.assign(buildPaymentLoadingUrl());
     });
   }
 

@@ -1009,3 +1009,546 @@ animation: none !important;
   line-height: 16px;
 }
 
+/* ==========================================================================
+   Umrah search form inside the existing homepage
+   ========================================================================== */
+
+#panel-umrah,
+#m-panel-umrah {
+  position: relative;
+}
+
+.td-us-form {
+  width: 100%;
+}
+
+.td-us-relative {
+  position: relative;
+  min-width: 0;
+}
+
+.td-us-form .td-us-field {
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  margin: 0;
+  padding: 8px 11px;
+  cursor: default;
+}
+
+.td-us-form .td-us-field .material-symbols-outlined {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.td-us-travelers-trigger {
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+  cursor: pointer;
+  text-align: left;
+}
+
+.td-us-field__body {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.td-us-field__label {
+  overflow: hidden;
+  color: #64748b;
+  font-family: "Sora", sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: 0.15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-us-select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 22px 0 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2364748B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  background-size: 10px 7px;
+  box-shadow: none;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.td-us-date-control {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.td-us-date-trigger {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: left;
+  white-space: nowrap;
+  outline: none;
+  cursor: pointer;
+}
+
+.td-us-date-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.td-us-field__note {
+  overflow: hidden;
+  color: #64748b;
+  font-family: "Sora", sans-serif;
+  font-size: 9.5px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-us-travelers-summary {
+  overflow: hidden;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-us-chevron,
+.td-us-travelers-wrap.is-open .td-us-chevron {
+  transition: transform 180ms ease;
+}
+
+.td-us-travelers-wrap.is-open .td-us-chevron {
+  transform: rotate(180deg);
+}
+
+.td-us-travelers-drawer {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  width: min(286px, calc(100vw - 48px));
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.18),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.td-us-travelers-drawer[hidden] {
+  display: none;
+}
+
+.td-us-pax-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.td-us-pax-row + .td-us-pax-row {
+  border-top: 1px solid #e2e8f0;
+}
+
+.td-us-pax-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.td-us-pax-copy strong {
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.td-us-pax-copy small {
+  color: #64748b;
+  font-family: "Sora", sans-serif;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.td-us-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.td-us-stepper button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease-out,
+    background-color 120ms ease-out;
+}
+
+.td-us-stepper button:hover:not(:disabled) {
+  border-color: #1d4ed8;
+  background: #eff4fc;
+}
+
+.td-us-stepper button:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.td-us-stepper > span {
+  min-width: 18px;
+  color: #0a2147;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.td-us-nights-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.td-us-nights-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.td-us-nights-heading > span:first-child {
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.td-us-nights-heading > span:last-child {
+  color: #64748b;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.td-us-night-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.td-us-night-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease-out,
+    background-color 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.td-us-night-btn:hover {
+  border-color: #1d4ed8;
+}
+
+.td-us-night-btn.is-active {
+  border-color: #1d4ed8;
+  background: #eff4fc;
+  box-shadow: inset 0 0 0 1px #1d4ed8;
+}
+
+.td-us-night-btn__main {
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.td-us-night-btn__note {
+  overflow: hidden;
+  max-width: 100%;
+  color: #64748b;
+  font-family: "Sora", sans-serif;
+  font-size: 9.5px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-us-actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.td-us-transfers {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f7fbff;
+  cursor: pointer;
+  transition: border-color 120ms ease-out;
+}
+
+.td-us-transfers:hover {
+  border-color: #1d4ed8;
+}
+
+.td-us-transfers input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #1d4ed8;
+}
+
+.td-us-transfers__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.td-us-transfers__copy strong {
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.td-us-transfers__copy small {
+  overflow: hidden;
+  color: #64748b;
+  font-family: "Sora", sans-serif;
+  font-size: 10px;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-us-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #0a2147 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-family: "Sora", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 18px -10px rgba(10, 33, 71, 0.65);
+  transition:
+    opacity 120ms ease-out,
+    transform 120ms ease-out;
+}
+
+.td-us-submit:hover {
+  opacity: 0.95;
+}
+
+.td-us-submit:active {
+  transform: translateY(1px);
+}
+
+.td-us-submit:focus-visible {
+  outline: 3px solid rgba(29, 78, 216, 0.22);
+  outline-offset: 2px;
+}
+
+.td-us-submit .material-symbols-outlined {
+  color: #f5b700;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Mobile Umrah search form */
+#m-search [role="tablist"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+#m-search .m-stab {
+  min-width: 0;
+}
+
+#m-panel-umrah .td-us-field {
+  min-height: 56px;
+  gap: 6px;
+  padding: 8px 9px;
+}
+
+#m-panel-umrah .td-us-field .material-symbols-outlined {
+  font-size: 19px;
+}
+
+#m-panel-umrah .td-us-field__label {
+  font-size: 9.5px;
+  line-height: 13px;
+}
+
+#m-panel-umrah .td-us-select,
+#m-panel-umrah .td-us-date-trigger {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+#m-panel-umrah .td-us-field__note {
+  font-size: 8.5px;
+  line-height: 11px;
+}
+
+#m-panel-umrah .td-us-travelers-summary {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+#m-panel-umrah .td-us-travelers-trigger .td-us-chevron {
+  display: none;
+}
+
+#m-panel-umrah .td-us-travelers-drawer {
+  right: 0;
+  left: auto;
+  width: min(276px, calc(100vw - 48px));
+}
+
+#m-panel-umrah .td-us-nights-heading > span:last-child {
+  display: none;
+}
+
+#m-panel-umrah .td-us-night-grid {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+#m-panel-umrah .td-us-night-grid::-webkit-scrollbar {
+  display: none;
+}
+
+#m-panel-umrah .td-us-night-btn {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+#m-panel-umrah .td-us-night-btn__main {
+  font-size: 11px;
+}
+
+#m-panel-umrah .td-us-night-btn__note {
+  display: none;
+}
+
+#m-panel-umrah .td-us-actions {
+  flex-direction: column;
+  gap: 8px;
+}
+
+#m-panel-umrah .td-us-transfers {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+}
+
+#m-panel-umrah .td-us-transfers__copy small {
+  display: none;
+}
+
+#m-panel-umrah .td-us-submit {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+
+@media (max-width: 359px) {
+  #m-search .m-stab {
+    gap: 0;
+    font-size: 10px;
+    line-height: 14px;
+  }
+}
+

@@ -431,6 +431,30 @@ document.addEventListener('DOMContentLoaded', () => {
           mLeft.textContent = guests;
           mRight.textContent = 'From PKR 59,296';
         }
+      } else if (activeHeroTab === 'umrah') {
+        const umrahState = window.TD_UMRAH_FORMS?.getState('desktop') || {
+          from: 'Karachi',
+          fromCode: 'KHI',
+          dateLabel: "24 Nov '26",
+          nights: 7,
+          travelers: 1,
+          transfers: true,
+        };
+        const vis = getCityVisual('Makkah');
+        updateCardBackdrop(vis.img);
+        icon.textContent = 'mosque';
+        label.textContent = 'LIVE UMRAH RADAR';
+        badge.textContent = `${umrahState.nights} Nights`;
+        if (landmarkEl) {
+          landmarkEl.textContent = `${umrahState.from} → Makkah & Madinah · ${umrahState.dateLabel}`;
+        }
+        lCode.textContent = umrahState.fromCode;
+        lSub.textContent = umrahState.from;
+        mid.textContent = `${umrahState.nights} Nights`;
+        rCode.textContent = 'JED';
+        rSub.textContent = 'Makkah / Madinah';
+        mLeft.textContent = `${umrahState.travelers} Traveler${umrahState.travelers === 1 ? '' : 's'} · ${umrahState.transfers ? 'Transfers included' : 'No transfers'}`;
+        mRight.textContent = 'From PKR 223,000';
       } else if (activeHeroTab === 'visa') {
         const vFrom = document.getElementById('visa-from')?.value || 'Pakistan';
         const vTo = document.getElementById('visa-to')?.value || 'United Arab Emirates';
@@ -477,12 +501,14 @@ document.addEventListener('DOMContentLoaded', () => {
         t.classList.toggle('text-logo-navy', active);
         t.classList.toggle('border-transparent', !active);
         t.classList.toggle('text-light-on-surface-variant', !active);
+        const ic = t.querySelector('.material-symbols-outlined');
+        if (ic) ic.classList.toggle('text-logo-cobalt', active);
       });
       document.querySelectorAll('.search-panel').forEach(p => {
         if (p.id === 'panel-' + tabName) p.removeAttribute('hidden');
         else p.setAttribute('hidden', '');
       });
-      ['flights', 'hotels', 'visa', 'insurance'].forEach(s => {
+      ['flights', 'hotels', 'umrah', 'visa', 'insurance'].forEach(s => {
         const stage = document.getElementById('anim-stage-' + s);
         if (stage) {
           if (s === tabName) stage.removeAttribute('hidden');
@@ -490,6 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
       if (tabName !== 'hotels') window.TD_HOTEL_FORMS?.closePopovers('desktop');
+      if (tabName !== 'umrah') window.TD_UMRAH_FORMS?.closePopovers('desktop');
       syncHeroCard();
     }
 
@@ -909,6 +936,23 @@ let mActiveTab = 'flights';
           mLeft.textContent = guests;
           mRight.textContent = 'PKR 59,296+';
         }
+      } else if (mActiveTab === 'umrah') {
+        const umrahState = window.TD_UMRAH_FORMS?.getState('mobile') || {
+          from: 'Karachi',
+          fromCode: 'KHI',
+          dateLabel: "24 Nov '26",
+          nights: 7,
+          travelers: 1,
+          transfers: true,
+        };
+        const vis = mGetCityVisual('Makkah');
+        if (photo) photo.src = vis.img;
+        icon.textContent = 'mosque';
+        label.textContent = 'LIVE UMRAH RADAR';
+        badge.textContent = `${umrahState.nights} Nights`;
+        landmarkEl.textContent = `${umrahState.from} → Makkah & Madinah · ${umrahState.dateLabel}`;
+        mLeft.textContent = `${umrahState.travelers} Traveler${umrahState.travelers === 1 ? '' : 's'} · ${umrahState.transfers ? 'Transfers' : 'No transfers'}`;
+        mRight.textContent = 'From PKR 223,000+';
       } else if (mActiveTab === 'visa') {
         const vFrom = document.getElementById('m-visa-from')?.value || 'Pakistan';
         const vTo = document.getElementById('m-visa-to')?.value || 'UAE';
@@ -957,7 +1001,7 @@ let mActiveTab = 'flights';
         if (p.id === 'm-panel-' + tab) p.removeAttribute('hidden');
         else p.setAttribute('hidden', '');
       });
-      ['flights', 'hotels', 'visa', 'insurance'].forEach(s => {
+      ['flights', 'hotels', 'umrah', 'visa', 'insurance'].forEach(s => {
         const stage = document.getElementById('m-anim-stage-' + s);
         if (stage) {
           if (s === tab) stage.removeAttribute('hidden');
@@ -965,6 +1009,7 @@ let mActiveTab = 'flights';
         }
       });
       if (tab !== 'hotels') window.TD_HOTEL_FORMS?.closePopovers('mobile');
+      if (tab !== 'umrah') window.TD_UMRAH_FORMS?.closePopovers('mobile');
       syncMobileHeroCard();
     }
 
@@ -1874,5 +1919,376 @@ let mActiveTab = 'flights';
         document.addEventListener('DOMContentLoaded', initHotelForms, { once: true });
       } else {
         initHotelForms();
+      }
+    })();
+
+    /* ======================================================================
+       Umrah search form inside the existing homepage
+       ====================================================================== */
+    (() => {
+      'use strict';
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const WEEKDAYS_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const NIGHT_NOTES = {
+        7: 'Short stay',
+        10: 'Flexible stay',
+        14: 'Two-week stay',
+        21: 'Extended stay',
+        28: 'Full four weeks',
+      };
+      const PAX_LIMITS = {
+        adults: { min: 1, max: 9 },
+        children: { min: 0, max: 9 },
+        infants: { min: 0, max: 9 },
+      };
+
+      function parseISODate(value) {
+        const parts = String(value || '').split('-').map(Number);
+        if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) return null;
+        const date = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 || date.getDate() !== parts[2]) return null;
+        return date;
+      }
+
+      function formatDateLabel(date) {
+        if (!date) return 'Select date';
+        return `${date.getDate()} ${MONTHS_SHORT[date.getMonth()]} '${String(date.getFullYear()).slice(-2)}`;
+      }
+
+      function createUmrahFormController(root) {
+        const mode = root.dataset.usForm || 'desktop';
+        const heroGrid = root.closest('.grid.grid-cols-12');
+        const heroSection = root.closest('section');
+        const initialDate = root.querySelector('[data-us-date]')?.value || '2026-11-24';
+        const initialOrigin = root.querySelector('[data-us-origin]')?.value || 'Karachi';
+        const state = {
+          origin: initialOrigin,
+          date: initialDate,
+          nights: 7,
+          adults: 1,
+          children: 0,
+          infants: 0,
+          transfers: root.querySelector('[data-us-transfers]')?.checked !== false,
+          openPopover: null,
+        };
+
+        const q = (selector) => root.querySelector(selector);
+        const qa = (selector) => [...root.querySelectorAll(selector)];
+        const dom = {
+          form: root,
+          origin: q('[data-us-origin]'),
+          originNote: q('[data-us-origin-note]'),
+          date: q('[data-us-date]'),
+          dateTrigger: q('[data-us-date-trigger]'),
+          dateDisplay: q('[data-us-date-display]'),
+          dateDay: q('[data-us-date-day]'),
+          travelersWrap: q('.td-us-travelers-wrap'),
+          travelersTrigger: q('[data-us-travelers-trigger]'),
+          travelersDrawer: q('[data-us-travelers-drawer]'),
+          travelersSummary: q('[data-us-travelers-summary]'),
+          paxButtons: qa('[data-us-pax]'),
+          paxValues: {
+            adults: q('[data-us-pax-value="adults"]'),
+            children: q('[data-us-pax-value="children"]'),
+            infants: q('[data-us-pax-value="infants"]'),
+          },
+          nightButtons: qa('[data-us-nights]'),
+          nightSummary: q('[data-us-night-summary]'),
+          transfers: q('[data-us-transfers]'),
+          submit: q('[data-us-submit]'),
+          error: q('[data-us-error]'),
+        };
+
+        function getOriginInfo() {
+          const option = dom.origin?.selectedOptions?.[0];
+          const code = (option?.dataset.code || state.origin.slice(0, 3) || 'KHI').toUpperCase();
+          const airport = option?.dataset.airport || `${code}, ${state.origin} International Airport`;
+          return { code, airport };
+        }
+
+        function getTravelersTotal() {
+          return state.adults + state.children + state.infants;
+        }
+
+        function getState() {
+          const date = parseISODate(state.date);
+          const info = getOriginInfo();
+          return {
+            from: state.origin,
+            fromCode: info.code,
+            airport: info.airport,
+            departureDate: date ? state.date : '',
+            dateLabel: formatDateLabel(date),
+            month: date ? MONTHS_SHORT[date.getMonth()] : '',
+            nights: Number(state.nights),
+            nightNote: NIGHT_NOTES[Number(state.nights)] || '',
+            adults: state.adults,
+            children: state.children,
+            infants: state.infants,
+            travelers: getTravelersTotal(),
+            transfers: state.transfers,
+          };
+        }
+
+        function refreshPopoverLayer() {
+          const open = state.openPopover === 'travelers';
+          if (heroGrid) heroGrid.classList.toggle('td-hf-hero-grid-open', open);
+          if (heroSection) heroSection.classList.toggle('td-hf-hero-open', open);
+          root.classList.toggle('td-hf-popover-open', open);
+        }
+
+        function closeTravelers(returnFocus = false) {
+          dom.travelersDrawer.hidden = true;
+          dom.travelersTrigger.setAttribute('aria-expanded', 'false');
+          dom.travelersWrap.classList.remove('is-open');
+          dom.travelersTrigger.classList.remove('is-open');
+          if (state.openPopover === 'travelers') {
+            state.openPopover = null;
+            refreshPopoverLayer();
+          }
+          if (returnFocus) dom.travelersTrigger.focus();
+        }
+
+        function openTravelers() {
+          closeTravelers();
+          state.openPopover = 'travelers';
+          dom.travelersDrawer.hidden = false;
+          dom.travelersTrigger.setAttribute('aria-expanded', 'true');
+          dom.travelersWrap.classList.add('is-open');
+          dom.travelersTrigger.classList.add('is-open');
+          refreshPopoverLayer();
+          window.requestAnimationFrame(() => {
+            const target =
+              dom.travelersDrawer.querySelector('[data-us-pax="adults"][data-us-delta="1"]') ||
+              dom.travelersDrawer.querySelector('button:not(:disabled)');
+            target?.focus({ preventScroll: true });
+          });
+        }
+
+        function closeAllPopovers() {
+          closeTravelers();
+        }
+
+        function syncCard() {
+          if (root.hidden) return;
+          if (mode === 'desktop' && typeof window.syncHeroCard === 'function') window.syncHeroCard();
+          if (mode === 'mobile' && typeof window.syncMobileHeroCard === 'function') window.syncMobileHeroCard();
+        }
+
+        function syncUI() {
+          if (dom.origin.value !== state.origin) dom.origin.value = state.origin;
+          dom.originNote.textContent = getOriginInfo().airport;
+          if (dom.date.value !== state.date) dom.date.value = state.date;
+          const date = parseISODate(state.date);
+          const dateLabel = formatDateLabel(date);
+          if (dom.dateDisplay) dom.dateDisplay.textContent = dateLabel;
+          if (dom.dateTrigger) {
+            dom.dateTrigger.setAttribute('aria-label', `Choose travel date, currently ${dateLabel}`);
+          }
+          if (dom.dateDay) dom.dateDay.textContent = date ? WEEKDAYS_LONG[date.getDay()] : '';
+
+          const total = getTravelersTotal();
+          dom.travelersSummary.textContent = `${total} Traveler${total === 1 ? '' : 's'}`;
+          ['adults', 'children', 'infants'].forEach((field) => {
+            if (dom.paxValues[field]) dom.paxValues[field].textContent = String(state[field]);
+          });
+          dom.paxButtons.forEach((button) => {
+            const field = button.dataset.usPax;
+            const delta = Number(button.dataset.usDelta);
+            const limits = PAX_LIMITS[field];
+            if (!limits) return;
+            button.disabled = delta < 0 ? state[field] <= limits.min : state[field] >= limits.max;
+          });
+
+          dom.nightButtons.forEach((button) => {
+            const active = Number(button.dataset.usNights) === Number(state.nights);
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          if (dom.nightSummary) {
+            const note = NIGHT_NOTES[Number(state.nights)] || '';
+            dom.nightSummary.textContent = `${state.nights} Nights${note ? ` · ${note}` : ''}`;
+          }
+          dom.transfers.checked = state.transfers;
+          syncCard();
+        }
+
+        function clearError() {
+          dom.error.hidden = true;
+          dom.error.textContent = '';
+        }
+
+        function showError(message, focusTarget) {
+          dom.error.textContent = message;
+          dom.error.hidden = false;
+          focusTarget?.focus();
+        }
+
+        function buildSearchParams() {
+          const info = getOriginInfo();
+          const date = parseISODate(state.date);
+          const params = new URLSearchParams();
+          params.set('from', state.origin);
+          params.set('fromCode', info.code);
+          params.set('airport', info.airport);
+          params.set('departureDate', state.date);
+          params.set('month', date ? MONTHS_SHORT[date.getMonth()] : '');
+          params.set('nights', String(state.nights));
+          params.set('adults', String(state.adults));
+          params.set('children', String(state.children));
+          params.set('infants', String(state.infants));
+          params.set('travelers', String(getTravelersTotal()));
+          params.set('transfers', state.transfers ? '1' : '0');
+          return params;
+        }
+
+        function submitSearch(event) {
+          event.preventDefault();
+          clearError();
+          const info = getOriginInfo();
+          if (!state.origin || !info.code) {
+            showError('Select a departure city to search Umrah packages.', dom.origin);
+            return;
+          }
+          if (!parseISODate(state.date)) {
+            showError('Select a valid travel date to search Umrah packages.', dom.dateTrigger || dom.date);
+            return;
+          }
+          if (!NIGHT_NOTES[Number(state.nights)]) {
+            showError('Select the number of nights for your Umrah stay.', dom.nightButtons[0]);
+            return;
+          }
+          if (state.adults < PAX_LIMITS.adults.min) {
+            showError('At least one adult traveler is required.', dom.travelersTrigger);
+            return;
+          }
+
+          const params = buildSearchParams();
+          const url = `umrah-listing.html?${params.toString()}`;
+          const searchEvent = new CustomEvent('umrah-search', {
+            bubbles: true,
+            cancelable: true,
+            detail: { url, params, mode, state: getState() },
+          });
+          if (dom.form.dispatchEvent(searchEvent)) {
+            closeTravelers();
+            window.location.assign(url);
+          }
+        }
+
+        function bindEvents() {
+          dom.form.addEventListener('submit', submitSearch);
+          dom.origin.addEventListener('change', () => {
+            state.origin = dom.origin.value;
+            clearError();
+            syncUI();
+          });
+          dom.date.addEventListener('input', () => {
+            state.date = dom.date.value;
+            clearError();
+            syncUI();
+          });
+          dom.date.addEventListener('change', () => {
+            state.date = dom.date.value;
+            clearError();
+            syncUI();
+          });
+          dom.dateTrigger?.addEventListener('click', () => {
+            if (typeof dom.date.showPicker === 'function') {
+              try {
+                dom.date.showPicker();
+              } catch {
+                dom.date.focus();
+              }
+              return;
+            }
+            dom.date.focus();
+            dom.date.click();
+          });
+
+          dom.travelersTrigger.addEventListener('click', () => {
+            if (state.openPopover === 'travelers' && !dom.travelersDrawer.hidden) closeTravelers();
+            else openTravelers();
+          });
+          dom.travelersDrawer.addEventListener('click', (event) => event.stopPropagation());
+          dom.paxButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+              const field = button.dataset.usPax;
+              const delta = Number(button.dataset.usDelta);
+              const limits = PAX_LIMITS[field];
+              if (!limits || !Number.isFinite(delta)) return;
+              state[field] = Math.min(limits.max, Math.max(limits.min, state[field] + delta));
+              clearError();
+              syncUI();
+            });
+          });
+
+          dom.nightButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+              const nights = Number(button.dataset.usNights);
+              if (!NIGHT_NOTES[nights]) return;
+              state.nights = nights;
+              clearError();
+              syncUI();
+            });
+          });
+
+          dom.transfers.addEventListener('change', () => {
+            state.transfers = dom.transfers.checked;
+            syncUI();
+          });
+
+          document.addEventListener('click', (event) => {
+            if (state.openPopover === 'travelers' && !dom.travelersWrap.contains(event.target)) closeTravelers();
+          });
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && state.openPopover === 'travelers') closeTravelers(true);
+          });
+        }
+
+        function init() {
+          syncUI();
+          bindEvents();
+        }
+
+        return {
+          mode,
+          init,
+          getState,
+          closeAllPopovers,
+          syncUI,
+        };
+      }
+
+      function initUmrahForms() {
+        const controllers = {};
+        const roots = document.querySelectorAll('[data-us-form]');
+        roots.forEach((root) => {
+          const mode = root.dataset.usForm;
+          if (mode) controllers[mode] = createUmrahFormController(root);
+        });
+
+        window.TD_UMRAH_FORMS = {
+          getState(mode) {
+            return controllers[mode]?.getState();
+          },
+          closePopovers(mode) {
+            if (mode) controllers[mode]?.closeAllPopovers();
+            else Object.values(controllers).forEach((controller) => controller.closeAllPopovers());
+          },
+          sync(mode) {
+            if (mode) controllers[mode]?.syncUI();
+            else Object.values(controllers).forEach((controller) => controller.syncUI());
+          },
+        };
+
+        Object.values(controllers).forEach((controller) => controller.init());
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initUmrahForms, { once: true });
+      } else {
+        initUmrahForms();
       }
     })();
