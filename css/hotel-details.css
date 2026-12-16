@@ -1030,3 +1030,12 @@ span.td-details-mobile {
     transition: none;
   }
 }
+.td-details-container {
+  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  max-width: none;
+  padding-inline: 0;
+}
+
+@media (max-width: 1199.98px) {
+  .td-details-mobile-content { padding-inline: 0; }
+}

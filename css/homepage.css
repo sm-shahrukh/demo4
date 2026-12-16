@@ -2132,3 +2132,16 @@ animation: none !important;
     padding-block: 8px;
   }
 }
+/* Match the shared header and footer content boundaries. */
+.td-home-desktop #top .max-w-7xl {
+  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  max-width: none;
+  padding-inline: 0;
+}
+
+@media (max-width: 1199.98px) {
+  .td-home-mobile #m-top > section.px-gutter-md,
+  .td-home-mobile #m-top > section > .px-gutter-md {
+    padding-inline: var(--td-content-gutter);
+  }
+}

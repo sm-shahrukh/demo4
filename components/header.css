@@ -61,32 +61,35 @@
   min-height: 62px;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: calc(clamp(32px, 4vw, 56px) + 4px);
+  gap: 12px;
 }
 .td-header-brand {
   display: inline-flex;
   align-items: center;
   justify-self: start;
+  width: 160px;
 }
 .td-header-brand img {
   display: block;
-  width: 180px;
-  max-height: 42px;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
   object-fit: contain;
 }
 .td-header-links {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 4px;
 }
 .td-header-links a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
+  padding: 2px 6px;
   color: var(--td-text);
   font-family: var(--td-font);
   font-size: 15px;
@@ -355,9 +358,8 @@
     grid-template-columns: 1fr auto;
     min-height: var(--td-header-height-mobile);
   }
-  .td-header-brand img {
-    width: 132px;
-    max-height: 36px;
+  .td-header-brand {
+    width: 140px;
   }
   .td-header-links,
   .td-header-actions {
@@ -969,7 +971,7 @@
 .td-header-links a,.td-mobile-menu nav a{gap:7px}.td-header-links a i,.td-mobile-menu nav a i{font-size:16px;line-height:1}.td-mobile-menu nav a{display:flex;align-items:center}
 @media (min-width: 901px) and (max-width: 1150px) {
   .td-header-inner { gap: 10px; }
-  .td-header-brand img { width: 145px; }
+  .td-header-brand { width: 150px; }
   .td-header-links { gap: 0; }
   .td-header-links a { gap: 4px; padding-inline: 5px; font-size: 13px; }
   .td-header-links a i { font-size: 14px; }
@@ -977,4 +979,31 @@
   .td-header-actions .td-sign-in { width: 70px; }
   .td-header-actions .td-get-started { width: 100px; }
   .td-header-account > summary { padding-inline: 8px; font-size: 13px; }
+}
+.td-header-actions > [hidden],
+.td-mobile-menu-actions > [hidden] {
+  display: none !important;
+}
+
+/* The field wrapper supplies the only visible focus border. */
+.td-auth-modal .td-auth-field input,
+.td-auth-modal .td-auth-field input:focus,
+.td-auth-modal .td-auth-field input:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 900px) {
+  .td-mobile-menu-actions > .td-header-account { flex: 1; }
+  .td-mobile-menu-actions > .td-header-account > summary { justify-content: center; }
+  .td-mobile-menu-actions .td-account-dropdown-menu a {
+    flex: none;
+    min-height: 38px;
+    justify-content: flex-start;
+    border: 0;
+    border-radius: 9px;
+    color: var(--td-text);
+    font-size: 13px;
+  }
 }

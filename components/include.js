@@ -11,6 +11,32 @@
     ["Account?tab=profile", "Profile"],
     ["index.html", "Logout"],
   ];
+  // Temporary frontend-only credentials for testing the shared header.
+  const demoCredentials = { email: "demo@traveldeals.pk", password: "Travel123!" };
+  const authStorageKey = "traveldeals-demo-signed-in";
+  let signedIn = false;
+  try { signedIn = localStorage.getItem(authStorageKey) === "1"; } catch (_) {}
+  function syncAuthState() {
+    document.querySelectorAll(".td-header-actions > [data-auth-open], .td-mobile-menu-actions > [data-auth-open]").forEach((element) => { element.hidden = signedIn; });
+    document.querySelectorAll(".td-header-account").forEach((element) => { element.hidden = !signedIn; if (!signedIn) element.open = false; });
+  }
+  function setSignedIn(value) {
+    signedIn = value;
+    try { if (value) localStorage.setItem(authStorageKey, "1"); else localStorage.removeItem(authStorageKey); } catch (_) {}
+    syncAuthState();
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === authStorageKey || event.key === null) {
+      try { signedIn = localStorage.getItem(authStorageKey) === "1"; } catch (_) { signedIn = false; }
+      syncAuthState();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-auth-logout]")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setSignedIn(false);
+  }, true);
   function makeAccountMenu() {
     const menu = document.createElement("nav");
     menu.className = "td-account-dropdown-menu";
@@ -25,6 +51,7 @@
     accountLinks.forEach(([href, label], index) => {
       const link = document.createElement("a");
       link.href = href;
+      if (label === "Logout") link.dataset.authLogout = "";
       const icon = document.createElement("i");
       icon.className = `bi bi-${icons[index]}`;
       icon.setAttribute("aria-hidden", "true");
@@ -78,17 +105,18 @@
         template.innerHTML = markup;
         target.replaceWith(template.content);
         if (name === "header") {
-          const actions = document.querySelector(".td-header-actions");
-          if (actions) {
+          document.querySelectorAll(".td-header-actions, .td-mobile-menu-actions").forEach((actions) => {
             const details = document.createElement("details");
             details.className = "td-account-dropdown td-header-account";
+            details.hidden = true;
             const summary = document.createElement("summary");
             summary.setAttribute("aria-label", "My account");
             summary.innerHTML =
               '<i class="bi bi-person-circle" aria-hidden="true"></i><span>My Account</span><i class="bi bi-chevron-down" aria-hidden="true"></i>';
             details.append(summary, makeAccountMenu());
             actions.appendChild(details);
-          }
+          });
+          syncAuthState();
           const header = document.querySelector(".td-site-header");
           const updateHeaderShadow = () => {
             header.classList.toggle("td-is-scrolled", window.scrollY > 0);
@@ -168,7 +196,7 @@
           "aria-label",
           showing ? "Hide password" : "Show password",
         );
-        toggle.innerHTML = `<i class="bi ${showing ? "bi-eye-slash" : "bi-eye"}" aria-hidden="true"></i>`;
+        toggle.innerHTML = `<i class="bi ${showing ? "bi-eye" : "bi-eye-slash"}" aria-hidden="true"></i>`;
         return;
       }
 
@@ -210,6 +238,25 @@
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const feedback = form.querySelector(".td-auth-feedback");
+        if (form.dataset.authForm === "login") {
+          const email = form.elements.namedItem("email").value.trim().toLowerCase();
+          const password = form.elements.namedItem("password").value;
+          if (email === demoCredentials.email && password === demoCredentials.password) {
+            feedback.hidden = true;
+            setSignedIn(true);
+            form.reset();
+            const passwordInput = form.elements.namedItem("password");
+            const passwordToggle = form.querySelector("[data-auth-password-toggle]");
+            passwordInput.type = "password";
+            passwordToggle.setAttribute("aria-label", "Show password");
+            passwordToggle.innerHTML = '<i class="bi bi-eye-slash" aria-hidden="true"></i>';
+            closeModal();
+          } else {
+            feedback.textContent = "Incorrect email or password. Please try again.";
+            feedback.hidden = false;
+          }
+          return;
+        }
         feedback.textContent =
           form.dataset.authForm === "forgot"
             ? "Demo only, no password reset email was sent."

@@ -28,3 +28,23 @@
   .profile-page .passport{min-height:62px;border-radius:24px}
   .profile-page .passport-number{margin-top:0;font:400 12px/16px 'Space Mono',monospace;letter-spacing:.4px}
 }
+.profile-page .profile-hero-inner,
+.profile-page .profile-main {
+  margin-inline: auto;
+}
+
+@media (max-width: 767.98px) {
+  .profile-page .td-header-inner,
+  .profile-page .td-footer-inner {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (min-width: 1151px) {
+  .profile-page .td-header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .profile-page .td-header-links { gap: 4px; }
+  .profile-page .td-header-links a { padding-inline: 6px; }
+}

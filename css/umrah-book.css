@@ -1349,3 +1349,14 @@ span.tub-mobile {
     transition: none;
   }
 }
+.tu-container {
+  width: min(calc(var(--td-content-max-width) - 24px), calc(100% - 2 * var(--td-content-gutter)));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.tub-mobile-bar,
+.tub-mobile-hero {
+  padding-inline: max(var(--td-content-gutter), calc((100% - (var(--td-content-max-width) - 24px)) / 2));
+}

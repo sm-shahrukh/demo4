@@ -162,11 +162,12 @@
           stroke-dasharray="3 3"
           class="bud-anim-arc"
         ></path>
-        <circle r="2.2" fill="${movingDot}">
-          <animateMotion dur="${duration}" repeatCount="indefinite">
+        <g>
+          <path d="M6 0 L2 -1 L-1 -4.5 L-2.2 -4.5 L-.7 -.8 L-3.5 -.6 L-5 -2 L-6 -2 L-5 0 L-6 2 L-5 2 L-3.5 .6 L-.7 .8 L-2.2 4.5 L-1 4.5 L2 1 Z" fill="${movingDot}"></path>
+          <animateMotion dur="${duration}" repeatCount="indefinite" rotate="auto">
             <mpath href="#${id}"></mpath>
           </animateMotion>
-        </circle>
+        </g>
       </svg>
     `;
   }
@@ -181,11 +182,12 @@
           stroke-width="1.2"
           stroke-dasharray="3 3"
         ></path>
-        <circle r="2" fill="#F5B700">
-          <animateMotion dur="3.5s" repeatCount="indefinite">
+        <g>
+          <path d="M6 0 L2 -1 L-1 -4.5 L-2.2 -4.5 L-.7 -.8 L-3.5 -.6 L-5 -2 L-6 -2 L-5 0 L-6 2 L-5 2 L-3.5 .6 L-.7 .8 L-2.2 4.5 L-1 4.5 L2 1 Z" fill="#F5B700"></path>
+          <animateMotion dur="3.5s" repeatCount="indefinite" rotate="auto">
             <mpath href="#${id}"></mpath>
           </animateMotion>
-        </circle>
+        </g>
       </svg>
     `;
   }

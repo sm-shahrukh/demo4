@@ -256,11 +256,12 @@
         <path id="${id}" d="M4 8 L76 8" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="3 3" class="tu-anim-arc"></path>
         <circle cx="4" cy="8" r="2.5" fill="#0A2147"></circle>
         <circle cx="76" cy="8" r="2.5" fill="#F5B700"></circle>
-        <circle r="2.5" fill="${movingDot}">
-          <animateMotion dur="3.6s" repeatCount="indefinite">
+        <g>
+          <path d="M6 0 L2 -1 L-1 -4.5 L-2.2 -4.5 L-.7 -.8 L-3.5 -.6 L-5 -2 L-6 -2 L-5 0 L-6 2 L-5 2 L-3.5 .6 L-.7 .8 L-2.2 4.5 L-1 4.5 L2 1 Z" fill="${movingDot}"></path>
+          <animateMotion dur="3.6s" repeatCount="indefinite" rotate="auto">
             <mpath href="#${id}"></mpath>
           </animateMotion>
-        </circle>
+        </g>
       </svg>
     `;
   }
@@ -271,11 +272,12 @@
         <path id="tu-mobile-path-${idx}" d="M3 7 L61 7" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="3 3" class="tu-anim-arc"></path>
         <circle cx="3" cy="7" r="2" fill="#0A2147"></circle>
         <circle cx="61" cy="7" r="2" fill="#F5B700"></circle>
-        <circle r="2.2" fill="#1D4ED8">
-          <animateMotion dur="3.5s" repeatCount="indefinite">
+        <g>
+          <path d="M6 0 L2 -1 L-1 -4.5 L-2.2 -4.5 L-.7 -.8 L-3.5 -.6 L-5 -2 L-6 -2 L-5 0 L-6 2 L-5 2 L-3.5 .6 L-.7 .8 L-2.2 4.5 L-1 4.5 L2 1 Z" fill="#1D4ED8"></path>
+          <animateMotion dur="3.5s" repeatCount="indefinite" rotate="auto">
             <mpath href="#tu-mobile-path-${idx}"></mpath>
           </animateMotion>
-        </circle>
+        </g>
       </svg>
     `;
   }
