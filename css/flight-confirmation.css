@@ -1,0 +1,1272 @@
+/* ==========================================================================
+   TravelDeals Flight Payment Confirmation
+   ========================================================================== */
+
+:root {
+  --fc-navy: #0a2147;
+  --fc-cobalt: #1d4ed8;
+  --fc-gold: #f5b700;
+  --fc-gold-soft: #fef3c7;
+  --fc-ice-tint: #eff4fc;
+  --fc-ice-mist: #f7faff;
+  --fc-surface: #f7faff;
+  --fc-white: #ffffff;
+  --fc-text: #0a2147;
+  --fc-muted: #334155;
+  --fc-subtle: #64748b;
+  --fc-outline: #cbd5e1;
+  --fc-success: #1b8f3a;
+  --fc-success-bg: #e6f5ea;
+  --fc-font-body: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --fc-font-display: "Bodoni Moda", Georgia, serif;
+  --fc-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fc-radius-sm: 8px;
+  --fc-radius-md: 12px;
+  --fc-radius-lg: 16px;
+  --fc-radius-xl: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.fc-page {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--fc-surface);
+  color: var(--fc-text);
+  font-family: var(--fc-font-body);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
+  direction: ltr;
+  font-size: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.fc-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.fc-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 250;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--fc-gold);
+  color: var(--fc-navy);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 120ms ease-out;
+}
+
+.fc-skip:focus {
+  transform: translateY(0);
+}
+
+.fc-page a:focus-visible,
+.fc-page button:focus-visible {
+  outline: 2px solid var(--fc-cobalt);
+  outline-offset: 2px;
+}
+
+.fc-container {
+  width: 100%;
+  max-width: 1328px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.fc-container--narrow {
+  max-width: 1184px;
+}
+
+/* Mobile-first responsive visibility. */
+.fc-desktop-only {
+  display: none !important;
+}
+
+.fc-mobile-only {
+  display: block;
+}
+
+span.fc-mobile-only {
+  display: inline;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@keyframes fc-enter {
+  from {
+    opacity: 0.94;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fc-arc-flow {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fc-beacon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0.25;
+  }
+}
+
+.fc-anim-enter {
+  animation: fc-enter 480ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.fc-anim-arc {
+  stroke-dasharray: 6 6;
+  animation: fc-arc-flow 10s linear infinite;
+}
+
+.fc-anim-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fc-beacon 2.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Mobile hero
+   ========================================================================== */
+
+.fc-mobile-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 0 48px;
+  background: var(--fc-navy);
+  color: var(--fc-white);
+}
+
+.fc-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.fc-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 33, 71, 0.9) 0%,
+    rgba(10, 33, 71, 0.75) 52%,
+    rgba(10, 33, 71, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+.fc-hero__art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 192px;
+  height: 100%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.fc-mobile-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.fc-confirmed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--fc-gold);
+  color: var(--fc-navy);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.fc-confirmed-pill .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.fc-mobile-hero h1 {
+  margin: 0;
+  color: var(--fc-white);
+  font-family: var(--fc-font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+}
+
+.fc-mobile-hero h1:focus,
+.fc-hero h1:focus {
+  outline: none;
+}
+
+.fc-mobile-hero p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fc-hero {
+  display: none;
+}
+
+/* ==========================================================================
+   Main shell
+   ========================================================================== */
+
+.fc-main {
+  position: relative;
+  z-index: 2;
+  margin-top: -24px;
+  padding-bottom: 40px;
+}
+
+.fc-mobile-layout {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Shared boarding pass pieces. */
+.fc-airline-mark {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.16);
+}
+
+.fc-airline-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fc-flight-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--fc-navy);
+  color: var(--fc-gold);
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.fc-airline-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fc-navy);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-flight-date {
+  color: var(--fc-subtle);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.fc-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fc-time strong {
+  display: block;
+  color: var(--fc-navy);
+  font-family: var(--fc-font-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fc-time span {
+  display: block;
+  color: var(--fc-subtle);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.fc-time--right {
+  text-align: right;
+}
+
+.fc-route-center {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-inline: 6px;
+}
+
+.fc-duration {
+  color: var(--fc-cobalt);
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.fc-route-arc {
+  width: 96px;
+  height: 16px;
+}
+
+.fc-route-baggage {
+  color: var(--fc-subtle);
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.fc-passengers-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--fc-outline);
+  color: var(--fc-subtle);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fc-passengers-row > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-passengers-row strong {
+  flex-shrink: 0;
+  color: var(--fc-cobalt);
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* Mobile boarding pass */
+.fc-pass-mobile {
+  overflow: hidden;
+  border: 1px solid var(--fc-cobalt);
+  border-radius: var(--fc-radius-lg);
+  background: var(--fc-white);
+  box-shadow: 0 20px 25px -5px rgba(10, 33, 71, 0.16),
+    0 8px 10px -6px rgba(10, 33, 71, 0.1);
+}
+
+.fc-pass-mobile__main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.fc-pass-mobile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fc-outline);
+}
+
+.fc-pass-mobile__brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.fc-pass-mobile__stub {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-top: 2px dashed rgba(245, 183, 0, 0.4);
+  background: var(--fc-navy);
+  color: var(--fc-white);
+}
+
+.fc-pass-mobile__stub-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fc-pnr-label,
+.fc-paid-label {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fc-pnr {
+  color: var(--fc-gold);
+  font-family: var(--fc-font-mono);
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 0.4px;
+}
+
+.fc-paid-total {
+  color: var(--fc-white);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fc-stub-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fc-stub-btn {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fc-white);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out,
+    transform 140ms ease-out;
+}
+
+.fc-stub-btn--gold {
+  border-color: var(--fc-gold);
+  background: var(--fc-gold);
+  color: var(--fc-navy);
+}
+
+.fc-stub-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.fc-stub-btn--gold:hover {
+  background: var(--fc-gold-soft);
+  transform: translateY(-1px);
+}
+
+/* Cards */
+.fc-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--fc-outline);
+  border-radius: var(--fc-radius-lg);
+  background: var(--fc-white);
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+}
+
+.fc-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fc-outline);
+}
+
+.fc-card__head .material-symbols-outlined {
+  color: var(--fc-cobalt);
+  font-size: 18px;
+}
+
+.fc-card__head h2 {
+  margin: 0;
+  color: var(--fc-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.fc-eticket-list,
+.fc-receipt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fc-eticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--fc-radius-md);
+  background: var(--fc-ice-mist);
+}
+
+.fc-eticket-row__copy {
+  min-width: 0;
+}
+
+.fc-eticket-row strong {
+  display: block;
+  color: var(--fc-navy);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.fc-eticket-row span:not(.fc-ticket-number) {
+  display: block;
+  color: var(--fc-subtle);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fc-ticket-number {
+  flex-shrink: 0;
+  color: var(--fc-cobalt);
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.fc-receipt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fc-receipt-row span:first-child {
+  color: var(--fc-muted);
+}
+
+.fc-receipt-row span:last-child {
+  flex-shrink: 0;
+  color: var(--fc-navy);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fc-receipt-row--discount span:last-child {
+  color: var(--fc-success);
+}
+
+.fc-receipt-row--total {
+  padding-top: 8px;
+  border-top: 1px solid var(--fc-outline);
+}
+
+.fc-receipt-row--total span:first-child {
+  color: var(--fc-navy);
+  font-weight: 600;
+}
+
+.fc-receipt-row--total strong {
+  flex-shrink: 0;
+  color: var(--fc-cobalt);
+  font-family: var(--fc-font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.fc-mono-value {
+  font-family: var(--fc-font-mono);
+  font-size: 11px !important;
+  letter-spacing: 0.2px;
+}
+
+/* Mobile checklist */
+.fc-checklist-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fc-checklist-mobile__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--fc-outline);
+  border-radius: var(--fc-radius-lg);
+  background: var(--fc-white);
+}
+
+.fc-checklist-mobile__item > .material-symbols-outlined {
+  color: var(--fc-cobalt);
+  font-size: 18px;
+}
+
+.fc-checklist-mobile__item strong {
+  display: block;
+  color: var(--fc-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.fc-checklist-mobile__item span {
+  display: block;
+  margin-top: 2px;
+  color: var(--fc-subtle);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Toast */
+.fc-toast {
+  position: fixed;
+  right: 12px;
+  bottom: 72px;
+  left: 12px;
+  z-index: 240;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--fc-radius-md);
+  background: var(--fc-navy);
+  color: var(--fc-white);
+  box-shadow: 0 20px 35px rgba(10, 33, 71, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out;
+}
+
+.fc-toast.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.fc-toast > .material-symbols-outlined {
+  color: var(--fc-gold);
+  font-size: 20px;
+}
+
+.fc-toast > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.fc-toast strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.fc-toast > div > span {
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fc-toast__close {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.fc-toast__close .material-symbols-outlined {
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   Desktop layout
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+  .fc-container {
+    padding-inline: 24px;
+  }
+
+  .fc-desktop-only {
+    display: block !important;
+  }
+
+  span.fc-desktop-only {
+    display: inline !important;
+  }
+
+  .fc-mobile-only,
+  .fc-mobile-hero,
+  .fc-mobile-layout {
+    display: none !important;
+  }
+
+  .fc-main {
+    margin-top: -48px;
+    padding-bottom: 48px;
+  }
+
+  /* Desktop hero */
+  .fc-hero {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 40px 0 80px;
+    background: var(--fc-navy);
+    color: var(--fc-white);
+  }
+
+  .fc-hero .fc-hero__overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 33, 71, 0.95) 0%,
+      rgba(10, 33, 71, 0.75) 52%,
+      rgba(10, 33, 71, 0.45) 100%
+    );
+  }
+
+  .fc-hero .fc-hero__art {
+    width: 400px;
+  }
+
+  .fc-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .fc-hero__copy {
+    min-width: 0;
+  }
+
+  .fc-hero .fc-confirmed-pill {
+    margin-bottom: 12px;
+    padding: 4px 12px;
+  }
+
+  .fc-hero h1 {
+    margin: 0;
+    color: var(--fc-white);
+    font-family: var(--fc-font-display);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 56px;
+    letter-spacing: -0.75px;
+  }
+
+  .fc-hero p {
+    margin: 4px 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .fc-hero__tagline {
+    flex-shrink: 0;
+    margin: 0;
+    color: var(--fc-gold);
+    font-family: var(--fc-font-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.2px;
+    text-align: right;
+  }
+
+  /* Desktop layout */
+  .fc-desktop-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .fc-pass {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    overflow: hidden;
+    border: 1px solid var(--fc-cobalt);
+    border-radius: var(--fc-radius-lg);
+    background: var(--fc-white);
+    box-shadow: 0 25px 50px -12px rgba(10, 33, 71, 0.25);
+  }
+
+  .fc-pass__main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .fc-pass__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--fc-outline);
+  }
+
+  .fc-pass__brand {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fc-pass__brand .fc-airline-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--fc-radius-sm);
+  }
+
+  .fc-pass__brand .fc-airline-name {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .fc-pass .fc-route {
+    gap: 16px;
+  }
+
+  .fc-pass .fc-time strong {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.5px;
+  }
+
+  .fc-pass .fc-time span {
+    color: var(--fc-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .fc-pass .fc-route-center {
+    gap: 4px;
+  }
+
+  .fc-pass .fc-duration {
+    font-size: 12px;
+  }
+
+  .fc-pass .fc-route-arc {
+    width: 176px;
+    height: 18px;
+  }
+
+  .fc-pass .fc-route-baggage {
+    font-size: 12px;
+  }
+
+  .fc-pass__details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--fc-outline);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .fc-pass__details > div > span {
+    display: block;
+    color: var(--fc-subtle);
+  }
+
+  .fc-pass__details strong {
+    color: var(--fc-navy);
+    font-weight: 600;
+  }
+
+  .fc-pass__details .fc-detail-right {
+    text-align: right;
+  }
+
+  .fc-pass__details .fc-detail-seat {
+    color: var(--fc-cobalt);
+    font-family: var(--fc-font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+  }
+
+  .fc-pass__stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+    border-left: 2px dashed rgba(245, 183, 0, 0.4);
+    background: var(--fc-navy);
+    color: var(--fc-white);
+  }
+
+  .fc-pass__stub-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .fc-stub-eyebrow {
+    color: var(--fc-gold);
+    font-family: var(--fc-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .fc-confirmed-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--fc-gold);
+    color: var(--fc-navy);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  .fc-pnr {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .fc-paid-total {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .fc-pass__stub .fc-stub-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  /* E-ticket + receipt row */
+  .fc-grid-7-5 {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .fc-card {
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .fc-card__head {
+    padding-bottom: 8px;
+  }
+
+  .fc-card__head h2 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .fc-eticket-row {
+    padding: 12px;
+  }
+
+  .fc-receipt-row {
+    gap: 12px;
+  }
+
+  /* Checklist */
+  .fc-checklist {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .fc-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--fc-outline);
+    border-radius: var(--fc-radius-lg);
+    background: var(--fc-white);
+    box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+  }
+
+  .fc-check-item__icon {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--fc-ice-tint);
+    color: var(--fc-cobalt);
+  }
+
+  .fc-check-item__icon .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .fc-check-item h3 {
+    margin: 0;
+    color: var(--fc-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .fc-check-item p {
+    margin: 4px 0 0;
+    color: var(--fc-subtle);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  /* Cross-sell */
+  .fc-cross-sell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--fc-outline);
+    border-radius: var(--fc-radius-lg);
+    background: var(--fc-ice-mist);
+  }
+
+  .fc-cross-sell__copy {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fc-cross-sell__copy > .material-symbols-outlined {
+    color: var(--fc-cobalt);
+    font-size: 24px;
+  }
+
+  .fc-cross-sell__copy strong {
+    display: block;
+    color: var(--fc-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .fc-cross-sell__copy span {
+    display: block;
+    color: var(--fc-subtle);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .fc-cross-sell__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fc-cross-sell__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease-out,
+      transform 140ms ease-out;
+  }
+
+  .fc-cross-sell__btn--navy {
+    background: var(--fc-navy);
+    color: var(--fc-white);
+  }
+
+  .fc-cross-sell__btn--gold {
+    background: var(--fc-gold);
+    color: var(--fc-navy);
+  }
+
+  .fc-cross-sell__btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .fc-cross-sell__btn--navy:hover {
+    background: var(--fc-cobalt);
+  }
+
+  .fc-cross-sell__btn--gold:hover {
+    background: var(--fc-gold-soft);
+  }
+
+  .fc-toast {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    width: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fc-anim-enter,
+  .fc-anim-arc,
+  .fc-anim-beacon {
+    animation: none !important;
+  }
+
+  .fc-stub-btn,
+  .fc-cross-sell__btn,
+  .fc-toast {
+    transition: none !important;
+  }
+}

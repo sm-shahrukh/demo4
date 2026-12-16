@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Choose cabin seats, onboard meals, extra baggage and priority services for your TravelDeals flight."
+    />
+    <title>In-Flight Experience Studio – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/flight-shared.css?v=20261216-2" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/flight-ancillary.css?v=20261216-1" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/flight-ancillary.js?v=20261216-1"></script>
+  </head>
+  <body class="td-flight-page fa-page">
+    <a class="fa-skip" href="#faStudio">Skip to in-flight options</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <!-- Mobile page bar -->
+    <div class="fa-mobile-topbar fa-mobile-only">
+      <div class="fa-mobile-topbar__inner">
+        <a class="fa-mobile-back" data-fa-back href="flight-booking.html">
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >arrow_back</span
+          >
+          <span>Experience</span>
+        </a>
+        <span class="fa-mobile-flight-code" data-fa-mobile-code
+          >EK 613 · 777</span
+        >
+      </div>
+    </div>
+
+    <!-- Desktop hero -->
+    <section class="fa-hero fa-desktop-only" aria-labelledby="faHeroTitle">
+      <svg
+        class="fa-hero__art"
+        viewBox="0 0 400 220"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="faHeroArcDesktop"
+          d="M20 180 Q 180 20, 380 80"
+          stroke="#F5B700"
+          stroke-width="2"
+          class="fa-anim-arc"
+        />
+        <circle
+          cx="380"
+          cy="80"
+          r="10"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="fa-anim-beacon"
+        />
+        <g>
+          <path
+            d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#faHeroArcDesktop" />
+          </animateMotion>
+        </g>
+      </svg>
+
+      <div class="fa-container fa-hero__inner">
+        <div class="fa-hero__left">
+          <span
+            class="fa-airline-mark"
+            data-fa-airline-mark
+            role="img"
+            aria-label="Emirates"
+          >
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <rect width="36" height="36" rx="8" fill="#D71921" />
+              <path
+                d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                fill="#FFFFFF"
+              />
+              <circle cx="26" cy="10" r="2" fill="#F5B700" />
+            </svg>
+          </span>
+          <div>
+            <a class="fa-hero__back" data-fa-back href="flight-booking.html">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >arrow_back</span
+              >
+              <span>Back to passenger manifest</span>
+            </a>
+            <h1 id="faHeroTitle">In-Flight Experience Studio</h1>
+            <p data-fa-hero-copy>
+              Step 3 of 4 · Both passengers must pick seats. Meals &amp; baggage
+              are optional.
+            </p>
+          </div>
+        </div>
+        <span class="fa-flight-badge" data-fa-flight-badge
+          >EK 613 · BOEING 777-300ER</span
+        >
+      </div>
+    </section>
+
+    <!-- Mobile hero -->
+    <section
+      class="fa-mobile-hero fa-mobile-only"
+      aria-labelledby="faMobileHeroTitle"
+    >
+      <svg
+        class="fa-mobile-hero__art"
+        viewBox="0 0 200 130"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="faHeroArcMobile"
+          d="M10 105 Q 100 10, 185 45"
+          stroke="#F5B700"
+          stroke-width="1.8"
+          class="fa-anim-arc"
+        />
+        <g>
+          <path
+            d="M9 0 L3 -1.6 L-1.5 -7 L-3.2 -7 L-1 -1.2 L-5.5 -1 L-7.8 -3.2 L-9.2 -3.2 L-7.8 0 L-9.2 3.2 L-7.8 3.2 L-5.5 1 L-1 1.2 L-3.2 7 L-1.5 7 L3 1.6 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#faHeroArcMobile" />
+          </animateMotion>
+        </g>
+      </svg>
+
+      <div class="fa-container fa-mobile-hero__inner">
+        <span
+          class="fa-airline-mark"
+          data-fa-airline-mark
+          role="img"
+          aria-label="Emirates"
+        >
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#D71921" />
+            <path
+              d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+              fill="#FFFFFF"
+            />
+            <circle cx="26" cy="10" r="2" fill="#F5B700" />
+          </svg>
+        </span>
+        <div>
+          <span class="fa-mobile-hero__eyebrow">STEP 3 OF 4 · STUDIO</span>
+          <h1 id="faMobileHeroTitle">In-Flight Experience</h1>
+          <p data-fa-mobile-copy>Both passengers must pick seats.</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="fa-main" id="faStudio">
+      <div class="fa-container">
+        <p
+          class="fa-visually-hidden"
+          aria-live="polite"
+          data-fa-live-status
+        ></p>
+
+        <!-- Desktop: leg switcher + passenger switcher -->
+        <section
+          class="fa-topbar fa-desktop-only"
+          aria-label="Flight legs and active passenger"
+        >
+          <div class="fa-legs" data-fa-legs></div>
+          <div class="fa-pax-switcher">
+            <span class="fa-pax-switcher__label">Selecting for:</span>
+            <div class="fa-pax-buttons" data-fa-passengers="desktop"></div>
+          </div>
+        </section>
+
+        <!-- Mobile: passenger switcher -->
+        <section
+          class="fa-mobile-pax-card fa-mobile-only"
+          aria-label="Select passenger"
+        >
+          <div
+            class="fa-pax-buttons fa-pax-buttons--mobile"
+            data-fa-passengers="mobile"
+          ></div>
+        </section>
+
+        <!-- Desktop 5 / 7 split -->
+        <div class="fa-layout fa-desktop-only">
+          <section
+            class="fa-card fa-card--seat"
+            aria-labelledby="faSeatTitle"
+          >
+            <div class="fa-card__head">
+              <h2 class="fa-card__title" id="faSeatTitle">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >airline_seat_recline_extra</span
+                >
+                Complete Cabin Seat Map
+              </h2>
+              <span class="fa-card__meta">Rows 1–16</span>
+            </div>
+
+            <div class="fa-legend" aria-label="Seat map legend">
+              <span class="fa-legend__item"
+                ><span
+                  class="fa-swatch fa-swatch--available"
+                  aria-hidden="true"
+                ></span
+                >Available</span
+              >
+              <span class="fa-legend__item"
+                ><span
+                  class="fa-swatch fa-swatch--legroom"
+                  aria-hidden="true"
+                ></span
+                >Extra Legroom</span
+              >
+              <span class="fa-legend__item"
+                ><span
+                  class="fa-swatch fa-swatch--taken"
+                  aria-hidden="true"
+                ></span
+                >Taken</span
+              >
+              <span class="fa-legend__item"
+                ><span class="fa-swatch fa-swatch--p1" aria-hidden="true"></span
+                >Ali (P1)</span
+              >
+              <span class="fa-legend__item" data-fa-legend-p2
+                ><span class="fa-swatch fa-swatch--p2" aria-hidden="true"></span
+                >Ayesha (P2)</span
+              >
+              <span class="fa-legend__item"
+                ><span
+                  class="material-symbols-outlined"
+                  aria-hidden="true"
+                  >info</span
+                >Click to pick</span
+              >
+            </div>
+
+            <div
+              class="fa-tooltip"
+              data-fa-tooltip="desktop"
+              role="alert"
+              hidden
+            >
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >block</span
+              >
+              <span data-fa-tooltip-message>Already taken</span>
+            </div>
+
+            <div class="fa-fuselage">
+              <div class="fa-fuselage__bar">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >wc</span
+                >
+                <span>COCKPIT · FORWARD GALLEY</span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >local_cafe</span
+                >
+              </div>
+              <div
+                class="fa-seat-grid"
+                data-fa-seat-grid="desktop"
+                role="group"
+                aria-label="Available aircraft seats"
+              ></div>
+              <div class="fa-fuselage__bar fa-fuselage__bar--bottom">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >wc</span
+                >
+                <span>AFT GALLEY · EXIT DOORS</span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >wc</span
+                >
+              </div>
+            </div>
+
+            <div class="fa-seat-summary">
+              <span
+                >Seats:
+                <strong data-fa-seat-summary-label
+                  >Pick both seats</strong
+                ></span
+              >
+              <strong class="fa-seat-summary__price" data-fa-seat-price-label
+                >PKR 0</strong
+              >
+            </div>
+          </section>
+
+          <div class="fa-services">
+            <section class="fa-card" aria-labelledby="faDiningTitle">
+              <div class="fa-card__head">
+                <h2 class="fa-card__title" id="faDiningTitle">
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >restaurant</span
+                  >
+                  Onboard Dining Menu
+                </h2>
+                <span class="fa-card__meta"
+                  >Scroll for 8 chef dishes · Optional</span
+                >
+              </div>
+              <div class="fa-meal-grid" data-fa-meals="desktop"></div>
+            </section>
+
+            <section class="fa-card" aria-labelledby="faBaggageTitle">
+              <div class="fa-card__head">
+                <h2 class="fa-card__title" id="faBaggageTitle">
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >luggage</span
+                  >
+                  Extra Baggage &amp; Priority Services
+                </h2>
+                <span class="fa-card__meta"
+                  >7 kg + 30 kg included · Optional</span
+                >
+              </div>
+              <div class="fa-baggage-layout">
+                <div class="fa-baggage-media">
+                  <img
+                    src="images/seats-section-img.jpg"
+                    alt="Aircraft cabin and baggage services"
+                  />
+                </div>
+                <div
+                  class="fa-baggage-list"
+                  data-fa-baggage="desktop"
+                ></div>
+              </div>
+            </section>
+
+            <div class="fa-gate">
+              <div class="fa-gate__copy">
+                <span class="fa-gate__status" data-fa-gate-status="desktop"
+                  >Pick seats for both Ali &amp; Ayesha</span
+                >
+                <span class="fa-gate__secondary" data-fa-gate-secondary
+                  >No meal or baggage selected by default</span
+                >
+              </div>
+              <div class="fa-gate__actions">
+                <span class="fa-gate__total" data-fa-extras-total>PKR 0</span>
+                <a
+                  class="fa-gate__cta"
+                  data-fa-continue="desktop"
+                  href="payment.html"
+                  aria-disabled="true"
+                  >Select both seats →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile layout -->
+        <div class="fa-mobile-layout fa-mobile-only">
+          <section
+            class="fa-card fa-anim-enter"
+            aria-labelledby="faMobileSeatTitle"
+          >
+            <div class="fa-card__head">
+              <h2 class="fa-card__title" id="faMobileSeatTitle">
+                Cabin Seat Map (Rows 1–14)
+              </h2>
+              <span class="fa-seat-summary__price" data-fa-seat-price-label
+                >PKR 0</span
+              >
+            </div>
+
+            <div class="fa-legend" aria-label="Seat map legend">
+              <span class="fa-legend__item"
+                ><span
+                  class="fa-swatch fa-swatch--available"
+                  aria-hidden="true"
+                ></span
+                >Free</span
+              >
+              <span class="fa-legend__item"
+                ><span
+                  class="fa-swatch fa-swatch--legroom"
+                  aria-hidden="true"
+                ></span
+                >Legroom</span
+              >
+              <span class="fa-legend__item"
+                ><span
+                  class="fa-swatch fa-swatch--taken"
+                  aria-hidden="true"
+                ></span
+                >Taken</span
+              >
+              <span class="fa-legend__item"
+                ><span class="fa-swatch fa-swatch--p1" aria-hidden="true"></span
+                >Ali (P1)</span
+              >
+              <span class="fa-legend__item" data-fa-legend-p2
+                ><span class="fa-swatch fa-swatch--p2" aria-hidden="true"></span
+                >Ayesha</span
+              >
+            </div>
+
+            <div
+              class="fa-tooltip"
+              data-fa-tooltip="mobile"
+              role="alert"
+              hidden
+            >
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >block</span
+              >
+              <span data-fa-tooltip-message>Already taken</span>
+            </div>
+
+            <div class="fa-fuselage">
+              <div class="fa-fuselage__bar fa-fuselage__bar--center">
+                <span>COCKPIT · 777-300ER</span>
+              </div>
+              <div
+                class="fa-seat-grid"
+                data-fa-seat-grid="mobile"
+                role="group"
+                aria-label="Available aircraft seats"
+              ></div>
+            </div>
+          </section>
+
+          <section class="fa-card" aria-labelledby="faMobileDiningTitle">
+            <div class="fa-card__head">
+              <h2 class="fa-card__title" id="faMobileDiningTitle">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >restaurant</span
+                >
+                Onboard Dining
+              </h2>
+              <span class="fa-card__meta">Optional</span>
+            </div>
+            <div class="fa-meal-grid" data-fa-meals="mobile"></div>
+          </section>
+
+          <section class="fa-card" aria-labelledby="faMobileBaggageTitle">
+            <div class="fa-card__head">
+              <h2 class="fa-card__title" id="faMobileBaggageTitle">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >luggage</span
+                >
+                Extra Baggage
+              </h2>
+              <span class="fa-card__meta">Optional</span>
+            </div>
+            <div class="fa-baggage-media">
+              <img
+                src="images/seats-section-img.jpg"
+                alt="Aircraft cabin and baggage services"
+              />
+            </div>
+            <div class="fa-baggage-list" data-fa-baggage="mobile"></div>
+          </section>
+
+          <div class="fa-gate">
+            <div class="fa-gate__copy">
+              <span class="fa-gate__status" data-fa-gate-status="mobile"
+                >Pick both seats</span
+              >
+            </div>
+            <div class="fa-gate__actions">
+              <span class="fa-gate__total" data-fa-extras-total>PKR 0</span>
+              <a
+                class="fa-gate__cta"
+                data-fa-continue="mobile"
+                href="payment.html"
+                aria-disabled="true"
+                >Select both →</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-component="footer"></div>
+  </body>
+</html>

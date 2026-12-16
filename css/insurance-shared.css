@@ -1,0 +1,172 @@
+/* Shared component tokens for the insurance flow pages. */
+
+:root {
+  --td-white: #fff;
+  --td-text: var(--td-brand-navy);
+  --td-text-rgb: 11, 37, 89;
+  --td-brand-navy: #0b2559;
+  --td-brand-blue: #1e50d2;
+  --td-brand-blue-rgb: 30, 80, 210;
+  --td-brand-yellow: #ffc21c;
+  --td-gold-rgb: 255, 201, 40;
+  --td-blue: #2454d6;
+  --td-muted: #56627a;
+  --td-hover: #f2f6fd;
+  --td-border: rgba(var(--td-brand-blue-rgb), 0.18);
+  --td-footer-bg: var(--td-white);
+  --td-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --td-content-max-width: 1224px;
+  --td-content-gutter: 12px;
+  --td-header-height-mobile: 60px;
+  --td-header-stuck-shadow: 0 3px 10px rgba(var(--td-text-rgb), 0.12);
+  --td-pill: 999px;
+  --td-button-radius: var(--td-pill);
+  --td-transition: 150ms ease;
+  --td-hover-lift: -1px;
+  --td-hover-lift-large: -2px;
+  --td-press-scale: 0.97;
+  --td-shadow: 0 1px 4px rgba(var(--td-text-rgb), 0.04);
+  --td-brand-glow: 0 4px 12px rgba(var(--td-gold-rgb), 0.28);
+  --td-search-animation-duration: 350ms;
+  --td-search-animation-easing: cubic-bezier(0.65, 0, 0.35, 1);
+  --td-search-gradient: linear-gradient(
+    110deg,
+    var(--td-brand-blue) 0%,
+    var(--td-brand-navy) 100%
+  );
+  --td-search-outline-width: 2px;
+  --td-search-outline: rgba(255, 255, 255, 0.6);
+  --td-search-button-width: 116px;
+  --td-search-button-height: 48px;
+  --td-size-full: 100%;
+
+  --ti-navy: #0a2147;
+  --ti-cobalt: #1d4ed8;
+  --ti-gold: #f5b700;
+  --ti-gold-soft: #fef3c7;
+  --ti-ice-tint: #eff4fc;
+  --ti-ice-mist: #f7faff;
+  --ti-surface: #f7faff;
+  --ti-white: #ffffff;
+  --ti-muted: #334155;
+  --ti-subtle: #64748b;
+  --ti-outline: #cbd5e1;
+  --ti-font: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --ti-font-display: "Bodoni Moda", Georgia, serif;
+  --ti-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ti-radius-sm: 8px;
+  --ti-radius-md: 12px;
+  --ti-radius-lg: 16px;
+  --ti-radius-xl: 24px;
+}
+
+.td-announcement,
+.td-site-header,
+.td-site-footer {
+  font-family: var(--td-font);
+}
+
+body.ti-page {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--ti-surface);
+  color: var(--ti-navy);
+  font-family: var(--ti-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 900px) {
+  body.ti-page {
+    padding-bottom: 62px;
+  }
+}
+
+.btn-search {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: var(--td-search-button-width);
+  min-height: var(--td-search-button-height);
+  border-radius: var(--td-button-radius);
+  background: var(--td-search-gradient);
+  color: var(--td-white);
+  font-weight: 700;
+  transition:
+    color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+}
+
+.btn-search::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: inherit;
+  background: var(--td-brand-yellow);
+  content: "";
+  pointer-events: none;
+  transition: width var(--td-search-animation-duration)
+    var(--td-search-animation-easing);
+}
+
+.btn-search:hover::before,
+.btn-search:focus-visible::before {
+  width: var(--td-size-full);
+}
+
+.btn-search::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: var(--td-search-outline-width) solid var(--td-search-outline);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.btn-search:hover {
+  background: var(--td-search-gradient);
+  color: var(--td-text);
+  box-shadow: var(--td-brand-glow);
+  transform: translateY(var(--td-hover-lift));
+}
+
+.btn-search:active {
+  transform: scale(var(--td-press-scale));
+}
+
+.td-search-label {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--td-search-animation-duration)
+    var(--td-search-animation-easing);
+}
+
+.td-search-label--out {
+  color: var(--td-white);
+  transform: translateX(0);
+}
+
+.td-search-label--in {
+  color: var(--td-text);
+  transform: translateX(-100%);
+}
+
+.btn-search:hover .td-search-label--out,
+.btn-search:focus-visible .td-search-label--out {
+  transform: translateX(100%);
+}
+
+.btn-search:hover .td-search-label--in,
+.btn-search:focus-visible .td-search-label--in {
+  transform: translateX(0);
+}

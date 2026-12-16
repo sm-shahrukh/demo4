@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare one-way, round-trip, and multi-city flight options with TravelDeals. Review fares, baggage, itineraries, and continue to traveller details."
+    />
+    <title>Flight Listing – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/flight-shared.css?v=20261216-1" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/flight-listing.css?v=20261216-1" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/flight-listing.js?v=20261216-1"></script>
+  </head>
+  <body class="td-flight-page">
+    <a class="fl-skip" href="#flightResults">Skip to flight results</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <div class="fl-mobile-bar fl-mobile-only">
+      <a class="fl-mobile-back" href="index.html#m-search">
+        <span class="material-symbols-outlined" aria-hidden="true"
+          >arrow_back</span
+        >
+        <span>Flights</span>
+      </a>
+      <span class="fl-mobile-count" data-flight-count>4 Fares</span>
+    </div>
+
+    <div class="fl-shell">
+      <!-- Corridor Hero -->
+      <section class="fl-hero" aria-labelledby="flightListingTitle">
+        <img
+          class="fl-hero__bg"
+          src="images/hero-plane.jpg"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <svg
+          class="fl-hero__art fl-hero__art--desktop"
+          viewBox="0 0 460 220"
+          fill="none"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+        >
+          <g class="fl-anim-radar" opacity="0.25">
+            <circle
+              cx="370"
+              cy="82"
+              r="56"
+              stroke="#93C5FD"
+              stroke-dasharray="5 6"
+            />
+            <line
+              x1="370"
+              y1="26"
+              x2="370"
+              y2="82"
+              stroke="#F5B700"
+              stroke-width="1.5"
+            />
+          </g>
+          <path
+            id="flHeroArcDesktop"
+            d="M20 185 Q 190 15, 370 82"
+            stroke="#F5B700"
+            stroke-width="2"
+            class="fl-anim-arc"
+          />
+          <circle
+            cx="370"
+            cy="82"
+            r="11"
+            fill="#F5B700"
+            fill-opacity="0.3"
+            class="fl-anim-beacon"
+          />
+          <circle cx="370" cy="82" r="4.5" fill="#F5B700" />
+          <g>
+            <path
+              d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z"
+              fill="#F5B700"
+            />
+            <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#flHeroArcDesktop" />
+            </animateMotion>
+          </g>
+        </svg>
+
+        <svg
+          class="fl-hero__art fl-hero__art--mobile"
+          viewBox="0 0 220 140"
+          fill="none"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+        >
+          <path
+            id="flHeroArcMobile"
+            d="M10 115 Q 110 10, 200 50"
+            stroke="#F5B700"
+            stroke-width="1.8"
+            class="fl-anim-arc"
+          />
+          <circle
+            cx="200"
+            cy="50"
+            r="8"
+            fill="#F5B700"
+            fill-opacity="0.3"
+            class="fl-anim-beacon"
+          />
+          <g>
+            <path
+              d="M9 0 L3 -1.6 L-1.5 -7 L-3.2 -7 L-1 -1.2 L-5.5 -1 L-7.8 -3.2 L-9.2 -3.2 L-7.8 0 L-9.2 3.2 L-7.8 3.2 L-5.5 1 L-1 1.2 L-3.2 7 L-1.5 7 L3 1.6 Z"
+              fill="#F5B700"
+            />
+            <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#flHeroArcMobile" />
+            </animateMotion>
+          </g>
+        </svg>
+
+        <div class="fl-container fl-hero__inner">
+          <div class="fl-hero__copy">
+            <span class="fl-hero__eyebrow">
+              <span
+                class="material-symbols-outlined fl-desktop-only"
+                aria-hidden="true"
+                >radar</span
+              >
+              <span class="fl-desktop-only" data-flight-route-desktop
+                >ISLAMABAD (ISB) → DUBAI (DXB) · 24 NOV – 01 DEC '26</span
+              >
+              <span class="fl-mobile-only" data-flight-route-mobile
+                >ISB → DXB · 24 NOV – 01 DEC</span
+              >
+            </span>
+            <h1 id="flightListingTitle">Select your departure</h1>
+            <p>
+              <span class="fl-desktop-only"
+                >Compare One-way, Round-trip, and Multi-city segments with
+                live fare packages.</span
+              >
+              <span class="fl-mobile-only"
+                >One-way, Round-trip &amp; Multi-city fares</span
+              >
+            </p>
+          </div>
+          <a class="fl-modify-btn" href="index.html#search">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >tune</span
+            >
+            <span>Modify Search</span>
+          </a>
+        </div>
+      </section>
+
+      <main class="fl-main" id="flightResults">
+        <div class="fl-container">
+          <p
+            class="fl-visually-hidden"
+            aria-live="polite"
+            data-flight-live-status
+          ></p>
+
+          <!-- Destination Corridor Visual Strip (Desktop) -->
+          <div
+            class="fl-corridor fl-desktop-only"
+            aria-label="Popular flight corridors"
+          >
+            <div class="fl-corridor__item">
+              <img src="images/dubai.jpg" alt="Dubai skyline" />
+              <div class="fl-corridor__overlay">
+                <div>
+                  <small>NON-STOP HUB</small>
+                  <strong>Islamabad → Dubai</strong>
+                </div>
+                <span class="fl-corridor-price">PKR 84,500</span>
+              </div>
+            </div>
+            <div class="fl-corridor__item">
+              <img src="images/mosque.jpg" alt="Jeddah waterfront" />
+              <div class="fl-corridor__overlay">
+                <div>
+                  <small>DIRECT CORRIDOR</small>
+                  <strong>Islamabad → Jeddah</strong>
+                </div>
+                <span class="fl-corridor-price">PKR 112,400</span>
+              </div>
+            </div>
+            <div class="fl-corridor__item">
+              <img src="images/istanbul.jpg" alt="Istanbul waterfront" />
+              <div class="fl-corridor__overlay">
+                <div>
+                  <small>MULTI-CITY 3 LEGS</small>
+                  <strong>ISB → DXB → DOH → IST</strong>
+                </div>
+                <span class="fl-corridor-price">PKR 218,400</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Corridor Photo Banner (Mobile) -->
+          <div class="fl-corridor-banner fl-mobile-only">
+            <img src="images/istanbul.jpg" alt="Dubai and Istanbul" />
+            <div class="fl-corridor-banner__overlay">
+              <div>
+                <small>BEST CORRIDOR</small>
+                <strong>ISB → DXB → IST</strong>
+              </div>
+              <span class="fl-corridor-price">From 84,500</span>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <section class="fl-filters" aria-label="Flight filters">
+            <div class="fl-filters__top">
+              <div class="fl-filters__trip-area">
+                <span class="fl-filters__desktop-title fl-desktop-only">
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >filter_alt</span
+                  >
+                  Trip Type:
+                </span>
+                <span class="fl-filters__mobile-title fl-mobile-only">
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >filter_alt</span
+                  >
+                  Filters Open
+                </span>
+                <div
+                  class="fl-trip-buttons"
+                  role="group"
+                  aria-label="Trip type"
+                >
+                  <button
+                    class="fl-trip-btn is-active"
+                    type="button"
+                    data-trip-filter="all"
+                    aria-pressed="true"
+                  >
+                    <span class="fl-desktop-only">All Trips (4)</span>
+                    <span class="fl-mobile-only">All (4)</span>
+                  </button>
+                  <button
+                    class="fl-trip-btn"
+                    type="button"
+                    data-trip-filter="oneway"
+                    aria-pressed="false"
+                  >
+                    <span class="fl-desktop-only">One-way (2)</span>
+                    <span class="fl-mobile-only">One-way</span>
+                  </button>
+                  <button
+                    class="fl-trip-btn"
+                    type="button"
+                    data-trip-filter="roundtrip"
+                    aria-pressed="false"
+                  >
+                    <span class="fl-desktop-only">Round-trip (1)</span>
+                    <span class="fl-mobile-only">Round-trip</span>
+                  </button>
+                  <button
+                    class="fl-trip-btn"
+                    type="button"
+                    data-trip-filter="multicity"
+                    aria-pressed="false"
+                  >
+                    <span class="fl-desktop-only">Multi-city (1)</span>
+                    <span class="fl-mobile-only">Multi-city</span>
+                  </button>
+                </div>
+              </div>
+
+              <span
+                class="fl-filters__count fl-mobile-only"
+                data-flight-count
+                >4 Fares</span
+              >
+
+              <div
+                class="fl-sort fl-desktop-only"
+                role="group"
+                aria-label="Sort flights"
+              >
+                <button
+                  class="fl-sort__btn is-active"
+                  type="button"
+                  data-sort="recommended"
+                  aria-pressed="true"
+                >
+                  Recommended
+                </button>
+                <button
+                  class="fl-sort__btn"
+                  type="button"
+                  data-sort="cheapest"
+                  aria-pressed="false"
+                >
+                  Cheapest
+                </button>
+                <button
+                  class="fl-sort__btn"
+                  type="button"
+                  data-sort="fastest"
+                  aria-pressed="false"
+                >
+                  Fastest
+                </button>
+              </div>
+            </div>
+
+            <!-- Mobile quick filters -->
+            <div class="fl-quick-filters fl-mobile-only">
+              <label class="fl-check-chip">
+                <input
+                  type="checkbox"
+                  data-mobile-direct
+                  checked
+                />
+                <span>Non-stop &amp; Direct</span>
+              </label>
+              <label class="fl-check-chip">
+                <input
+                  type="checkbox"
+                  data-mobile-baggage
+                  checked
+                />
+                <span>30 kg+ Baggage</span>
+              </label>
+            </div>
+
+            <!-- Desktop filters -->
+            <div class="fl-filter-grid fl-desktop-only">
+              <div class="fl-filter-group">
+                <strong>Stops</strong>
+                <div class="fl-check-list">
+                  <label class="fl-check-chip">
+                    <input
+                      type="checkbox"
+                      data-stop-filter="nonstop"
+                      checked
+                    />
+                    <span>Non-stop</span>
+                  </label>
+                  <label class="fl-check-chip">
+                    <input
+                      type="checkbox"
+                      data-stop-filter="one-stop"
+                      checked
+                    />
+                    <span>1 Stop</span>
+                  </label>
+                  <label class="fl-check-chip">
+                    <input
+                      type="checkbox"
+                      data-stop-filter="multi-leg"
+                      checked
+                    />
+                    <span>Multi-leg</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="fl-filter-group">
+                <strong>Airlines</strong>
+                <div class="fl-check-list">
+                  <label class="fl-check-chip">
+                    <input
+                      type="checkbox"
+                      data-airline-filter="emirates"
+                      checked
+                    />
+                    <span>Emirates</span>
+                  </label>
+                  <label class="fl-check-chip">
+                    <input
+                      type="checkbox"
+                      data-airline-filter="flydubai"
+                      checked
+                    />
+                    <span>flydubai</span>
+                  </label>
+                  <label class="fl-check-chip">
+                    <input
+                      type="checkbox"
+                      data-airline-filter="qatar"
+                      checked
+                    />
+                    <span>Qatar</span>
+                  </label>
+                  <label class="fl-check-chip">
+                    <input
+                      type="checkbox"
+                      data-airline-filter="saudia"
+                      checked
+                    />
+                    <span>Saudia</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="fl-filter-group">
+                <strong>Departure Time</strong>
+                <div class="fl-time-list">
+                  <button
+                    class="fl-time-btn is-active"
+                    type="button"
+                    data-time-filter="morning"
+                    aria-pressed="true"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true"
+                      >wb_sunny</span
+                    >
+                    Morning
+                  </button>
+                  <button
+                    class="fl-time-btn"
+                    type="button"
+                    data-time-filter="afternoon"
+                    aria-pressed="false"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true"
+                      >partly_cloudy_day</span
+                    >
+                    Afternoon
+                  </button>
+                </div>
+              </div>
+
+              <div class="fl-filter-group">
+                <strong>Fare Perks &amp; Cap</strong>
+                <div class="fl-perks-row">
+                  <button
+                    class="fl-perk-toggle"
+                    type="button"
+                    data-baggage-filter
+                    aria-pressed="false"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true"
+                      >luggage</span
+                    >
+                    <span>30 kg+</span>
+                  </button>
+                  <details class="fl-cap-menu" data-price-menu>
+                    <summary data-price-label>Max PKR 250k</summary>
+                    <div class="fl-cap-menu__panel">
+                      <button
+                        class="fl-cap-option"
+                        type="button"
+                        data-max-price="0"
+                      >
+                        No cap
+                      </button>
+                      <button
+                        class="fl-cap-option"
+                        type="button"
+                        data-max-price="100000"
+                      >
+                        Max PKR 100k
+                      </button>
+                      <button
+                        class="fl-cap-option"
+                        type="button"
+                        data-max-price="150000"
+                      >
+                        Max PKR 150k
+                      </button>
+                      <button
+                        class="fl-cap-option"
+                        type="button"
+                        data-max-price="200000"
+                      >
+                        Max PKR 200k
+                      </button>
+                      <button
+                        class="fl-cap-option is-active"
+                        type="button"
+                        data-max-price="250000"
+                      >
+                        Max PKR 250k
+                      </button>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7-Day Fare Ribbon (Desktop) -->
+          <div
+            class="fl-fare-ribbon fl-desktop-only"
+            role="group"
+            aria-label="Fare calendar"
+          >
+            <button
+              class="fl-fare-day"
+              type="button"
+              data-fare-date="2026-11-22"
+              aria-pressed="false"
+            >
+              <span>22 Nov</span>
+              <strong>81,200</strong>
+            </button>
+            <button
+              class="fl-fare-day"
+              type="button"
+              data-fare-date="2026-11-23"
+              aria-pressed="false"
+            >
+              <span>23 Nov</span>
+              <strong>79,900</strong>
+            </button>
+            <button
+              class="fl-fare-day is-active"
+              type="button"
+              data-fare-date="2026-11-24"
+              aria-pressed="true"
+            >
+              <span>24 Nov</span>
+              <strong>79,900</strong>
+            </button>
+            <button
+              class="fl-fare-day"
+              type="button"
+              data-fare-date="2026-11-25"
+              aria-pressed="false"
+            >
+              <span>25 Nov</span>
+              <strong>82,300</strong>
+            </button>
+            <button
+              class="fl-fare-day"
+              type="button"
+              data-fare-date="2026-11-26"
+              aria-pressed="false"
+            >
+              <span>26 Nov</span>
+              <strong>85,400</strong>
+            </button>
+            <button
+              class="fl-fare-day"
+              type="button"
+              data-fare-date="2026-11-27"
+              aria-pressed="false"
+            >
+              <span>27 Nov</span>
+              <strong>83,100</strong>
+            </button>
+            <button
+              class="fl-fare-day"
+              type="button"
+              data-fare-date="2026-11-28"
+              aria-pressed="false"
+            >
+              <span>28 Nov</span>
+              <strong>80,700</strong>
+            </button>
+          </div>
+
+          <!-- Desktop 7 / 5 Result Layout -->
+          <section
+            class="fl-results-desktop fl-desktop-only"
+            aria-label="Flight results"
+          >
+            <div class="fl-results-column">
+              <div class="fl-card-list" data-desktop-flight-list>
+                <!-- Card 1: Emirates EK 613 -->
+                <article
+                  class="fl-card fl-anim-enter"
+                  data-flight-card="ek"
+                  data-flight="ek"
+                  data-trip="oneway"
+                  data-airlines="emirates"
+                  data-stops="nonstop"
+                  data-depart="morning"
+                  data-baggage="30"
+                  data-price="84500"
+                  data-duration="220"
+                  data-order="1"
+                >
+                  <div class="fl-card__head fl-card__head--normal">
+                    <div class="fl-card__head-left">
+                      <span
+                        class="fl-airline-mark"
+                        role="img"
+                        aria-label="Emirates"
+                      >
+                        <svg viewBox="0 0 36 36" aria-hidden="true">
+                          <rect width="36" height="36" rx="8" fill="#D71921" />
+                          <path
+                            d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                            fill="#FFFFFF"
+                          />
+                          <circle cx="26" cy="10" r="2" fill="#F5B700" />
+                        </svg>
+                      </span>
+                      <strong>Emirates · EK 613</strong>
+                    </div>
+                    <span class="fl-pill">One way · Non-stop</span>
+                  </div>
+                  <div class="fl-card__head fl-card__head--selected">
+                    <div class="fl-card__head-left">
+                      <span class="fl-pill fl-pill--gold"
+                        >One way · Non-stop</span
+                      >
+                      <span class="fl-card__code">EK 613</span>
+                    </div>
+                    <span class="fl-pill fl-pill--inspect">Inspecting</span>
+                  </div>
+                  <div class="fl-single-body">
+                    <div class="fl-time-block">
+                      <strong>08:30</strong>
+                      <span>Islamabad (ISB)</span>
+                    </div>
+                    <div class="fl-flight-center">
+                      <span class="fl-duration">3h 40m</span>
+                      <svg
+                        class="fl-route-arc"
+                        viewBox="0 0 160 18"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          id="flArcEk"
+                          d="M6 9 L154 9"
+                          stroke="#1D4ED8"
+                          stroke-width="1.5"
+                          class="fl-anim-arc"
+                        />
+                        <circle cx="6" cy="9" r="3" fill="#0A2147" />
+                        <circle cx="154" cy="9" r="3" fill="#F5B700" />
+                        <g>
+                          <path
+                            d="M7.5 0 L2.5 -1.3 L-1.2 -5.5 L-2.6 -5.5 L-0.8 -1 L-4.5 -0.8 L-6.2 -2.5 L-7.4 -2.5 L-6.2 0 L-7.4 2.5 L-6.2 2.5 L-4.5 0.8 L-0.8 1 L-2.6 5.5 L-1.2 5.5 L2.5 1.3 Z"
+                            fill="#1D4ED8"
+                          />
+                          <animateMotion
+                            dur="4s"
+                            repeatCount="indefinite"
+                            rotate="auto"
+                          >
+                            <mpath href="#flArcEk" />
+                          </animateMotion>
+                        </g>
+                      </svg>
+                      <span class="fl-perk-inline">
+                        <span
+                          class="material-symbols-outlined"
+                          aria-hidden="true"
+                          >luggage</span
+                        >
+                        30 kg · Meals
+                      </span>
+                    </div>
+                    <div class="fl-time-block fl-time-block--right">
+                      <strong>11:10</strong>
+                      <span>Dubai (DXB)</span>
+                    </div>
+                    <div class="fl-price-col">
+                      <strong>PKR 84,500</strong>
+                      <button
+                        class="fl-inspect-btn"
+                        type="button"
+                        data-inspect-flight="ek"
+                        aria-pressed="false"
+                      >
+                        Inspect →
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 2: flydubai FZ 338 + Qatar Airways QR 632 -->
+                <article
+                  class="fl-card fl-anim-enter is-selected"
+                  data-flight-card="rt"
+                  data-flight="rt"
+                  data-trip="roundtrip"
+                  data-airlines="flydubai qatar"
+                  data-stops="nonstop"
+                  data-depart="afternoon"
+                  data-baggage="20"
+                  data-price="147800"
+                  data-duration="380"
+                  data-order="2"
+                >
+                  <div class="fl-card__head fl-card__head--normal">
+                    <div class="fl-card__head-left">
+                      <span class="fl-pill fl-pill--navy"
+                        >Round trip · 2 Legs</span
+                      >
+                      <strong>FZ 338 + QR 632</strong>
+                    </div>
+                    <span class="fl-pill">2 Legs</span>
+                  </div>
+                  <div class="fl-card__head fl-card__head--selected">
+                    <div class="fl-card__head-left">
+                      <span class="fl-pill fl-pill--gold"
+                        >Round trip · 2 Legs</span
+                      >
+                      <span class="fl-card__code">FZ 338 + QR 632</span>
+                    </div>
+                    <span class="fl-pill fl-pill--inspect">Inspecting</span>
+                  </div>
+                  <div class="fl-rt-body">
+                    <div class="fl-leg-row">
+                      <div class="fl-airline-info">
+                        <span
+                          class="fl-airline-mark"
+                          role="img"
+                          aria-label="flydubai"
+                        >
+                          <svg viewBox="0 0 36 36" aria-hidden="true">
+                            <rect
+                              width="36"
+                              height="36"
+                              rx="8"
+                              fill="#0073CF"
+                            />
+                            <path d="M7 24 L26 11 L21 24 Z" fill="#F58220" />
+                            <circle cx="13" cy="13" r="3" fill="#FFFFFF" />
+                          </svg>
+                        </span>
+                        <div>
+                          <strong>flydubai</strong>
+                          <span>Leg 1 · 24 Nov</span>
+                        </div>
+                      </div>
+                      <div class="fl-leg-time">12:00 ISB</div>
+                      <div class="fl-leg-arc">
+                        <span class="fl-duration">3h 40m</span>
+                        <svg
+                          class="fl-route-arc"
+                          viewBox="0 0 140 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            id="flArcFz"
+                            d="M5 8 L135 8"
+                            stroke="#1D4ED8"
+                            stroke-width="1.5"
+                            class="fl-anim-arc"
+                          />
+                          <circle cx="5" cy="8" r="3" fill="#0A2147" />
+                          <circle cx="135" cy="8" r="3" fill="#F5B700" />
+                          <g>
+                            <path
+                              d="M7.5 0 L2.5 -1.3 L-1.2 -5.5 L-2.6 -5.5 L-0.8 -1 L-4.5 -0.8 L-6.2 -2.5 L-7.4 -2.5 L-6.2 0 L-7.4 2.5 L-6.2 2.5 L-4.5 0.8 L-0.8 1 L-2.6 5.5 L-1.2 5.5 L2.5 1.3 Z"
+                              fill="#1D4ED8"
+                            />
+                            <animateMotion
+                              dur="4.2s"
+                              repeatCount="indefinite"
+                              rotate="auto"
+                            >
+                              <mpath href="#flArcFz" />
+                            </animateMotion>
+                          </g>
+                        </svg>
+                      </div>
+                      <div class="fl-leg-time">14:40 DXB</div>
+                    </div>
+                    <div class="fl-leg-row">
+                      <div class="fl-airline-info">
+                        <span
+                          class="fl-airline-mark"
+                          role="img"
+                          aria-label="Qatar Airways"
+                        >
+                          <svg viewBox="0 0 36 36" aria-hidden="true">
+                            <rect
+                              width="36"
+                              height="36"
+                              rx="8"
+                              fill="#5C0632"
+                            />
+                            <path
+                              d="M12 26 C12 18, 17 13, 25 10 C22 15, 22 20, 26 26 Z"
+                              fill="#FFFFFF"
+                            />
+                            <path
+                              d="M18 11 L26 7"
+                              stroke="#F5B700"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                            />
+                          </svg>
+                        </span>
+                        <div>
+                          <strong>Qatar Airways</strong>
+                          <span>Leg 2 · 01 Dec</span>
+                        </div>
+                      </div>
+                      <div class="fl-leg-time">09:00 DXB</div>
+                      <div class="fl-leg-arc">
+                        <span class="fl-duration">2h 40m</span>
+                        <svg
+                          class="fl-route-arc"
+                          viewBox="0 0 140 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            id="flArcQr"
+                            d="M5 8 L135 8"
+                            stroke="#1D4ED8"
+                            stroke-width="1.5"
+                            class="fl-anim-arc"
+                          />
+                          <circle cx="5" cy="8" r="3" fill="#0A2147" />
+                          <circle cx="135" cy="8" r="3" fill="#F5B700" />
+                          <g>
+                            <path
+                              d="M7.5 0 L2.5 -1.3 L-1.2 -5.5 L-2.6 -5.5 L-0.8 -1 L-4.5 -0.8 L-6.2 -2.5 L-7.4 -2.5 L-6.2 0 L-7.4 2.5 L-6.2 2.5 L-4.5 0.8 L-0.8 1 L-2.6 5.5 L-1.2 5.5 L2.5 1.3 Z"
+                              fill="#1D4ED8"
+                            />
+                            <animateMotion
+                              dur="4.5s"
+                              repeatCount="indefinite"
+                              rotate="auto"
+                            >
+                              <mpath href="#flArcQr" />
+                            </animateMotion>
+                          </g>
+                        </svg>
+                      </div>
+                      <div class="fl-leg-time">12:40 ISB</div>
+                    </div>
+                  </div>
+                  <div class="fl-card__footer">
+                    <span class="fl-card__footer-perk">
+                      <span
+                        class="material-symbols-outlined"
+                        aria-hidden="true"
+                        >verified</span
+                      >
+                      7 kg cabin · 20 kg checked · Economy Saver
+                    </span>
+                    <div class="fl-card__footer-price">
+                      <strong>PKR 147,800</strong>
+                      <button
+                        class="fl-inspect-btn"
+                        type="button"
+                        data-inspect-flight="rt"
+                        aria-pressed="true"
+                      >
+                        Inspect →
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 3: Multi-city 3 Connected Segments -->
+                <article
+                  class="fl-card fl-anim-enter"
+                  data-flight-card="mc"
+                  data-flight="mc"
+                  data-trip="multicity"
+                  data-airlines="emirates qatar turkish"
+                  data-stops="multi-leg"
+                  data-depart="morning"
+                  data-baggage="30"
+                  data-price="218400"
+                  data-duration="760"
+                  data-order="3"
+                >
+                  <div class="fl-card__head fl-card__head--normal">
+                    <div class="fl-card__head-left">
+                      <span class="fl-pill fl-pill--navy"
+                        >Multi-city · 3 Segments</span
+                      >
+                      <strong>ISB → DXB → DOH → IST</strong>
+                    </div>
+                    <span class="fl-card__meta">
+                      <span
+                        class="material-symbols-outlined"
+                        aria-hidden="true"
+                        >connecting_airports</span
+                      >
+                      3 Airlines
+                    </span>
+                  </div>
+                  <div class="fl-card__head fl-card__head--selected">
+                    <div class="fl-card__head-left">
+                      <span class="fl-pill fl-pill--gold"
+                        >Multi-city · 3 Segments</span
+                      >
+                      <span class="fl-card__code"
+                        >ISB → DXB → DOH → IST</span
+                      >
+                    </div>
+                    <span class="fl-pill fl-pill--inspect">Inspecting</span>
+                  </div>
+                  <div class="fl-multi-body">
+                    <div class="fl-multi-row">
+                      <div class="fl-seg-label">
+                        <span
+                          class="fl-airline-mark"
+                          role="img"
+                          aria-label="Emirates"
+                        >
+                          <svg viewBox="0 0 36 36" aria-hidden="true">
+                            <rect
+                              width="36"
+                              height="36"
+                              rx="7"
+                              fill="#D71921"
+                            />
+                            <path
+                              d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                              fill="#FFFFFF"
+                            />
+                            <circle cx="26" cy="10" r="2" fill="#F5B700" />
+                          </svg>
+                        </span>
+                        <div>
+                          <strong>Seg 1 · EK 613</strong>
+                          <span>24 Nov</span>
+                        </div>
+                      </div>
+                      <strong class="fl-seg-time">08:30 ISB</strong>
+                      <svg
+                        class="fl-route-arc fl-route-arc--small"
+                        viewBox="0 0 110 14"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          id="flArcMc1"
+                          d="M4 7 L106 7"
+                          stroke="#1D4ED8"
+                          stroke-width="1.5"
+                          class="fl-anim-arc"
+                        />
+                        <g>
+                          <path
+                            d="M7 0 L2.2 -1.2 L-1 -5 L-2.4 -5 L-0.7 -0.9 L-4 -0.7 L-5.6 -2.2 L-6.8 -2.2 L-5.6 0 L-6.8 2.2 L-5.6 2.2 L-4 0.7 L-0.7 0.9 L-2.4 5 L-1 5 L2.2 1.2 Z"
+                            fill="#1D4ED8"
+                          />
+                          <animateMotion
+                            dur="3.8s"
+                            repeatCount="indefinite"
+                            rotate="auto"
+                          >
+                            <mpath href="#flArcMc1" />
+                          </animateMotion>
+                        </g>
+                      </svg>
+                      <strong class="fl-seg-time">11:10 DXB</strong>
+                    </div>
+                    <div class="fl-multi-row">
+                      <div class="fl-seg-label">
+                        <span
+                          class="fl-airline-mark"
+                          role="img"
+                          aria-label="Qatar Airways"
+                        >
+                          <svg viewBox="0 0 36 36" aria-hidden="true">
+                            <rect
+                              width="36"
+                              height="36"
+                              rx="7"
+                              fill="#5C0632"
+                            />
+                            <path
+                              d="M12 26 C12 18, 17 13, 25 10 C22 15, 22 20, 26 26 Z"
+                              fill="#FFFFFF"
+                            />
+                            <path
+                              d="M18 11 L26 7"
+                              stroke="#F5B700"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                            />
+                          </svg>
+                        </span>
+                        <div>
+                          <strong>Seg 2 · QR 1009</strong>
+                          <span>27 Nov</span>
+                        </div>
+                      </div>
+                      <strong class="fl-seg-time">15:20 DXB</strong>
+                      <svg
+                        class="fl-route-arc fl-route-arc--small"
+                        viewBox="0 0 110 14"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          id="flArcMc2"
+                          d="M4 7 L106 7"
+                          stroke="#1D4ED8"
+                          stroke-width="1.5"
+                          class="fl-anim-arc"
+                        />
+                        <g>
+                          <path
+                            d="M7 0 L2.2 -1.2 L-1 -5 L-2.4 -5 L-0.7 -0.9 L-4 -0.7 L-5.6 -2.2 L-6.8 -2.2 L-5.6 0 L-6.8 2.2 L-5.6 2.2 L-4 0.7 L-0.7 0.9 L-2.4 5 L-1 5 L2.2 1.2 Z"
+                            fill="#1D4ED8"
+                          />
+                          <animateMotion
+                            dur="4.2s"
+                            repeatCount="indefinite"
+                            rotate="auto"
+                          >
+                            <mpath href="#flArcMc2" />
+                          </animateMotion>
+                        </g>
+                      </svg>
+                      <strong class="fl-seg-time">15:35 DOH</strong>
+                    </div>
+                    <div class="fl-multi-row">
+                      <div class="fl-seg-label">
+                        <span
+                          class="fl-airline-mark"
+                          role="img"
+                          aria-label="Turkish Airlines"
+                        >
+                          <svg viewBox="0 0 36 36" aria-hidden="true">
+                            <rect
+                              width="36"
+                              height="36"
+                              rx="7"
+                              fill="#C8102E"
+                            />
+                            <circle
+                              cx="18"
+                              cy="18"
+                              r="9"
+                              fill="none"
+                              stroke="#FFFFFF"
+                              stroke-width="2"
+                            />
+                            <path
+                              d="M12 19 L25 14 L19 22 Z"
+                              fill="#FFFFFF"
+                            />
+                          </svg>
+                        </span>
+                        <div>
+                          <strong>Seg 3 · TK 781</strong>
+                          <span>30 Nov</span>
+                        </div>
+                      </div>
+                      <strong class="fl-seg-time">19:10 DOH</strong>
+                      <svg
+                        class="fl-route-arc fl-route-arc--small"
+                        viewBox="0 0 110 14"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          id="flArcMc3"
+                          d="M4 7 L106 7"
+                          stroke="#1D4ED8"
+                          stroke-width="1.5"
+                          class="fl-anim-arc"
+                        />
+                        <g>
+                          <path
+                            d="M7 0 L2.2 -1.2 L-1 -5 L-2.4 -5 L-0.7 -0.9 L-4 -0.7 L-5.6 -2.2 L-6.8 -2.2 L-5.6 0 L-6.8 2.2 L-5.6 2.2 L-4 0.7 L-0.7 0.9 L-2.4 5 L-1 5 L2.2 1.2 Z"
+                            fill="#1D4ED8"
+                          />
+                          <animateMotion
+                            dur="4.4s"
+                            repeatCount="indefinite"
+                            rotate="auto"
+                          >
+                            <mpath href="#flArcMc3" />
+                          </animateMotion>
+                        </g>
+                      </svg>
+                      <strong class="fl-seg-time">23:45 IST</strong>
+                    </div>
+                  </div>
+                  <div class="fl-card__footer">
+                    <span class="fl-card__footer-perk">
+                      <span
+                        class="material-symbols-outlined"
+                        aria-hidden="true"
+                        >luggage</span
+                      >
+                      30 kg all legs · Hot meals included
+                    </span>
+                    <div class="fl-card__footer-price">
+                      <strong>PKR 218,400</strong>
+                      <button
+                        class="fl-inspect-btn"
+                        type="button"
+                        data-inspect-flight="mc"
+                        aria-pressed="false"
+                      >
+                        Inspect →
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 4: Saudia SV 723 -->
+                <article
+                  class="fl-card fl-anim-enter"
+                  data-flight-card="sv"
+                  data-flight="sv"
+                  data-trip="oneway"
+                  data-airlines="saudia"
+                  data-stops="nonstop"
+                  data-depart="afternoon"
+                  data-baggage="40"
+                  data-price="112400"
+                  data-duration="295"
+                  data-order="4"
+                >
+                  <div class="fl-card__head fl-card__head--normal">
+                    <div class="fl-card__head-left">
+                      <span
+                        class="fl-airline-mark"
+                        role="img"
+                        aria-label="Saudia"
+                      >
+                        <svg viewBox="0 0 36 36" aria-hidden="true">
+                          <rect width="36" height="36" rx="8" fill="#006C35" />
+                          <path
+                            d="M10 24 L26 12 M18 9 L18 25"
+                            stroke="#F5B700"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                          />
+                        </svg>
+                      </span>
+                      <strong>Saudia · SV 723</strong>
+                    </div>
+                    <span class="fl-pill">One way · Direct</span>
+                  </div>
+                  <div class="fl-card__head fl-card__head--selected">
+                    <div class="fl-card__head-left">
+                      <span class="fl-pill fl-pill--gold"
+                        >One way · Direct</span
+                      >
+                      <span class="fl-card__code">SV 723</span>
+                    </div>
+                    <span class="fl-pill fl-pill--inspect">Inspecting</span>
+                  </div>
+                  <div class="fl-single-body">
+                    <div class="fl-time-block">
+                      <strong>14:15</strong>
+                      <span>Islamabad (ISB)</span>
+                    </div>
+                    <div class="fl-flight-center">
+                      <span class="fl-duration">4h 55m</span>
+                      <svg
+                        class="fl-route-arc"
+                        viewBox="0 0 160 18"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          id="flArcSv"
+                          d="M6 9 L154 9"
+                          stroke="#1D4ED8"
+                          stroke-width="1.5"
+                          class="fl-anim-arc"
+                        />
+                        <circle cx="6" cy="9" r="3" fill="#0A2147" />
+                        <circle cx="154" cy="9" r="3" fill="#F5B700" />
+                        <g>
+                          <path
+                            d="M7.5 0 L2.5 -1.3 L-1.2 -5.5 L-2.6 -5.5 L-0.8 -1 L-4.5 -0.8 L-6.2 -2.5 L-7.4 -2.5 L-6.2 0 L-7.4 2.5 L-6.2 2.5 L-4.5 0.8 L-0.8 1 L-2.6 5.5 L-1.2 5.5 L2.5 1.3 Z"
+                            fill="#1D4ED8"
+                          />
+                          <animateMotion
+                            dur="4.6s"
+                            repeatCount="indefinite"
+                            rotate="auto"
+                          >
+                            <mpath href="#flArcSv" />
+                          </animateMotion>
+                        </g>
+                      </svg>
+                      <span class="fl-perk-inline">
+                        <span
+                          class="material-symbols-outlined"
+                          aria-hidden="true"
+                          >restaurant</span
+                        >
+                        40 kg · Zamzam incl.
+                      </span>
+                    </div>
+                    <div class="fl-time-block fl-time-block--right">
+                      <strong>18:10</strong>
+                      <span>Jeddah (JED)</span>
+                    </div>
+                    <div class="fl-price-col">
+                      <strong>PKR 112,400</strong>
+                      <button
+                        class="fl-inspect-btn"
+                        type="button"
+                        data-inspect-flight="sv"
+                        aria-pressed="false"
+                      >
+                        Inspect →
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="fl-empty" data-empty-desktop hidden>
+                <strong>No flights match these filters</strong>
+                <span>Try selecting another trip type, airline, or fare cap.</span>
+              </div>
+            </div>
+
+            <!-- Sticky Journey Desk -->
+            <aside class="fl-journey" aria-label="Journey Desk">
+              <div class="fl-journey__head">
+                <div>
+                  <span class="fl-journey__eyebrow">THE JOURNEY DESK</span>
+                  <h2 data-jd-title>FZ 338 + QR 632 · Round Trip</h2>
+                </div>
+                <strong class="fl-journey__price" data-jd-price
+                  >PKR 147,800</strong
+                >
+              </div>
+
+              <div
+                class="fl-tabs"
+                role="tablist"
+                aria-label="Journey details"
+              >
+                <button
+                  class="fl-tab is-active"
+                  type="button"
+                  role="tab"
+                  id="jd-tab-itinerary"
+                  aria-selected="true"
+                  aria-controls="jd-panel-itinerary"
+                  data-desktop-jd-tab="itinerary"
+                >
+                  01 Itinerary
+                </button>
+                <button
+                  class="fl-tab"
+                  type="button"
+                  role="tab"
+                  id="jd-tab-summary"
+                  aria-selected="false"
+                  aria-controls="jd-panel-summary"
+                  data-desktop-jd-tab="summary"
+                >
+                  02 Summary
+                </button>
+                <button
+                  class="fl-tab"
+                  type="button"
+                  role="tab"
+                  id="jd-tab-package"
+                  aria-selected="false"
+                  aria-controls="jd-panel-package"
+                  data-desktop-jd-tab="package"
+                >
+                  03 Package
+                </button>
+              </div>
+
+              <div
+                class="fl-tab-panel"
+                role="tabpanel"
+                id="jd-panel-itinerary"
+                aria-labelledby="jd-tab-itinerary"
+                data-desktop-jd-panel="itinerary"
+              >
+                <div class="fl-itin-leg">
+                  <div class="fl-itin-leg__head">
+                    <strong>Leg 1 · Tue, 24 Nov 2026</strong>
+                    <span>Boeing 737 MAX 8</span>
+                  </div>
+                  <div class="fl-itin-times">
+                    <div class="fl-itin-time">
+                      <strong>12:00 ISB</strong>
+                      <span>Terminal 1</span>
+                    </div>
+                    <span class="fl-itin-duration">3h 40m →</span>
+                    <div class="fl-itin-time fl-itin-time--right">
+                      <strong>14:40 DXB</strong>
+                      <span>Terminal 2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="fl-itin-leg">
+                  <div class="fl-itin-leg__head">
+                    <strong>Leg 2 · Tue, 01 Dec 2026</strong>
+                    <span>Airbus A350-900</span>
+                  </div>
+                  <div class="fl-itin-times">
+                    <div class="fl-itin-time">
+                      <strong>09:00 DXB</strong>
+                      <span>Terminal 1</span>
+                    </div>
+                    <span class="fl-itin-duration">2h 40m →</span>
+                    <div class="fl-itin-time fl-itin-time--right">
+                      <strong>12:40 ISB</strong>
+                      <span>Terminal 1</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="fl-tab-panel"
+                role="tabpanel"
+                id="jd-panel-summary"
+                aria-labelledby="jd-tab-summary"
+                data-desktop-jd-panel="summary"
+                hidden
+              >
+                <div class="fl-sum-row">
+                  <span data-jd-base-label>Base fare (1 adult)</span>
+                  <strong data-jd-base>PKR 122,100</strong>
+                </div>
+                <div class="fl-sum-row">
+                  <span>Taxes &amp; airport charges</span>
+                  <strong data-jd-tax>PKR 25,700</strong>
+                </div>
+                <div class="fl-sum-total">
+                  <strong>Total payable</strong>
+                  <strong data-jd-total>PKR 147,800</strong>
+                </div>
+              </div>
+
+              <div
+                class="fl-tab-panel"
+                role="tabpanel"
+                id="jd-panel-package"
+                aria-labelledby="jd-tab-package"
+                data-desktop-jd-panel="package"
+                hidden
+              >
+                <div class="fl-package-list" data-jd-packages></div>
+              </div>
+
+              <a
+                class="fl-journey__cta"
+                href="flight-booking.html"
+                data-jd-cta
+              >
+                Select &amp; Continue to Travellers →
+              </a>
+            </aside>
+          </section>
+
+          <!-- Mobile card list -->
+          <div class="fl-results-mobile" data-mobile-flight-list>
+            <!-- Mobile Card 1: Emirates EK 613 -->
+            <article
+              class="fl-mobile-card fl-anim-enter"
+              data-flight-card="ek"
+              data-flight="ek"
+              data-trip="oneway"
+              data-airlines="emirates"
+              data-stops="nonstop"
+              data-depart="morning"
+              data-baggage="30"
+              data-price="84500"
+              data-duration="220"
+              data-order="1"
+            >
+              <div class="fl-mobile-card__head">
+                <div class="fl-mobile-card__brand">
+                  <span
+                    class="fl-airline-mark"
+                    role="img"
+                    aria-label="Emirates"
+                  >
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <rect width="36" height="36" rx="7" fill="#D71921" />
+                      <path
+                        d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                        fill="#FFFFFF"
+                      />
+                      <circle cx="26" cy="10" r="2" fill="#F5B700" />
+                    </svg>
+                  </span>
+                  <strong>Emirates · EK 613</strong>
+                </div>
+                <span class="fl-pill">One way</span>
+              </div>
+              <div class="fl-mobile-flight">
+                <div class="fl-mobile-flight__route">
+                  <div class="fl-mobile-time">
+                    <strong>08:30</strong>
+                    <span>ISB</span>
+                  </div>
+                  <div class="fl-mobile-center">
+                    <span class="fl-mobile-duration">3h 40m</span>
+                    <svg
+                      class="fl-route-arc fl-route-arc--mobile"
+                      viewBox="0 0 120 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        id="mFlArcEk"
+                        d="M4 8 L116 8"
+                        stroke="#1D4ED8"
+                        stroke-width="1.5"
+                        class="fl-anim-arc"
+                      />
+                      <circle cx="4" cy="8" r="2.5" fill="#0A2147" />
+                      <circle cx="116" cy="8" r="2.5" fill="#F5B700" />
+                      <g>
+                        <path
+                          d="M7 0 L2.2 -1.2 L-1 -5 L-2.4 -5 L-0.7 -0.9 L-4 -0.7 L-5.6 -2.2 L-6.8 -2.2 L-5.6 0 L-6.8 2.2 L-5.6 2.2 L-4 0.7 L-0.7 0.9 L-2.4 5 L-1 5 L2.2 1.2 Z"
+                          fill="#1D4ED8"
+                        />
+                        <animateMotion
+                          dur="3.8s"
+                          repeatCount="indefinite"
+                          rotate="auto"
+                        >
+                          <mpath href="#mFlArcEk" />
+                        </animateMotion>
+                      </g>
+                    </svg>
+                    <small>Non-stop</small>
+                  </div>
+                  <div class="fl-mobile-time fl-mobile-time--right">
+                    <strong>11:10</strong>
+                    <span>DXB</span>
+                  </div>
+                </div>
+                <div class="fl-mobile-flight__footer">
+                  <span>30 kg bag · Meals incl.</span>
+                  <strong>PKR 84,500</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mobile Card 2: Round-trip with Journey Desk -->
+            <article
+              class="fl-mobile-card is-selected fl-anim-enter"
+              data-flight-card="rt"
+              data-flight="rt"
+              data-trip="roundtrip"
+              data-airlines="flydubai qatar"
+              data-stops="nonstop"
+              data-depart="afternoon"
+              data-baggage="20"
+              data-price="147800"
+              data-duration="380"
+              data-order="2"
+            >
+              <div class="fl-mobile-card__head">
+                <div class="fl-mobile-card__head-left">
+                  <span class="fl-pill fl-pill--gold"
+                    >Round trip · 2 Legs</span
+                  >
+                </div>
+                <span class="fl-pill fl-pill--inspect">Inspecting</span>
+              </div>
+              <div class="fl-mobile-rt">
+                <div class="fl-mobile-rt__leg">
+                  <div class="fl-mobile-rt__leg-main">
+                    <span
+                      class="fl-airline-mark"
+                      role="img"
+                      aria-label="flydubai"
+                    >
+                      <svg viewBox="0 0 36 36" aria-hidden="true">
+                        <rect
+                          width="36"
+                          height="36"
+                          rx="7"
+                          fill="#0073CF"
+                        />
+                        <path d="M7 24 L26 11 L21 24 Z" fill="#F58220" />
+                        <circle cx="13" cy="13" r="3" fill="#FFFFFF" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>12:00 ISB</strong>
+                      <span>flydubai</span>
+                    </div>
+                  </div>
+                  <div class="fl-mobile-rt__arc">
+                    <span class="fl-mobile-duration">3h 40m</span>
+                    <svg
+                      class="fl-route-arc fl-route-arc--mobile-sm"
+                      viewBox="0 0 100 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        id="mFlArcFz"
+                        d="M4 8 L96 8"
+                        stroke="#1D4ED8"
+                        stroke-width="1.5"
+                        class="fl-anim-arc"
+                      />
+                      <circle cx="4" cy="8" r="2.5" fill="#0A2147" />
+                      <circle cx="96" cy="8" r="2.5" fill="#F5B700" />
+                      <g>
+                        <path
+                          d="M7 0 L2.2 -1.2 L-1 -5 L-2.4 -5 L-0.7 -0.9 L-4 -0.7 L-5.6 -2.2 L-6.8 -2.2 L-5.6 0 L-6.8 2.2 L-5.6 2.2 L-4 0.7 L-0.7 0.9 L-2.4 5 L-1 5 L2.2 1.2 Z"
+                          fill="#1D4ED8"
+                        />
+                        <animateMotion
+                          dur="4s"
+                          repeatCount="indefinite"
+                          rotate="auto"
+                        >
+                          <mpath href="#mFlArcFz" />
+                        </animateMotion>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="fl-mobile-time fl-mobile-time--right">
+                    <strong>14:40 DXB</strong>
+                    <span>FZ 338</span>
+                  </div>
+                </div>
+                <div class="fl-mobile-rt__second">
+                  <div class="fl-mobile-rt__second-left">
+                    <span
+                      class="fl-airline-mark"
+                      role="img"
+                      aria-label="Qatar Airways"
+                    >
+                      <svg viewBox="0 0 36 36" aria-hidden="true">
+                        <rect
+                          width="36"
+                          height="36"
+                          rx="7"
+                          fill="#5C0632"
+                        />
+                        <path
+                          d="M12 26 C12 18, 17 13, 25 10 C22 15, 22 20, 26 26 Z"
+                          fill="#FFFFFF"
+                        />
+                        <path
+                          d="M18 11 L26 7"
+                          stroke="#F5B700"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </span>
+                    <span>QR 632 · 09:00 → 12:40</span>
+                  </div>
+                  <strong>PKR 147,800</strong>
+                </div>
+              </div>
+              <div class="fl-mobile-desk">
+                <div
+                  class="fl-tabs"
+                  role="tablist"
+                  aria-label="Mobile journey details"
+                >
+                  <button
+                    class="fl-tab is-active"
+                    type="button"
+                    role="tab"
+                    id="m-jd-tab-itinerary"
+                    aria-selected="true"
+                    aria-controls="m-jd-panel-itinerary"
+                    data-mobile-jd-tab="itinerary"
+                  >
+                    01 Itinerary
+                  </button>
+                  <button
+                    class="fl-tab"
+                    type="button"
+                    role="tab"
+                    id="m-jd-tab-summary"
+                    aria-selected="false"
+                    aria-controls="m-jd-panel-summary"
+                    data-mobile-jd-tab="summary"
+                  >
+                    02 Summary
+                  </button>
+                  <button
+                    class="fl-tab"
+                    type="button"
+                    role="tab"
+                    id="m-jd-tab-package"
+                    aria-selected="false"
+                    aria-controls="m-jd-panel-package"
+                    data-mobile-jd-tab="package"
+                  >
+                    03 Package
+                  </button>
+                </div>
+
+                <div
+                  class="fl-mobile-desk__panel"
+                  role="tabpanel"
+                  id="m-jd-panel-itinerary"
+                  aria-labelledby="m-jd-tab-itinerary"
+                  data-mobile-jd-panel="itinerary"
+                >
+                  <div class="fl-mobile-itin__head">
+                    <strong>Tue, 24 Nov · FZ 338</strong>
+                    <span>737 MAX 8</span>
+                  </div>
+                  <div class="fl-mobile-itin__row">
+                    <span>12:00 ISB (T1)</span>
+                    <span>→</span>
+                    <span>14:40 DXB (T2)</span>
+                  </div>
+                </div>
+
+                <div
+                  class="fl-mobile-desk__panel"
+                  role="tabpanel"
+                  id="m-jd-panel-summary"
+                  aria-labelledby="m-jd-tab-summary"
+                  data-mobile-jd-panel="summary"
+                  hidden
+                >
+                  <div class="fl-mobile-sum-row">
+                    <span>Base fare</span>
+                    <strong data-mobile-jd-base>PKR 122,100</strong>
+                  </div>
+                  <div class="fl-mobile-sum-row">
+                    <span>Taxes</span>
+                    <strong data-mobile-jd-tax>PKR 25,700</strong>
+                  </div>
+                  <div class="fl-mobile-sum-row">
+                    <strong>Total</strong>
+                    <strong data-mobile-jd-total>PKR 147,800</strong>
+                  </div>
+                </div>
+
+                <div
+                  class="fl-mobile-desk__panel"
+                  role="tabpanel"
+                  id="m-jd-panel-package"
+                  aria-labelledby="m-jd-tab-package"
+                  data-mobile-jd-panel="package"
+                  hidden
+                >
+                  <div data-mobile-jd-packages></div>
+                </div>
+
+                <a
+                  class="fl-mobile-desk__cta"
+                  href="flight-booking.html"
+                  data-mobile-jd-cta
+                >
+                  Select &amp; Continue →
+                </a>
+              </div>
+            </article>
+
+            <!-- Mobile Card 3: Multi-city -->
+            <article
+              class="fl-mobile-card fl-anim-enter"
+              data-flight-card="mc"
+              data-flight="mc"
+              data-trip="multicity"
+              data-airlines="emirates qatar turkish"
+              data-stops="multi-leg"
+              data-depart="morning"
+              data-baggage="30"
+              data-price="218400"
+              data-duration="760"
+              data-order="3"
+            >
+              <div class="fl-mobile-card__head fl-mobile-card__head--multi">
+                <span class="fl-pill fl-pill--navy"
+                  >Multi-city · 3 Legs</span
+                >
+                <span class="fl-mobile-card__route"
+                  >ISB → DXB → DOH → IST</span
+                >
+              </div>
+              <div class="fl-mobile-multi">
+                <div class="fl-mobile-multi__row">
+                  <span><strong>Leg 1:</strong> EK 613 · 24 Nov</span>
+                  <strong class="fl-mobile-multi__time"
+                    >08:30 ISB → 11:10 DXB</strong
+                  >
+                </div>
+                <div class="fl-mobile-multi__row">
+                  <span><strong>Leg 2:</strong> QR 1009 · 27 Nov</span>
+                  <strong class="fl-mobile-multi__time"
+                    >15:20 DXB → 15:35 DOH</strong
+                  >
+                </div>
+                <div class="fl-mobile-multi__row">
+                  <span><strong>Leg 3:</strong> TK 781 · 30 Nov</span>
+                  <strong class="fl-mobile-multi__time"
+                    >19:10 DOH → 23:45 IST</strong
+                  >
+                </div>
+                <div class="fl-mobile-multi__footer">
+                  <span>30 kg all legs</span>
+                  <strong>PKR 218,400</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mobile Card 4: Saudia -->
+            <article
+              class="fl-mobile-card fl-anim-enter"
+              data-flight-card="sv"
+              data-flight="sv"
+              data-trip="oneway"
+              data-airlines="saudia"
+              data-stops="nonstop"
+              data-depart="afternoon"
+              data-baggage="40"
+              data-price="112400"
+              data-duration="295"
+              data-order="4"
+            >
+              <div class="fl-mobile-card__head">
+                <div class="fl-mobile-card__brand">
+                  <span
+                    class="fl-airline-mark"
+                    role="img"
+                    aria-label="Saudia"
+                  >
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <rect width="36" height="36" rx="7" fill="#006C35" />
+                      <path
+                        d="M10 24 L26 12 M18 9 L18 25"
+                        stroke="#F5B700"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <strong>Saudia · SV 723</strong>
+                </div>
+                <span class="fl-pill">One way</span>
+              </div>
+              <div class="fl-mobile-sv">
+                <div class="fl-mobile-sv__side">
+                  <strong>14:15 ISB</strong>
+                  <span>4h 55m · Direct</span>
+                </div>
+                <div class="fl-mobile-sv__side fl-mobile-sv__side--right">
+                  <strong>18:10 JED</strong>
+                  <strong>PKR 112,400</strong>
+                </div>
+              </div>
+            </article>
+
+            <div class="fl-empty" data-empty-mobile hidden>
+              <strong>No fares match these filters</strong>
+              <span>Try another trip type or clear a quick filter.</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div data-component="footer"></div>
+  </body>
+</html>

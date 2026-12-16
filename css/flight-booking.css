@@ -1,0 +1,1254 @@
+/* ==========================================================================
+   TravelDeals Flight Booking
+   ========================================================================== */
+
+:root {
+  --fb-navy: #0a2147;
+  --fb-cobalt: #1d4ed8;
+  --fb-gold: #f5b700;
+  --fb-gold-soft: #fef3c7;
+  --fb-ice-tint: #eff4fc;
+  --fb-ice-mist: #f7faff;
+  --fb-surface: #f7faff;
+  --fb-white: #ffffff;
+  --fb-text: #0a2147;
+  --fb-muted: #334155;
+  --fb-subtle: #64748b;
+  --fb-outline: #cbd5e1;
+  --fb-error: #ba1a1a;
+  --fb-error-bg: #ffdad6;
+  --fb-error-text: #93000a;
+  --fb-font-body: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --fb-font-display: "Bodoni Moda", Georgia, serif;
+  --fb-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fb-radius-sm: 8px;
+  --fb-radius-md: 12px;
+  --fb-radius-lg: 16px;
+  --fb-radius-xl: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.fb-page {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--fb-surface);
+  color: var(--fb-text);
+  font-family: var(--fb-font-body);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
+  direction: ltr;
+  font-size: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.fb-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.fb-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--fb-gold);
+  color: var(--fb-navy);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 120ms ease-out;
+}
+
+.fb-skip:focus {
+  transform: translateY(0);
+}
+
+.fb-page a:focus-visible,
+.fb-page button:focus-visible,
+.fb-page input:focus-visible,
+.fb-page select:focus-visible {
+  outline: 2px solid var(--fb-cobalt);
+  outline-offset: 2px;
+}
+
+.fb-container {
+  width: 100%;
+  max-width: 1328px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Mobile-first responsive visibility. */
+.fb-desktop-only {
+  display: none !important;
+}
+
+.fb-mobile-only {
+  display: block;
+}
+
+span.fb-mobile-only {
+  display: inline;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@keyframes fb-enter {
+  from {
+    opacity: 0.94;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fb-arc-flow {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fb-beacon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0.25;
+  }
+}
+
+.fb-anim-enter {
+  animation: fb-enter 480ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.fb-anim-arc {
+  stroke-dasharray: 6 6;
+  animation: fb-arc-flow 10s linear infinite;
+}
+
+.fb-anim-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fb-beacon 2.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Mobile top bar and hero
+   ========================================================================== */
+
+.fb-mobile-topbar {
+  border-bottom: 1px solid var(--fb-outline);
+  background: var(--fb-white);
+}
+
+.fb-mobile-topbar__inner {
+  display: flex;
+  width: 100%;
+  max-width: 1328px;
+  height: 64px;
+  margin-inline: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 16px;
+}
+
+.fb-mobile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fb-navy);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.fb-mobile-back .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.fb-mobile-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--fb-navy);
+  color: var(--fb-gold);
+  font-family: var(--fb-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-mobile-timer .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.fb-mobile-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0 40px;
+  background: linear-gradient(135deg, var(--fb-navy), var(--fb-navy) 48%, var(--fb-cobalt));
+  color: var(--fb-white);
+}
+
+.fb-mobile-hero__art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 192px;
+  height: 100%;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.fb-mobile-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.fb-mobile-hero__eyebrow {
+  color: var(--fb-gold);
+  font-family: var(--fb-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.fb-mobile-hero h1 {
+  margin: 2px 0 0;
+  color: var(--fb-white);
+  font-family: var(--fb-font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+}
+
+.fb-mobile-hero p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fb-hero {
+  display: none;
+}
+
+/* ==========================================================================
+   Main shell
+   ========================================================================== */
+
+.fb-main {
+  position: relative;
+  z-index: 2;
+  margin-top: -20px;
+  padding-bottom: 40px;
+}
+
+.fb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.fb-form-column,
+.fb-travellers,
+.fb-mobile-layout {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fb-error {
+  padding: 12px 14px;
+  border: 1px solid rgba(186, 26, 26, 0.3);
+  border-radius: var(--fb-radius-md);
+  background: var(--fb-error-bg);
+  color: var(--fb-error-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* ==========================================================================
+   Shared airline and flight pieces
+   ========================================================================== */
+
+.fb-airline-mark {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.16);
+}
+
+.fb-airline-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fb-flight-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-flight-brand strong {
+  overflow: hidden;
+  color: var(--fb-white);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fb-flight-date {
+  flex-shrink: 0;
+  color: var(--fb-gold);
+  font-family: var(--fb-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.fb-flight-route {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-flight-time strong {
+  display: block;
+  color: var(--fb-white);
+  font-family: var(--fb-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fb-flight-time span {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.fb-flight-time--right {
+  text-align: right;
+}
+
+.fb-route-center {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.fb-duration {
+  color: var(--fb-gold);
+  font-family: var(--fb-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.fb-route-arc {
+  width: 96px;
+  height: 16px;
+}
+
+.fb-flight-perks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fb-flight-perks > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.fb-flight-perks .material-symbols-outlined {
+  color: var(--fb-gold);
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   Mobile manifest
+   ========================================================================== */
+
+.fb-manifest {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(245, 183, 0, 0.3);
+  border-radius: var(--fb-radius-lg);
+  background: var(--fb-navy);
+  color: var(--fb-white);
+  box-shadow: 0 20px 25px -5px rgba(10, 33, 71, 0.18),
+    0 8px 10px -6px rgba(10, 33, 71, 0.1);
+}
+
+.fb-manifest__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fb-manifest__change {
+  flex-shrink: 0;
+  color: var(--fb-gold);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-decoration: underline;
+}
+
+.fb-manifest .fb-flight-route {
+  padding: 12px;
+  border-radius: var(--fb-radius-md);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.fb-manifest .fb-route-arc {
+  width: 96px;
+}
+
+.fb-manifest__fare {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fb-manifest__fare strong {
+  color: var(--fb-gold);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Traveller, contact and advisory cards
+   ========================================================================== */
+
+.fb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--fb-outline);
+  border-radius: var(--fb-radius-lg);
+  background: var(--fb-white);
+  box-shadow: 0 1px 2px rgba(10, 33, 71, 0.05);
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.fb-card:hover {
+  border-color: var(--fb-cobalt);
+}
+
+.fb-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fb-outline);
+}
+
+.fb-card__title-wrap {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-badge {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--fb-navy);
+  color: var(--fb-gold);
+  font-family: var(--fb-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+}
+
+.fb-badge--gold {
+  background: var(--fb-gold);
+  color: var(--fb-navy);
+}
+
+.fb-card__title {
+  margin: 0;
+  color: var(--fb-navy);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.fb-card__subtitle {
+  display: none;
+  color: var(--fb-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fb-status {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--fb-ice-tint);
+  color: var(--fb-cobalt);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.fb-status .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.fb-status--navy {
+  background: var(--fb-navy);
+  color: var(--fb-gold);
+  font-family: var(--fb-font-mono);
+  font-weight: 400;
+}
+
+.fb-traveller-grid,
+.fb-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fb-contact-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fb-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fb-field--desktop-only {
+  display: none !important;
+}
+
+.fb-field--last,
+.fb-field--dietary {
+  grid-column: 1 / -1;
+}
+
+.fb-traveller-card--child .fb-field--last {
+  grid-column: auto;
+}
+
+.fb-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fb-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.fb-field__label .material-symbols-outlined {
+  color: var(--fb-cobalt);
+  font-size: 15px;
+}
+
+.fb-label-desktop {
+  display: none;
+}
+
+.fb-label-mobile {
+  display: inline;
+}
+
+.fb-label-icon {
+  display: none !important;
+}
+
+.fb-input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--fb-outline);
+  border-radius: var(--fb-radius-sm);
+  background: var(--fb-white);
+  color: var(--fb-navy);
+  font-family: var(--fb-font-body);
+  font-size: 12px;
+  line-height: 18px;
+  transition:
+    border-color 140ms ease-out,
+    box-shadow 140ms ease-out,
+    background-color 140ms ease-out;
+}
+
+.fb-input.fb-mono {
+  font-family: var(--fb-font-mono);
+  letter-spacing: 0.2px;
+}
+
+select.fb-input {
+  padding-right: 32px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1.5 1.75L6 6.25L10.5 1.75' stroke='%230A2147' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 10px 7px;
+}
+
+.fb-input::placeholder {
+  color: var(--fb-subtle);
+  opacity: 0.78;
+}
+
+.fb-input:hover {
+  border-color: rgba(29, 78, 216, 0.55);
+}
+
+.fb-input:focus {
+  border-color: var(--fb-cobalt);
+  background-color: var(--fb-white);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  outline: none;
+}
+
+.fb-input.is-invalid {
+  border-color: var(--fb-error);
+  background-color: #fff7f7;
+  box-shadow: 0 0 0 3px rgba(186, 26, 26, 0.1);
+}
+
+.fb-contact-head {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fb-outline);
+}
+
+.fb-contact-head .material-symbols-outlined {
+  color: var(--fb-cobalt);
+  font-size: 18px;
+}
+
+.fb-contact-head h2 {
+  margin: 0;
+  color: var(--fb-navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.fb-advisories {
+  display: none;
+}
+
+.fb-trust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--fb-outline);
+  border-radius: var(--fb-radius-md);
+  background: var(--fb-ice-mist);
+  color: var(--fb-navy);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.fb-trust .material-symbols-outlined {
+  color: var(--fb-cobalt);
+  font-size: 18px;
+}
+
+.fb-continue {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fb-gold);
+  color: var(--fb-navy);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  text-align: center;
+  box-shadow: 0 8px 18px -9px rgba(10, 33, 71, 0.45);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    transform 140ms ease-out;
+}
+
+.fb-continue:hover {
+  background: var(--fb-gold-soft);
+  transform: translateY(-1px);
+}
+
+.fb-continue:active {
+  transform: scale(0.985);
+}
+
+/* Desktop summary is hidden on small screens. */
+.fb-summary {
+  display: none;
+}
+
+/* ==========================================================================
+   Desktop layout
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+  .fb-container {
+    padding-inline: 24px;
+  }
+
+  .fb-desktop-only {
+    display: block !important;
+  }
+
+  span.fb-desktop-only {
+    display: inline !important;
+  }
+
+  .fb-mobile-only,
+  .fb-mobile-topbar,
+  .fb-mobile-hero,
+  .fb-manifest,
+  .fb-trust {
+    display: none !important;
+  }
+
+  .fb-main {
+    margin-top: -24px;
+    padding-bottom: 48px;
+  }
+
+  /* Hero */
+  .fb-hero {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 32px 0 48px;
+    background: linear-gradient(135deg, var(--fb-navy), var(--fb-navy) 48%, var(--fb-cobalt));
+    color: var(--fb-white);
+  }
+
+  .fb-hero__art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 100%;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .fb-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .fb-hero__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+    color: var(--fb-gold);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+  }
+
+  .fb-hero__back .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  .fb-hero h1 {
+    margin: 0;
+    color: var(--fb-white);
+    font-family: var(--fb-font-display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 48px;
+    letter-spacing: -0.5px;
+  }
+
+  .fb-hero p {
+    margin: 4px 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .fb-steps {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(10, 33, 71, 0.9);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  .fb-step {
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.76);
+    white-space: nowrap;
+  }
+
+  .fb-step.is-done {
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .fb-step.is-active {
+    background: var(--fb-gold);
+    color: var(--fb-navy);
+  }
+
+  /* Main 4 / 8 layout */
+  .fb-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .fb-form-column {
+    gap: 16px;
+  }
+
+  .fb-summary {
+    position: sticky;
+    top: 82px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid rgba(245, 183, 0, 0.3);
+    border-radius: var(--fb-radius-lg);
+    background: var(--fb-navy);
+    color: var(--fb-white);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .fb-summary__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .fb-summary__hold {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--fb-gold);
+    font-family: var(--fb-font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .fb-summary__hold .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  .fb-summary__change {
+    color: var(--fb-gold);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    text-decoration: underline;
+  }
+
+  .fb-flight-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border-radius: var(--fb-radius-md);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .fb-flight-card .fb-airline-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .fb-flight-card .fb-flight-brand strong {
+    font-size: 14px;
+  }
+
+  .fb-flight-card .fb-flight-time strong {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .fb-flight-card .fb-route-arc {
+    width: 112px;
+  }
+
+  .fb-flight-card .fb-flight-perks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .fb-fare-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .fb-fare-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .fb-fare-row span:first-child {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .fb-fare-row span:last-child {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .fb-fare-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .fb-fare-total span {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .fb-fare-total strong {
+    color: var(--fb-gold);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .fb-summary__shield {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    border-radius: var(--fb-radius-md);
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .fb-summary__shield .material-symbols-outlined {
+    color: var(--fb-gold);
+    font-size: 18px;
+  }
+
+  /* Form cards */
+  .fb-card {
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .fb-card__head {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .fb-card__title-wrap {
+    gap: 12px;
+  }
+
+  .fb-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .fb-card__title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .fb-card__subtitle {
+    display: block;
+  }
+
+  .fb-status {
+    padding: 3px 12px;
+    font-size: 12px;
+  }
+
+  .fb-status--navy {
+    font-size: 12px;
+  }
+
+  .fb-traveller-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .fb-field--desktop-only {
+    display: flex !important;
+  }
+
+  .fb-traveller-grid .fb-field--last,
+  .fb-traveller-grid .fb-field--dietary,
+  .fb-traveller-card--child .fb-field--last {
+    grid-column: auto;
+  }
+
+  .fb-field {
+    gap: 4px;
+  }
+
+  .fb-field__label {
+    margin-bottom: 0;
+  }
+
+  .fb-label-icon {
+    display: inline-block !important;
+  }
+
+  .fb-label-desktop {
+    display: inline;
+  }
+
+  .fb-label-mobile {
+    display: none;
+  }
+
+  .fb-input {
+    height: 38px;
+  }
+
+  .fb-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .fb-contact-head {
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .fb-contact-head h2 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .fb-advisories {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .fb-advisory {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--fb-outline);
+    border-radius: var(--fb-radius-lg);
+    background: var(--fb-ice-mist);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .fb-advisory .material-symbols-outlined {
+    color: var(--fb-cobalt);
+    font-size: 18px;
+  }
+
+  .fb-advisory strong {
+    display: block;
+    color: var(--fb-navy);
+    font-weight: 600;
+  }
+
+  .fb-advisory span:last-child {
+    color: var(--fb-muted);
+  }
+
+  .fb-summary .fb-continue {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fb-anim-enter,
+  .fb-anim-arc,
+  .fb-anim-beacon {
+    animation: none !important;
+  }
+
+  .fb-card,
+  .fb-input,
+  .fb-continue {
+    transition: none !important;
+  }
+}

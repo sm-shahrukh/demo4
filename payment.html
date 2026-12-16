@@ -3,12 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Secure payment | TravelDeals</title>
+    <meta
+      name="description"
+      content="Complete your TravelDeals flight booking securely by card, IBFT / Raast, mobile wallet, or branch payment."
+    />
+    <title>Vault Checkout – TravelDeals</title>
     <link rel="icon" href="images/favicon.ico" sizes="any" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
       rel="stylesheet"
     />
     <link
@@ -19,785 +27,890 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
-    <link href="css/themes.css" rel="stylesheet" />
+    <link href="css/flight-shared.css?v=20261216-2" rel="stylesheet" />
     <link href="components/header.css?v=20261112-31" rel="stylesheet" />
-    <link href="css/travellers.css?v=20261119-3" rel="stylesheet" />
-    <link href="css/payment.css" rel="stylesheet" />
-    <link href="css/payment-popup.css" rel="stylesheet" />
+    <link href="css/flight-payment.css?v=20261216-1" rel="stylesheet" />
     <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
     <script src="components/include.js?v=20261112-31" defer></script>
-    <link rel="stylesheet" href="components/site-loaders.css" />
-    <script defer src="components/loader-assets/logo.js"></script>
-    <script defer src="components/site-loaders.js"></script>
+    <script defer src="js/flight-payment.js?v=20261216-1"></script>
   </head>
-  <body class="flight-booking-page payment-page">
+  <body class="td-flight-page fp-page">
+    <a class="fp-skip" href="#fpPaymentMain">Skip to payment</a>
+
     <div data-component="header"></div>
     <div data-component="mobile-navigation"></div>
 
-    <main class="td-page">
-      <div class="td-wrap">
-        <!-- ===== Hero section ===== -->
-        <section class="td-hero" aria-labelledby="paymentHeroTitle">
-          <div class="td-hero-text">
-            <h1 id="paymentHeroTitle">Secure payment</h1>
-            <p>Pay securely to complete your booking.</p>
-          </div>
-        </section>
+    <!-- Mobile page bar -->
+    <div class="fp-mobile-topbar fp-mobile-only">
+      <div class="fp-mobile-topbar__inner">
+        <a class="fp-mobile-back" data-fp-back href="flight-ancillary.html">
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >arrow_back</span
+          >
+          <span>Vault</span>
+        </a>
+        <span class="fp-timer-pill">
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >timer</span
+          >
+          <strong data-fp-timer>18:45</strong>
+        </span>
+      </div>
+    </div>
 
-        <div class="td-inner">
-          <!-- ===== Progress steps ===== -->
-          <nav aria-label="Booking progress">
-            <ol class="td-steps">
-              <li class="td-step is-done">
-                <i
-                  class="bi bi-airplane td-plane td-step-icon"
-                  aria-hidden="true"
-                ></i>
-                <span class="td-step-label">Flight</span>
-                <span class="td-badge"
-                  ><i class="bi bi-check-lg" aria-hidden="true"></i
-                  ><span class="visually-hidden">Completed</span></span
-                >
-              </li>
-              <li class="td-step-line" aria-hidden="true"></li>
-              <li class="td-step is-done">
-                <i class="bi bi-person td-step-icon" aria-hidden="true"></i>
-                <span class="td-step-label">Travellers</span>
-                <span class="td-badge"
-                  ><i class="bi bi-check-lg" aria-hidden="true"></i
-                  ><span class="visually-hidden">Completed</span></span
-                >
-              </li>
-              <li class="td-step-line" aria-hidden="true"></li>
-              <li class="td-step is-done">
-                <i class="bi bi-bag-plus td-step-icon" aria-hidden="true"></i>
-                <span class="td-step-label">Add-ons</span>
-                <span class="td-badge"
-                  ><i class="bi bi-check-lg" aria-hidden="true"></i
-                  ><span class="visually-hidden">Completed</span></span
-                >
-              </li>
-              <li class="td-step-line" aria-hidden="true"></li>
-              <li class="td-step is-current" aria-current="step">
-                <i
-                  class="bi bi-credit-card td-step-icon"
-                  aria-hidden="true"
-                ></i>
-                <span class="td-step-label">Payment</span>
-                <span class="td-badge">4</span>
-              </li>
-            </ol>
-          </nav>
+    <!-- Desktop hero -->
+    <section class="fp-hero fp-desktop-only" aria-labelledby="fpHeroTitle">
+      <svg
+        class="fp-hero__art"
+        viewBox="0 0 400 220"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="fpHeroArcDesktop"
+          d="M20 180 Q 180 20, 380 80"
+          stroke="#F5B700"
+          stroke-width="2"
+          class="fp-anim-arc"
+        />
+        <circle
+          cx="380"
+          cy="80"
+          r="10"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="fp-anim-beacon"
+        />
+        <g>
+          <path
+            d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#fpHeroArcDesktop" />
+          </animateMotion>
+        </g>
+      </svg>
 
-          <div class="row g-3 g-lg-4">
-            <!-- ===== Left Column: Payment Methods ===== -->
-            <div class="col-lg-8">
-              <div class="td-stack">
-                <!-- Choose Payment Method Card -->
-                <section
-                  class="pay-card method-card"
-                  aria-labelledby="method-title"
+      <div class="fp-container fp-hero__inner">
+        <div>
+          <a class="fp-hero__back" data-fp-back href="flight-ancillary.html">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >arrow_back</span
+            >
+            <span>Back to seats &amp; meals</span>
+          </a>
+          <h1 id="fpHeroTitle">Vault Checkout</h1>
+          <p>
+            Step 4 of 4 · Pay securely with 256-bit SSL &amp; instant airline
+            e-ticket issuance.
+          </p>
+        </div>
+        <span class="fp-hold-pill">
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >timer</span
+          >
+          <span class="fp-desktop-only">Hold expires in</span>
+          <strong data-fp-timer>18:45</strong>
+        </span>
+      </div>
+    </section>
+
+    <!-- Mobile hero -->
+    <section
+      class="fp-mobile-hero fp-mobile-only"
+      aria-labelledby="fpMobileHeroTitle"
+    >
+      <svg
+        class="fp-mobile-hero__art"
+        viewBox="0 0 200 130"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="fpHeroArcMobile"
+          d="M10 105 Q 100 10, 185 45"
+          stroke="#F5B700"
+          stroke-width="1.8"
+          class="fp-anim-arc"
+        />
+        <circle
+          cx="185"
+          cy="45"
+          r="8"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="fp-anim-beacon"
+        />
+        <g>
+          <path
+            d="M9 0 L3 -1.6 L-1.5 -7 L-3.2 -7 L-1 -1.2 L-5.5 -1 L-7.8 -3.2 L-9.2 -3.2 L-7.8 0 L-9.2 3.2 L-7.8 3.2 L-5.5 1 L-1 1.2 L-3.2 7 L-1.5 7 L3 1.6 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#fpHeroArcMobile" />
+          </animateMotion>
+        </g>
+      </svg>
+      <div class="fp-container fp-mobile-hero__inner">
+        <span class="fp-mobile-hero__eyebrow"
+          >STEP 4 OF 4 · VAULT CHECKOUT</span
+        >
+        <h1 id="fpMobileHeroTitle">Payment</h1>
+        <p>Pay securely for instant e-ticket issuance.</p>
+      </div>
+    </section>
+
+    <main class="fp-main" id="fpPaymentMain">
+      <div class="fp-container">
+        <p
+          class="fp-visually-hidden"
+          aria-live="polite"
+          data-fp-live-status
+        ></p>
+
+        <!-- Desktop 7 / 5 split -->
+        <div class="fp-layout fp-desktop-only">
+          <form
+            class="fp-card fp-pay-card fp-anim-enter"
+            id="fpDesktopForm"
+            data-fp-form="desktop"
+            novalidate
+          >
+            <div
+              class="fp-method-tabs"
+              role="group"
+              aria-label="Payment method"
+            >
+              <button
+                class="fp-method-btn is-active"
+                type="button"
+                data-fp-method="card"
+                aria-pressed="true"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >credit_card</span
                 >
-                  <h2 class="card-title" id="method-title">
-                    Choose a payment method
-                  </h2>
-                  <p class="card-sub">
-                    Pay securely with your preferred option.
-                  </p>
+                <span>Card</span>
+              </button>
+              <button
+                class="fp-method-btn"
+                type="button"
+                data-fp-method="bank"
+                aria-pressed="false"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >account_balance</span
+                >
+                <span>IBFT / Raast</span>
+              </button>
+              <button
+                class="fp-method-btn"
+                type="button"
+                data-fp-method="wallet"
+                aria-pressed="false"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >smartphone</span
+                >
+                <span>Mobile Pay</span>
+              </button>
+              <button
+                class="fp-method-btn"
+                type="button"
+                data-fp-method="branch"
+                aria-pressed="false"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >storefront</span
+                >
+                <span>Branch</span>
+              </button>
+            </div>
 
-                  <ul class="nav nav-pills method-tabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                      <button
-                        class="nav-link active"
-                        id="tab-card"
-                        data-bs-toggle="pill"
-                        data-bs-target="#pane-card"
-                        type="button"
-                        role="tab"
-                        aria-controls="pane-card"
-                        aria-selected="true"
-                      >
-                        <i class="bi bi-credit-card" aria-hidden="true"></i>
-                        <span>Card</span>
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button
-                        class="nav-link"
-                        id="tab-bank"
-                        data-bs-toggle="pill"
-                        data-bs-target="#pane-bank"
-                        type="button"
-                        role="tab"
-                        aria-controls="pane-bank"
-                        aria-selected="false"
-                      >
-                        <i class="bi bi-bank" aria-hidden="true"></i>
-                        <span>Bank transfer</span>
-                      </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button
-                        class="nav-link"
-                        id="tab-wallet"
-                        data-bs-toggle="pill"
-                        data-bs-target="#pane-wallet"
-                        type="button"
-                        role="tab"
-                        aria-controls="pane-wallet"
-                        aria-selected="false"
-                      >
-                        <i class="bi bi-wallet2" aria-hidden="true"></i>
-                        <span>Wallet</span>
-                      </button>
-                    </li>
-                  </ul>
+            <div class="fp-payment-intro">
+              <div class="fp-card-preview" aria-label="Payment card preview">
+                <div class="fp-card-preview__top">
+                  <span class="fp-card-preview__brand">TRAVELDEALS PAY</span>
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >contactless</span
+                  >
+                </div>
+                <div class="fp-card-preview__number" data-fp-card-number>
+                  4532 •••• •••• 4242
+                </div>
+                <div class="fp-card-preview__bottom">
+                  <span data-fp-card-name>ALI KHAN</span>
+                  <span class="fp-card-preview__expiry" data-fp-card-expiry
+                    >12/29</span
+                  >
+                </div>
+              </div>
 
-                  <div class="tab-content method-panes">
-                    <!-- Card Pane -->
-                    <div
-                      class="tab-pane fade show active"
-                      id="pane-card"
-                      role="tabpanel"
-                      aria-labelledby="tab-card"
-                      tabindex="0"
+              <div class="fp-method-info">
+                <h2 data-fp-method-title="desktop">
+                  Pay with credit or debit card
+                </h2>
+                <p data-fp-method-desc="desktop">
+                  Visa, Mastercard, UnionPay, and American Express supported
+                  with 3D Secure OTP verification.
+                </p>
+                <div class="fp-trust-grid">
+                  <span class="fp-trust-pill">
+                    <span
+                      class="material-symbols-outlined"
+                      aria-hidden="true"
+                      >lock</span
                     >
-                      <form
-                        action="#"
-                        method="get"
-                        novalidate
-                        data-payment-form
-                      >
-                        <h3 class="pane-title">Pay with card</h3>
-                        <p class="pane-desc">
-                          Use your debit or credit card to complete the booking
-                          instantly.
-                        </p>
-
-                        <div class="mb-3">
-                          <label class="field-label" for="cardNumber"
-                            >Card number</label
-                          >
-                          <div class="field">
-                            <i
-                              class="bi bi-credit-card field-icon"
-                              aria-hidden="true"
-                            ></i>
-                            <input
-                              type="text"
-                              class="form-control"
-                              id="cardNumber"
-                              placeholder="Enter your card number"
-                              inputmode="numeric"
-                              autocomplete="cc-number"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="mb-3">
-                          <label class="field-label" for="cardName"
-                            >Cardholder name</label
-                          >
-                          <div class="field">
-                            <i
-                              class="bi bi-person field-icon"
-                              aria-hidden="true"
-                            ></i>
-                            <input
-                              type="text"
-                              class="form-control"
-                              id="cardName"
-                              placeholder="Enter name on card"
-                              autocomplete="cc-name"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="row g-2 g-lg-3 mb-3">
-                          <div class="col-6">
-                            <label class="field-label" for="cardExpiry"
-                              >Expiry date</label
-                            >
-                            <div class="field">
-                              <i
-                                class="bi bi-calendar3 field-icon"
-                                aria-hidden="true"
-                              ></i>
-                              <input
-                                type="text"
-                                class="form-control"
-                                id="cardExpiry"
-                                placeholder="MM / YY"
-                                inputmode="numeric"
-                                autocomplete="cc-exp"
-                              />
-                            </div>
-                          </div>
-                          <div class="col-6">
-                            <label class="field-label" for="cardCvc">CVC</label>
-                            <div class="field">
-                              <i
-                                class="bi bi-lock field-icon"
-                                aria-hidden="true"
-                              ></i>
-                              <input
-                                type="text"
-                                class="form-control"
-                                id="cardCvc"
-                                placeholder="CVC"
-                                inputmode="numeric"
-                                autocomplete="cc-csc"
-                              />
-                              <i
-                                class="bi bi-info-circle field-icon-end"
-                                title="3-digit security code on the back of your card"
-                                aria-label="CVC Info"
-                              ></i>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="field promo mb-3">
-                          <i
-                            class="bi bi-ticket-perforated field-icon"
-                            aria-hidden="true"
-                          ></i>
-                          <input
-                            type="text"
-                            class="form-control"
-                            id="promoCode"
-                            placeholder="Add a promo code"
-                            aria-label="Promo code"
-                          />
-                          <button type="button" class="promo-btn">Apply</button>
-                        </div>
-
-                        <div class="form-check agree mb-4">
-                          <input
-                            class="form-check-input"
-                            type="checkbox"
-                            id="agree"
-                          />
-                          <label class="form-check-label" for="agree">
-                            I agree to the <a href="#">Terms of Service</a> and
-                            <a href="#">Payment Policy</a>.
-                          </label>
-                        </div>
-
-                        <div class="fare">
-                          <div class="fare-sum">
-                            <div class="fare-line">
-                              <span>Base fare (1 traveler)</span>
-                              <strong>PKR 74,000</strong>
-                            </div>
-                            <div class="fare-line">
-                              <span>
-                                Taxes and fees
-                                <i
-                                  class="bi bi-info-circle"
-                                  title="Includes airline taxes and airport charges"
-                                  aria-label="Taxes and fees info"
-                                ></i>
-                              </span>
-                              <strong>PKR 10,500</strong>
-                            </div>
-                            <div class="fare-total">
-                              <span>Total to pay</span>
-                              <span>PKR 84,500</span>
-                            </div>
-                          </div>
-                          <button
-                            type="submit"
-                            class="td-btn td-btn-primary btn-pay"
-                          >
-                            <span class="td-search-label td-search-label--out">
-                              <i class="bi bi-lock" aria-hidden="true"></i> Pay
-                              PKR 84,500
-                            </span>
-                            <span
-                              class="td-search-label td-search-label--in"
-                              aria-hidden="true"
-                            >
-                              <i class="bi bi-lock-fill" aria-hidden="true"></i>
-                              Pay PKR 84,500
-                            </span>
-                          </button>
-                        </div>
-                      </form>
-                    </div>
-
-                    <!-- Bank Transfer Pane -->
-                    <div
-                      class="tab-pane fade"
-                      id="pane-bank"
-                      role="tabpanel"
-                      aria-labelledby="tab-bank"
-                      tabindex="0"
+                    PCI-DSS Level 1
+                  </span>
+                  <span class="fp-trust-pill">
+                    <span
+                      class="material-symbols-outlined"
+                      aria-hidden="true"
+                      >verified</span
                     >
-                      <h3 class="pane-title">Pay by bank transfer</h3>
-                      <p class="pane-desc">
-                        Transfer PKR 84,500 to our bank account and confirm your
-                        booking within 2 working hours.
-                      </p>
-                      <a href="#" class="pill-btn">
-                        View bank instructions
-                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                      </a>
-                    </div>
-
-                    <!-- Wallet Pane -->
-                    <div
-                      class="tab-pane fade"
-                      id="pane-wallet"
-                      role="tabpanel"
-                      aria-labelledby="tab-wallet"
-                      tabindex="0"
-                    >
-                      <h3 class="pane-title">Pay with wallet</h3>
-                      <p class="pane-desc">
-                        Use your mobile wallet to complete the booking
-                        instantly.
-                      </p>
-                      <button
-                        type="button"
-                        class="td-btn td-btn-primary btn-pay btn-pay-inline"
-                        data-payment-next
-                      >
-                        <span class="td-search-label td-search-label--out">
-                          <i class="bi bi-wallet2" aria-hidden="true"></i> Pay
-                          PKR 84,500
-                        </span>
-                        <span
-                          class="td-search-label td-search-label--in"
-                          aria-hidden="true"
-                        >
-                          <i class="bi bi-wallet-fill" aria-hidden="true"></i>
-                          Pay PKR 84,500
-                        </span>
-                      </button>
-                    </div>
-                  </div>
-                </section>
-
-                <!-- Bank transfer callout card -->
-                <section
-                  class="pay-card tint-card bank-card"
-                  aria-labelledby="bank-title"
-                >
-                  <div class="bank-card-content">
-                    <i class="bi bi-bank bank-card-icon" aria-hidden="true"></i>
-                    <div class="bank-card-text">
-                      <h3 class="mini-title" id="bank-title">
-                        Prefer bank transfer instead?
-                      </h3>
-                      <p>
-                        Make a direct bank transfer and confirm your booking
-                        within 2 working hours.
-                      </p>
-                    </div>
-                  </div>
-                  <a href="#" class="pill-btn">
-                    View bank instructions
-                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                  </a>
-                </section>
+                    Instant E-Ticket
+                  </span>
+                </div>
               </div>
             </div>
 
-            <!-- ===== Right Column: Order Summary ===== -->
-            <aside class="col-lg-4" aria-label="Order summary">
-              <div class="td-stack">
-                <section
-                  class="pay-card order-summary"
-                  aria-labelledby="summary-title"
-                >
-                  <h2 class="summary-heading" id="summary-title">
-                    <span class="d-none d-lg-inline">Order summary</span>
-                    <button
-                      class="summary-toggle d-lg-none"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#orderBody"
-                      aria-expanded="true"
-                      aria-controls="orderBody"
+            <!-- Card method -->
+            <div class="fp-method-panel" data-fp-method-panel="card">
+              <div class="fp-field-grid fp-desktop-card-grid">
+                <label class="fp-field fp-field--full" for="fp-d-card-number">
+                  <span class="fp-field__label">
+                    <span
+                      class="material-symbols-outlined fp-label-icon"
+                      aria-hidden="true"
+                      >credit_card</span
                     >
-                      <i class="bi bi-airplane me-2" aria-hidden="true"></i>
-                      <span>Order summary</span>
-                      <span class="summary-total ms-auto me-2">PKR 84,500</span>
-                      <i
-                        class="bi bi-chevron-down summary-chevron"
-                        aria-hidden="true"
-                      ></i>
-                    </button>
-                  </h2>
+                    Card number
+                  </span>
+                  <input
+                    class="fp-input fp-mono"
+                    id="fp-d-card-number"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="cc-number"
+                    value="4532 8810 2944 4242"
+                    data-fp-field="cardNumber"
+                  />
+                </label>
+                <label class="fp-field fp-field--six" for="fp-d-card-name">
+                  <span class="fp-field__label">Cardholder name</span>
+                  <input
+                    class="fp-input"
+                    id="fp-d-card-name"
+                    type="text"
+                    autocomplete="cc-name"
+                    value="ALI KHAN"
+                    data-fp-field="cardName"
+                  />
+                </label>
+                <label class="fp-field fp-field--third" for="fp-d-expiry">
+                  <span class="fp-field__label">Expiry (MM/YY)</span>
+                  <input
+                    class="fp-input fp-mono"
+                    id="fp-d-expiry"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="cc-exp"
+                    value="12/29"
+                    data-fp-field="expiry"
+                  />
+                </label>
+                <label class="fp-field fp-field--third" for="fp-d-cvv">
+                  <span class="fp-field__label">CVV / CVC</span>
+                  <input
+                    class="fp-input fp-mono"
+                    id="fp-d-cvv"
+                    type="password"
+                    inputmode="numeric"
+                    autocomplete="cc-csc"
+                    value="842"
+                    data-fp-field="cvv"
+                  />
+                </label>
+              </div>
+            </div>
 
-                  <div
-                    class="collapse show d-lg-block summary-body"
-                    id="orderBody"
-                  >
-                    <div
-                      class="summary-photo"
-                      role="img"
-                      aria-label="Dubai skyline"
-                    ></div>
+            <!-- Bank method -->
+            <div class="fp-method-panel" data-fp-method-panel="bank" hidden>
+              <div class="fp-info-box">
+                <strong>IBFT / Raast Transfer Details</strong>
+                <div class="fp-info-row">
+                  <span>Bank</span><span>Meezan Bank</span>
+                </div>
+                <div class="fp-info-row">
+                  <span>Account title</span><span>TravelDeals (Pvt) Ltd</span>
+                </div>
+                <div class="fp-info-row">
+                  <span>IBAN</span>
+                  <span class="fp-mono">PK36MEZN0001234567890123</span>
+                </div>
+                <div class="fp-info-row">
+                  <span>Reference</span><span>Use your booking e-mail</span>
+                </div>
+              </div>
+            </div>
 
-                    <div class="trip">
-                      <i
-                        class="bi bi-airplane trip-icon"
-                        aria-hidden="true"
-                      ></i>
-                      <div>
-                        <div class="trip-route">
-                          Islamabad (ISB)
-                          <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                          Dubai (DXB)
-                        </div>
-                        <div class="trip-meta">
-                          Sat, 21 Nov 2026 &bull; 1 traveler &bull; Economy
-                        </div>
-                      </div>
-                    </div>
-
-                    <ul class="detail-list">
-                      <li>
-                        <span class="detail-label">
-                          <i class="bi bi-person" aria-hidden="true"></i>
-                          <span>Traveller</span>
-                        </span>
-                        <strong>Ali Khan</strong>
-                      </li>
-                      <li>
-                        <span class="detail-label">
-                          <i
-                            class="bi bi-ticket-perforated"
-                            aria-hidden="true"
-                          ></i>
-                          <span>Booking type</span>
-                        </span>
-                        <strong>One-way</strong>
-                      </li>
-                      <li>
-                        <span class="detail-label">
-                          <i
-                            class="bi bi-ui-radios-grid"
-                            aria-hidden="true"
-                          ></i>
-                          <span>Cabin</span>
-                        </span>
-                        <strong>Economy</strong>
-                      </li>
-                      <li>
-                        <span class="detail-label">
-                          <i class="bi bi-backpack" aria-hidden="true"></i>
-                          <span>Baggage</span>
-                        </span>
-                        <strong>20 kg checked</strong>
-                      </li>
-                    </ul>
-
-                    <div class="summary-fare">
-                      <div class="fare-line">
-                        <span>Base fare (1 traveler)</span>
-                        <strong>PKR 74,000</strong>
-                      </div>
-                      <div class="fare-line">
-                        <span>
-                          Taxes and fees
-                          <i
-                            class="bi bi-info-circle"
-                            title="Includes airline taxes and airport charges"
-                            aria-label="Taxes info"
-                          ></i>
-                        </span>
-                        <strong>PKR 10,500</strong>
-                      </div>
-                    </div>
-
-                    <div class="summary-total">
-                      <span>Total</span>
-                      <span>PKR 84,500</span>
-                    </div>
-                  </div>
-                </section>
-
-                <section
-                  class="pay-card tint-card help-card"
-                  aria-labelledby="help-title"
+            <!-- Mobile wallet method -->
+            <div class="fp-method-panel" data-fp-method-panel="wallet" hidden>
+              <div class="fp-info-box">
+                <strong>JazzCash / Easypaisa</strong>
+                <label class="fp-field" for="fp-d-wallet-number">
+                  <span class="fp-field__label">Mobile wallet number</span>
+                  <input
+                    class="fp-input fp-mono"
+                    id="fp-d-wallet-number"
+                    type="tel"
+                    inputmode="tel"
+                    value="0300 1234567"
+                    data-fp-field="walletNumber"
+                  />
+                </label>
+                <span
+                  >Approve the payment request on your mobile wallet to issue
+                  your e-ticket instantly.</span
                 >
-                  <i
-                    class="bi bi-headset help-card-icon"
-                    aria-hidden="true"
-                  ></i>
-                  <div class="help-card-text">
-                    <h3 class="mini-title" id="help-title">
-                      Need help with your payment?
-                    </h3>
-                    <p class="help-card-desc">
-                      Our travel experts are here to assist you 24/7.
-                    </p>
-                  </div>
-                  <a href="#" class="pill-btn">
-                    Contact us
-                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                  </a>
-                </section>
               </div>
-            </aside>
-          </div>
+            </div>
 
-          <!-- Trust strip (desktop only) -->
-          <ul class="trust">
-            <li class="trust-item">
-              <i class="bi bi-shield-check trust-icon" aria-hidden="true"></i>
-              <div class="trust-text">
-                <strong>Secure &amp; encrypted</strong>
-                <span>Your payment is protected</span>
+            <!-- Branch method -->
+            <div class="fp-method-panel" data-fp-method-panel="branch" hidden>
+              <div class="fp-info-box">
+                <strong>TravelDeals Islamabad Flagship Branch</strong>
+                <div class="fp-info-row">
+                  <span>Address</span>
+                  <span>House 14, F-7/2, Islamabad</span>
+                </div>
+                <div class="fp-info-row">
+                  <span>Hours</span><span>Mon–Sat · 9:00 AM – 8:00 PM</span>
+                </div>
+                <div class="fp-info-row">
+                  <span>Reserve now</span><span>Pay within 24 hours</span>
+                </div>
               </div>
-            </li>
-            <li class="trust-item">
-              <i class="bi bi-credit-card trust-icon" aria-hidden="true"></i>
-              <div class="trust-text">
-                <strong>Trusted payments</strong>
-                <span>All major cards and bank transfers</span>
+            </div>
+
+            <!-- Billing address -->
+            <div class="fp-method-panel">
+              <h3 class="fp-billing-title">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >home_pin</span
+                >
+                Billing Address
+              </h3>
+              <div class="fp-field-grid fp-billing-grid">
+                <label class="fp-field fp-field--six" for="fp-d-address">
+                  <span class="fp-field__label">Street address</span>
+                  <input
+                    class="fp-input"
+                    id="fp-d-address"
+                    type="text"
+                    autocomplete="street-address"
+                    value="House 14, F-7/2"
+                    data-fp-field="billingStreet"
+                  />
+                </label>
+                <label class="fp-field fp-field--third" for="fp-d-city">
+                  <span class="fp-field__label">City</span>
+                  <input
+                    class="fp-input"
+                    id="fp-d-city"
+                    type="text"
+                    autocomplete="address-level2"
+                    value="Islamabad"
+                    data-fp-field="billingCity"
+                  />
+                </label>
+                <label class="fp-field fp-field--third" for="fp-d-country">
+                  <span class="fp-field__label">Country</span>
+                  <select class="fp-input" id="fp-d-country">
+                    <option selected>Pakistan</option>
+                    <option>UAE</option>
+                  </select>
+                </label>
               </div>
-            </li>
-            <li class="trust-item">
-              <i
-                class="bi bi-lightning-charge trust-icon"
-                aria-hidden="true"
-              ></i>
-              <div class="trust-text">
-                <strong>Instant confirmation</strong>
-                <span>Get your e-ticket right after payment</span>
+            </div>
+
+            <!-- Promo -->
+            <div class="fp-promo">
+              <div class="fp-promo__copy">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >sell</span
+                >
+                <div>
+                  <strong class="fp-promo__desktop-label"
+                    >Promo &amp; TravelDeals Wallet</strong
+                  >
+                  <span class="fp-promo__balance"
+                    >Available wallet balance: PKR 2,500</span
+                  >
+                </div>
               </div>
-            </li>
-          </ul>
+              <div class="fp-promo__form">
+                <input
+                  class="fp-promo__input"
+                  type="text"
+                  placeholder="FLY2026"
+                  aria-label="Promo code"
+                  data-fp-promo-input
+                />
+                <button
+                  class="fp-promo__apply"
+                  type="button"
+                  data-fp-promo-apply
+                >
+                  Apply
+                </button>
+              </div>
+              <p class="fp-promo__status" data-fp-promo-status hidden></p>
+            </div>
+
+            <div class="fp-error" data-fp-error role="alert" hidden></div>
+
+            <label class="fp-terms">
+              <input type="checkbox" checked data-fp-terms />
+              <span
+                >I agree to the
+                <span data-fp-airline-terms>Emirates</span> Fare Conditions,
+                Refund Policy, and TravelDeals Privacy Policy and authorize
+                this charge.</span
+              >
+            </label>
+
+            <button class="fp-pay-btn" type="submit" data-fp-pay>
+              Pay PKR 154,000 Securely →
+            </button>
+          </form>
+
+          <aside class="fp-summary" aria-label="Booking summary">
+            <div class="fp-summary__head">
+              <div class="fp-summary__brand">
+                <span
+                  class="fp-airline-mark"
+                  data-fp-airline-mark
+                  role="img"
+                  aria-label="Emirates"
+                >
+                  <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <rect width="36" height="36" rx="8" fill="#D71921" />
+                    <path
+                      d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                      fill="#FFFFFF"
+                    />
+                    <circle cx="26" cy="10" r="2" fill="#F5B700" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="fp-summary__eyebrow">BOOKING SUMMARY</span>
+                  <h3 class="fp-summary__title" data-fp-flight-title>
+                    Emirates EK 613
+                  </h3>
+                </div>
+              </div>
+              <a
+                class="fp-summary__edit"
+                data-fp-edit
+                href="flight-booking.html"
+                >Edit</a
+              >
+            </div>
+
+            <div class="fp-route-box">
+              <div class="fp-route-side">
+                <strong>
+                  <span data-fp-from-code>ISB</span>
+                  <span data-fp-from-time>08:30</span>
+                </strong>
+                <span data-fp-from-city-desktop>Islamabad (T1)</span>
+              </div>
+              <div class="fp-route-center">
+                <span class="fp-duration" data-fp-duration>3h 40m</span>
+                <svg
+                  class="fp-route-arc"
+                  viewBox="0 0 120 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    id="fpCardArcDesktop"
+                    d="M4 8 L116 8"
+                    stroke="#F5B700"
+                    stroke-width="1.5"
+                    class="fp-anim-arc"
+                  />
+                  <circle cx="4" cy="8" r="2.5" fill="#93C5FD" />
+                  <circle cx="116" cy="8" r="2.5" fill="#F5B700" />
+                  <g>
+                    <path
+                      d="M7 0 L2.2 -1.2 L-1 -5 L-2.4 -5 L-0.7 -0.9 L-4 -0.7 L-5.6 -2.2 L-6.8 -2.2 L-5.6 0 L-6.8 2.2 L-5.6 2.2 L-4 0.7 L-0.7 0.9 L-2.4 5 L-1 5 L2.2 1.2 Z"
+                      fill="#F5B700"
+                    />
+                    <animateMotion
+                      dur="3.8s"
+                      repeatCount="indefinite"
+                      rotate="auto"
+                    >
+                      <mpath href="#fpCardArcDesktop" />
+                    </animateMotion>
+                  </g>
+                </svg>
+              </div>
+              <div class="fp-route-side fp-route-side--right">
+                <strong>
+                  <span data-fp-to-code>DXB</span>
+                  <span data-fp-to-time>11:10</span>
+                </strong>
+                <span data-fp-to-city-desktop>Dubai (T3)</span>
+              </div>
+            </div>
+
+            <div class="fp-summary__details">
+              <div class="fp-detail-row">
+                <span>Travellers</span>
+                <span data-fp-travellers-line
+                  >Ali Khan (7E) · Ayesha Khan (7D)</span
+                >
+              </div>
+              <div class="fp-detail-row">
+                <span>Baggage</span>
+                <span data-fp-baggage-line
+                  >7 kg Cabin + 30 kg Checked</span
+                >
+              </div>
+              <div class="fp-detail-row">
+                <span>Selected seats</span>
+                <span data-fp-seats-line>7E &amp; 7D (PKR 5,000)</span>
+              </div>
+            </div>
+
+            <div class="fp-breakdown" data-fp-breakdown="desktop">
+              <div class="fp-sum-row">
+                <span>Base fare (1 Adult + 1 Child)</span>
+                <span>PKR 130,500</span>
+              </div>
+              <div class="fp-sum-row">
+                <span>Airport taxes &amp; carrier fees</span>
+                <span>PKR 18,500</span>
+              </div>
+              <div class="fp-sum-row">
+                <span>Seats (7E &amp; 7D)</span>
+                <span>PKR 5,000</span>
+              </div>
+              <div class="fp-sum-row fp-sum-row--total">
+                <span>Total amount</span>
+                <strong data-fp-total>PKR 154,000</strong>
+              </div>
+            </div>
+
+            <div class="fp-summary__trust">
+              <span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >encrypted</span
+                >
+                256-Bit SSL
+              </span>
+              <span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >support_agent</span
+                >
+                24/7 Support
+              </span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Mobile layout -->
+        <div class="fp-mobile-layout fp-mobile-only">
+          <section class="fp-mobile-summary" aria-label="Booking summary">
+            <div class="fp-summary__head">
+              <div class="fp-summary__brand">
+                <span
+                  class="fp-airline-mark"
+                  data-fp-airline-mark
+                  role="img"
+                  aria-label="Emirates"
+                >
+                  <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <rect width="36" height="36" rx="7" fill="#D71921" />
+                    <path
+                      d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                      fill="#FFFFFF"
+                    />
+                    <circle cx="26" cy="10" r="2" fill="#F5B700" />
+                  </svg>
+                </span>
+                <strong class="fp-summary__title" data-fp-flight-title
+                  >Emirates EK 613</strong
+                >
+              </div>
+              <a class="fp-summary__edit" data-fp-edit href="flight-booking.html"
+                >Edit</a
+              >
+            </div>
+
+            <div class="fp-route-box">
+              <div class="fp-route-side">
+                <strong>
+                  <span data-fp-from-code>ISB</span>
+                  <span data-fp-from-time>08:30</span>
+                </strong>
+                <span data-fp-from-city-mobile>Islamabad</span>
+              </div>
+              <div class="fp-route-center">
+                <svg
+                  class="fp-route-arc"
+                  viewBox="0 0 100 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    id="fpCardArcMobile"
+                    d="M4 8 L96 8"
+                    stroke="#F5B700"
+                    stroke-width="1.5"
+                    class="fp-anim-arc"
+                  />
+                  <circle cx="4" cy="8" r="2.5" fill="#93C5FD" />
+                  <circle cx="96" cy="8" r="2.5" fill="#F5B700" />
+                  <g>
+                    <path
+                      d="M7 0 L2.2 -1.2 L-1 -5 L-2.4 -5 L-0.7 -0.9 L-4 -0.7 L-5.6 -2.2 L-6.8 -2.2 L-5.6 0 L-6.8 2.2 L-5.6 2.2 L-4 0.7 L-0.7 0.9 L-2.4 5 L-1 5 L2.2 1.2 Z"
+                      fill="#F5B700"
+                    />
+                    <animateMotion
+                      dur="3.8s"
+                      repeatCount="indefinite"
+                      rotate="auto"
+                    >
+                      <mpath href="#fpCardArcMobile" />
+                    </animateMotion>
+                  </g>
+                </svg>
+              </div>
+              <div class="fp-route-side fp-route-side--right">
+                <strong>
+                  <span data-fp-to-code>DXB</span>
+                  <span data-fp-to-time>11:10</span>
+                </strong>
+                <span data-fp-to-city-mobile>Dubai</span>
+              </div>
+            </div>
+
+            <div class="fp-breakdown" data-fp-breakdown="mobile">
+              <div class="fp-sum-row">
+                <span>Base + Taxes</span>
+                <span>PKR 149,000</span>
+              </div>
+              <div class="fp-sum-row">
+                <span>Seats (7E &amp; 7D)</span>
+                <span>PKR 5,000</span>
+              </div>
+              <div class="fp-sum-row fp-sum-row--total">
+                <span>Total amount</span>
+                <strong data-fp-total>PKR 154,000</strong>
+              </div>
+            </div>
+          </section>
+
+          <form
+            class="fp-card fp-mobile-form fp-anim-enter"
+            id="fpMobileForm"
+            data-fp-form="mobile"
+            novalidate
+          >
+            <div
+              class="fp-method-tabs"
+              role="group"
+              aria-label="Payment method"
+            >
+              <button
+                class="fp-method-btn is-active"
+                type="button"
+                data-fp-method="card"
+                aria-pressed="true"
+              >
+                Card
+              </button>
+              <button
+                class="fp-method-btn"
+                type="button"
+                data-fp-method="bank"
+                aria-pressed="false"
+              >
+                IBFT / Raast
+              </button>
+              <button
+                class="fp-method-btn"
+                type="button"
+                data-fp-method="branch"
+                aria-pressed="false"
+              >
+                Branch
+              </button>
+            </div>
+
+            <div class="fp-card-preview" aria-label="Payment card preview">
+              <div class="fp-card-preview__top">
+                <span class="fp-card-preview__brand">TRAVELDEALS PAY</span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >contactless</span
+                >
+              </div>
+              <div class="fp-card-preview__number" data-fp-card-number>
+                4532 •••• •••• 4242
+              </div>
+              <div class="fp-card-preview__bottom">
+                <span data-fp-card-name>ALI KHAN</span>
+                <span class="fp-card-preview__expiry" data-fp-card-expiry
+                  >12/29</span
+                >
+              </div>
+            </div>
+
+            <div class="fp-mobile-method-head">
+              <h3 data-fp-method-title="mobile">
+                Pay with credit or debit card
+              </h3>
+              <span>256-bit SSL</span>
+            </div>
+
+            <div class="fp-method-panel" data-fp-method-panel="card">
+              <div class="fp-field-grid">
+                <label class="fp-field fp-field--full" for="fp-m-card-number">
+                  <span class="fp-field__label">Card number</span>
+                  <input
+                    class="fp-input fp-mono"
+                    id="fp-m-card-number"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="cc-number"
+                    value="4532 8810 2944 4242"
+                    data-fp-field="cardNumber"
+                  />
+                </label>
+                <label class="fp-field" for="fp-m-expiry">
+                  <span class="fp-field__label">Expiry</span>
+                  <input
+                    class="fp-input fp-mono"
+                    id="fp-m-expiry"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="cc-exp"
+                    value="12/29"
+                    data-fp-field="expiry"
+                  />
+                </label>
+                <label class="fp-field" for="fp-m-cvv">
+                  <span class="fp-field__label">CVV</span>
+                  <input
+                    class="fp-input fp-mono"
+                    id="fp-m-cvv"
+                    type="password"
+                    inputmode="numeric"
+                    autocomplete="cc-csc"
+                    value="842"
+                    data-fp-field="cvv"
+                  />
+                </label>
+                <label class="fp-field fp-field--full" for="fp-m-address">
+                  <span class="fp-field__label"
+                    >Billing city &amp; address</span
+                  >
+                  <input
+                    class="fp-input"
+                    id="fp-m-address"
+                    type="text"
+                    autocomplete="street-address"
+                    value="House 14, F-7/2, Islamabad"
+                    data-fp-field="billingAddress"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div class="fp-method-panel" data-fp-method-panel="bank" hidden>
+              <div class="fp-info-box">
+                <strong>IBFT / Raast Transfer Details</strong>
+                <div class="fp-info-row">
+                  <span>Bank</span><span>Meezan Bank</span>
+                </div>
+                <div class="fp-info-row">
+                  <span>Account title</span><span>TravelDeals (Pvt) Ltd</span>
+                </div>
+                <div class="fp-info-row">
+                  <span>IBAN</span>
+                  <span class="fp-mono">PK36MEZN0001234567890123</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fp-method-panel" data-fp-method-panel="branch" hidden>
+              <div class="fp-info-box">
+                <strong>TravelDeals Islamabad Flagship Branch</strong>
+                <div class="fp-info-row">
+                  <span>Address</span>
+                  <span>House 14, F-7/2, Islamabad</span>
+                </div>
+                <div class="fp-info-row">
+                  <span>Hours</span><span>Mon–Sat · 9:00 AM – 8:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fp-promo">
+              <div class="fp-promo__copy">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >sell</span
+                >
+                <div>
+                  <strong class="fp-promo__mobile-label">Promo code</strong>
+                </div>
+              </div>
+              <div class="fp-promo__form">
+                <input
+                  class="fp-promo__input"
+                  type="text"
+                  placeholder="FLY2026"
+                  aria-label="Promo code"
+                  data-fp-promo-input
+                />
+                <button
+                  class="fp-promo__apply"
+                  type="button"
+                  data-fp-promo-apply
+                >
+                  Apply
+                </button>
+              </div>
+              <p class="fp-promo__status" data-fp-promo-status hidden></p>
+            </div>
+
+            <div class="fp-error" data-fp-error role="alert" hidden></div>
+
+            <label class="fp-terms">
+              <input type="checkbox" checked data-fp-terms />
+              <span
+                >I agree to the
+                <span data-fp-airline-terms>Emirates</span> Fare Conditions and
+                Privacy Policy.</span
+              >
+            </label>
+
+            <button class="fp-pay-btn" type="submit" data-fp-pay>
+              Pay PKR 154,000 →
+            </button>
+          </form>
         </div>
       </div>
     </main>
 
-    <section
-      class="status-page payment-process-modal"
-      data-payment-modal
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="paymentProcessTitle"
-    >
-      <div class="payment-popup-frame">
-        <button
-          class="payment-process-close"
-          type="button"
-          data-payment-close
-          aria-label="Close payment status"
-        >
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-        <div class="payment-popup-states">
-          <div
-            class="tab-pane show active"
-            data-payment-state="processing"
-            role="region"
-            aria-label="Payment processing"
-          >
-            <article class="status-card tone-blue">
-              <div class="status-head">
-                <span class="status-icon"
-                  ><i class="bi bi-arrow-repeat" aria-hidden="true"></i
-                ></span>
-                <span class="status-badge">Processing</span>
-              </div>
-              <h2 id="paymentProcessTitle" tabindex="-1">
-                Your payment is being processed
-              </h2>
-              <p class="status-text">
-                We're confirming your payment with the bank. This usually takes
-                a few moments.
-              </p>
-              <ol class="timeline">
-                <li class="is-done">
-                  <span class="tl-dot"
-                    ><i class="bi bi-check-lg" aria-hidden="true"></i></span
-                  ><strong>Payment initiated</strong
-                  ><span>Sat, Nov 21, 10:24 AM</span>
-                </li>
-                <li class="is-current">
-                  <span class="tl-dot"></span><strong>Processing payment</strong
-                  ><span>Confirming with your bank...</span>
-                </li>
-                <li class="is-pending">
-                  <span class="tl-dot"></span><strong>Issuing ticket</strong
-                  ><span>Pending</span>
-                </li>
-              </ol>
-              <div class="status-foot">
-                <dl class="ref-box">
-                  <div>
-                    <dt>Booking reference</dt>
-                    <dd>TD7X2P</dd>
-                  </div>
-                  <div>
-                    <dt>Total amount</dt>
-                    <dd>PKR 84,500</dd>
-                  </div>
-                </dl>
-                <button
-                  type="button"
-                  class="td-btn td-btn-primary btn-status"
-                  data-payment-recheck
-                >
-                  <span class="td-search-label td-search-label--out"
-                    >Check again</span
-                  ><span
-                    class="td-search-label td-search-label--in"
-                    aria-hidden="true"
-                    >Check again</span
-                  >
-                </button>
-              </div>
-            </article>
-          </div>
-          <div
-            class="tab-pane"
-            data-payment-state="failed"
-            role="region"
-            aria-label="Payment unsuccessful"
-            hidden
-          >
-            <article class="status-card tone-red">
-              <div class="status-head">
-                <span class="status-icon"
-                  ><i class="bi bi-x-lg" aria-hidden="true"></i
-                ></span>
-                <span class="status-badge">Payment unsuccessful</span>
-              </div>
-              <h2 id="paymentFailedTitle" tabindex="-1">
-                Payment was not successful
-              </h2>
-              <p class="status-text">
-                We couldn't process your payment, so no booking has been
-                confirmed. Please try again with another payment method.
-              </p>
-              <div class="status-alert" role="alert">
-                <i class="bi bi-info-circle" aria-hidden="true"></i>
-                <div>
-                  <strong>No booking confirmed</strong
-                  ><span
-                    >You haven't been charged. You can try again using a
-                    different payment method.</span
-                  >
-                </div>
-              </div>
-              <div class="status-foot">
-                <dl class="ref-box">
-                  <div>
-                    <dt>Booking reference</dt>
-                    <dd>TD7X2P</dd>
-                  </div>
-                  <div>
-                    <dt>Total amount</dt>
-                    <dd>PKR 84,500</dd>
-                  </div>
-                </dl>
-                <button
-                  type="button"
-                  class="td-btn td-btn-primary btn-status"
-                  data-payment-retry
-                >
-                  <span class="td-search-label td-search-label--out"
-                    >Try another payment method</span
-                  ><span
-                    class="td-search-label td-search-label--in"
-                    aria-hidden="true"
-                    >Try another payment method</span
-                  >
-                </button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <div data-component="footer"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      (() => {
-        const modal = document.querySelector("[data-payment-modal]");
-        const states = modal.querySelectorAll("[data-payment-state]");
-        const key = "travelDealsPaymentAttempt";
-        let timer;
-        let lastTrigger;
-
-        const showState = (name) => {
-          states.forEach((state) => {
-            state.hidden = state.dataset.paymentState !== name;
-          });
-          modal.hidden = false;
-          const heading = modal.querySelector(
-            `[data-payment-state="${name}"] h2`,
-          );
-          if (heading) {
-            modal.setAttribute("aria-labelledby", heading.id);
-            heading.focus();
-          }
-        };
-
-        const startPayment = (trigger) => {
-          window.clearTimeout(timer);
-          lastTrigger = trigger || document.querySelector(".btn-pay");
-          sessionStorage.setItem(key, "pending");
-          showState("processing");
-          timer = window.setTimeout(() => {
-            sessionStorage.setItem(key, "complete");
-            window.location.href = "confirm-flight.html";
-          }, 4000);
-        };
-
-        document
-          .querySelector("[data-payment-form]")
-          .addEventListener("submit", (event) => {
-            event.preventDefault();
-            startPayment(event.submitter);
-          });
-        document
-          .querySelector("[data-payment-next]")
-          .addEventListener("click", (event) =>
-            startPayment(event.currentTarget),
-          );
-        document
-          .querySelector("[data-payment-recheck]")
-          .addEventListener("click", (event) =>
-            startPayment(event.currentTarget),
-          );
-        document
-          .querySelector("[data-payment-close]")
-          .addEventListener("click", () => {
-            const activeState = modal.querySelector(
-              "[data-payment-state]:not([hidden])",
-            )?.dataset.paymentState;
-            if (activeState === "processing") {
-              window.clearTimeout(timer);
-              sessionStorage.removeItem(key);
-              showState("failed");
-              return;
-            }
-            sessionStorage.removeItem(key);
-            modal.hidden = true;
-            lastTrigger?.focus();
-          });
-        document
-          .querySelector("[data-payment-retry]")
-          .addEventListener("click", () => {
-            sessionStorage.removeItem(key);
-            modal.hidden = true;
-          });
-        if (sessionStorage.getItem(key)) {
-          sessionStorage.removeItem(key);
-          showState("failed");
-        }
-      })();
-    </script>
   </body>
 </html>

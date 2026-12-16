@@ -3,12 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Booking confirmed | TravelDeals</title>
+    <meta
+      name="description"
+      content="Your TravelDeals flight payment is confirmed. View your boarding pass, e-ticket numbers, payment receipt, and pre-flight checklist."
+    />
+    <title>Booking Confirmed – TravelDeals</title>
     <link rel="icon" href="images/favicon.ico" sizes="any" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
       rel="stylesheet"
     />
     <link
@@ -19,421 +27,567 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
-    <link href="css/themes.css" rel="stylesheet" />
+    <link href="css/flight-shared.css?v=20261216-2" rel="stylesheet" />
     <link href="components/header.css?v=20261112-31" rel="stylesheet" />
-    <link href="css/travellers.css?v=20261119-3" rel="stylesheet" />
-    <link href="css/confirm-flight.css" rel="stylesheet" />
-    <link href="css/payment-popup.css" rel="stylesheet" />
+    <link href="css/flight-confirmation.css?v=20261216-1" rel="stylesheet" />
     <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
     <script src="components/include.js?v=20261112-31" defer></script>
-    <link rel="stylesheet" href="components/site-loaders.css" />
-    <script defer src="components/loader-assets/logo.js"></script>
-    <script defer src="components/site-loaders.js"></script>
+    <script defer src="js/flight-confirmation.js?v=20261216-1"></script>
   </head>
-  <body class="flight-booking-page confirm-flight-page">
-    <svg
-      class="position-absolute"
-      width="0"
-      height="0"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <symbol id="i-check" viewBox="0 0 24 24">
-        <path d="M5 12.5l4.5 4.5L19 7.5" />
-      </symbol>
-      <symbol id="i-plane" viewBox="0 0 24 24">
-        <path d="M21 3L3 10.5l7 3 3 7zM10 13.5L21 3" />
-      </symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24">
-        <rect x="8" y="8" width="12" height="12" rx="2" />
-        <path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" />
-      </symbol>
-      <symbol id="i-download" viewBox="0 0 24 24">
-        <path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16" />
-      </symbol>
-      <symbol id="i-calendar" viewBox="0 0 24 24">
-        <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" />
-        <path d="M4 10h16M8 3.5v4M16 3.5v4" />
-      </symbol>
-      <symbol id="i-right" viewBox="0 0 24 24">
-        <path d="M9 6l6 6-6 6" />
-      </symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </symbol>
-      <symbol id="i-doc" viewBox="0 0 24 24">
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <circle cx="12" cy="11" r="3.5" />
-        <path
-          d="M8.5 11h7M12 7.5c-1.5 1.5-1.5 5.5 0 7M12 7.5c1.5 1.5 1.5 5.5 0 7M8.5 17h7"
-        />
-      </symbol>
-      <symbol id="i-checkin" viewBox="0 0 24 24">
-        <rect x="4" y="6" width="16" height="11" rx="2" />
-        <path d="M2.5 20h19M9 11.5l2 2 4-4" />
-      </symbol>
-      <symbol id="i-tower" viewBox="0 0 24 24">
-        <path d="M9 5h6l1 6H8zM10 11l-1 9M14 11l1 9M7 20h10M12 5V2" />
-      </symbol>
-      <symbol id="i-bed" viewBox="0 0 24 24">
-        <path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5M7 11.5h.01" />
-      </symbol>
-      <symbol id="i-tag" viewBox="0 0 24 24">
-        <path d="M3 12V4h8l10 10-8 8zM7.5 8h.01" />
-      </symbol>
-      <symbol id="i-car" viewBox="0 0 24 24">
-        <path
-          d="M5 16l1.5-5.5A2 2 0 018.4 9h7.2a2 2 0 011.9 1.5L19 16M4 16h16v3H4zM7.5 18h.01M16.5 18h.01"
-        />
-      </symbol>
-      <symbol id="i-x" viewBox="0 0 24 24">
-        <path d="M6 6l12 12M18 6L6 18" />
-      </symbol>
-    </svg>
+  <body class="td-flight-page fc-page">
+    <a class="fc-skip" href="#fcConfirmationMain">Skip to booking confirmation</a>
 
     <div data-component="header"></div>
     <div data-component="mobile-navigation"></div>
 
-    <main class="td-page confirm-page">
-      <div class="td-wrap confirm-container">
-        <!-- ===== Hero section ===== -->
-        <section class="td-hero confirm-hero" aria-labelledby="confirmTitle">
-          <div class="td-hero-text">
-            <span class="confirm-eyebrow">Flight booking</span>
-            <h1 id="confirmTitle" tabindex="-1">Booking confirmed</h1>
-            <p>Your flight to Dubai is all set.</p>
-          </div>
-        </section>
+    <!-- Desktop hero -->
+    <section class="fc-hero fc-desktop-only" aria-labelledby="fcDesktopTitle">
+      <img
+        class="fc-hero__bg"
+        src="images/dubai.jpg"
+        alt="Dubai skyline"
+        data-fc-hero-image
+      />
+      <div class="fc-hero__overlay" aria-hidden="true"></div>
+      <svg
+        class="fc-hero__art"
+        viewBox="0 0 400 220"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="fcHeroArcDesktop"
+          d="M20 180 Q 180 20, 380 80"
+          stroke="#F5B700"
+          stroke-width="2"
+          class="fc-anim-arc"
+        />
+        <circle
+          cx="380"
+          cy="80"
+          r="10"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="fc-anim-beacon"
+        />
+        <g>
+          <path
+            d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#fcHeroArcDesktop" />
+          </animateMotion>
+        </g>
+      </svg>
 
-        <div class="td-inner confirm-inner">
-          <!-- Booking summary -->
-          <section class="confirm-card" aria-labelledby="ready-title">
-            <div class="ready">
-              <span class="ready-icon"
-                ><svg class="icon"><use href="#i-check" /></svg
-              ></span>
-              <div class="ready-text">
-                <h2 id="ready-title">You're ready to go, Ali</h2>
-                <p>
-                  Your booking is confirmed. We've sent the details to
-                  ali.khan@example.com.
+      <div class="fc-container fc-hero__inner">
+        <div class="fc-hero__copy">
+          <span class="fc-confirmed-pill">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >check_circle</span
+            >
+            <span>Booking Confirmed · E-Ticket Issued</span>
+          </span>
+          <h1 id="fcDesktopTitle" tabindex="-1" data-fc-hero-title>
+            You're going to Dubai.
+          </h1>
+          <p>Confirmation &amp; boarding passes sent to ali.khan@example.com.</p>
+        </div>
+        <p class="fc-hero__tagline">Same skies.<br />Brighter tomorrows.</p>
+      </div>
+    </section>
+
+    <!-- Mobile hero -->
+    <section
+      class="fc-mobile-hero fc-mobile-only"
+      aria-labelledby="fcMobileTitle"
+    >
+      <img
+        class="fc-hero__bg"
+        src="images/dubai.jpg"
+        alt="Dubai skyline"
+        data-fc-hero-image
+      />
+      <div class="fc-hero__overlay" aria-hidden="true"></div>
+      <svg
+        class="fc-hero__art"
+        viewBox="0 0 200 130"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="fcHeroArcMobile"
+          d="M10 105 Q 100 10, 185 45"
+          stroke="#F5B700"
+          stroke-width="1.8"
+          class="fc-anim-arc"
+        />
+        <circle
+          cx="185"
+          cy="45"
+          r="8"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="fc-anim-beacon"
+        />
+        <g>
+          <path
+            d="M9 0 L3 -1.6 L-1.5 -7 L-3.2 -7 L-1 -1.2 L-5.5 -1 L-7.8 -3.2 L-9.2 -3.2 L-7.8 0 L-9.2 3.2 L-7.8 3.2 L-5.5 1 L-1 1.2 L-3.2 7 L-1.5 7 L3 1.6 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#fcHeroArcMobile" />
+          </animateMotion>
+        </g>
+      </svg>
+
+      <div class="fc-container fc-mobile-hero__inner">
+        <span class="fc-confirmed-pill">
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >check_circle</span
+          >
+          <span>Booking Confirmed</span>
+        </span>
+        <h1 id="fcMobileTitle" tabindex="-1" data-fc-hero-title>
+          You're going to Dubai.
+        </h1>
+        <p>E-ticket sent to ali.khan@example.com.</p>
+      </div>
+    </section>
+
+    <main class="fc-main" id="fcConfirmationMain">
+      <p
+        class="fc-visually-hidden"
+        aria-live="polite"
+        data-fc-live-status
+      ></p>
+      <div class="fc-container fc-container--narrow">
+        <!-- Desktop layout -->
+        <div class="fc-desktop-layout fc-desktop-only">
+          <!-- Perforated boarding pass -->
+          <section class="fc-pass fc-anim-enter" aria-label="Boarding pass">
+            <div class="fc-pass__main">
+              <div class="fc-pass__head">
+                <div class="fc-pass__brand">
+                  <span
+                    class="fc-airline-mark"
+                    data-fc-airline-mark
+                    role="img"
+                    aria-label="Emirates"
+                  >
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <rect width="36" height="36" rx="8" fill="#D71921" />
+                      <path
+                        d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                        fill="#FFFFFF"
+                      />
+                      <circle cx="26" cy="10" r="2" fill="#F5B700" />
+                    </svg>
+                  </span>
+                  <span class="fc-flight-code" data-fc-flight-code>EK 613</span>
+                  <strong class="fc-airline-name" data-fc-airline-name
+                    >Emirates · Boeing 777-300ER</strong
+                  >
+                </div>
+                <span class="fc-flight-date" data-fc-flight-date-desktop
+                  >Tue, 24 Nov 2026</span
+                >
+              </div>
+
+              <div class="fc-route">
+                <div class="fc-time">
+                  <strong data-fc-from-time>08:30</strong>
+                  <span data-fc-from-place-desktop>Islamabad (ISB · T1)</span>
+                </div>
+                <div class="fc-route-center">
+                  <span class="fc-duration" data-fc-duration
+                    >3h 40m · Non-stop</span
+                  >
+                  <svg
+                    class="fc-route-arc"
+                    viewBox="0 0 180 18"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      id="fcPassArcDesktop"
+                      d="M6 9 L174 9"
+                      stroke="#1D4ED8"
+                      stroke-width="1.5"
+                      class="fc-anim-arc"
+                    />
+                    <circle cx="6" cy="9" r="3" fill="#0A2147" />
+                    <circle cx="174" cy="9" r="3" fill="#F5B700" />
+                    <g>
+                      <path
+                        d="M7.5 0 L2.5 -1.3 L-1.2 -5.5 L-2.6 -5.5 L-0.8 -1 L-4.5 -0.8 L-6.2 -2.5 L-7.4 -2.5 L-6.2 0 L-7.4 2.5 L-6.2 2.5 L-4.5 0.8 L-0.8 1 L-2.6 5.5 L-1.2 5.5 L2.5 1.3 Z"
+                        fill="#1D4ED8"
+                      />
+                      <animateMotion
+                        dur="4s"
+                        repeatCount="indefinite"
+                        rotate="auto"
+                      >
+                        <mpath href="#fcPassArcDesktop" />
+                      </animateMotion>
+                    </g>
+                  </svg>
+                  <span class="fc-route-baggage" data-fc-route-baggage
+                    >30 kg Checked · 7 kg Cabin</span
+                  >
+                </div>
+                <div class="fc-time fc-time--right">
+                  <strong data-fc-to-time>11:10</strong>
+                  <span data-fc-to-place-desktop>Dubai (DXB · T3)</span>
+                </div>
+              </div>
+
+              <div class="fc-pass__details">
+                <div>
+                  <span>Passengers</span>
+                  <strong data-fc-passengers-list>Ali Khan, Ayesha Khan</strong>
+                </div>
+                <div>
+                  <span>Assigned Seats</span>
+                  <strong class="fc-detail-seat" data-fc-seats-assigned
+                    >7E, 7D (Confirmed)</strong
+                  >
+                </div>
+                <div class="fc-detail-right">
+                  <span>Cabin &amp; Meal</span>
+                  <strong data-fc-cabin-meal>Economy · Halal (MOML)</strong>
+                </div>
+              </div>
+            </div>
+
+            <aside class="fc-pass__stub">
+              <div class="fc-pass__stub-top">
+                <span class="fc-stub-eyebrow">E-TICKET STUB</span>
+                <span class="fc-confirmed-badge">✓ Confirmed</span>
+              </div>
+              <div>
+                <span class="fc-pnr-label">Airline PNR / Reference</span>
+                <strong class="fc-pnr" data-fc-pnr>BK7X2P</strong>
+              </div>
+              <div>
+                <span class="fc-paid-label"
+                  >Total paid via
+                  <span data-fc-payment-method>Visa •••• 4242</span></span
+                >
+                <strong class="fc-paid-total" data-fc-total>PKR 154,000</strong>
+              </div>
+              <div class="fc-stub-actions">
+                <button
+                  class="fc-stub-btn fc-stub-btn--gold"
+                  type="button"
+                  data-fc-download
+                >
+                  Download E-Ticket PDF
+                </button>
+                <a
+                  class="fc-stub-btn"
+                  data-fc-details-link
+                  href="flight-booking-details.html"
+                  >View Trip Dossier</a
+                >
+              </div>
+            </aside>
+          </section>
+
+          <div class="fc-grid-7-5">
+            <section class="fc-card" aria-labelledby="fcEticketTitleDesktop">
+              <div class="fc-card__head">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >confirmation_number</span
+                >
+                <h2 id="fcEticketTitleDesktop">Issued E-Ticket Numbers</h2>
+              </div>
+              <div class="fc-eticket-list" data-fc-etickets="desktop"></div>
+            </section>
+
+            <section class="fc-card" aria-labelledby="fcReceiptTitleDesktop">
+              <div class="fc-card__head">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >receipt_long</span
+                >
+                <h2 id="fcReceiptTitleDesktop">Payment Receipt</h2>
+              </div>
+              <div class="fc-receipt-list" data-fc-receipt="desktop"></div>
+            </section>
+          </div>
+
+          <section class="fc-checklist" aria-label="Pre-flight checklist">
+            <div class="fc-check-item">
+              <span class="fc-check-item__icon">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >description</span
+                >
+              </span>
+              <div>
+                <h3>1. Check documents</h3>
+                <p>Ensure passports have 6+ months validity.</p>
+              </div>
+            </div>
+            <div class="fc-check-item">
+              <span class="fc-check-item__icon">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >luggage</span
+                >
+              </span>
+              <div>
+                <h3>2. Review baggage</h3>
+                <p data-fc-checklist-baggage>
+                  30 kg checked &amp; 7 kg cabin included.
                 </p>
               </div>
-              <div class="ref-box">
-                <div><span>Booking reference</span><strong>TD7X2P</strong></div>
-                <button
-                  type="button"
-                  class="copy-btn"
-                  id="copyRef"
-                  data-ref="TD7X2P"
-                  aria-label="Copy booking reference"
+            </div>
+            <div class="fc-check-item">
+              <span class="fc-check-item__icon">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >flight_takeoff</span
                 >
-                  <svg class="icon"><use href="#i-copy" /></svg>
-                </button>
+              </span>
+              <div>
+                <h3>3. Online check-in</h3>
+                <p>Opens 24 hours before departure.</p>
               </div>
             </div>
+          </section>
 
-            <div class="trip">
-              <div class="trip-route">
-                <span class="trip-icon"
-                  ><svg class="icon"><use href="#i-plane" /></svg
-                ></span>
-                <div>
-                  <h3>
-                    Islamabad (ISB)
-                    <svg class="icon"><use href="#i-arrow" /></svg> Dubai (DXB)
-                  </h3>
-                  <p>
-                    Sat, 21 Nov 2026 <span>&middot;</span> 1 Adult
-                    <span>&middot;</span> Economy
-                  </p>
-                </div>
-              </div>
-
-              <div class="trip-total">
-                <span>Total paid</span><strong>PKR 84,500</strong>
-              </div>
-
-              <div class="flight-box">
-                <div class="fl-airline">
-                  <span class="airline-logo">PIA</span>
-                  <div>
-                    <strong>PK233</strong
-                    ><span>Pakistan International Airlines</span>
-                  </div>
-                </div>
-                <div class="fl-times">
-                  <div class="fl-point">
-                    <strong>10:15</strong><span>ISB</span
-                    ><small>Islamabad</small>
-                  </div>
-                  <div class="fl-route">
-                    <span>3h 25m</span>
-                    <div class="fl-line">
-                      <svg class="icon"><use href="#i-plane" /></svg>
-                    </div>
-                    <small>Non-stop</small>
-                  </div>
-                  <div class="fl-point">
-                    <strong>12:40</strong><span>DXB</span
-                    ><small>Dubai (local time)</small>
-                  </div>
-                </div>
-                <div class="fl-class"><span>Economy</span></div>
-              </div>
-            </div>
-
-            <div class="confirm-actions">
-              <a href="#" class="td-btn td-btn-primary" id="downloadTicket">
-                <span class="td-search-label td-search-label--out"
-                  ><svg class="icon"><use href="#i-download" /></svg>Download
-                  ticket</span
-                >
+          <section class="fc-cross-sell" aria-label="Complete your trip">
+            <div class="fc-cross-sell__copy">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >hotel</span
+              >
+              <div>
+                <strong data-fc-cross-title>Complete your Dubai trip</strong>
                 <span
-                  class="td-search-label td-search-label--in"
-                  aria-hidden="true"
-                  ><svg class="icon"><use href="#i-download" /></svg>Download
-                  ticket</span
+                  >Add a Dubai Marina hotel or Schengen-compliant travel
+                  insurance with 15% bundle savings.</span
                 >
-              </a>
-              <a href="my-bookings.html" class="td-btn td-btn-outline"
-                ><svg class="icon"><use href="#i-calendar" /></svg
-                ><span>My bookings</span></a
+              </div>
+            </div>
+            <div class="fc-cross-sell__actions">
+              <a
+                class="fc-cross-sell__btn fc-cross-sell__btn--navy"
+                data-fc-hotel-link
+                href="hotel-listing.html"
+                >Add Hotel</a
+              >
+              <a
+                class="fc-cross-sell__btn fc-cross-sell__btn--gold"
+                data-fc-insurance-link
+                href="insurance-listing.html"
+                >Add Insurance</a
               >
             </div>
           </section>
-
-          <!-- Next steps -->
-          <section class="next-steps" aria-labelledby="next-title">
-            <h2 id="next-title">Your next steps</h2>
-            <p class="next-sub">
-              A few simple steps to make your trip to Dubai smooth and
-              hassle-free.
-            </p>
-            <div class="row g-2 g-lg-3">
-              <div class="col-12 col-lg-4">
-                <a href="#" class="step-card"
-                  ><span class="step-icon"
-                    ><svg class="icon"><use href="#i-doc" /></svg
-                  ></span>
-                  <div>
-                    <strong>Travel documents</strong
-                    ><span
-                      >Keep your passport (valid for at least 6 months) and visa
-                      handy.</span
-                    >
-                  </div>
-                  <svg class="icon step-go"><use href="#i-right" /></svg
-                ></a>
-              </div>
-              <div class="col-12 col-lg-4">
-                <a href="#" class="step-card"
-                  ><span class="step-icon"
-                    ><svg class="icon"><use href="#i-checkin" /></svg
-                  ></span>
-                  <div>
-                    <strong>Check-in</strong
-                    ><span
-                      >Online check-in opens 48 hours before your flight.</span
-                    >
-                  </div>
-                  <svg class="icon step-go"><use href="#i-right" /></svg
-                ></a>
-              </div>
-              <div class="col-12 col-lg-4">
-                <a href="#" class="step-card"
-                  ><span class="step-icon"
-                    ><svg class="icon"><use href="#i-tower" /></svg
-                  ></span>
-                  <div>
-                    <strong>Airport arrival</strong
-                    ><span
-                      >Arrive at Islamabad Airport (ISB) at least 3 hours before
-                      departure.</span
-                    >
-                  </div>
-                  <svg class="icon step-go"><use href="#i-right" /></svg
-                ></a>
-              </div>
-            </div>
-          </section>
-
-          <!-- Dubai promo -->
-          <section class="stay-banner" aria-labelledby="stay-title">
-            <div
-              class="stay-photo"
-              role="img"
-              aria-label="Dubai waterfront skyline"
-            ></div>
-            <div class="stay-body">
-              <h2 id="stay-title">Make more of your stay in Dubai</h2>
-              <p>
-                Explore top attractions, handpicked hotels, and curated
-                experiences to make your trip unforgettable.
-              </p>
-              <ul class="stay-chips">
-                <li>
-                  <a href="#"
-                    ><svg class="icon"><use href="#i-bed" /></svg>Hotels</a
-                  >
-                </li>
-                <li>
-                  <a href="#"
-                    ><svg class="icon"><use href="#i-tag" /></svg>Attractions</a
-                  >
-                </li>
-                <li>
-                  <a href="#"
-                    ><svg class="icon"><use href="#i-car" /></svg
-                    ><span class="d-none d-lg-inline">Airport&nbsp;</span
-                    >Transfers</a
-                  >
-                </li>
-              </ul>
-            </div>
-            <a href="#" class="td-btn td-btn-primary stay-cta">
-              <span class="td-search-label td-search-label--out"
-                >Explore Dubai <svg class="icon"><use href="#i-arrow" /></svg
-              ></span>
-              <span
-                class="td-search-label td-search-label--in"
-                aria-hidden="true"
-                >Explore Dubai <svg class="icon"><use href="#i-arrow" /></svg
-              ></span>
-            </a>
-          </section>
         </div>
-      </div>
 
-      <!-- Ticket downloaded toast -->
-      <div class="toast-container confirm-toast">
-        <div
-          class="toast"
-          id="ticketToast"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          <span class="ready-icon"
-            ><svg class="icon"><use href="#i-check" /></svg
-          ></span>
-          <div>
-            <strong>Ticket downloaded</strong
-            ><span>Your e-ticket (TD7X2P) has been saved.</span>
-          </div>
-          <button
-            type="button"
-            class="toast-close"
-            data-bs-dismiss="toast"
-            aria-label="Close"
+        <!-- Mobile layout -->
+        <div class="fc-mobile-layout fc-mobile-only">
+          <section
+            class="fc-pass-mobile fc-anim-enter"
+            aria-label="Boarding pass"
           >
-            <svg class="icon"><use href="#i-x" /></svg>
-          </button>
+            <div class="fc-pass-mobile__main">
+              <div class="fc-pass-mobile__head">
+                <div class="fc-pass-mobile__brand">
+                  <span
+                    class="fc-airline-mark"
+                    data-fc-airline-mark
+                    role="img"
+                    aria-label="Emirates"
+                  >
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <rect width="36" height="36" rx="7" fill="#D71921" />
+                      <path
+                        d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                        fill="#FFFFFF"
+                      />
+                      <circle cx="26" cy="10" r="2" fill="#F5B700" />
+                    </svg>
+                  </span>
+                  <span class="fc-flight-code" data-fc-flight-code>EK 613</span>
+                  <strong class="fc-airline-name" data-fc-airline-name
+                    >Emirates</strong
+                  >
+                </div>
+                <span class="fc-flight-date" data-fc-flight-date-mobile
+                  >24 Nov 2026</span
+                >
+              </div>
+
+              <div class="fc-route">
+                <div class="fc-time">
+                  <strong data-fc-from-time>08:30</strong>
+                  <span data-fc-from-place-mobile>ISB (T1)</span>
+                </div>
+                <div class="fc-route-center">
+                  <span class="fc-duration" data-fc-duration>3h 40m</span>
+                  <svg
+                    class="fc-route-arc"
+                    viewBox="0 0 120 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      id="fcPassArcMobile"
+                      d="M4 8 L116 8"
+                      stroke="#1D4ED8"
+                      stroke-width="1.5"
+                      class="fc-anim-arc"
+                    />
+                    <circle cx="4" cy="8" r="2.5" fill="#0A2147" />
+                    <circle cx="116" cy="8" r="2.5" fill="#F5B700" />
+                    <g>
+                      <path
+                        d="M7 0 L2.2 -1.2 L-1 -5 L-2.4 -5 L-0.7 -0.9 L-4 -0.7 L-5.6 -2.2 L-6.8 -2.2 L-5.6 0 L-6.8 2.2 L-5.6 2.2 L-4 0.7 L-0.7 0.9 L-2.4 5 L-1 5 L2.2 1.2 Z"
+                        fill="#1D4ED8"
+                      />
+                      <animateMotion
+                        dur="3.8s"
+                        repeatCount="indefinite"
+                        rotate="auto"
+                      >
+                        <mpath href="#fcPassArcMobile" />
+                      </animateMotion>
+                    </g>
+                  </svg>
+                </div>
+                <div class="fc-time fc-time--right">
+                  <strong data-fc-to-time>11:10</strong>
+                  <span data-fc-to-place-mobile>DXB (T3)</span>
+                </div>
+              </div>
+
+              <div class="fc-passengers-row">
+                <span data-fc-passengers-list>Ali Khan, Ayesha Khan</span>
+                <strong data-fc-seats-mobile>Seats 7E, 7D</strong>
+              </div>
+            </div>
+
+            <div class="fc-pass-mobile__stub">
+              <div class="fc-pass-mobile__stub-top">
+                <div>
+                  <span class="fc-pnr-label">PNR Ref</span>
+                  <strong class="fc-pnr" data-fc-pnr>BK7X2P</strong>
+                </div>
+                <div class="fc-time--right">
+                  <span class="fc-paid-label">Total paid</span>
+                  <strong class="fc-paid-total" data-fc-total
+                    >PKR 154,000</strong
+                  >
+                </div>
+              </div>
+              <div class="fc-stub-actions">
+                <button
+                  class="fc-stub-btn fc-stub-btn--gold"
+                  type="button"
+                  data-fc-download
+                >
+                  Download PDF
+                </button>
+                <a
+                  class="fc-stub-btn"
+                  data-fc-details-link
+                  href="flight-booking-details.html"
+                  >View booking</a
+                >
+              </div>
+            </div>
+          </section>
+
+          <section class="fc-card" aria-labelledby="fcEticketTitleMobile">
+            <div class="fc-card__head">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >confirmation_number</span
+              >
+              <h2 id="fcEticketTitleMobile">E-Ticket Numbers</h2>
+            </div>
+            <div class="fc-eticket-list" data-fc-etickets="mobile"></div>
+          </section>
+
+          <section class="fc-card" aria-labelledby="fcReceiptTitleMobile">
+            <div class="fc-card__head">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >receipt_long</span
+              >
+              <h2 id="fcReceiptTitleMobile" data-fc-receipt-title>
+                Receipt · TXN-99402184
+              </h2>
+            </div>
+            <div class="fc-receipt-list" data-fc-receipt="mobile"></div>
+          </section>
+
+          <section
+            class="fc-checklist-mobile"
+            aria-label="Pre-flight checklist"
+          >
+            <div class="fc-checklist-mobile__item">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >description</span
+              >
+              <div>
+                <strong>1. Check documents</strong>
+                <span>Passports valid 6+ months from arrival.</span>
+              </div>
+            </div>
+            <div class="fc-checklist-mobile__item">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >luggage</span
+              >
+              <div>
+                <strong>2. Review baggage</strong>
+                <span data-fc-checklist-baggage
+                  >30 kg checked &amp; 7 kg cabin included.</span
+                >
+              </div>
+            </div>
+            <div class="fc-checklist-mobile__item">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >flight_takeoff</span
+              >
+              <div>
+                <strong>3. Online check-in</strong>
+                <span>Opens 24 hours before departure.</span>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </main>
 
-    <section
-      class="status-page payment-process-modal confirmation-payment-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="confirmationPaymentTitle"
+    <div
+      class="fc-toast"
+      data-fc-toast
+      role="status"
+      aria-live="polite"
+      aria-hidden="true"
     >
-      <div class="payment-popup-frame">
-        <button
-          class="payment-process-close"
-          type="button"
-          data-confirmation-close
-          aria-label="Close payment received popup"
+      <span class="material-symbols-outlined" aria-hidden="true"
+        >check_circle</span
+      >
+      <div>
+        <strong>Ticket downloaded</strong>
+        <span
+          >Your e-ticket (<span data-fc-toast-pnr>BK7X2P</span>) has been
+          saved.</span
         >
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-        <div class="payment-popup-states">
-          <div class="tab-pane" role="region" aria-label="Payment received">
-            <article class="status-card tone-green">
-              <div class="status-head">
-                <span class="status-icon"
-                  ><i class="bi bi-check-lg" aria-hidden="true"></i
-                ></span>
-                <span class="status-badge">Payment received</span>
-              </div>
-              <h2 id="confirmationPaymentTitle" tabindex="-1">
-                Payment received successfully
-              </h2>
-              <p class="status-text">
-                Your payment of <strong>PKR 84,500</strong> has been confirmed.
-                Your flight booking is ready.
-              </p>
-              <ol class="timeline">
-                <li class="is-done">
-                  <span class="tl-dot"
-                    ><i class="bi bi-check-lg" aria-hidden="true"></i></span
-                  ><strong>Payment initiated</strong
-                  ><span>Sat, Nov 21, 10:24 AM</span>
-                </li>
-                <li class="is-done">
-                  <span class="tl-dot"
-                    ><i class="bi bi-check-lg" aria-hidden="true"></i></span
-                  ><strong>Payment confirmed</strong
-                  ><span>Sat, Nov 21, 10:26 AM</span>
-                </li>
-                <li class="is-done">
-                  <span class="tl-dot"
-                    ><i class="bi bi-check-lg" aria-hidden="true"></i></span
-                  ><strong>Flight booking confirmed</strong
-                  ><span>Your itinerary is ready.</span>
-                </li>
-              </ol>
-              <div class="status-foot">
-                <dl class="ref-box">
-                  <div>
-                    <dt>Booking reference</dt>
-                    <dd>TD7X2P</dd>
-                  </div>
-                  <div>
-                    <dt>Total amount</dt>
-                    <dd>PKR 84,500</dd>
-                  </div>
-                </dl>
-                <button
-                  type="button"
-                  class="btn-search btn-status"
-                  data-confirmation-close
-                >
-                  <span class="td-search-label td-search-label--out"
-                    >View flight confirmation</span
-                  >
-                  <span
-                    class="td-search-label td-search-label--in"
-                    aria-hidden="true"
-                    >View flight confirmation</span
-                  >
-                </button>
-              </div>
-            </article>
-          </div>
-        </div>
       </div>
-    </section>
-    <div data-component="footer"></div>
-    <script>
-      sessionStorage.removeItem("travelDealsPaymentAttempt");
-      const confirmationPopup = document.querySelector(
-        ".confirmation-payment-modal",
-      );
-      const closeConfirmationPopup = () => {
-        confirmationPopup.hidden = true;
-        document.querySelector("#confirmTitle").focus();
-      };
-      document
-        .querySelectorAll("[data-confirmation-close]")
-        .forEach((button) => {
-          button.addEventListener("click", closeConfirmationPopup);
-        });
-      document.querySelector("#confirmationPaymentTitle").focus();
-    </script>
+      <button
+        class="fc-toast__close"
+        type="button"
+        data-fc-toast-close
+        aria-label="Close notification"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="confirm-flight.js"></script>
+    <div data-component="footer"></div>
   </body>
 </html>

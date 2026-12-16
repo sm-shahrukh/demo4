@@ -27,8 +27,8 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
-    <link href="css/homepage.css?v=20261215-umrah-search-2" rel="stylesheet" />
-    <script defer src="js/homepage.js?v=20261215-umrah-search-2"></script>
+    <link href="css/homepage.css?v=20261216-insurance-search-1" rel="stylesheet" />
+    <script defer src="js/homepage.js?v=20261216-insurance-search-1"></script>
   </head>
   <body>
     <div class="td-home-desktop" data-home-view="desktop">
@@ -1813,170 +1813,357 @@
                       </div>
                     </div>
 
-                    <!-- Insurance Panel (Standardized 2-Row Layout Matching Flights) -->
+                    <!-- Insurance Panel -->
                     <div
                       role="tabpanel"
                       id="panel-insurance"
                       hidden
-                      class="search-panel flex flex-col gap-gutter-sm"
+                      class="search-panel td-if-panel td-if-panel--desktop"
                     >
-                      <div
-                        class="flex items-center justify-between gap-gutter-md"
+                      <form
+                        class="td-if-form td-if-form--desktop flex flex-col gap-gutter-sm"
+                        data-if-form="desktop"
+                        action="insurance-listing.html"
+                        method="get"
+                        novalidate
                       >
-                        <div class="flex items-center gap-gutter-md">
-                          <label
-                            class="inline-flex items-center gap-gutter-xs cursor-pointer"
+                        <div class="td-if-top-row">
+                          <div
+                            class="td-hf-radio-group td-if-radio-group"
+                            role="radiogroup"
+                            aria-label="Coverage type"
                           >
+                            <label class="td-hf-radio td-if-radio">
+                              <input
+                                type="radio"
+                                name="ifCoverFor"
+                                value="Individual"
+                                checked
+                                data-if-cover
+                                class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                              />
+                              <span data-design-text-token="label-md"
+                                >Individual</span
+                              >
+                            </label>
+                            <label class="td-hf-radio td-if-radio">
+                              <input
+                                type="radio"
+                                name="ifCoverFor"
+                                value="Family"
+                                data-if-cover
+                                class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                              />
+                              <span data-design-text-token="label-md"
+                                >Family</span
+                              >
+                            </label>
+                            <label class="td-hf-radio td-if-radio">
+                              <input
+                                type="radio"
+                                name="ifCoverFor"
+                                value="Student"
+                                data-if-cover
+                                class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                              />
+                              <span data-design-text-token="label-md"
+                                >Student</span
+                              >
+                            </label>
+                          </div>
+                          <select
+                            data-if-package
+                            aria-label="Insurance package"
+                            class="td-if-package-select"
+                          >
+                            <option value="Single Trip" selected>
+                              Single Trip
+                            </option>
+                            <option value="Annual Multi-Trip">
+                              Annual Multi-Trip
+                            </option>
+                          </select>
+                        </div>
+
+                        <div
+                          class="grid grid-cols-12 gap-gutter-sm items-stretch"
+                        >
+                          <div class="col-span-4">
+                            <label class="td-hf-field td-if-field">
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                aria-hidden="true"
+                                >public</span
+                              >
+                              <span class="td-if-field__body">
+                                <span class="td-if-field__label"
+                                  >Travel Type</span
+                                >
+                                <select
+                                  data-if-travel-type
+                                  aria-label="Travel type"
+                                  class="td-if-select"
+                                >
+                                  <option value="Schengen" selected>
+                                    Schengen
+                                  </option>
+                                  <option value="Worldwide (WW)">
+                                    Worldwide (WW)
+                                  </option>
+                                  <option value="Rest of World">
+                                    Rest of World
+                                  </option>
+                                </select>
+                              </span>
+                            </label>
+                          </div>
+
+                          <div class="col-span-3">
+                            <div class="td-hf-field td-if-field">
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                aria-hidden="true"
+                                >cake</span
+                              >
+                              <span class="td-if-field__body">
+                                <span class="td-if-field__label"
+                                  >Date of Birth</span
+                                >
+                                <span class="td-if-date-control">
+                                  <button
+                                    type="button"
+                                    data-if-date-trigger="dob"
+                                    aria-label="Choose date of birth"
+                                    class="td-if-date-trigger"
+                                  >
+                                    <span data-if-date-display="dob"
+                                      >10 Dec '08</span
+                                    >
+                                  </button>
+                                  <input
+                                    data-if-date="dob"
+                                    type="date"
+                                    value="2008-12-10"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                    class="td-if-date-native"
+                                  />
+                                </span>
+                              </span>
+                            </div>
+                          </div>
+
+                          <div class="col-span-2">
+                            <div class="td-hf-field td-if-field">
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                aria-hidden="true"
+                                >calendar_today</span
+                              >
+                              <span class="td-if-field__body">
+                                <span class="td-if-field__label"
+                                  >Start Date</span
+                                >
+                                <span class="td-if-date-control">
+                                  <button
+                                    type="button"
+                                    data-if-date-trigger="start"
+                                    aria-label="Choose cover start date"
+                                    class="td-if-date-trigger"
+                                  >
+                                    <span data-if-date-display="start"
+                                      >10 Dec '26</span
+                                    >
+                                  </button>
+                                  <input
+                                    data-if-date="start"
+                                    type="date"
+                                    value="2026-12-10"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                    class="td-if-date-native"
+                                  />
+                                </span>
+                              </span>
+                            </div>
+                          </div>
+
+                          <div class="col-span-3">
+                            <div class="td-hf-field td-if-field">
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                aria-hidden="true"
+                                >event</span
+                              >
+                              <span class="td-if-field__body">
+                                <span class="td-if-field__label"
+                                  >End Date</span
+                                >
+                                <span class="td-if-date-control">
+                                  <button
+                                    type="button"
+                                    data-if-date-trigger="end"
+                                    aria-label="Choose cover end date"
+                                    class="td-if-date-trigger"
+                                  >
+                                    <span data-if-date-display="end"
+                                      >11 Dec '26</span
+                                    >
+                                  </button>
+                                  <input
+                                    data-if-date="end"
+                                    type="date"
+                                    value="2026-12-11"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                    class="td-if-date-native"
+                                  />
+                                </span>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div
+                          class="grid grid-cols-12 gap-gutter-sm items-stretch"
+                        >
+                          <div
+                            class="col-span-8 td-if-relative td-if-cover-wrap"
+                          >
+                            <button
+                              type="button"
+                              data-if-cover-trigger
+                              aria-expanded="false"
+                              aria-haspopup="dialog"
+                              class="td-hf-field td-if-field td-if-cover-trigger w-full h-full"
+                            >
+                              <span
+                                class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                                aria-hidden="true"
+                                >shield</span
+                              >
+                              <span class="td-if-field__body">
+                                <span class="td-if-field__label"
+                                  >Special Cover</span
+                                >
+                                <span
+                                  data-if-cover-summary
+                                  class="td-if-cover-summary"
+                                  >Regular · Standard travel cover</span
+                                >
+                              </span>
+                              <span
+                                class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0 td-if-chevron"
+                                data-if-cover-chevron
+                                aria-hidden="true"
+                                >expand_more</span
+                              >
+                            </button>
+
+                            <div
+                              class="td-if-cover-drawer"
+                              data-if-cover-drawer
+                              role="dialog"
+                              aria-label="Special cover options"
+                              hidden
+                            >
+                              <button
+                                type="button"
+                                data-if-cover-option="Regular"
+                                data-if-cover-description="Standard travel cover"
+                                class="td-if-cover-option is-active"
+                                aria-pressed="true"
+                              >
+                                <strong>Regular</strong>
+                                <span>Standard travel cover</span>
+                              </button>
+                              <button
+                                type="button"
+                                data-if-cover-option="Student"
+                                data-if-cover-description="Student travel cover"
+                                class="td-if-cover-option"
+                                aria-pressed="false"
+                              >
+                                <strong>Student</strong>
+                                <span>Student travel cover</span>
+                              </button>
+                              <button
+                                type="button"
+                                data-if-cover-option="Armed forces"
+                                data-if-cover-description="Service cover"
+                                class="td-if-cover-option"
+                                aria-pressed="false"
+                              >
+                                <strong>Armed forces</strong>
+                                <span>Service cover</span>
+                              </button>
+                              <button
+                                type="button"
+                                data-if-cover-option="Senior citizen"
+                                data-if-cover-description="Senior medical cover"
+                                class="td-if-cover-option"
+                                aria-pressed="false"
+                              >
+                                <strong>Senior citizen</strong>
+                                <span>Senior medical cover</span>
+                              </button>
+                              <button
+                                type="button"
+                                data-if-cover-option="Doctors"
+                                data-if-cover-description="Healthcare professional cover"
+                                class="td-if-cover-option"
+                                aria-pressed="false"
+                              >
+                                <strong>Doctors</strong>
+                                <span>Healthcare professional cover</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          <div class="col-span-4">
+                            <button
+                              type="submit"
+                              data-if-submit
+                              class="td-if-submit w-full h-full"
+                            >
+                              <span
+                                class="material-symbols-outlined text-title-md"
+                                aria-hidden="true"
+                                >search</span
+                              >
+                              <span>Search Insurance</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="td-if-footer">
+                          <label class="td-hf-checkbox td-if-checkbox">
                             <input
-                              type="radio"
-                              name="insTrip"
-                              value="single"
+                              type="checkbox"
+                              data-if-approved
                               checked
-                              class="text-logo-cobalt focus:ring-logo-cobalt"
+                              class="rounded border-light-outline-variant text-logo-cobalt focus:ring-logo-cobalt"
                             />
                             <span
-                              data-design-text-token="label-md"
-                              class="font-label text-label-md text-logo-navy"
-                              >Single trip</span
+                              data-design-text-token="body-sm"
+                              class="font-body text-body-sm text-light-on-surface-variant"
+                              >Schengen &amp; Worldwide Approved</span
                             >
                           </label>
-                          <label
-                            class="inline-flex items-center gap-gutter-xs cursor-pointer"
-                          >
-                            <input
-                              type="radio"
-                              name="insTrip"
-                              value="annual"
-                              class="text-logo-cobalt focus:ring-logo-cobalt"
-                            />
-                            <span
-                              data-design-text-token="label-md"
-                              class="font-label text-label-md text-light-on-surface-variant"
-                              >Annual multi-trip</span
-                            >
-                          </label>
-                        </div>
-                        <select
-                          aria-label="Travelers covered"
-                          class="rounded-full border border-light-outline-variant bg-ice-tint px-gutter-md py-1 font-label text-label-md text-logo-navy focus:border-logo-cobalt focus:ring-logo-cobalt"
-                        >
-                          <option>1 traveler</option>
-                          <option>Family</option>
-                          <option>Group</option>
-                        </select>
-                      </div>
-                      <div class="grid grid-cols-12 gap-gutter-sm items-center">
-                        <div class="col-span-7">
-                          <label
-                            class="flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
-                          >
-                            <span
-                              class="material-symbols-outlined text-title-md text-logo-cobalt"
-                              aria-hidden="true"
-                              >public</span
-                            >
-                            <input
-                              id="ins-region"
-                              type="text"
-                              value="Schengen, UAE &amp; Worldwide"
-                              oninput="syncHeroCard()"
-                              aria-label="Destination region"
-                              class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
-                            />
-                          </label>
-                        </div>
-                        <div class="col-span-5">
-                          <label
-                            class="flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
-                          >
-                            <span
-                              class="material-symbols-outlined text-title-md text-logo-cobalt"
-                              aria-hidden="true"
-                              >date_range</span
-                            >
-                            <input
-                              id="ins-dates"
-                              type="text"
-                              value="Nov 21 – Dec 05"
-                              oninput="syncHeroCard()"
-                              aria-label="Coverage dates"
-                              class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy tabular-nums focus:ring-0"
-                            />
-                          </label>
-                        </div>
-                      </div>
-                      <div
-                        class="grid grid-cols-12 gap-gutter-sm items-stretch"
-                      >
-                        <div class="col-span-4">
-                          <label
-                            class="h-full flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
-                          >
-                            <span
-                              class="material-symbols-outlined text-title-md text-logo-cobalt"
-                              aria-hidden="true"
-                              >shield</span
-                            >
-                            <select
-                              id="ins-tier"
-                              onchange="syncHeroCard()"
-                              aria-label="Plan tier"
-                              class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
-                            >
-                              <option>Comprehensive Medical &amp; Delay</option>
-                              <option>Schengen Visa Compliant</option>
-                              <option>Family Multi-Trip</option>
-                            </select>
-                          </label>
-                        </div>
-                        <div class="col-span-4">
-                          <label
-                            class="h-full flex items-center gap-gutter-xs p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest focus-within:border-logo-cobalt"
-                          >
-                            <span
-                              class="material-symbols-outlined text-title-md text-logo-cobalt"
-                              aria-hidden="true"
-                              >medical_services</span
-                            >
-                            <input
-                              type="text"
-                              value="$100,000 medical cover"
-                              aria-label="Medical coverage"
-                              class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
-                            />
-                          </label>
-                        </div>
-                        <div class="col-span-4">
-                          <button
-                            type="button"
-                            class="w-full h-full py-3 px-gutter-lg rounded-md bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary hover:opacity-95 transition-opacity duration-state-change font-label text-label-lg"
-                            data-design-text-token="label-lg"
-                          >
-                            Get quote
-                          </button>
-                        </div>
-                      </div>
-                      <div class="flex items-center justify-between pt-1">
-                        <label
-                          class="inline-flex items-center gap-gutter-sm cursor-pointer"
-                        >
-                          <input
-                            type="checkbox"
-                            checked
-                            class="rounded border-light-outline-variant text-logo-cobalt focus:ring-logo-cobalt"
-                          />
                           <span
-                            data-design-text-token="body-sm"
-                            class="font-body text-body-sm text-light-on-surface-variant"
-                            >Schengen &amp; baggage delay compliant</span
+                            data-design-text-token="mono-sm"
+                            class="font-mono text-mono-sm text-logo-cobalt"
+                            >EFU Allianz · Instant e-policy</span
                           >
-                        </label>
-                        <span
-                          data-design-text-token="mono-sm"
-                          class="font-mono text-mono-sm text-logo-cobalt"
-                          >Instant policy PDF · 24/7 assistance</span
-                        >
-                      </div>
+                        </div>
+
+                        <p
+                          class="td-hf-error"
+                          data-if-error
+                          role="alert"
+                          hidden
+                        ></p>
+                      </form>
                     </div>
                   </div>
                 </div>
@@ -7135,120 +7322,292 @@
                   role="tabpanel"
                   id="m-panel-insurance"
                   hidden
-                  class="m-spanel flex flex-col gap-2"
+                  class="m-spanel td-if-panel td-if-panel--mobile"
                 >
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-3">
-                      <label
-                        class="inline-flex items-center gap-1 cursor-pointer"
-                      >
+                  <form
+                    class="td-if-form td-if-form--mobile flex flex-col gap-2"
+                    data-if-form="mobile"
+                    action="insurance-listing.html"
+                    method="get"
+                    novalidate
+                  >
+                    <div
+                      class="td-hf-radio-group td-if-radio-group td-if-radio-group--mobile"
+                      role="radiogroup"
+                      aria-label="Coverage type"
+                    >
+                      <label class="td-hf-radio td-if-radio">
                         <input
                           type="radio"
-                          name="mInsTrip"
-                          value="single"
+                          name="mIfCoverFor"
+                          value="Individual"
                           checked
-                          class="text-logo-cobalt focus:ring-logo-cobalt"
+                          data-if-cover
+                          class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
                         />
-                        <span
-                          data-design-text-token="label-md"
-                          class="font-label text-label-md text-logo-navy"
-                          >Single trip</span
+                        <span data-design-text-token="label-sm"
+                          >Individual</span
                         >
                       </label>
-                      <label
-                        class="inline-flex items-center gap-1 cursor-pointer"
-                      >
+                      <label class="td-hf-radio td-if-radio">
                         <input
                           type="radio"
-                          name="mInsTrip"
-                          value="annual"
-                          class="text-logo-cobalt focus:ring-logo-cobalt"
+                          name="mIfCoverFor"
+                          value="Family"
+                          data-if-cover
+                          class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
                         />
-                        <span
-                          data-design-text-token="label-md"
-                          class="font-label text-label-md text-light-on-surface-variant"
-                          >Annual</span
-                        >
+                        <span data-design-text-token="label-sm">Family</span>
+                      </label>
+                      <label class="td-hf-radio td-if-radio">
+                        <input
+                          type="radio"
+                          name="mIfCoverFor"
+                          value="Student"
+                          data-if-cover
+                          class="td-hf-radio-input text-logo-cobalt focus:ring-logo-cobalt"
+                        />
+                        <span data-design-text-token="label-sm">Student</span>
                       </label>
                     </div>
-                    <select
-                      aria-label="Travelers covered"
-                      class="rounded-full border border-light-outline-variant bg-ice-tint px-2.5 py-0.5 font-label text-label-sm text-logo-navy"
-                    >
-                      <option>1 traveler</option>
-                      <option>Family</option>
-                    </select>
-                  </div>
-                  <label
-                    class="flex items-center gap-gutter-xs p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest"
-                  >
-                    <span
-                      class="material-symbols-outlined text-title-md text-logo-cobalt"
-                      aria-hidden="true"
-                      >public</span
-                    >
-                    <input
-                      id="m-ins-region"
-                      type="text"
-                      value="Schengen, UAE &amp; Worldwide"
-                      oninput="syncMobileHeroCard()"
-                      aria-label="Destination region"
-                      class="w-full border-0 p-0 bg-transparent font-body text-body-md text-logo-navy focus:ring-0"
-                    />
-                  </label>
-                  <div class="grid grid-cols-2 gap-2">
-                    <label
-                      class="flex items-center gap-gutter-xs p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest"
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <label class="td-hf-field td-if-field min-w-0">
+                        <span
+                          class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                          aria-hidden="true"
+                          >luggage</span
+                        >
+                        <span class="td-if-field__body">
+                          <span class="td-if-field__label">Package</span>
+                          <select
+                            data-if-package
+                            aria-label="Insurance package"
+                            class="td-if-select"
+                          >
+                            <option value="Single Trip" selected>
+                              Single Trip
+                            </option>
+                            <option value="Annual Multi-Trip">
+                              Annual Multi-Trip
+                            </option>
+                          </select>
+                        </span>
+                      </label>
+
+                      <label class="td-hf-field td-if-field min-w-0">
+                        <span
+                          class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                          aria-hidden="true"
+                          >public</span
+                        >
+                        <span class="td-if-field__body">
+                          <span class="td-if-field__label">Travel Type</span>
+                          <select
+                            data-if-travel-type
+                            aria-label="Travel type"
+                            class="td-if-select"
+                          >
+                            <option value="Schengen" selected>
+                              Schengen
+                            </option>
+                            <option value="Worldwide (WW)">
+                              Worldwide (WW)
+                            </option>
+                            <option value="Rest of World">
+                              Rest of World
+                            </option>
+                          </select>
+                        </span>
+                      </label>
+
+                      <div class="td-hf-field td-if-field min-w-0">
+                        <span
+                          class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                          aria-hidden="true"
+                          >cake</span
+                        >
+                        <span class="td-if-field__body">
+                          <span class="td-if-field__label"
+                            >Date of Birth</span
+                          >
+                          <span class="td-if-date-control">
+                            <button
+                              type="button"
+                              data-if-date-trigger="dob"
+                              aria-label="Choose date of birth"
+                              class="td-if-date-trigger"
+                            >
+                              <span data-if-date-display="dob"
+                                >10 Dec '08</span
+                              >
+                            </button>
+                            <input
+                              data-if-date="dob"
+                              type="date"
+                              value="2008-12-10"
+                              tabindex="-1"
+                              aria-hidden="true"
+                              class="td-if-date-native"
+                            />
+                          </span>
+                        </span>
+                      </div>
+
+                      <div class="td-hf-field td-if-field min-w-0">
+                        <span
+                          class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                          aria-hidden="true"
+                          >calendar_today</span
+                        >
+                        <span class="td-if-field__body">
+                          <span class="td-if-field__label">Start Date</span>
+                          <span class="td-if-date-control">
+                            <button
+                              type="button"
+                              data-if-date-trigger="start"
+                              aria-label="Choose cover start date"
+                              class="td-if-date-trigger"
+                            >
+                              <span data-if-date-display="start"
+                                >10 Dec '26</span
+                              >
+                            </button>
+                            <input
+                              data-if-date="start"
+                              type="date"
+                              value="2026-12-10"
+                              tabindex="-1"
+                              aria-hidden="true"
+                              class="td-if-date-native"
+                            />
+                          </span>
+                        </span>
+                      </div>
+
+                      <div
+                        class="col-span-2 td-hf-field td-if-field min-w-0"
+                      >
+                        <span
+                          class="material-symbols-outlined text-title-md text-logo-cobalt shrink-0"
+                          aria-hidden="true"
+                          >event</span
+                        >
+                        <span class="td-if-field__body">
+                          <span class="td-if-field__label">End Date</span>
+                          <span class="td-if-date-control">
+                            <button
+                              type="button"
+                              data-if-date-trigger="end"
+                              aria-label="Choose cover end date"
+                              class="td-if-date-trigger"
+                            >
+                              <span data-if-date-display="end"
+                                >11 Dec '26</span
+                              >
+                            </button>
+                            <input
+                              data-if-date="end"
+                              type="date"
+                              value="2026-12-11"
+                              tabindex="-1"
+                              aria-hidden="true"
+                              class="td-if-date-native"
+                            />
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="td-if-mobile-cover">
+                      <span class="td-if-field__label">Special cover</span>
+                      <div
+                        class="td-if-cover-pills"
+                        role="group"
+                        aria-label="Special cover"
+                      >
+                        <button
+                          type="button"
+                          data-if-cover-option="Regular"
+                          data-if-cover-description="Standard travel cover"
+                          class="td-if-cover-pill is-active"
+                          aria-pressed="true"
+                        >
+                          Regular
+                        </button>
+                        <button
+                          type="button"
+                          data-if-cover-option="Student"
+                          data-if-cover-description="Student travel cover"
+                          class="td-if-cover-pill"
+                          aria-pressed="false"
+                        >
+                          Student
+                        </button>
+                        <button
+                          type="button"
+                          data-if-cover-option="Armed forces"
+                          data-if-cover-description="Service cover"
+                          class="td-if-cover-pill"
+                          aria-pressed="false"
+                        >
+                          Armed forces
+                        </button>
+                        <button
+                          type="button"
+                          data-if-cover-option="Senior citizen"
+                          data-if-cover-description="Senior medical cover"
+                          class="td-if-cover-pill"
+                          aria-pressed="false"
+                        >
+                          Senior citizen
+                        </button>
+                        <button
+                          type="button"
+                          data-if-cover-option="Doctors"
+                          data-if-cover-description="Healthcare professional cover"
+                          class="td-if-cover-pill"
+                          aria-pressed="false"
+                        >
+                          Doctors
+                        </button>
+                      </div>
+                    </div>
+
+                    <label class="td-hf-checkbox td-if-checkbox">
+                      <input
+                        type="checkbox"
+                        data-if-approved
+                        checked
+                        class="rounded border-light-outline-variant text-logo-cobalt focus:ring-logo-cobalt"
+                      />
+                      <span
+                        data-design-text-token="body-sm"
+                        class="font-body text-body-sm text-light-on-surface-variant"
+                        >Schengen &amp; Worldwide Approved</span
+                      >
+                    </label>
+
+                    <button
+                      type="submit"
+                      data-if-submit
+                      class="td-if-submit w-full"
                     >
                       <span
-                        class="material-symbols-outlined text-title-md text-logo-cobalt"
+                        class="material-symbols-outlined text-title-md"
                         aria-hidden="true"
-                        >date_range</span
+                        >search</span
                       >
-                      <input
-                        id="m-ins-dates"
-                        type="text"
-                        value="Nov 21 – Dec 05"
-                        oninput="syncMobileHeroCard()"
-                        aria-label="Coverage dates"
-                        class="w-full border-0 p-0 bg-transparent font-body text-body-sm text-logo-navy tabular-nums focus:ring-0"
-                      />
-                    </label>
-                    <label
-                      class="flex items-center gap-gutter-xs p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest"
-                    >
-                      <span
-                        class="material-symbols-outlined text-title-md text-logo-cobalt"
-                        aria-hidden="true"
-                        >medical_services</span
-                      >
-                      <input
-                        type="text"
-                        value="$100,000 cover"
-                        aria-label="Medical coverage"
-                        class="w-full border-0 p-0 bg-transparent font-body text-body-sm text-logo-navy focus:ring-0"
-                      />
-                    </label>
-                  </div>
-                  <button
-                    type="button"
-                    class="w-full py-2 px-gutter-lg rounded-md bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary font-label text-label-lg"
-                    data-design-text-token="label-lg"
-                  >
-                    Get quote
-                  </button>
-                  <div class="flex items-center justify-between">
-                    <span
-                      data-design-text-token="body-sm"
-                      class="font-body text-body-sm text-light-on-surface-variant"
-                      >Schengen compliant</span
-                    >
-                    <span
-                      data-design-text-token="mono-sm"
-                      class="font-mono text-mono-sm text-logo-cobalt"
-                      >Instant PDF</span
-                    >
-                  </div>
+                      <span>Search Insurance</span>
+                    </button>
+
+                    <p
+                      class="td-hf-error"
+                      data-if-error
+                      role="alert"
+                      hidden
+                    ></p>
+                  </form>
                 </div>
               </div>
 

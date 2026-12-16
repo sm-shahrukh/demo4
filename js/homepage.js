@@ -473,22 +473,26 @@ document.addEventListener('DOMContentLoaded', () => {
         mLeft.textContent = vType;
         mRight.textContent = 'From PKR 149';
       } else if (activeHeroTab === 'insurance') {
-        const reg = document.getElementById('ins-region')?.value || 'Schengen, UAE & Worldwide';
-        const dates = document.getElementById('ins-dates')?.value || 'Nov 21 – Dec 05';
-        const tier = document.getElementById('ins-tier')?.value || 'Comprehensive';
-        const vis = getCityVisual(reg);
-        updateCardBackdrop(vis.img);
+        const insState = window.TD_INSURANCE_FORMS?.getState('desktop') || {
+          coverFor: 'Individual',
+          package: 'Single Trip',
+          travelType: 'Schengen',
+          regionCode: 'SCH',
+          dateRange: "10 Dec – 11 Dec '26",
+          specialCover: 'Regular',
+        };
+        updateCardBackdrop('images/family.jpg');
         icon.textContent = 'health_and_safety';
-        label.textContent = 'TRIP PROTECTION';
-        badge.textContent = 'Instant';
-        if (landmarkEl) landmarkEl.textContent = reg.split(',')[0] + ' · 24/7 Emergency Coverage';
-        lCode.textContent = 'COV';
-        lSub.textContent = reg.split(',')[0];
-        rCode.textContent = '$100K';
-        rSub.textContent = 'Medical & Delay';
-        mid.textContent = dates;
-        mLeft.textContent = tier.split('&')[0].trim();
-        mRight.textContent = 'From PKR 49';
+        label.textContent = 'LIVE COVER RADAR';
+        badge.textContent = insState.package;
+        if (landmarkEl) landmarkEl.textContent = `${insState.dateRange} · EFU Allianz`;
+        lCode.textContent = insState.regionCode;
+        lSub.textContent = insState.travelType;
+        mid.textContent = 'USD 50K+';
+        rCode.textContent = 'PDF';
+        rSub.textContent = 'Instant';
+        mLeft.textContent = `${insState.coverFor} · ${insState.specialCover}`;
+        mRight.textContent = 'From PKR 83,950';
       }
     }
 
@@ -517,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (tabName !== 'hotels') window.TD_HOTEL_FORMS?.closePopovers('desktop');
       if (tabName !== 'umrah') window.TD_UMRAH_FORMS?.closePopovers('desktop');
+      if (tabName !== 'insurance') window.TD_INSURANCE_FORMS?.closePopovers('desktop');
       syncHeroCard();
     }
 
@@ -966,16 +971,20 @@ let mActiveTab = 'flights';
         mLeft.textContent = vType;
         mRight.textContent = 'From PKR 149';
       } else if (mActiveTab === 'insurance') {
-        const reg = document.getElementById('m-ins-region')?.value || 'Schengen, UAE & Worldwide';
-        const dates = document.getElementById('m-ins-dates')?.value || 'Nov 21 – Dec 05';
-        const vis = mGetCityVisual(reg);
-        if (photo) photo.src = vis.img;
+        const insState = window.TD_INSURANCE_FORMS?.getState('mobile') || {
+          coverFor: 'Individual',
+          package: 'Single Trip',
+          travelType: 'Schengen',
+          dateRange: "10 Dec – 11 Dec '26",
+          specialCover: 'Regular',
+        };
+        if (photo) photo.src = 'images/family.jpg';
         icon.textContent = 'health_and_safety';
-        label.textContent = 'TRIP PROTECTION';
-        badge.textContent = 'Instant';
-        landmarkEl.textContent = reg.split(',')[0] + ' · 24/7 Emergency Coverage';
-        mLeft.textContent = dates;
-        mRight.textContent = 'From PKR 49';
+        label.textContent = 'LIVE COVER RADAR';
+        badge.textContent = insState.package;
+        landmarkEl.textContent = `${insState.travelType} · ${insState.dateRange}`;
+        mLeft.textContent = `${insState.coverFor} · ${insState.specialCover}`;
+        mRight.textContent = 'From PKR 83,950';
       }
     }
 
@@ -1010,6 +1019,7 @@ let mActiveTab = 'flights';
       });
       if (tab !== 'hotels') window.TD_HOTEL_FORMS?.closePopovers('mobile');
       if (tab !== 'umrah') window.TD_UMRAH_FORMS?.closePopovers('mobile');
+      if (tab !== 'insurance') window.TD_INSURANCE_FORMS?.closePopovers('mobile');
       syncMobileHeroCard();
     }
 
@@ -2290,5 +2300,489 @@ let mActiveTab = 'flights';
         document.addEventListener('DOMContentLoaded', initUmrahForms, { once: true });
       } else {
         initUmrahForms();
+      }
+    })();
+
+    /* ======================================================================
+       Insurance search form inside the existing homepage
+       ====================================================================== */
+    (() => {
+      'use strict';
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const COVER_DESCRIPTIONS = {
+        Regular: 'Standard travel cover',
+        Student: 'Student travel cover',
+        'Armed forces': 'Service cover',
+        'Senior citizen': 'Senior medical cover',
+        Doctors: 'Healthcare professional cover',
+      };
+
+      function parseISODate(value) {
+        const parts = String(value || '').split('-').map(Number);
+        if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) return null;
+        const date = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 || date.getDate() !== parts[2]) return null;
+        return date;
+      }
+
+      function startOfDay(date) {
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      }
+
+      function formatDateShort(date) {
+        if (!date) return '';
+        return `${date.getDate()} ${MONTHS_SHORT[date.getMonth()]} '${String(date.getFullYear()).slice(-2)}`;
+      }
+
+      function formatDateRange(start, end) {
+        if (!start || !end) return '';
+        if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+          return `${start.getDate()} ${MONTHS_SHORT[start.getMonth()]} – ${end.getDate()} ${MONTHS_SHORT[end.getMonth()]} '${String(end.getFullYear()).slice(-2)}`;
+        }
+        return `${formatDateShort(start)} – ${formatDateShort(end)}`;
+      }
+
+      function getRegionCode(travelType) {
+        if (travelType === 'Schengen') return 'SCH';
+        if (String(travelType).startsWith('Worldwide')) return 'WW';
+        return 'ROW';
+      }
+
+      function createInsuranceFormController(root) {
+        const mode = root.dataset.ifForm || 'desktop';
+        const heroGrid = root.closest('.grid.grid-cols-12');
+        const heroSection = root.closest('section');
+        const checkedCover = root.querySelector('[data-if-cover]:checked')?.value || 'Individual';
+        const state = {
+          coverFor: checkedCover,
+          package: root.querySelector('[data-if-package]')?.value || 'Single Trip',
+          travelType: root.querySelector('[data-if-travel-type]')?.value || 'Schengen',
+          dates: {
+            dob: root.querySelector('[data-if-date="dob"]')?.value || '2008-12-10',
+            start: root.querySelector('[data-if-date="start"]')?.value || '2026-12-10',
+            end: root.querySelector('[data-if-date="end"]')?.value || '2026-12-11',
+          },
+          specialCover: 'Regular',
+          specialCoverDescription: COVER_DESCRIPTIONS.Regular,
+          approved: root.querySelector('[data-if-approved]')?.checked !== false,
+          openPopover: null,
+        };
+
+        const q = (selector) => root.querySelector(selector);
+        const qa = (selector) => [...root.querySelectorAll(selector)];
+        const dom = {
+          form: root,
+          coverInputs: qa('[data-if-cover]'),
+          package: q('[data-if-package]'),
+          travelType: q('[data-if-travel-type]'),
+          dateInputs: {
+            dob: q('[data-if-date="dob"]'),
+            start: q('[data-if-date="start"]'),
+            end: q('[data-if-date="end"]'),
+          },
+          dateTriggers: {
+            dob: q('[data-if-date-trigger="dob"]'),
+            start: q('[data-if-date-trigger="start"]'),
+            end: q('[data-if-date-trigger="end"]'),
+          },
+          dateDisplays: {
+            dob: q('[data-if-date-display="dob"]'),
+            start: q('[data-if-date-display="start"]'),
+            end: q('[data-if-date-display="end"]'),
+          },
+          coverWrap: q('.td-if-cover-wrap'),
+          coverTrigger: q('[data-if-cover-trigger]'),
+          coverDrawer: q('[data-if-cover-drawer]'),
+          coverSummary: q('[data-if-cover-summary]'),
+          coverOptions: qa('[data-if-cover-option]'),
+          approved: q('[data-if-approved]'),
+          error: q('[data-if-error]'),
+        };
+
+        function getState() {
+          const dob = parseISODate(state.dates.dob);
+          const start = parseISODate(state.dates.start);
+          const end = parseISODate(state.dates.end);
+          return {
+            coverFor: state.coverFor,
+            package: state.package,
+            travelType: state.travelType,
+            regionCode: getRegionCode(state.travelType),
+            dob: state.dates.dob,
+            dobLabel: formatDateShort(dob),
+            startDate: state.dates.start,
+            endDate: state.dates.end,
+            startLabel: formatDateShort(start),
+            endLabel: formatDateShort(end),
+            dateRange: formatDateRange(start, end),
+            specialCover: state.specialCover,
+            specialCoverDescription: state.specialCoverDescription,
+            approved: state.approved,
+            travellers: state.coverFor === 'Family' ? 3 : 1,
+            children: state.coverFor === 'Family' ? 1 : 0,
+          };
+        }
+
+        function refreshPopoverLayer() {
+          const open = state.openPopover === 'cover';
+          if (heroGrid) heroGrid.classList.toggle('td-hf-hero-grid-open', open);
+          if (heroSection) heroSection.classList.toggle('td-hf-hero-open', open);
+          root.classList.toggle('td-hf-popover-open', open);
+        }
+
+        function closeCover(returnFocus = false) {
+          if (!dom.coverDrawer || !dom.coverTrigger) return;
+          dom.coverDrawer.hidden = true;
+          dom.coverTrigger.setAttribute('aria-expanded', 'false');
+          dom.coverWrap?.classList.remove('is-open');
+          dom.coverTrigger.classList.remove('is-open');
+          if (state.openPopover === 'cover') {
+            state.openPopover = null;
+            refreshPopoverLayer();
+          }
+          if (returnFocus) dom.coverTrigger.focus();
+        }
+
+        function openCover() {
+          if (!dom.coverDrawer || !dom.coverTrigger) return;
+          closeCover();
+          state.openPopover = 'cover';
+          dom.coverDrawer.hidden = false;
+          dom.coverTrigger.setAttribute('aria-expanded', 'true');
+          dom.coverWrap?.classList.add('is-open');
+          dom.coverTrigger.classList.add('is-open');
+          refreshPopoverLayer();
+          window.requestAnimationFrame(() => {
+            const active =
+              dom.coverDrawer.querySelector('.td-if-cover-option.is-active') ||
+              dom.coverDrawer.querySelector('.td-if-cover-option');
+            active?.focus({ preventScroll: true });
+          });
+        }
+
+        function closeAllPopovers() {
+          closeCover();
+        }
+
+        function syncCard() {
+          if (root.hidden) return;
+          if (mode === 'desktop' && typeof window.syncHeroCard === 'function') window.syncHeroCard();
+          if (mode === 'mobile' && typeof window.syncMobileHeroCard === 'function') window.syncMobileHeroCard();
+        }
+
+        function syncUI() {
+          dom.coverInputs.forEach((input) => {
+            input.checked = input.value === state.coverFor;
+          });
+          if (dom.package.value !== state.package) dom.package.value = state.package;
+          if (dom.travelType.value !== state.travelType) dom.travelType.value = state.travelType;
+
+          ['dob', 'start', 'end'].forEach((type) => {
+            const input = dom.dateInputs[type];
+            if (input && input.value !== state.dates[type]) input.value = state.dates[type];
+            const date = parseISODate(state.dates[type]);
+            if (dom.dateDisplays[type]) dom.dateDisplays[type].textContent = formatDateShort(date);
+            if (dom.dateTriggers[type]) {
+              const label =
+                type === 'dob'
+                  ? 'date of birth'
+                  : type === 'start'
+                    ? 'cover start date'
+                    : 'cover end date';
+              dom.dateTriggers[type].setAttribute(
+                'aria-label',
+                `Choose ${label}, currently ${date ? formatDateShort(date) : 'not selected'}`,
+              );
+            }
+          });
+
+          dom.coverOptions.forEach((button) => {
+            const active = button.dataset.ifCoverOption === state.specialCover;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          if (dom.coverSummary) {
+            dom.coverSummary.textContent = `${state.specialCover} · ${state.specialCoverDescription}`;
+          }
+          if (dom.approved) dom.approved.checked = state.approved;
+          syncCard();
+        }
+
+        function clearError() {
+          if (!dom.error) return;
+          dom.error.hidden = true;
+          dom.error.textContent = '';
+        }
+
+        function showError(message, focusTarget) {
+          if (!dom.error) return;
+          dom.error.textContent = message;
+          dom.error.hidden = false;
+          focusTarget?.focus();
+        }
+
+        function buildSearchParams() {
+          const current = getState();
+          const params = new URLSearchParams();
+          params.set('coverFor', current.coverFor);
+          params.set('package', current.package);
+          params.set('travelType', current.travelType);
+          params.set('dob', current.dob);
+          params.set('startDate', current.startDate);
+          params.set('endDate', current.endDate);
+          params.set('specialCover', current.specialCover);
+          params.set('specialCoverDescription', current.specialCoverDescription);
+          params.set('approved', current.approved ? '1' : '0');
+          params.set('travellers', String(current.travellers));
+          params.set('children', String(current.children));
+          return params;
+        }
+
+        function submitSearch(event) {
+          event.preventDefault();
+          clearError();
+          const dob = parseISODate(state.dates.dob);
+          const start = parseISODate(state.dates.start);
+          const end = parseISODate(state.dates.end);
+          if (!dob) {
+            showError('Select a valid date of birth to search insurance.', dom.dateTriggers.dob || dom.dateInputs.dob);
+            return;
+          }
+          if (!start) {
+            showError('Select a valid cover start date.', dom.dateTriggers.start || dom.dateInputs.start);
+            return;
+          }
+          if (!end) {
+            showError('Select a valid cover end date.', dom.dateTriggers.end || dom.dateInputs.end);
+            return;
+          }
+          if (startOfDay(end) < startOfDay(start)) {
+            showError('Cover end date must be on or after the start date.', dom.dateTriggers.end || dom.dateInputs.end);
+            return;
+          }
+          if (startOfDay(dob) >= startOfDay(start)) {
+            showError('Date of birth must be before the cover start date.', dom.dateTriggers.dob || dom.dateInputs.dob);
+            return;
+          }
+          if (!COVER_DESCRIPTIONS[state.specialCover]) {
+            showError('Select a special cover option to continue.', dom.coverTrigger);
+            return;
+          }
+
+          const params = buildSearchParams();
+          const url = `insurance-listing.html?${params.toString()}`;
+          const searchEvent = new CustomEvent('insurance-search', {
+            bubbles: true,
+            cancelable: true,
+            detail: { url, params, mode, state: getState() },
+          });
+          if (dom.form.dispatchEvent(searchEvent)) {
+            closeCover();
+            window.location.assign(url);
+          }
+        }
+
+        function bindDateTrigger(type) {
+          const trigger = dom.dateTriggers[type];
+          const input = dom.dateInputs[type];
+          if (!trigger || !input) return;
+          trigger.addEventListener('click', () => {
+            if (typeof input.showPicker === 'function') {
+              try {
+                input.showPicker();
+              } catch {
+                input.focus();
+              }
+              return;
+            }
+            input.focus();
+            input.click();
+          });
+        }
+
+        function bindEvents() {
+          dom.form.addEventListener('submit', submitSearch);
+          dom.coverInputs.forEach((input) => {
+            input.addEventListener('change', () => {
+              if (!input.checked) return;
+              state.coverFor = input.value;
+              clearError();
+              syncUI();
+            });
+          });
+          dom.package.addEventListener('change', () => {
+            state.package = dom.package.value;
+            clearError();
+            syncUI();
+          });
+          dom.travelType.addEventListener('change', () => {
+            state.travelType = dom.travelType.value;
+            clearError();
+            syncUI();
+          });
+          ['dob', 'start', 'end'].forEach((type) => {
+            const input = dom.dateInputs[type];
+            const update = () => {
+              state.dates[type] = input.value;
+              clearError();
+              syncUI();
+            };
+            input.addEventListener('input', update);
+            input.addEventListener('change', update);
+            bindDateTrigger(type);
+          });
+
+          dom.approved.addEventListener('change', () => {
+            state.approved = dom.approved.checked;
+            syncUI();
+          });
+
+          dom.coverTrigger?.addEventListener('click', () => {
+            if (state.openPopover === 'cover' && !dom.coverDrawer.hidden) closeCover();
+            else openCover();
+          });
+          dom.coverDrawer?.addEventListener('click', (event) => event.stopPropagation());
+          dom.coverOptions.forEach((button) => {
+            button.addEventListener('click', () => {
+              const value = button.dataset.ifCoverOption;
+              if (!COVER_DESCRIPTIONS[value]) return;
+              state.specialCover = value;
+              state.specialCoverDescription =
+                button.dataset.ifCoverDescription || COVER_DESCRIPTIONS[value];
+              clearError();
+              syncUI();
+              if (button.closest('[data-if-cover-drawer]')) closeCover(true);
+            });
+          });
+
+          document.addEventListener('click', (event) => {
+            if (
+              state.openPopover === 'cover' &&
+              dom.coverWrap &&
+              !dom.coverWrap.contains(event.target)
+            ) {
+              closeCover();
+            }
+          });
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && state.openPopover === 'cover') closeCover(true);
+          });
+        }
+
+        function init() {
+          syncUI();
+          bindEvents();
+        }
+
+        return {
+          mode,
+          init,
+          getState,
+          closeAllPopovers,
+          syncUI,
+        };
+      }
+
+      function initInsuranceForms() {
+        const controllers = {};
+        const roots = document.querySelectorAll('[data-if-form]');
+        roots.forEach((root) => {
+          const mode = root.dataset.ifForm;
+          if (mode) controllers[mode] = createInsuranceFormController(root);
+        });
+
+        window.TD_INSURANCE_FORMS = {
+          getState(mode) {
+            return controllers[mode]?.getState();
+          },
+          closePopovers(mode) {
+            if (mode) controllers[mode]?.closeAllPopovers();
+            else Object.values(controllers).forEach((controller) => controller.closeAllPopovers());
+          },
+          sync(mode) {
+            if (mode) controllers[mode]?.syncUI();
+            else Object.values(controllers).forEach((controller) => controller.syncUI());
+          },
+        };
+
+        Object.values(controllers).forEach((controller) => controller.init());
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initInsuranceForms, { once: true });
+      } else {
+        initInsuranceForms();
+      }
+    })();
+
+    (() => {
+      function findSearchButton(root, excludedPanelSelector) {
+        if (!root) return null;
+        return [...root.querySelectorAll('button[type="button"]')].find((button) => {
+          if (excludedPanelSelector && button.closest(excludedPanelSelector)) return false;
+          return button.textContent.trim().toLowerCase().startsWith('search flights');
+        }) || null;
+      }
+
+      function buildFlightListingUrl(mode) {
+        const prefix = mode === 'mobile' ? 'm-' : '';
+        const tripName = mode === 'mobile' ? 'mTripType' : 'tripType';
+        const trip = document.querySelector(`input[name="${tripName}"]:checked`)?.value || 'oneway';
+        const segmentRoot = document.getElementById(
+          mode === 'mobile' ? 'm-multicity-segments-list' : 'multicity-segments-list'
+        );
+        const segmentFrom = segmentRoot?.querySelector('input[aria-label$="from"]')?.value?.trim();
+        const segmentToList = segmentRoot ? [...segmentRoot.querySelectorAll('input[aria-label$="to"]')] : [];
+        const segmentTo = segmentToList.at(-1)?.value?.trim();
+        const segmentDate = segmentRoot?.querySelector('input[aria-label$="date"]')?.value?.trim();
+
+        const valueOf = (id, fallback) => document.getElementById(id)?.value?.trim() || fallback;
+        const from = trip === 'multicity'
+          ? segmentFrom || 'Islamabad (ISB)'
+          : valueOf(`${prefix}${mode === 'mobile' ? 'origin' : 'origin-input'}`, mode === 'mobile'
+            ? valueOf('m-origin', 'Islamabad (ISB)')
+            : valueOf('origin-input', 'Islamabad (ISB)'));
+        const to = trip === 'multicity'
+          ? segmentTo || 'Istanbul (IST)'
+          : valueOf(`${prefix}${mode === 'mobile' ? 'dest' : 'dest-input'}`, mode === 'mobile'
+            ? valueOf('m-dest', 'Dubai (DXB)')
+            : valueOf('dest-input', 'Dubai (DXB)'));
+        const depart = trip === 'multicity'
+          ? segmentDate || 'Sat, Nov 21'
+          : valueOf(`${prefix}flight-date`, 'Sat, Nov 21');
+        const returnDate = valueOf(`${prefix}flight-return-date`, 'Thu, Nov 26');
+        const travelers = valueOf(`${prefix}flight-travelers`, '1 traveler');
+        const cabin = valueOf(`${prefix}cabin-select`, 'Economy');
+
+        const params = new URLSearchParams();
+        params.set('from', from);
+        params.set('to', to);
+        params.set('trip', trip);
+        params.set('depart', depart);
+        if (trip === 'roundtrip') params.set('return', returnDate);
+        params.set('travelers', travelers);
+        params.set('cabin', cabin);
+        return `Flight Listing.html?${params.toString()}`;
+      }
+
+      function initFlightSearchNavigation() {
+        const desktopRoot = document.getElementById('panel-flights');
+        const mobileRoot = document.getElementById('m-panel-flights');
+        const desktopButton = findSearchButton(desktopRoot, '#multicity-panel');
+        const mobileButton = findSearchButton(mobileRoot, '#m-multicity-panel');
+
+        desktopButton?.addEventListener('click', () => {
+          window.location.assign(buildFlightListingUrl('desktop'));
+        });
+        mobileButton?.addEventListener('click', () => {
+          window.location.assign(buildFlightListingUrl('mobile'));
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFlightSearchNavigation, { once: true });
+      } else {
+        initFlightSearchNavigation();
       }
     })();

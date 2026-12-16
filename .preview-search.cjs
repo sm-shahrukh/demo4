@@ -11,15 +11,15 @@ const os = require("node:os");
   const result = [];
   for (const width of [1440, 1092, 390, 724, 320, 768]) {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto("http://127.0.0.1:8765/search-flight.html", {
+    await page.goto("http://127.0.0.1:8765/Flight%20Listing.html", {
       waitUntil: "networkidle",
     });
-    await page.locator(".td-foot").waitFor();
+    await page.locator(".td-site-footer").waitFor();
     await page.evaluate(() => document.fonts.ready);
     if ([1440, 390, 724].includes(width)) {
       const file = path.join(
         os.tmpdir(),
-        "traveldeals-search-" + width + ".png",
+        "traveldeals-flight-listing-" + width + ".png",
       );
       await page.screenshot({ path: file, fullPage: true });
       result.push({ screenshot: file });
@@ -31,14 +31,14 @@ const os = require("node:os");
         brokenImages: [...document.images]
           .filter((i) => !i.complete || !i.naturalWidth)
           .map((i) => i.src),
-        header: document.querySelector(".td-header").getBoundingClientRect()
+        header: document.querySelector(".td-site-header").getBoundingClientRect()
           .height,
-        hero: document.querySelector(".sf-hero").getBoundingClientRect().height,
-        cards: [...document.querySelectorAll(".sf-flight-card")].map((e) => ({
+        hero: document.querySelector(".fl-hero").getBoundingClientRect().height,
+        cards: [...document.querySelectorAll(".fl-card")].map((e) => ({
           height: e.offsetHeight,
           width: e.offsetWidth,
         })),
-        overflow: [...document.querySelectorAll(".sf-main *")]
+        overflow: [...document.querySelectorAll(".fl-main *")]
           .filter(
             (e) =>
               e.getBoundingClientRect().width &&

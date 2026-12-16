@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Complete your TravelDeals travel insurance checkout by card or pay at a branch and receive your e-policy."
+    />
+    <title>Travel Insurance Payment – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/insurance-shared.css?v=20261216-1" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/insurance-payment.css?v=20261216-2" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/insurance-payment.js?v=20261216-2"></script>
+  </head>
+  <body class="ti-page ti-pay-page">
+    <a class="ti-pay-skip" href="#insurancePaymentMain">Skip to payment</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <!-- Mobile page bar -->
+    <div class="ti-pay-mobile-bar ti-pay-mobile">
+      <div class="ti-pay-mobile-bar__inner">
+        <a class="ti-pay-mobile-back" data-ins-pay-back href="insurance-listing.html">
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >arrow_back</span
+          >
+          <span>Payment</span>
+        </a>
+        <span class="ti-pay-mobile-ssl">
+          <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+          <span>SSL Secured</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Desktop policy desk hero -->
+    <section class="ti-pay-hero ti-pay-desktop" aria-labelledby="payDesktopTitle">
+      <img
+        class="ti-pay-hero__bg"
+        src="images/hero-coast-wing.jpg"
+        alt=""
+        aria-hidden="true"
+      />
+      <svg
+        class="ti-pay-hero__art"
+        viewBox="0 0 400 220"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          id="insurancePayHeroArc"
+          d="M20 180 Q 180 20, 380 80"
+          stroke="#F5B700"
+          stroke-width="2"
+          class="ti-pay-anim-arc"
+        />
+        <circle
+          cx="380"
+          cy="80"
+          r="10"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="ti-pay-anim-beacon"
+        />
+        <circle cx="380" cy="80" r="4" fill="#F5B700" />
+        <g>
+          <path
+            d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#insurancePayHeroArc" />
+          </animateMotion>
+        </g>
+      </svg>
+      <div class="ti-pay-container ti-pay-hero__inner">
+        <div>
+          <span class="ti-pay-hero__eyebrow"
+            >THE POLICY DESK · EFU ALLIANZ</span
+          >
+          <h1 id="payDesktopTitle">Every detail. One clear checkout.</h1>
+          <p data-ins-plan-meta="desktop">
+            GOLDPLUS International · Worldwide (WW) · #SP-GOLD-100
+          </p>
+        </div>
+        <span class="ti-pay-hero__rating" data-ins-plan-rating="full"
+          >8.9 Excellent · 612 claims</span
+        >
+      </div>
+    </section>
+
+    <!-- Mobile policy desk hero -->
+    <section
+      class="ti-pay-mobile-hero ti-pay-mobile"
+      aria-labelledby="payMobileTitle"
+    >
+      <span class="ti-pay-mobile-hero__eyebrow">THE POLICY DESK</span>
+      <h1 id="payMobileTitle">Every detail. One clear checkout.</h1>
+      <p data-ins-plan-meta="mobile">
+        GOLDPLUS International · EFU Allianz · #SP-GOLD-100
+      </p>
+    </section>
+
+    <div class="ti-pay-shell">
+      <main class="ti-pay-main" id="insurancePaymentMain">
+        <div class="ti-pay-container">
+          <!-- Desktop checkout stepper -->
+          <nav
+            class="ti-pay-stepper ti-pay-desktop"
+            aria-label="Insurance checkout progress"
+          >
+            <a class="ti-pay-step is-complete" data-ins-pay-back href="insurance-listing.html">
+              <span class="ti-pay-step__icon">
+                <span
+                  class="material-symbols-outlined"
+                  aria-hidden="true"
+                  >check</span
+                >
+              </span>
+              <span class="ti-pay-step__copy">
+                <strong>01. Plan &amp; details</strong>
+                <small>Insured, beneficiary &amp; family</small>
+              </span>
+            </a>
+            <div class="ti-pay-step is-active" data-ins-step-pay>
+              <span class="ti-pay-step__icon">02</span>
+              <span class="ti-pay-step__copy">
+                <strong>02. Payment</strong>
+                <small>Card or Pay at Branch</small>
+              </span>
+            </div>
+            <div class="ti-pay-step" data-ins-step-covered>
+              <span class="ti-pay-step__icon">03</span>
+              <span class="ti-pay-step__copy">
+                <strong>03. Covered</strong>
+                <small>Instant policy issue</small>
+              </span>
+            </div>
+          </nav>
+
+          <!-- Desktop checkout -->
+          <div class="ti-pay-layout ti-pay-desktop">
+            <div class="ti-pay-column">
+              <!-- 01 · Traveller summary -->
+              <section class="ti-pay-card ti-pay-enter">
+                <header class="ti-pay-card__head">
+                  <div class="ti-pay-card__title-wrap">
+                    <span
+                      class="material-symbols-outlined"
+                      aria-hidden="true"
+                      >verified_user</span
+                    >
+                    <div>
+                      <h2>01 · Traveller summary</h2>
+                      <p data-ins-traveller-summary>
+                        Family · 3 traveller(s) · Verified against passport
+                      </p>
+                    </div>
+                  </div>
+                  <a class="ti-pay-card__head-link" data-ins-pay-back href="insurance-listing.html"
+                    >Edit traveller details</a
+                  >
+                </header>
+                <div class="ti-pay-card__body">
+                  <div class="ti-pay-traveller-grid">
+                    <div class="ti-pay-traveller-cell">
+                      <span>Insured</span><strong>Ali Ahmed</strong>
+                    </div>
+                    <div class="ti-pay-traveller-cell">
+                      <span>Passport</span
+                      ><strong class="ti-pay-mono">AB9283741</strong>
+                    </div>
+                    <div class="ti-pay-traveller-cell">
+                      <span>Email</span
+                      ><strong>ali.ahmed@traveldeals.pk</strong>
+                    </div>
+                    <div class="ti-pay-traveller-cell">
+                      <span>Phone</span
+                      ><strong class="ti-pay-mono">+92 300 4128910</strong>
+                    </div>
+                    <div
+                      class="ti-pay-traveller-cell"
+                      data-ins-family-detail
+                    >
+                      <span>Beneficiary</span
+                      ><strong>Sara Ahmed (Spouse)</strong>
+                    </div>
+                    <div
+                      class="ti-pay-traveller-cell"
+                      data-ins-family-detail
+                    >
+                      <span>Spouse</span
+                      ><strong>Sara Ahmed (CD4829103)</strong>
+                    </div>
+                    <div
+                      class="ti-pay-traveller-cell"
+                      data-ins-family-detail
+                      data-ins-child-detail
+                    >
+                      <span>Child</span
+                      ><strong data-ins-child-value
+                        >Zayd Ahmed (EF1029384)</strong
+                      >
+                    </div>
+                    <div class="ti-pay-traveller-cell">
+                      <span>Destination</span><strong>United Arab Emirates</strong>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 02 · Payment method -->
+              <section
+                class="ti-pay-card ti-pay-enter"
+                data-ins-payment-section="desktop"
+              >
+                <header class="ti-pay-card__head ti-pay-card__head--plain">
+                  <div class="ti-pay-card__title-wrap">
+                    <span
+                      class="material-symbols-outlined"
+                      aria-hidden="true"
+                      >credit_card</span
+                    >
+                    <div>
+                      <h2>02 · Payment method</h2>
+                      <p>
+                        256-bit SSL encrypted checkout. Select Card or Pay at
+                        Branch.
+                      </p>
+                    </div>
+                  </div>
+                  <span class="ti-pay-card__head-secure">
+                    <span
+                      class="material-symbols-outlined"
+                      aria-hidden="true"
+                      >lock</span
+                    >
+                    <span>SSL Secured</span>
+                  </span>
+                </header>
+                <div class="ti-pay-card__body">
+                  <div
+                    class="ti-pay-methods ti-pay-methods--desktop"
+                    role="group"
+                    aria-label="Payment method"
+                  >
+                    <button
+                      type="button"
+                      class="ti-pay-method is-active"
+                      data-ins-method="card"
+                      aria-pressed="true"
+                    >
+                      <span class="ti-pay-method__main">
+                        <span class="ti-pay-method__icon">
+                          <span
+                            class="material-symbols-outlined"
+                            aria-hidden="true"
+                            >credit_card</span
+                          >
+                        </span>
+                        <span class="ti-pay-method__copy">
+                          <strong>Card</strong>
+                          <small>Debit / Credit card</small>
+                        </span>
+                      </span>
+                      <span
+                        class="ti-pay-method__radio"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                    <button
+                      type="button"
+                      class="ti-pay-method"
+                      data-ins-method="branch"
+                      aria-pressed="false"
+                    >
+                      <span class="ti-pay-method__main">
+                        <span class="ti-pay-method__icon">
+                          <span
+                            class="material-symbols-outlined"
+                            aria-hidden="true"
+                            >storefront</span
+                          >
+                        </span>
+                        <span class="ti-pay-method__copy">
+                          <strong>Pay at Branch</strong>
+                          <small>Select your branch</small>
+                        </span>
+                      </span>
+                      <span
+                        class="ti-pay-method__radio"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </div>
+
+                  <div
+                    class="ti-pay-method-note ti-pay-method-note--desktop"
+                    data-ins-method-panel="card"
+                  >
+                    <p style="margin: 0">
+                      Continue to the payment provider to enter your card
+                      details and complete payment.
+                    </p>
+                    <span class="ti-pay-method-note__secure">
+                      <span
+                        class="material-symbols-outlined"
+                        aria-hidden="true"
+                        >lock</span
+                      >
+                      <span
+                        >Your card details are entered on the payment
+                        provider's checkout.</span
+                      >
+                    </span>
+                  </div>
+
+                  <div
+                    class="ti-pay-branch-panel ti-pay-branch-panel--desktop"
+                    data-ins-method-panel="branch"
+                    hidden
+                  >
+                    <label>
+                      <span>Select TravelDeals branch</span>
+                      <select data-ins-branch>
+                        <option value="Clifton Block 5, Karachi">
+                          Clifton Block 5, Karachi
+                        </option>
+                        <option value="Gulberg III, Lahore">
+                          Gulberg III, Lahore
+                        </option>
+                        <option value="Blue Area, Islamabad">
+                          Blue Area, Islamabad
+                        </option>
+                      </select>
+                    </label>
+                    <p>
+                      Policy certificate is issued immediately upon branch
+                      receipt confirmation.
+                    </p>
+                  </div>
+
+                  <label class="ti-pay-terms ti-pay-terms--desktop">
+                    <input type="checkbox" data-ins-terms checked />
+                    <span>
+                      I confirm all insured, beneficiary, and family details
+                      are accurate and agree to the Policy Wording and Terms
+                      of Issue.
+                    </span>
+                  </label>
+
+                  <button
+                    type="button"
+                    class="ti-pay-submit ti-pay-submit--desktop"
+                    data-ins-issue-policy="desktop"
+                  >
+                    <span
+                      class="material-symbols-outlined"
+                      aria-hidden="true"
+                      >lock</span
+                    >
+                    <span data-ins-pay-button-label
+                      >Pay PKR 83,950 &amp; Issue Policy →</span
+                    >
+                  </button>
+
+                  <p
+                    class="ti-pay-error"
+                    data-ins-error
+                    role="alert"
+                    hidden
+                  ></p>
+                </div>
+              </section>
+
+              <!-- Desktop issued confirmation -->
+              <section
+                class="ti-pay-issued ti-pay-issued--desktop"
+                data-ins-issued="desktop"
+                role="status"
+                hidden
+              >
+                <div class="ti-pay-issued__copy">
+                  <span class="ti-pay-issued__badge">Policy Issued</span>
+                  <h2>
+                    Certificate
+                    <span data-ins-issued-cert>#TD-EFU-88412</span> is ready
+                  </h2>
+                  <p>
+                    E-policy PDF sent to
+                    <span data-ins-issued-email
+                      >ali.ahmed@traveldeals.pk</span
+                    >
+                    · Coverage active
+                    <span data-ins-issued-dates
+                      >10 Dec 2026 – 11 Dec 2026</span
+                    >.
+                  </p>
+                </div>
+                <div class="ti-pay-issued__actions">
+                  <a
+                    class="ti-pay-issued__done"
+                    data-ins-pay-back
+                    href="insurance-listing.html"
+                    >Done</a
+                  >
+                </div>
+              </section>
+            </div>
+
+            <!-- Right sticky policy summary -->
+            <aside class="ti-pay-sidebar" aria-label="Policy payment summary">
+              <div class="ti-pay-summary">
+                <svg
+                  class="ti-pay-summary__art"
+                  viewBox="0 0 180 180"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    id="insurancePaySummaryArc"
+                    d="M15 130 Q 90 15, 165 65"
+                    stroke="#F5B700"
+                    stroke-width="1.8"
+                    class="ti-pay-anim-arc"
+                  />
+                  <circle
+                    cx="165"
+                    cy="65"
+                    r="8"
+                    fill="#F5B700"
+                    fill-opacity="0.3"
+                    class="ti-pay-anim-beacon"
+                  />
+                  <circle cx="165" cy="65" r="3.5" fill="#F5B700" />
+                  <g>
+                    <path
+                      d="M9 0 L3 -1.6 L-1.5 -7 L-3.2 -7 L-1 -1.2 L-5.5 -1 L-7.8 -3.2 L-9.2 -3.2 L-7.8 0 L-9.2 3.2 L-7.8 3.2 L-5.5 1 L-1 1.2 L-3.2 7 L-1.5 7 L3 1.6 Z"
+                      fill="#F5B700"
+                    />
+                    <animateMotion
+                      dur="5.5s"
+                      repeatCount="indefinite"
+                      rotate="auto"
+                    >
+                      <mpath href="#insurancePaySummaryArc" />
+                    </animateMotion>
+                  </g>
+                </svg>
+
+                <div class="ti-pay-summary__top">
+                  <span class="ti-pay-summary__badge" data-ins-plan-badge
+                    >Recommended</span
+                  >
+                  <span class="ti-pay-summary__code" data-ins-plan-code
+                    >#SP-GOLD-100</span
+                  >
+                </div>
+                <div class="ti-pay-summary__name">
+                  <h2 data-ins-plan-name>GOLDPLUS International</h2>
+                  <p>Underwritten by EFU Allianz · Worldwide (WW)</p>
+                </div>
+                <div class="ti-pay-summary__list">
+                  <div class="ti-pay-summary__row">
+                    <span>Cover</span><strong>WORLDWIDE</strong>
+                  </div>
+                  <div class="ti-pay-summary__row">
+                    <span>Dates</span
+                    ><strong
+                      class="ti-pay-mono"
+                      data-ins-plan-dates-long
+                      >10 Dec 2026 – 11 Dec 2026</strong
+                    >
+                  </div>
+                  <div class="ti-pay-summary__row">
+                    <span>Travel type</span><strong>International</strong>
+                  </div>
+                  <div class="ti-pay-summary__row">
+                    <span>Travellers</span
+                    ><strong class="ti-pay-mono" data-ins-travellers>3</strong>
+                  </div>
+                </div>
+                <div class="ti-pay-summary__list">
+                  <div class="ti-pay-summary__row">
+                    <span>Premium</span
+                    ><strong data-ins-plan-premium>PKR 71,735</strong>
+                  </div>
+                  <div class="ti-pay-summary__row">
+                    <span>Advance tax</span><strong>PKR 0</strong>
+                  </div>
+                  <div class="ti-pay-summary__row ti-pay-summary__total">
+                    <span>Total payable</span
+                    ><strong data-ins-plan-total>PKR 83,950</strong>
+                  </div>
+                </div>
+                <a
+                  class="ti-pay-change-link"
+                  data-ins-pay-back
+                  href="insurance-listing.html"
+                  >Change plan or details</a
+                >
+              </div>
+
+              <div class="ti-pay-trust">
+                <div class="ti-pay-trust__row">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                    >verified</span
+                  >
+                  <span>Instant PDF policy certificate on payment</span>
+                </div>
+                <div class="ti-pay-trust__row">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                    >support_agent</span
+                  >
+                  <span>24/7 multilingual emergency medical desk</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Mobile checkout -->
+          <div class="ti-pay-mobile-content ti-pay-mobile">
+            <section
+              class="ti-pay-mobile-summary"
+              aria-label="Selected policy"
+            >
+              <div class="ti-pay-mobile-summary__top">
+                <span
+                  class="ti-pay-mobile-summary__badge"
+                  data-ins-plan-badge
+                  >Recommended</span
+                >
+                <span
+                  class="ti-pay-mobile-summary__rating"
+                  data-ins-plan-rating="short"
+                  >8.9 Excellent</span
+                >
+              </div>
+              <div class="ti-pay-mobile-summary__main">
+                <div>
+                  <h2 data-ins-plan-name>GOLDPLUS International</h2>
+                  <p data-ins-mobile-summary-meta>
+                    Worldwide · 10–11 Dec 2026 · 3 travellers
+                  </p>
+                </div>
+                <span class="ti-pay-mobile-summary__total" data-ins-plan-total
+                  >PKR 83,950</span
+                >
+              </div>
+            </section>
+
+            <section class="ti-pay-mobile-card">
+              <div class="ti-pay-mobile-card__head">
+                <h2>01 · Traveller summary</h2>
+                <a data-ins-pay-back href="insurance-listing.html">Edit</a>
+              </div>
+              <div class="ti-pay-mobile-info-row">
+                <span>Insured</span><strong>Ali Ahmed · AB9283741</strong>
+              </div>
+              <div
+                class="ti-pay-mobile-info-row"
+                data-ins-family-detail
+              >
+                <span>Beneficiary</span
+                ><strong>Sara Ahmed (Spouse)</strong>
+              </div>
+              <div
+                class="ti-pay-mobile-info-row"
+                data-ins-family-detail
+              >
+                <span>Family</span
+                ><strong data-ins-mobile-family> Sara &amp; Zayd Ahmed</strong>
+              </div>
+              <div class="ti-pay-mobile-info-row">
+                <span>Destination</span><strong>United Arab Emirates</strong>
+              </div>
+            </section>
+
+            <section
+              class="ti-pay-mobile-card"
+              data-ins-payment-section="mobile"
+            >
+              <div class="ti-pay-mobile-card__head">
+                <h2>02 · Payment method</h2>
+                <span>256-bit SSL</span>
+              </div>
+              <div
+                class="ti-pay-methods"
+                role="group"
+                aria-label="Payment method"
+              >
+                <button
+                  type="button"
+                  class="ti-pay-method is-active"
+                  data-ins-method="card"
+                  aria-pressed="true"
+                >
+                  <span class="ti-pay-method__copy">
+                    <strong>Card</strong>
+                    <small>Debit / Credit</small>
+                  </span>
+                  <span
+                    class="ti-pay-method__radio"
+                    aria-hidden="true"
+                  ></span>
+                </button>
+                <button
+                  type="button"
+                  class="ti-pay-method"
+                  data-ins-method="branch"
+                  aria-pressed="false"
+                >
+                  <span class="ti-pay-method__copy">
+                    <strong>Pay at Branch</strong>
+                    <small>Select branch</small>
+                  </span>
+                  <span
+                    class="ti-pay-method__radio"
+                    aria-hidden="true"
+                  ></span>
+                </button>
+              </div>
+
+              <p class="ti-pay-method-note" data-ins-branch-note>
+                Continue to the payment provider to enter your card details
+                securely.
+              </p>
+
+              <label class="ti-pay-terms">
+                <input type="checkbox" data-ins-terms checked />
+                <span>
+                  I confirm insured &amp; family details are accurate and agree
+                  to Policy Terms.
+                </span>
+              </label>
+
+              <button
+                type="button"
+                class="ti-pay-submit"
+                data-ins-issue-policy="mobile"
+              >
+                <span data-ins-pay-button-label
+                  >Pay PKR 83,950 &amp; Issue Policy →</span
+                >
+              </button>
+
+              <p class="ti-pay-error" data-ins-error role="alert" hidden></p>
+            </section>
+
+            <section
+              class="ti-pay-issued"
+              data-ins-issued="mobile"
+              role="status"
+              hidden
+            >
+              <span class="ti-pay-issued__badge">Policy Issued</span>
+              <h2>
+                Certificate <span data-ins-issued-cert>#TD-EFU-88412</span>
+                ready
+              </h2>
+              <p>
+                Instant PDF sent to
+                <span data-ins-issued-email>ali.ahmed@traveldeals.pk</span>.
+                Coverage active
+                <span data-ins-issued-dates>10 Dec 2026 – 11 Dec 2026</span>.
+              </p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div data-component="footer"></div>
+  </body>
+</html>

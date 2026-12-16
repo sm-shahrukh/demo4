@@ -1552,3 +1552,415 @@ animation: none !important;
   }
 }
 
+/* ==========================================================================
+   Insurance search form inside the existing homepage
+   ========================================================================== */
+
+#panel-insurance,
+#m-panel-insurance {
+  position: relative;
+}
+
+.td-if-form {
+  width: 100%;
+}
+
+.td-if-form .col-span-8 {
+  grid-column: span 8 / span 8;
+}
+
+.td-if-relative {
+  position: relative;
+  min-width: 0;
+}
+
+.td-if-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.td-if-radio-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.td-if-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #334155;
+  font-family: "Sora", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.td-if-radio input {
+  cursor: pointer;
+}
+
+.td-if-radio span {
+  transition: color 120ms ease-out;
+}
+
+.td-if-radio:has(input:checked) span {
+  color: #0a2147;
+}
+
+.td-if-package-select {
+  width: auto;
+  min-width: 146px;
+  padding: 5px 29px 5px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background-color: #eff4fc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2364748B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 10px 7px;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.td-if-package-select:focus {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  outline: none;
+}
+
+.td-if-form .td-if-field {
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  margin: 0;
+  padding: 8px 11px;
+  cursor: default;
+}
+
+.td-if-form .td-if-field .material-symbols-outlined {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.td-if-field__body {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.td-if-field__label {
+  overflow: hidden;
+  color: #64748b;
+  font-family: "Sora", sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: 0.15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-if-select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 21px 0 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2364748B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1px center;
+  background-size: 10px 7px;
+  box-shadow: none;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.td-if-date-control {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.td-if-date-trigger {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  outline: none;
+  cursor: pointer;
+}
+
+.td-if-date-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.td-if-cover-trigger {
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  cursor: pointer;
+}
+
+.td-if-cover-summary {
+  overflow: hidden;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.td-if-chevron {
+  transition: transform 180ms ease;
+}
+
+.td-if-cover-wrap.is-open .td-if-chevron {
+  transform: rotate(180deg);
+}
+
+.td-if-cover-drawer {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 140;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.18),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.td-if-cover-option {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease-out,
+    background-color 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.td-if-cover-option:hover {
+  border-color: #1d4ed8;
+}
+
+.td-if-cover-option.is-active {
+  border-color: #1d4ed8;
+  background: #eff4fc;
+  box-shadow: inset 0 0 0 1px #1d4ed8;
+}
+
+.td-if-cover-option:last-child {
+  grid-column: span 2;
+}
+
+.td-if-cover-option strong {
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.td-if-cover-option span {
+  color: #64748b;
+  font-family: "Sora", sans-serif;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.td-if-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #0a2147 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-family: "Sora", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 18px -10px rgba(10, 33, 71, 0.65);
+  transition:
+    opacity 120ms ease-out,
+    transform 120ms ease-out;
+}
+
+.td-if-submit:hover {
+  opacity: 0.95;
+}
+
+.td-if-submit:active {
+  transform: translateY(1px);
+}
+
+.td-if-submit:focus-visible {
+  outline: 3px solid rgba(29, 78, 216, 0.22);
+  outline-offset: 2px;
+}
+
+.td-if-submit .material-symbols-outlined {
+  color: #f5b700;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.td-if-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.td-if-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.td-if-checkbox input {
+  accent-color: #1d4ed8;
+}
+
+/* Mobile insurance search form */
+.td-if-radio-group--mobile {
+  gap: 4px 12px;
+  padding-inline: 1px;
+}
+
+.td-if-form--mobile .td-if-field {
+  min-height: 56px;
+  gap: 6px;
+  padding: 8px 9px;
+}
+
+.td-if-form--mobile .td-if-field .material-symbols-outlined {
+  font-size: 19px;
+}
+
+.td-if-form--mobile .td-if-field__label {
+  font-size: 9.5px;
+  line-height: 13px;
+}
+
+.td-if-form--mobile .td-if-select,
+.td-if-form--mobile .td-if-date-trigger {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.td-if-mobile-cover {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.td-if-cover-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.td-if-cover-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.td-if-cover-pill {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a2147;
+  font-family: "Sora", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease-out,
+    background-color 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.td-if-cover-pill.is-active {
+  border-color: #1d4ed8;
+  background: #eff4fc;
+  box-shadow: inset 0 0 0 1px #1d4ed8;
+}
+
+.td-if-form--mobile .td-if-submit {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+

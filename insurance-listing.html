@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare travel insurance plans from TravelDeals, review benefits, add insured and family details, and continue to payment."
+    />
+    <title>Travel Insurance Plans – TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/insurance-shared.css?v=20261216-1" rel="stylesheet" />
+    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+    <link href="css/insurance-listing.css?v=20261216-1" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <script src="components/include.js?v=20261112-31" defer></script>
+    <script defer src="js/insurance-listing.js?v=20261216-1"></script>
+  </head>
+  <body class="ti-page">
+    <a class="ti-skip" href="#insurancePlans">Skip to insurance plans</a>
+
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+
+    <!-- Mobile page bar -->
+    <div class="ti-mobile-bar ti-mobile">
+      <a class="ti-mobile-back" href="index.html#m-search">
+        <span class="material-symbols-outlined" aria-hidden="true"
+          >arrow_back</span
+        >
+        <span>Insurance</span>
+      </a>
+      <span class="ti-mobile-mode" data-ins-mobile-cover>Family</span>
+    </div>
+
+    <!-- Desktop hero -->
+    <section class="ti-hero ti-desktop" aria-labelledby="insuranceHeroTitle">
+      <img
+        class="ti-hero__bg"
+        src="images/family.jpg"
+        alt=""
+        aria-hidden="true"
+      />
+      <svg
+        class="ti-hero__art"
+        viewBox="0 0 440 220"
+        fill="none"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
+      >
+        <circle
+          cx="370"
+          cy="82"
+          r="56"
+          stroke="#F5B700"
+          stroke-opacity="0.25"
+          stroke-width="1"
+          stroke-dasharray="4 6"
+        />
+        <circle
+          cx="370"
+          cy="82"
+          r="32"
+          stroke="#93C5FD"
+          stroke-opacity="0.3"
+          stroke-width="1"
+          stroke-dasharray="3 5"
+        />
+        <path
+          id="insuranceHeroArc"
+          d="M20 185 Q 190 15, 370 82"
+          stroke="#F5B700"
+          stroke-width="2"
+          class="ti-anim-arc"
+        />
+        <circle cx="20" cy="185" r="4" fill="#93C5FD" />
+        <circle
+          cx="370"
+          cy="82"
+          r="11"
+          fill="#F5B700"
+          fill-opacity="0.3"
+          class="ti-anim-beacon"
+        />
+        <circle cx="370" cy="82" r="4.5" fill="#F5B700" />
+        <g>
+          <path
+            d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z"
+            fill="#F5B700"
+          />
+          <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#insuranceHeroArc" />
+          </animateMotion>
+        </g>
+      </svg>
+
+      <div class="ti-container ti-hero__inner">
+        <div class="ti-hero__copy">
+          <span class="ti-hero__eyebrow">THE CALM COVER · EFU ALLIANZ</span>
+          <h1 id="insuranceHeroTitle">Protection that fits your plans.</h1>
+          <p>
+            Thoughtful coverage, clear benefit limits, and instant e-policy
+            issuance.
+          </p>
+        </div>
+        <div
+          class="ti-cover-switch"
+          role="group"
+          aria-label="Insurance coverage mode"
+        >
+          <button
+            type="button"
+            data-ins-cover-mode="Individual"
+            aria-pressed="false"
+          >
+            Individual
+          </button>
+          <button
+            type="button"
+            data-ins-cover-mode="Family"
+            aria-pressed="true"
+            class="is-active"
+          >
+            Family
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile hero -->
+    <section
+      class="ti-mobile-hero ti-mobile"
+      aria-labelledby="insuranceMobileTitle"
+    >
+      <span class="ti-mobile-hero__eyebrow"
+        >THE CALM COVER · EFU ALLIANZ</span
+      >
+      <h1 id="insuranceMobileTitle">Protection that fits your plans.</h1>
+      <p>Single Trip · Schengen / Worldwide · 10–11 Dec 2026</p>
+    </section>
+
+    <main class="ti-main">
+      <div class="ti-container">
+        <!-- Desktop quote strip -->
+        <div class="ti-quote-wrap ti-desktop">
+          <section class="ti-quote-strip" aria-label="Current insurance quote">
+            <div class="ti-quote-cell">
+              <small>Package</small>
+              <strong>Single Trip</strong>
+            </div>
+            <div class="ti-quote-cell">
+              <small>Travel Type</small>
+              <strong>Schengen · Worldwide</strong>
+            </div>
+            <div class="ti-quote-cell">
+              <small>Date of Birth</small>
+              <strong>10 Dec '08</strong>
+            </div>
+            <div class="ti-quote-cell">
+              <small>Start Date</small>
+              <strong>10 Dec '26</strong>
+            </div>
+            <div class="ti-quote-cell">
+              <small>End Date</small>
+              <strong>11 Dec '26</strong>
+            </div>
+            <button
+              type="button"
+              class="ti-quote-update"
+              data-ins-quote-update
+            >
+              Update
+            </button>
+          </section>
+        </div>
+
+        <!-- Desktop listing and forms -->
+        <div class="ti-desktop-main ti-desktop">
+          <div class="ti-desktop-layout">
+            <div class="ti-primary-column">
+              <section
+                class="ti-plans"
+                id="insurancePlans"
+                aria-label="Available insurance plans"
+              >
+                <!-- GOLDPLUS International -->
+                <article
+                  class="ti-plan-card is-selected ti-enter"
+                  data-ins-plan-card="gold"
+                >
+                  <header class="ti-plan-card__head">
+                    <div class="ti-plan-card__identity">
+                      <span class="ti-plan-icon">
+                        <span
+                          class="material-symbols-outlined"
+                          aria-hidden="true"
+                          >workspace_premium</span
+                        >
+                      </span>
+                      <div>
+                        <div class="ti-plan-title-row">
+                          <h2>GOLDPLUS International</h2>
+                          <span class="ti-recommended">Recommended</span>
+                        </div>
+                        <p>
+                          Underwritten by EFU Allianz · Worldwide (WW) ·
+                          #SP-GOLD-100
+                        </p>
+                      </div>
+                    </div>
+                    <span class="ti-plan-rating"
+                      >8.9 Excellent · 612 claims</span
+                    >
+                  </header>
+
+                  <div class="ti-plan-card__body">
+                    <div class="ti-plan-quote-row">
+                      <div class="ti-plan-cover-date">
+                        <strong>10 Dec</strong>
+                        <span>Cover starts</span>
+                      </div>
+                      <div class="ti-plan-duration">
+                        <strong>2 Days · Excess $100</strong>
+                        <svg viewBox="0 0 180 18" fill="none" aria-hidden="true">
+                          <path
+                            id="goldPlanArc"
+                            d="M6 9 L174 9"
+                            stroke="#1D4ED8"
+                            stroke-width="1.5"
+                            stroke-dasharray="4 4"
+                            class="ti-anim-arc"
+                          />
+                          <circle cx="6" cy="9" r="3" fill="#0A2147" />
+                          <circle cx="174" cy="9" r="3" fill="#F5B700" />
+                          <g>
+                            <path
+                              d="M7.5 0 L2.5 -1.3 L-1.2 -5.5 L-2.6 -5.5 L-0.8 -1 L-4.5 -0.8 L-6.2 -2.5 L-7.4 -2.5 L-6.2 0 L-7.4 2.5 L-6.2 2.5 L-4.5 0.8 L-0.8 1 L-2.6 5.5 L-1.2 5.5 L2.5 1.3 Z"
+                              fill="#1D4ED8"
+                            />
+                            <animateMotion
+                              dur="4s"
+                              repeatCount="indefinite"
+                              rotate="auto"
+                            >
+                              <mpath href="#goldPlanArc" />
+                            </animateMotion>
+                          </g>
+                        </svg>
+                        <span>Instant PDF certificate</span>
+                      </div>
+                      <div class="ti-plan-cover-date">
+                        <strong>11 Dec</strong>
+                        <span>Cover ends</span>
+                      </div>
+                      <div class="ti-plan-price-box">
+                        <span class="ti-plan-price">PKR 83,950</span>
+                        <button
+                          type="button"
+                          class="ti-plan-select"
+                          data-ins-select-plan="gold"
+                          aria-pressed="true"
+                        >
+                          ✓ Plan selected
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="ti-benefits-grid">
+                      <div class="ti-benefit">
+                        <span>Medical Expenses Abroad</span
+                        ><strong>50,000 (Excess $100)</strong>
+                      </div>
+                      <div class="ti-benefit">
+                        <span>Accidental Death</span><strong>10,000</strong>
+                      </div>
+                      <div class="ti-benefit">
+                        <span>Repatriation of Remains</span
+                        ><strong>Actual Expenses</strong>
+                      </div>
+                      <div class="ti-benefit">
+                        <span>Emergency Dental Care</span><strong>600</strong>
+                      </div>
+                      <div class="ti-benefit">
+                        <span>Loss of Passport / Card</span
+                        ><strong>200 / 200</strong>
+                      </div>
+                      <div class="ti-benefit">
+                        <span>Delayed Departure / Baggage</span
+                        ><strong>200 / 400</strong>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- PLATINUM International -->
+                <article
+                  class="ti-plan-card ti-enter"
+                  data-ins-plan-card="platinum"
+                  style="animation-delay: 80ms"
+                >
+                  <header class="ti-plan-card__head">
+                    <div class="ti-plan-card__identity">
+                      <span class="ti-plan-icon">
+                        <span
+                          class="material-symbols-outlined"
+                          aria-hidden="true"
+                          >diamond</span
+                        >
+                      </span>
+                      <div>
+                        <div class="ti-plan-title-row">
+                          <h2>PLATINUM International</h2>
+                        </div>
+                        <p>
+                          Underwritten by EFU Allianz · Worldwide (WW) ·
+                          #SP-PLAT-100
+                        </p>
+                      </div>
+                    </div>
+                    <span class="ti-plan-rating"
+                      >9.2 Excellent · 418 claims</span
+                    >
+                  </header>
+
+                  <div class="ti-plan-card__body">
+                    <div class="ti-plan-quote-row">
+                      <div class="ti-plan-cover-date">
+                        <strong>10 Dec</strong>
+                        <span>Cover starts</span>
+                      </div>
+                      <div class="ti-plan-duration">
+                        <strong>2 Days · Excess $100</strong>
+                        <svg viewBox="0 0 180 18" fill="none" aria-hidden="true">
+                          <path
+                            id="platinumPlanArc"
+                            d="M6 9 L174 9"
+                            stroke="#0A2147"
+                            stroke-width="1.5"
+                            stroke-dasharray="4 4"
+                            class="ti-anim-arc"
+                          />
+                          <circle cx="6" cy="9" r="3" fill="#0A2147" />
+                          <circle cx="174" cy="9" r="3" fill="#F5B700" />
+                          <g>
+                            <path
+                              d="M7.5 0 L2.5 -1.3 L-1.2 -5.5 L-2.6 -5.5 L-0.8 -1 L-4.5 -0.8 L-6.2 -2.5 L-7.4 -2.5 L-6.2 0 L-7.4 2.5 L-6.2 2.5 L-4.5 0.8 L-0.8 1 L-2.6 5.5 L-1.2 5.5 L2.5 1.3 Z"
+                              fill="#0A2147"
+                            />
+                            <animateMotion
+                              dur="4.4s"
+                              repeatCount="indefinite"
+                              rotate="auto"
+                            >
+                              <mpath href="#platinumPlanArc" />
+                            </animateMotion>
+                          </g>
+                        </svg>
+                        <span>Instant PDF certificate</span>
+                      </div>
+                      <div class="ti-plan-cover-date">
+                        <strong>11 Dec</strong>
+                        <span>Cover ends</span>
+                      </div>
+                      <div class="ti-plan-price-box">
+                        <span class="ti-plan-price">PKR 112,500</span>
+                        <button
+                          type="button"
+                          class="ti-plan-select"
+                          data-ins-select-plan="platinum"
+                          aria-pressed="false"
+                        >
+                          Select plan
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="ti-benefits-grid">
+                      <div class="ti-benefit">
+                        <span>Medical Expenses Abroad</span
+                        ><strong>100,000 (Excess $100)</strong>
+                      </div>
+                      <div class="ti-benefit">
+                        <span>Accidental Death</span><strong>25,000</strong>
+                      </div>
+                      <div class="ti-benefit">
+                        <span>Loss of Passport / Card</span
+                        ><strong>500 / 2,000</strong>
+                      </div>
+                      <div class="ti-benefit">
+                        <span>Delayed Departure / Baggage</span
+                        ><strong>1,000 / 1,000</strong>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </section>
+
+              <!-- 01 · Insured person -->
+              <section
+                class="ti-form-section"
+                aria-labelledby="insuredPersonTitle"
+              >
+                <header class="ti-form-section__head">
+                  <h2 id="insuredPersonTitle">01 · Insured person</h2>
+                  <span>Enter names and documents as on passports</span>
+                </header>
+                <div class="ti-form-section__body">
+                  <div class="ti-field-grid">
+                    <label class="ti-field">
+                      <span>Full name</span>
+                      <input
+                        id="insFullName"
+                        type="text"
+                        value="Ali Ahmed"
+                        autocomplete="name"
+                      />
+                    </label>
+                    <label class="ti-field">
+                      <span>Date of birth</span>
+                      <input
+                        id="insDob"
+                        type="text"
+                        value="16 Dec 2008"
+                        inputmode="text"
+                      />
+                    </label>
+                    <label class="ti-field">
+                      <span>Passport number</span>
+                      <input
+                        id="insPassport"
+                        type="text"
+                        value="AB9283741"
+                        class="ti-mono"
+                      />
+                    </label>
+                    <label class="ti-field">
+                      <span>CNIC</span>
+                      <input
+                        id="insCnic"
+                        type="text"
+                        value="42101-8472910-3"
+                        class="ti-mono"
+                      />
+                    </label>
+                    <label class="ti-field">
+                      <span>Email</span>
+                      <input
+                        id="insEmail"
+                        type="email"
+                        value="ali.ahmed@traveldeals.pk"
+                        autocomplete="email"
+                      />
+                    </label>
+                    <label class="ti-field">
+                      <span>Mobile number</span>
+                      <input
+                        id="insMobile"
+                        type="tel"
+                        value="+92 300 4128910"
+                        class="ti-mono"
+                        autocomplete="tel"
+                      />
+                    </label>
+                    <label class="ti-field">
+                      <span>Destination country</span>
+                      <select id="insDestination">
+                        <option selected>United Arab Emirates</option>
+                        <option>France (Schengen)</option>
+                        <option>Saudi Arabia</option>
+                      </select>
+                    </label>
+                    <label class="ti-field ti-field--wide">
+                      <span>Address</span>
+                      <input
+                        id="insAddress"
+                        type="text"
+                        value="House 14, Street 6, Clifton Block 5, Karachi"
+                        autocomplete="street-address"
+                      />
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 02 · Beneficiary -->
+              <section
+                class="ti-form-section"
+                aria-labelledby="beneficiaryTitle"
+              >
+                <header class="ti-form-section__head">
+                  <h2 id="beneficiaryTitle">02 · Beneficiary</h2>
+                  <span
+                    >Receives benefit if something happens to insured</span
+                  >
+                </header>
+                <div class="ti-form-section__body">
+                  <div class="ti-field-grid">
+                    <label class="ti-field">
+                      <span>Full name</span>
+                      <input
+                        id="beneficiaryName"
+                        type="text"
+                        value="Sara Ahmed"
+                      />
+                    </label>
+                    <label class="ti-field">
+                      <span>Relationship</span>
+                      <select id="beneficiaryRelation">
+                        <option selected>Spouse</option>
+                        <option>Parent</option>
+                      </select>
+                    </label>
+                    <label class="ti-field">
+                      <span>Mobile number</span>
+                      <input
+                        id="beneficiaryMobile"
+                        type="tel"
+                        value="+92 321 9823411"
+                        class="ti-mono"
+                      />
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 03 · Family details -->
+              <section class="ti-form-section" aria-labelledby="familyTitle">
+                <header class="ti-form-section__head">
+                  <h2 id="familyTitle">03 · Family details</h2>
+                  <span
+                    class="ti-child-count"
+                    data-ins-child-count
+                    aria-live="polite"
+                    >1 of 3 children added</span
+                  >
+                </header>
+                <div class="ti-form-section__body">
+                  <div class="ti-family-row">
+                    <label class="ti-field">
+                      <span>Spouse Full name</span>
+                      <input type="text" value="Sara Ahmed" />
+                    </label>
+                    <label class="ti-field">
+                      <span>Date of birth</span>
+                      <input type="text" value="12 May 1990" />
+                    </label>
+                    <label class="ti-field">
+                      <span>Passport number</span>
+                      <input
+                        type="text"
+                        value="CD4829103"
+                        class="ti-mono"
+                      />
+                    </label>
+                  </div>
+                  <div
+                    class="ti-family-children"
+                    data-ins-children
+                    style="display: flex; flex-direction: column; gap: 8px"
+                  >
+                    <div class="ti-family-row" data-ins-child-row>
+                      <label class="ti-field">
+                        <span>Child 1 Full name</span>
+                        <input type="text" value="Zayd Ahmed" />
+                      </label>
+                      <label class="ti-field">
+                        <span>Date of birth</span>
+                        <input type="text" value="04 Aug 2018" />
+                      </label>
+                      <label class="ti-field">
+                        <span>Passport number</span>
+                        <input
+                          type="text"
+                          value="EF1029384"
+                          class="ti-mono"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="ti-add-child"
+                    data-ins-add-child
+                  >
+                    + Add a child
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Sticky policy summary -->
+            <aside
+              class="ti-summary-column"
+              aria-label="Selected policy summary"
+            >
+              <div class="ti-summary-card">
+                <div class="ti-summary-top">
+                  <span class="ti-summary-badge"
+                    ><i aria-hidden="true"></i>Recommended</span
+                  >
+                  <span
+                    class="ti-summary-code"
+                    data-ins-summary-code
+                    >#SP-GOLD-100</span
+                  >
+                </div>
+                <div class="ti-summary-title">
+                  <h2 data-ins-summary-name>GOLDPLUS International</h2>
+                  <p>Underwritten by EFU Allianz</p>
+                </div>
+                <div class="ti-summary-list">
+                  <div class="ti-summary-row">
+                    <span>Cover</span><strong>Worldwide (WW)</strong>
+                  </div>
+                  <div class="ti-summary-row">
+                    <span>Dates</span
+                    ><strong class="ti-mono">10 Dec – 11 Dec 2026</strong>
+                  </div>
+                  <div class="ti-summary-row">
+                    <span>Insured</span
+                    ><strong data-ins-summary-insured
+                      >Family · 3 traveller(s)</strong
+                    >
+                  </div>
+                  <div class="ti-summary-row">
+                    <span>Medical limit</span
+                    ><strong class="ti-mono ti-gold" data-ins-summary-medical
+                      >USD 50,000</strong
+                    >
+                  </div>
+                  <div class="ti-summary-row">
+                    <span>Deductible</span
+                    ><strong class="ti-mono">Excess $100</strong>
+                  </div>
+                </div>
+                <div class="ti-summary-list">
+                  <div class="ti-summary-row">
+                    <span>Premium</span
+                    ><strong
+                      class="ti-mono"
+                      data-ins-summary-premium
+                      >PKR 71,735</strong
+                    >
+                  </div>
+                  <div class="ti-summary-row">
+                    <span>Advance tax</span
+                    ><strong class="ti-mono">PKR 0</strong>
+                  </div>
+                  <div class="ti-summary-row ti-summary-total">
+                    <span>Total payable</span
+                    ><strong data-ins-summary-total>PKR 83,950</strong>
+                  </div>
+                </div>
+                <a
+                  class="ti-summary-payment"
+                  data-ins-payment-link
+                  href="insurance-payment.html?plan=gold"
+                >
+                  Continue to payment
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                    >arrow_forward</span
+                  >
+                </a>
+              </div>
+
+              <div class="ti-trust-card">
+                <div class="ti-trust-row">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                    >verified_user</span
+                  >
+                  <span>Instant PDF policy certificate on payment</span>
+                </div>
+                <div class="ti-trust-row">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                    >event_available</span
+                  >
+                  <span>14-day free-look full refund guarantee</span>
+                </div>
+                <div class="ti-trust-row">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                    >support_agent</span
+                  >
+                  <span>24/7 multilingual emergency medical desk</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Mobile listing and compact form -->
+        <div class="ti-mobile-content ti-mobile">
+          <section
+            class="ti-mobile-plans"
+            aria-label="Available insurance plans"
+          >
+            <article
+              class="ti-mobile-plan is-selected"
+              data-ins-mobile-plan-card="gold"
+            >
+              <header class="ti-mobile-plan__head">
+                <div>
+                  <h2>GOLDPLUS International</h2>
+                  <p>USD 50,000 · 8.9 Excellent</p>
+                </div>
+                <span class="ti-mobile-plan__flag">Recommended</span>
+              </header>
+              <div class="ti-mobile-plan__body">
+                <div class="ti-mobile-benefit">
+                  <span>Medical Expenses Abroad</span><strong>50,000</strong>
+                </div>
+                <div class="ti-mobile-benefit">
+                  <span>Accidental Death / Dental</span
+                  ><strong>10,000 / 600</strong>
+                </div>
+                <div class="ti-mobile-plan__footer">
+                  <span class="ti-mobile-plan__price">PKR 83,950</span>
+                  <a
+                    class="ti-mobile-plan__cta"
+                    data-ins-payment-link
+                    data-ins-plan-choice="gold"
+                    href="insurance-payment.html?plan=gold"
+                    >Select &amp; Pay →</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="ti-mobile-plan"
+              data-ins-mobile-plan-card="platinum"
+            >
+              <header class="ti-mobile-plan__head">
+                <div>
+                  <h2>PLATINUM International</h2>
+                  <p>USD 100,000 · 9.2 Excellent</p>
+                </div>
+              </header>
+              <div class="ti-mobile-plan__body">
+                <div class="ti-mobile-benefit">
+                  <span>Medical Expenses Abroad</span><strong>100,000</strong>
+                </div>
+                <div class="ti-mobile-benefit">
+                  <span>Accidental Death / Baggage</span
+                  ><strong>25,000 / 1,000</strong>
+                </div>
+                <div class="ti-mobile-plan__footer">
+                  <span class="ti-mobile-plan__price">PKR 112,500</span>
+                  <a
+                    class="ti-mobile-plan__cta"
+                    data-ins-payment-link
+                    data-ins-plan-choice="platinum"
+                    href="insurance-payment.html?plan=platinum"
+                    >Select plan</a
+                  >
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section
+            class="ti-mobile-form"
+            aria-labelledby="mobileInsuredHeading"
+          >
+            <div class="ti-mobile-form__head">
+              <h2 id="mobileInsuredHeading">
+                01 · Insured &amp; Family Details
+              </h2>
+              <span class="ti-mobile-form__dot" aria-hidden="true"></span>
+            </div>
+            <label>
+              <span class="ti-visually-hidden">Insured person</span>
+              <input
+                type="text"
+                value="Ali Ahmed · AB9283741"
+                aria-label="Insured person"
+              />
+            </label>
+            <label>
+              <span class="ti-visually-hidden">Beneficiary</span>
+              <input
+                type="text"
+                value="Beneficiary: Sara Ahmed (Spouse)"
+                aria-label="Beneficiary"
+              />
+            </label>
+            <label>
+              <span class="ti-visually-hidden">Child details</span>
+              <input
+                type="text"
+                value="Child 1: Zayd Ahmed (EF1029384)"
+                aria-label="Child 1 details"
+              />
+            </label>
+            <a
+              class="ti-mobile-payment"
+              data-ins-payment-link
+              href="insurance-payment.html?plan=gold"
+            >
+              Continue to payment
+              <span
+                class="material-symbols-outlined"
+                aria-hidden="true"
+                >arrow_forward</span
+              >
+            </a>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div data-component="footer"></div>
+  </body>
+</html>
