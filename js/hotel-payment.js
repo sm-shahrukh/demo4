@@ -153,16 +153,13 @@
 
   function cacheDom() {
     dom.form = document.getElementById("paymentForm");
-    dom.cardFields = document.getElementById("payCardFields");
+    dom.cardInfo = document.getElementById("payCardInfo");
     dom.branchInfo = document.getElementById("payBranchInfo");
     dom.methodCards = [...document.querySelectorAll(".td-pay-method")];
     dom.methodInputs = [...document.querySelectorAll("[data-pay-method]")];
     dom.terms = document.querySelector("[data-pay-terms]");
     dom.submit = document.querySelector("[data-pay-submit]");
     dom.error = document.querySelector("[data-pay-error]");
-    dom.cardNumber = document.querySelector("[data-pay-card-number]");
-    dom.expiry = document.querySelector("[data-pay-expiry]");
-    dom.cvv = document.querySelector("[data-pay-cvv]");
   }
 
   function buildPageUrl(page, extra = {}) {
@@ -273,19 +270,8 @@
   }
 
   function clearValidationState() {
-    dom.form.querySelectorAll(".is-invalid").forEach((input) => {
-      input.classList.remove("is-invalid");
-    });
     dom.error.hidden = true;
     dom.error.textContent = "";
-  }
-
-  function clearFieldError(input) {
-    input.classList.remove("is-invalid");
-    if (!dom.form.querySelector(".is-invalid")) {
-      dom.error.hidden = true;
-      dom.error.textContent = "";
-    }
   }
 
   function setPaymentMethod(method) {
@@ -297,41 +283,13 @@
       const input = card.querySelector("[data-pay-method]");
       card.classList.toggle("is-active", input.value === state.paymentMethod);
     });
-    dom.cardFields.hidden = state.paymentMethod !== "card";
+    dom.cardInfo.hidden = state.paymentMethod !== "card";
     dom.branchInfo.hidden = state.paymentMethod !== "branch";
     clearValidationState();
   }
 
-  function formatCardNumber(value) {
-    const digits = value.replace(/\D/g, "").slice(0, 16);
-    return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
-  }
-
-  function formatExpiry(value) {
-    const digits = value.replace(/\D/g, "").slice(0, 4);
-    if (digits.length <= 2) return digits;
-    return `${digits.slice(0, 2)} / ${digits.slice(2)}`;
-  }
-
-  function formatCvv(value) {
-    return value.replace(/\D/g, "").slice(0, 4);
-  }
-
-  function isExpiryValid(value) {
-    const match = value.match(/^(\d{2})\s*\/\s*(\d{2})$/);
-    if (!match) return false;
-    const month = Number(match[1]);
-    const year = 2000 + Number(match[2]);
-    if (month < 1 || month > 12) return false;
-    const today = new Date();
-    const expiryBoundary = new Date(year, month, 1);
-    return expiryBoundary > today;
-  }
-
   function validatePayment() {
     clearValidationState();
-    const invalidFields = [];
-    let firstMessage = "";
 
     if (!dom.terms.checked) {
       dom.error.textContent = "Accept the terms and conditions to continue.";
@@ -340,29 +298,6 @@
       return false;
     }
 
-    if (state.paymentMethod === "card") {
-      const cardDigits = dom.cardNumber.value.replace(/\D/g, "");
-      if (cardDigits.length < 16) {
-        invalidFields.push(dom.cardNumber);
-        if (!firstMessage) firstMessage = "Enter a valid 16-digit card number.";
-      }
-      if (!isExpiryValid(dom.expiry.value)) {
-        invalidFields.push(dom.expiry);
-        if (!firstMessage) firstMessage = "Enter a valid future card expiry date.";
-      }
-      if (!/^\d{3,4}$/.test(dom.cvv.value)) {
-        invalidFields.push(dom.cvv);
-        if (!firstMessage) firstMessage = "Enter a valid CVV.";
-      }
-    }
-
-    invalidFields.forEach((field) => field.classList.add("is-invalid"));
-    if (firstMessage) {
-      dom.error.textContent = firstMessage;
-      dom.error.hidden = false;
-      invalidFields[0]?.focus();
-      return false;
-    }
     return true;
   }
 
@@ -377,9 +312,6 @@
       guestFirst: state.context.guestFirst,
       guestLast: state.context.guestLast,
     };
-    if (state.paymentMethod === "card") {
-      extra.cardLast4 = dom.cardNumber.value.replace(/\D/g, "").slice(-4);
-    }
     return buildPageUrl("hotel-payment-loading.html", extra);
   }
 
@@ -391,19 +323,6 @@
     dom.terms.addEventListener("change", () => {
       dom.submit.disabled = !dom.terms.checked;
       if (dom.terms.checked) clearValidationState();
-    });
-
-    dom.cardNumber.addEventListener("input", () => {
-      dom.cardNumber.value = formatCardNumber(dom.cardNumber.value);
-      clearFieldError(dom.cardNumber);
-    });
-    dom.expiry.addEventListener("input", () => {
-      dom.expiry.value = formatExpiry(dom.expiry.value);
-      clearFieldError(dom.expiry);
-    });
-    dom.cvv.addEventListener("input", () => {
-      dom.cvv.value = formatCvv(dom.cvv.value);
-      clearFieldError(dom.cvv);
     });
 
     dom.form.addEventListener("submit", (event) => {

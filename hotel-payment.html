@@ -204,46 +204,12 @@
                   </label>
                 </div>
 
-                <div class="td-pay-card-fields" id="payCardFields" data-pay-card-fields>
-                  <label class="td-pay-field td-pay-field--number">
-                    <span>Card Number</span>
-                    <input
-                      class="td-pay-input td-pay-input--mono"
-                      data-pay-card-number
-                      type="text"
-                      inputmode="numeric"
-                      autocomplete="cc-number"
-                      placeholder="4532 •••• •••• 8891"
-                      maxlength="19"
-                    />
-                  </label>
-                  <label class="td-pay-field td-pay-field--expiry">
-                    <span>Expiry</span>
-                    <input
-                      class="td-pay-input td-pay-input--mono"
-                      data-pay-expiry
-                      type="text"
-                      inputmode="numeric"
-                      autocomplete="cc-exp"
-                      placeholder="08 / 29"
-                      maxlength="7"
-                    />
-                  </label>
-                  <label class="td-pay-field td-pay-field--cvv">
-                    <span>CVV</span>
-                    <input
-                      class="td-pay-input td-pay-input--mono"
-                      data-pay-cvv
-                      type="password"
-                      inputmode="numeric"
-                      autocomplete="cc-csc"
-                      placeholder="•••"
-                      maxlength="4"
-                    />
-                  </label>
+                <div class="td-pay-method-info" id="payCardInfo" data-pay-card-info>
+                  Continue to the secure payment step to pay the booking total of
+                  <strong data-pay-total>PKR 59,296</strong> by debit or credit card.
                 </div>
 
-                <div class="td-pay-branch-info" id="payBranchInfo" data-pay-branch-info hidden>
+                <div class="td-pay-method-info" id="payBranchInfo" data-pay-branch-info hidden>
                   Complete your payment at any TravelDeals booking office before the hold timer
                   expires to issue your hotel voucher.
                 </div>

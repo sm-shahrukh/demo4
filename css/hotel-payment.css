@@ -438,78 +438,7 @@ span.td-pay-mobile {
   color: var(--tpy-navy);
 }
 
-.td-pay-card-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding-top: 4px;
-}
-
-.td-pay-field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.td-pay-field--number {
-  grid-column: 1 / -1;
-}
-
-.td-pay-field > span {
-  color: var(--tpy-navy);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: 0.2px;
-}
-
-.td-pay-input {
-  width: 100%;
-  min-width: 0;
-  height: 38px;
-  padding: 8px 12px;
-  border: 1px solid var(--tpy-outline);
-  border-radius: var(--tpy-radius-md);
-  background: rgba(247, 250, 255, 0.4);
-  color: var(--tpy-navy);
-  font-family: var(--tpy-font-body);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  transition:
-    border-color 150ms ease-out,
-    box-shadow 150ms ease-out,
-    background-color 150ms ease-out;
-}
-
-.td-pay-input--mono {
-  font-family: var(--tpy-font-mono);
-  letter-spacing: 0.4px;
-  font-variant-numeric: tabular-nums;
-}
-
-.td-pay-input::placeholder {
-  color: rgba(51, 65, 85, 0.58);
-}
-
-.td-pay-input:hover {
-  border-color: #94a3b8;
-}
-
-.td-pay-input:focus {
-  border-color: var(--tpy-cobalt);
-  outline: none;
-  background: var(--tpy-white);
-  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
-}
-
-.td-pay-input.is-invalid {
-  border-color: var(--tpy-error);
-  box-shadow: 0 0 0 2px rgba(186, 26, 26, 0.1);
-}
-
-.td-pay-branch-info {
+.td-pay-method-info {
   padding: 16px;
   border: 1px solid var(--tpy-outline);
   border-radius: var(--tpy-radius-lg);
@@ -519,6 +448,11 @@ span.td-pay-mobile {
   font-weight: 400;
   line-height: 18px;
   letter-spacing: 0.1px;
+}
+
+.td-pay-method-info strong {
+  color: var(--tpy-navy);
+  font-weight: 600;
 }
 
 .td-pay-form-error {
@@ -807,35 +741,6 @@ span.td-pay-mobile {
     font-size: 18px;
   }
 
-  .td-pay-card-fields {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 16px;
-    padding-top: 8px;
-  }
-
-  .td-pay-field {
-    gap: 6px;
-  }
-
-  .td-pay-field--number {
-    grid-column: span 6;
-  }
-
-  .td-pay-field--expiry {
-    grid-column: span 3;
-  }
-
-  .td-pay-field--cvv {
-    grid-column: span 3;
-  }
-
-  .td-pay-input {
-    height: 42px;
-    padding: 10px 12px;
-    font-size: 13px;
-    line-height: 18px;
-  }
-
   .td-pay-terms > span {
     letter-spacing: 0;
   }
@@ -990,7 +895,6 @@ span.td-pay-mobile {
   }
 
   .td-pay-method,
-  .td-pay-input,
   .td-pay-submit {
     transition: none;
   }
