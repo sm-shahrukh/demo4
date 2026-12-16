@@ -1,29 +1,26 @@
 (() => {
+  if (!document.querySelector('script[src*="account-routing.js"]')) {
+    const accountRouting = document.createElement("script");
+    accountRouting.src = "components/account-routing.js";
+    document.head.appendChild(accountRouting);
+  }
   const accountLinks = [
-    ["account-overview.html", "Overview"],
-    ["my-bookings.html", "My Bookings"],
-    ["wallet.html", "Wallet"],
-    ["rewards.html", "Rewards"],
-    ["profile.html", "Profile"],
-    ["saved-travellers.html", "Saved Travellers"],
-    ["payment-methods.html", "Payment Methods"],
-    ["preferences-notifications.html", "Preferences & Notifications"],
-    ["help-support.html", "Help & Support"],
+    ["Account?tab=bookings", "My Bookings"],
+    ["Account?tab=wallet", "Wallet"],
+    ["Account?tab=rewards", "Rewards"],
+    ["Account?tab=profile", "Profile"],
+    ["index.html", "Logout"],
   ];
   function makeAccountMenu() {
     const menu = document.createElement("nav");
     menu.className = "td-account-dropdown-menu";
     menu.setAttribute("aria-label", "My account pages");
     const icons = [
-      "house",
       "calendar3",
       "wallet2",
       "gift",
       "person",
-      "people",
-      "credit-card",
-      "bell",
-      "question-circle",
+      "box-arrow-right",
     ];
     accountLinks.forEach(([href, label], index) => {
       const link = document.createElement("a");
@@ -34,7 +31,7 @@
       const text = document.createElement("span");
       text.textContent = label;
       link.append(icon, text);
-      if (location.pathname.split("/").pop() === href)
+      if (location.pathname.split("/").pop() === href || (href.startsWith("Account?") && location.pathname.split("/").pop().toLowerCase() === "account" && location.search === href.slice(href.indexOf("?"))))
         link.setAttribute("aria-current", "page");
       menu.appendChild(link);
     });
@@ -215,8 +212,8 @@
         const feedback = form.querySelector(".td-auth-feedback");
         feedback.textContent =
           form.dataset.authForm === "forgot"
-            ? "Demo only — no password reset email was sent."
-            : "Demo only — account authentication isn't connected.";
+            ? "Demo only, no password reset email was sent."
+            : "Demo only, account authentication isn't connected.";
         feedback.hidden = false;
       });
     });

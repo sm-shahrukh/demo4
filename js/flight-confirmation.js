@@ -330,7 +330,7 @@
     const defaultNames = ["Ali Khan", "Ayesha Khan"];
     return Array.from({ length: context.passengerCount }, (_, index) => {
       const name = defaultNames[index] || `Traveller ${index + 1}`;
-      const seat = context.seats[index] || "—";
+      const seat = context.seats[index] || "-";
       const type = index === 1 ? "Child" : "Adult";
       const ticketNumber = `176-24891034${pad2(12 + index)}`;
       return {
@@ -608,7 +608,7 @@
   function renderReceipts() {
     const context = state.context;
     const seats = context.seats.filter(Boolean);
-    const seatLabel = seats.length ? seats.join(", ") : "—";
+    const seatLabel = seats.length ? seats.join(", ") : "-";
     const extrasLabel = context.addons.length
       ? `Seats (${seatLabel}) & add-ons`
       : `Seats (${seatLabel})`;

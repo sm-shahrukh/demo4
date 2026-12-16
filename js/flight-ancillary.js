@@ -649,7 +649,7 @@
       dom.seatSummaryLabel.textContent =
         count === 1
           ? state.seats[0] || "Pick a seat"
-          : state.seats.map((seat) => seat || "—").join(" & ");
+          : state.seats.map((seat) => seat || "-").join(" & ");
     }
 
     dom.gateStatuses.forEach((status) => {

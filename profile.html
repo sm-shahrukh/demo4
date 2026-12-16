@@ -1,672 +1,78 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Profile | TravelDeals</title>
-    <link rel="icon" href="images/favicon.ico" sizes="any" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-      rel="stylesheet"
-    />
-    <link href="css/themes.css" rel="stylesheet" />
-    <link href="components/header.css?v=20261112-31" rel="stylesheet" />
-    <link href="css/account.css" rel="stylesheet" />
-    <link href="css/account-top-shared.css" rel="stylesheet" />
-    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
-    <link href="css/account-buttons.css" rel="stylesheet" />
-    <link rel="stylesheet" href="components/site-loaders.css" />
-    <script defer src="components/loader-assets/logo.js"></script>
-    <script defer src="components/site-loaders.js"></script>
-  </head>
-  <body class="profile-page account-shared-top">
-    <div data-component="header"></div>
-
-    <main class="acct">
-      <nav class="acct-pages-nav d-none" aria-label="Account pages">
-        <a href="account-overview.html">Overview</a
-        ><a href="my-bookings.html">Bookings</a><a href="wallet.html">Wallet</a
-        ><a href="rewards.html">Rewards</a
-        ><a href="profile.html" aria-current="page">Profile</a
-        ><a href="saved-travellers.html">Travelers</a
-        ><a href="payment-methods.html">Payment methods</a
-        ><a href="preferences-notifications.html">Preferences</a
-        ><a href="help-support.html">Help &amp; support</a
-        ><a href="search-popups.html">Search tools</a>
-      </nav>
-
-      <div class="container acct-wrap">
-        <!-- Hero Banner (Matches media_1795504369825_5e020fe7.jpg) -->
-        <div class="hero pg-h">
-          <span class="eyebrow">MY ACCOUNT</span>
-          <h1>Your next journey, all in one place.</h1>
-          <p>
-            Manage your bookings, wallet, rewards, and travel details &mdash; so
-            you can spend less time planning and more time exploring.
-          </p>
-        </div>
-
-        <!-- Floating Navigation Tabs Card -->
-        <div class="cx acct-nav">
-          <div class="who">
-            <img
-              class="av who-profile-img"
-              src="images/profile-img.avif"
-              alt="Ali Khan"
-            />
-            <div>
-              <strong>Ali Khan</strong
-              ><span>My Account <i class="bi bi-chevron-down"></i></span>
-            </div>
-          </div>
-          <ul class="tabs">
-            <li>
-              <a class="on" href="profile.html" aria-current="page"
-                ><i class="bi bi-person"></i><span>Profile</span></a
-              >
-            </li>
-            <li>
-              <a href="saved-travellers.html"
-                ><i class="bi bi-people"></i><span>Saved Travellers</span></a
-              >
-            </li>
-            <li>
-              <a href="payment-methods.html"
-                ><i class="bi bi-credit-card"></i
-                ><span>Payment Methods</span></a
-              >
-            </li>
-            <li>
-              <a href="preferences-notifications.html"
-                ><i class="bi bi-bell"></i
-                ><span>Preferences &amp; Notifications</span></a
-              >
-            </li>
-            <li>
-              <a href="help-support.html"
-                ><i class="bi bi-question-circle"></i
-                ><span>Help &amp; Support</span></a
-              >
-            </li>
-          </ul>
-        </div>
-
-        <!-- Profile Overview Card -->
-        <section class="cx mb-3 p-3 border rounded-4 bg-white">
-          <div class="row g-3 align-items-center">
-            <div class="col-12 col-lg-5 d-flex align-items-center gap-3">
-              <div class="position-relative">
-                <img
-                  src="images/profile-img.avif"
-                  alt="Ali Khan"
-                  class="rounded-circle"
-                  style="width: 58px; height: 58px; object-fit: cover"
-                />
-                <span
-                  class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
-                  style="width: 20px; height: 20px; font-size: 10px"
-                  ><i class="bi bi-camera"></i
-                ></span>
-              </div>
-              <div>
-                <h2 class="st fs-5 fw-bold mb-0">Ali Khan</h2>
-                <p class="ss text-muted mb-0" style="font-size: 12px">
-                  Member since Jan 2024
-                </p>
-              </div>
-            </div>
-            <div class="col-12 col-lg-4">
-              <div
-                class="d-flex justify-content-between align-items-center mb-1"
-              >
-                <small class="text-body fw-semibold" style="font-size: 12px"
-                  >Profile completeness</small
-                >
-                <strong style="font-size: 12px">80%</strong>
-              </div>
-              <div class="progress" style="height: 6px">
-                <div
-                  class="progress-bar bg-primary"
-                  role="progressbar"
-                  style="width: 80%"
-                  aria-valuenow="80"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                ></div>
-              </div>
-              <small class="text-muted d-block mt-1" style="font-size: 11px"
-                >Add your travel preferences to complete your profile.</small
-              >
-            </div>
-            <div class="col-12 col-lg-3">
-              <div
-                class="vrf d-flex align-items-center gap-2 p-2 border rounded-3 bg-light"
-              >
-                <i class="bi bi-patch-check-fill text-primary fs-4"></i>
-                <div>
-                  <strong class="d-block" style="font-size: 12.5px"
-                    >Verified traveler</strong
-                  >
-                  <small class="text-muted" style="font-size: 11px"
-                    >Your email and phone are verified.</small
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Details & Settings Columns -->
-        <div class="row g-3">
-          <div class="col-12 col-lg-7">
-            <section class="cx cx-t mb-3 p-4 border rounded-4 bg-white">
-              <div class="sect-h d-flex align-items-center gap-2 mb-3">
-                <span class="ib text-primary fs-5"
-                  ><i class="bi bi-person"></i
-                ></span>
-                <div>
-                  <h2 class="st fs-6 fw-bold mb-0">
-                    Personal &amp; contact details
-                  </h2>
-                  <p class="ss text-muted mb-0" style="font-size: 12px">
-                    Keep your information up to date for a smoother booking
-                    experience.
-                  </p>
-                </div>
-              </div>
-              <div class="row g-3">
-                <div class="col-12 col-lg-6 fg">
-                  <label class="lb fw-semibold small mb-1" for="fn"
-                    >Full name *</label
-                  >
-                  <input
-                    id="fn"
-                    class="form-control rounded-3"
-                    value="Ali Khan"
-                  />
-                </div>
-                <div class="col-12 col-lg-6 fg">
-                  <label class="lb fw-semibold small mb-1" for="dob"
-                    >Date of birth *</label
-                  >
-                  <div class="position-relative">
-                    <input
-                      id="dob"
-                      class="form-control rounded-3"
-                      value="Mar 15, 1992"
-                    />
-                    <i
-                      class="bi bi-calendar3 position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
-                    ></i>
-                  </div>
-                </div>
-                <div class="col-12 col-lg-6 fg">
-                  <label class="lb fw-semibold small mb-1" for="nat"
-                    >Nationality *</label
-                  >
-                  <select id="nat" class="form-select rounded-3">
-                    <option>Pakistan</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div class="col-12 col-lg-6 fg">
-                  <label class="lb fw-semibold small mb-1" for="em"
-                    >Email address *</label
-                  >
-                  <div class="position-relative">
-                    <input
-                      id="em"
-                      class="form-control rounded-3 pe-5"
-                      value="ali.khan@email.com"
-                    />
-                    <span
-                      class="position-absolute end-0 top-50 translate-middle-y me-2 badge bg-success-subtle text-success border-0"
-                      style="font-size: 10px"
-                      ><i class="bi bi-check-circle-fill"></i> Verified</span
-                    >
-                  </div>
-                </div>
-                <div class="col-12 col-lg-8 fg">
-                  <label class="lb fw-semibold small mb-1" for="ph"
-                    >Phone number *</label
-                  >
-                  <div class="input-group">
-                    <button
-                      class="btn btn-outline-secondary dropdown-toggle"
-                      type="button"
-                      data-bs-toggle="dropdown"
-                    >
-                      <span class="me-1">🇵🇰</span> +92
-                    </button>
-                    <input id="ph" class="form-control" value="300 1234567" />
-                    <span class="input-group-text bg-white"
-                      ><span
-                        class="badge bg-success-subtle text-success border-0"
-                        style="font-size: 10px"
-                        ><i class="bi bi-check-circle-fill"></i> Verified</span
-                      ></span
-                    >
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section class="cx cx-t p-4 border rounded-4 bg-white">
-              <div class="sect-h d-flex align-items-center gap-2 mb-3">
-                <span class="ib text-primary fs-5"
-                  ><i class="bi bi-person-vcard"></i
-                ></span>
-                <div>
-                  <h2 class="st fs-6 fw-bold mb-0">Travel information</h2>
-                  <p class="ss text-muted mb-0" style="font-size: 12px">
-                    Add details to make booking faster and more convenient.
-                  </p>
-                </div>
-              </div>
-              <div
-                class="setrow d-flex align-items-center justify-content-between p-3 border rounded-3 mb-2 bg-light"
-              >
-                <div class="d-flex align-items-center gap-3">
-                  <i class="bi bi-file-earmark-person text-primary fs-5"></i>
-                  <div>
-                    <strong class="d-block" style="font-size: 13px"
-                      >Passport details</strong
-                    >
-                    <small class="text-muted" style="font-size: 11.5px"
-                      >Add your passport information for visa and international
-                      bookings.</small
-                    >
-                  </div>
-                </div>
-                <i class="bi bi-chevron-right text-muted"></i>
-              </div>
-              <div
-                class="setrow d-flex align-items-center justify-content-between p-3 border rounded-3 bg-light"
-              >
-                <div class="d-flex align-items-center gap-3">
-                  <i class="bi bi-people text-primary fs-5"></i>
-                  <div>
-                    <strong class="d-block" style="font-size: 13px"
-                      >Travel preferences</strong
-                    >
-                    <small class="text-muted" style="font-size: 11.5px"
-                      >Tell us about your travel style, seat, and stay
-                      preferences.</small
-                    >
-                  </div>
-                </div>
-                <i class="bi bi-chevron-right text-muted"></i>
-              </div>
-            </section>
-          </div>
-
-          <div class="col-12 col-lg-5">
-            <section class="cx cx-t mb-3 p-4 border rounded-4 bg-white">
-              <div class="sect-h d-flex align-items-center gap-2 mb-3">
-                <span class="ib text-primary fs-5"
-                  ><i class="bi bi-lock"></i
-                ></span>
-                <div>
-                  <h2 class="st fs-6 fw-bold mb-0">Security</h2>
-                  <p class="ss text-muted mb-0" style="font-size: 12px">
-                    Keep your account safe and secure.
-                  </p>
-                </div>
-              </div>
-              <div
-                class="setrow d-flex align-items-center justify-content-between p-3 border rounded-3 mb-2"
-              >
-                <div class="d-flex align-items-center gap-2">
-                  <i class="bi bi-key text-primary fs-5"></i>
-                  <div>
-                    <strong class="d-block" style="font-size: 13px"
-                      >Password</strong
-                    >
-                    <small class="text-muted" style="font-size: 11.5px"
-                      >Last changed 3 months ago.</small
-                    >
-                  </div>
-                </div>
-                <button
-                  class="bo bsm rounded-pill px-3 py-1 small fw-semibold"
-                  type="button"
-                  data-bs-toggle="modal"
-                  data-bs-target="#pwModal"
-                >
-                  Change password
-                </button>
-              </div>
-              <div
-                class="setrow d-flex align-items-center justify-content-between p-3 border rounded-3"
-              >
-                <div class="d-flex align-items-center gap-2">
-                  <i class="bi bi-shield-check text-primary fs-5"></i>
-                  <div>
-                    <strong class="d-block" style="font-size: 13px"
-                      >Two-step verification</strong
-                    >
-                    <small class="text-muted" style="font-size: 11.5px"
-                      >Add an extra layer of security to your account.</small
-                    >
-                  </div>
-                </div>
-                <div class="form-check form-switch m-0">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    role="switch"
-                    checked
-                    aria-label="Two-step verification"
-                  />
-                </div>
-              </div>
-            </section>
-
-            <section class="cx cx-t p-4 border rounded-4 bg-white">
-              <div class="sect-h d-flex align-items-center gap-2 mb-3">
-                <span class="ib text-primary fs-5"
-                  ><i class="bi bi-bell"></i
-                ></span>
-                <div>
-                  <h2 class="st fs-6 fw-bold mb-0">
-                    Communication preferences
-                  </h2>
-                  <p class="ss text-muted mb-0" style="font-size: 12px">
-                    Choose what updates you'd like to receive from TravelDeals.
-                  </p>
-                </div>
-              </div>
-              <div
-                class="setrow d-flex align-items-center justify-content-between p-3 border rounded-3 mb-2"
-              >
-                <div class="d-flex align-items-center gap-2">
-                  <i class="bi bi-airplane text-primary fs-5"></i>
-                  <div>
-                    <strong class="d-block" style="font-size: 13px"
-                      >Flight deals &amp; fare alerts</strong
-                    >
-                    <small class="text-muted" style="font-size: 11.5px"
-                      >Get notified about price drops and special fares.</small
-                    >
-                  </div>
-                </div>
-                <div class="form-check form-switch m-0">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    role="switch"
-                    checked
-                    aria-label="Flight deals"
-                  />
-                </div>
-              </div>
-              <div
-                class="setrow d-flex align-items-center justify-content-between p-3 border rounded-3 mb-2"
-              >
-                <div class="d-flex align-items-center gap-2">
-                  <i class="bi bi-building text-primary fs-5"></i>
-                  <div>
-                    <strong class="d-block" style="font-size: 13px"
-                      >Hotel deals &amp; travel offers</strong
-                    >
-                    <small class="text-muted" style="font-size: 11.5px"
-                      >Receive curated stay deals and destination ideas.</small
-                    >
-                  </div>
-                </div>
-                <div class="form-check form-switch m-0">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    role="switch"
-                    checked
-                    aria-label="Hotel deals"
-                  />
-                </div>
-              </div>
-              <div
-                class="setrow d-flex align-items-center justify-content-between p-3 border rounded-3"
-              >
-                <div class="d-flex align-items-center gap-2">
-                  <i class="bi bi-envelope text-primary fs-5"></i>
-                  <div>
-                    <strong class="d-block" style="font-size: 13px"
-                      >Trip updates &amp; booking info</strong
-                    >
-                    <small class="text-muted" style="font-size: 11.5px"
-                      >Important updates about your bookings and travel
-                      plans.</small
-                    >
-                  </div>
-                </div>
-                <div class="form-check form-switch m-0">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    role="switch"
-                    checked
-                    aria-label="Trip updates"
-                  />
-                </div>
-              </div>
-            </section>
-          </div>
-        </div>
-
-        <!-- Bottom Action Buttons -->
-        <div class="d-flex justify-content-end gap-3 mt-4">
-          <button
-            class="bo rounded-pill px-4 py-2 fw-semibold"
-            type="button"
-            data-bs-toggle="modal"
-            data-bs-target="#discardModal"
-          >
-            Discard changes
-          </button>
-          <button class="btn-search profile-save-btn" type="button">
-            <span class="td-search-label td-search-label--out"
-              >Save changes</span
-            ><span
-              class="td-search-label td-search-label--in"
-              aria-hidden="true"
-              >Save changes</span
-            >
-          </button>
-        </div>
-
-        <!-- Change Password Modal -->
-        <div
-          class="modal fade sheet"
-          id="pwModal"
-          tabindex="-1"
-          aria-labelledby="pwTitle"
-          aria-hidden="true"
-        >
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow">
-              <div class="modal-body p-4">
-                <div
-                  class="d-flex justify-content-between align-items-start mb-3"
-                >
-                  <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-lock text-primary fs-4"></i>
-                    <div>
-                      <h2 class="st fs-5 fw-bold mb-0" id="pwTitle">
-                        Change password
-                      </h2>
-                      <p class="ss text-muted mb-0" style="font-size: 12px">
-                        Set a new password for your TravelDeals account.
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal"
-                    aria-label="Close"
-                  ></button>
-                </div>
-                <div class="mb-3">
-                  <label class="lb fw-semibold small mb-1" for="p1"
-                    >Current password *</label
-                  >
-                  <div class="position-relative">
-                    <input
-                      id="p1"
-                      type="password"
-                      class="form-control rounded-3 pe-5"
-                      value="password123"
-                    />
-                    <i
-                      class="bi bi-eye position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
-                      style="cursor: pointer"
-                    ></i>
-                  </div>
-                </div>
-                <div class="mb-3">
-                  <label class="lb fw-semibold small mb-1" for="p2"
-                    >New password *</label
-                  >
-                  <div class="position-relative mb-2">
-                    <input
-                      id="p2"
-                      type="password"
-                      class="form-control rounded-3 pe-5"
-                      value="password123"
-                    />
-                    <i
-                      class="bi bi-eye position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
-                      style="cursor: pointer"
-                    ></i>
-                  </div>
-                  <ul
-                    class="list-unstyled small text-muted ps-1 mb-0"
-                    style="font-size: 11.5px"
-                  >
-                    <li>
-                      <i class="bi bi-check2 text-success me-1"></i>At least 8
-                      characters
-                    </li>
-                    <li>
-                      <i class="bi bi-check2 text-success me-1"></i>Includes a
-                      number
-                    </li>
-                    <li>
-                      <i class="bi bi-check2 text-success me-1"></i>Includes a
-                      special character
-                    </li>
-                  </ul>
-                </div>
-                <div class="mb-4">
-                  <label class="lb fw-semibold small mb-1" for="p3"
-                    >Confirm new password *</label
-                  >
-                  <div class="position-relative">
-                    <input
-                      id="p3"
-                      type="password"
-                      class="form-control rounded-3 pe-5"
-                      value="password123"
-                    />
-                    <i
-                      class="bi bi-eye position-absolute end-0 top-50 translate-middle-y me-3 text-muted"
-                      style="cursor: pointer"
-                    ></i>
-                  </div>
-                </div>
-                <div class="d-flex justify-content-end gap-2">
-                  <button
-                    class="bo rounded-pill px-4 py-2 fw-semibold"
-                    data-bs-dismiss="modal"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    class="bb rounded-pill px-4 py-2 fw-semibold"
-                    data-bs-dismiss="modal"
-                  >
-                    Update password
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Discard Confirmation Modal -->
-        <div
-          class="modal fade sheet"
-          id="discardModal"
-          tabindex="-1"
-          aria-labelledby="discTitle"
-          aria-hidden="true"
-        >
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow">
-              <div class="modal-body p-4 text-center">
-                <i
-                  class="bi bi-exclamation-circle text-warning fs-1 d-block mb-2"
-                ></i>
-                <h2 class="st fs-5 fw-bold mb-1" id="discTitle">
-                  Discard unsaved changes?
-                </h2>
-                <p class="ss text-muted mb-4" style="font-size: 13px">
-                  You have unsaved changes on this page. If you leave now, your
-                  updates won't be saved.
-                </p>
-                <div class="row g-2">
-                  <div class="col-6">
-                    <button
-                      class="bo w-100 rounded-pill py-2 fw-semibold"
-                      data-bs-dismiss="modal"
-                    >
-                      Stay on page
-                    </button>
-                  </div>
-                  <div class="col-6">
-                    <button
-                      class="bb w-100 rounded-pill py-2 fw-semibold"
-                      data-bs-dismiss="modal"
-                    >
-                      Discard changes
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile | TravelDeals</title>
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link href="css/themes.css" rel="stylesheet" />
+  <link href="components/header.css?v=20261112-31" rel="stylesheet" />
+  <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+  <link href="components/site-loaders.css" rel="stylesheet" />
+  <link href="css/profile.css" rel="stylesheet" />
+  <script defer src="components/loader-assets/logo.js"></script>
+  <script defer src="components/site-loaders.js"></script>
+</head>
+<body class="profile-page">
+  <div data-component="header"></div>
+  <section class="profile-hero">
+    <img class="profile-hero-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBN_MMw15tOowmjetkP56nBPcHcSNiAfJ1POLAr8T_Js5HZy6XoQ5uGLmX0wVOTaWGn_HAJUsmHpkt4vSqBeoTSqsUJewfw9Seai324HpToc_jNIRKDJ4JpxPhHKB-7k04BOsMybNHYelu9oBcHmTgOcvdPVwBX46si5NBO9KFS6slXdoJzqL2h1Jb_wotw43NmfHMHMV8OqM6fOYEWPyGp8qEw7BjMZdmLdoYBNECth1QzAaZL15dK4A" alt="" />
+    <svg class="profile-arc" viewBox="0 0 520 220" fill="none" aria-hidden="true"><path id="profile-arc" d="M20 190 Q 220 18, 420 90" stroke="#F5B700" stroke-width="2" stroke-dasharray="6 6"/><circle cx="420" cy="90" r="10" fill="#F5B700" fill-opacity=".3"/><circle cx="420" cy="90" r="4" fill="#F5B700"/><g><path d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z" fill="#F5B700"/><animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto"><mpath href="#profile-arc"/></animateMotion></g></svg>
+    <div class="container profile-hero-inner">
+      <div class="profile-identity">
+        <div class="profile-avatar" aria-hidden="true">AA</div>
+        <div><div class="profile-eyebrow"><span class="material-symbols-outlined">verified_user</span> <span class="eyebrow-desktop">VERIFIED TRAVELLER PROFILE</span><span class="eyebrow-mobile">VERIFIED PROFILE</span></div><h1 id="profile-name">Ali Ahmed</h1><p><span id="profile-email">ali.ahmed@traveldeals.pk</span> <span class="member-date">· Member since March 2024</span></p></div>
       </div>
-    </main>
-
-    <nav class="td-mobile-navigation" aria-label="Quick navigation">
-      <a href="index.html"><i class="bi bi-house"></i><span>Home</span></a>
-      <a href="Flight Listing.html"
-        ><i class="bi bi-airplane"></i><span>Flights</span></a
-      >
-      <a href="index.html#flight-deals"
-        ><i class="bi bi-building"></i><span>Hotels</span></a
-      >
-      <a href="index.html#help"
-        ><i class="bi bi-passport"></i><span>Visa</span></a
-      >
-      <a href="account-overview.html" aria-current="page" class="active"
-        ><i class="bi bi-person-fill"></i><span>Account</span></a
-      >
+      <div class="profile-badges"><span><i class="material-symbols-outlined">badge</i> Passport Verified</span><span><i class="material-symbols-outlined">shield_lock</i> 2FA Active</span></div>
+    </div>
+  </section>
+  <main class="container profile-main">
+    <nav class="profile-nav" aria-label="Account sections">
+      <a href="Account?tab=bookings"><i class="material-symbols-outlined">confirmation_number</i><span><span class="desktop-label">My </span>Bookings</span></a>
+      <a href="Account?tab=rewards"><i class="material-symbols-outlined">redeem</i>Rewards</a>
+      <a href="Account?tab=profile" aria-current="page"><i class="material-symbols-outlined">person</i>Profile</a>
+      <a href="Account?tab=wallet"><i class="material-symbols-outlined">account_balance_wallet</i>Wallet</a>
     </nav>
-
-    <div data-component="footer"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="components/include.js" defer></script>
-  </body>
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8 profile-stack">
+        <section class="profile-card">
+          <div class="profile-card-heading">
+            <div class="heading-title"><span class="heading-icon"><i class="material-symbols-outlined">badge</i></span><div><h2>Personal Details</h2><p>Synced automatically across Flight, Hotel, Umrah, and Insurance checkouts</p></div></div>
+            <span class="profile-status">Active Member</span>
+          </div>
+          <form id="profile-form" class="row g-3">
+            <div class="col-6"><label for="title"><i class="material-symbols-outlined">person</i> Title</label><select id="title" class="form-select"><option>Mr</option><option>Mrs</option><option>Ms</option><option>Dr</option></select></div>
+            <div class="col-6"><label for="dob"><i class="material-symbols-outlined">cake</i> Date of birth</label><input id="dob" class="form-control" value="15 / 02 / 1990" required /></div>
+            <div class="col-12 col-md-6 profile-field-wide"><label for="name"><i class="material-symbols-outlined">id_card</i> Full name</label><input id="name" class="form-control" value="Ali Ahmed" required /></div>
+            <div class="col-12 col-md-6 profile-field-wide"><label for="email"><i class="material-symbols-outlined">mail</i> Email address</label><input id="email" type="email" class="form-control" value="ali.ahmed@traveldeals.pk" required /></div>
+            <div class="col-6"><label for="phone"><i class="material-symbols-outlined">call</i> <span class="phone-desktop">Mobile number</span><span class="phone-mobile">Mobile</span></label><input id="phone" type="tel" class="form-control" value="+92 300 1234567" required /></div>
+            <div class="col-6"><label for="country"><i class="material-symbols-outlined">public</i> Country</label><select id="country" class="form-select"><option>Pakistan</option><option>United Arab Emirates</option><option>Saudi Arabia</option></select></div>
+            <div class="col-12 profile-actions"><span id="profile-saved" role="status" hidden>Profile changes saved!</span><button type="submit" class="profile-button"><i class="material-symbols-outlined">save</i> <span class="save-desktop">Save Profile Changes</span><span class="save-mobile">Save Changes</span></button></div>
+          </form>
+        </section>
+        <section class="profile-card passport-card">
+          <div class="section-title"><h2><i class="material-symbols-outlined">travel_explore</i> <span class="passport-desktop">Saved Passports &amp; Co-Travellers</span><span class="passport-mobile">Saved Passports</span></h2><span>2 Verified</span></div>
+          <div class="row g-3"><div class="col-md-6"><div class="passport"><div><strong>Ali Ahmed <span class="passport-desktop">(Primary)</span></strong><span class="passport-number"><span class="passport-desktop">Passport: </span>AB1234561</span><small>Expires 14 Feb 2030 · Pakistan</small></div><span class="passport-type">Adult</span></div></div>
+          <div class="col-md-6"><div class="passport"><div><strong>Ayesha Khan</strong><span class="passport-number"><span class="passport-desktop">Passport: </span>CD9876542</span><small>Expires 10 Aug 2029 · Pakistan</small></div><span class="passport-type child">Child</span></div></div></div>
+          <a class="profile-manage" href="saved-travellers.html">Manage saved travellers <i class="bi bi-arrow-right"></i></a>
+        </section>
+      </div>
+      <aside class="col-lg-4 profile-stack">
+        <section class="profile-card cabin-card"><h2><i class="material-symbols-outlined">tune</i> Flight &amp; Cabin Preferences</h2><div class="cabin-row"><span><i class="material-symbols-outlined">airline_seat_recline_extra</i> Seat</span><strong>Window (Row 6–10)</strong></div><div class="cabin-row"><span><i class="material-symbols-outlined">restaurant</i> Meal</span><strong>Halal (MOML)</strong></div><div class="cabin-row"><span><i class="material-symbols-outlined">luggage</i> Baggage</span><strong>30 kg Checked</strong></div><a href="preferences-notifications.html">Manage preferences <i class="bi bi-arrow-right"></i></a></section>
+        <section class="profile-card alerts-card"><h2><i class="material-symbols-outlined">notifications_active</i> Alerts &amp; Security</h2><label>WhatsApp PNR &amp; gate alerts <input type="checkbox" checked /></label><label>Fare-drop email radar <input type="checkbox" checked /></label><label>Hotel deals &amp; travel offers <input type="checkbox" checked /></label><label>Trip updates &amp; booking info <input type="checkbox" checked /></label><label>Two-factor SMS login <input type="checkbox" checked /></label><button type="button" class="profile-link" data-bs-toggle="modal" data-bs-target="#pwModal">Change password</button></section>
+        <nav class="profile-more" aria-label="More account settings"><a href="payment-methods.html">Payment methods</a><a href="preferences-notifications.html">Preferences &amp; notifications</a><a href="help-support.html">Help &amp; support</a></nav>
+      </aside>
+    </div>
+  </main>
+  <div class="modal fade" id="pwModal" tabindex="-1" aria-labelledby="pwTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form id="password-form" class="modal-body p-4"><div class="d-flex justify-content-between align-items-start"><div><h2 id="pwTitle" class="h5">Change password</h2><p>Set a new password for your TravelDeals account.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><label for="current-password">Current password</label><input id="current-password" type="password" class="form-control mb-3" required /><label for="new-password">New password</label><input id="new-password" type="password" class="form-control mb-3" minlength="8" required /><label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" class="form-control mb-3" required /><p id="password-message" role="status"></p><div class="d-flex justify-content-end gap-2"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="profile-button" type="submit">Update password</button></div></form></div></div></div>
+  <div data-component="footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="components/include.js" defer></script>
+  <script src="components/account-routing.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</body>
 </html>

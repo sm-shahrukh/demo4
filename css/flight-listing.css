@@ -17,7 +17,7 @@
   --fl-outline: #cbd5e1;
   --fl-font-body: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --fl-font-display: "Bodoni Moda", Georgia, serif;
+  --fl-font-display: "Sora", sans-serif;
   --fl-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --fl-radius-sm: 8px;
   --fl-radius-md: 12px;
@@ -2238,5 +2238,18 @@ svg {
   .fl-time-btn,
   .fl-perk-toggle {
     transition: none !important;
+  }
+}
+.fl-main .fl-corridor,
+.fl-main .fl-corridor-banner,
+.fl-main .fl-filters,
+.fl-main .fl-fare-ribbon {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1199.98px) {
+  .fl-main .fl-corridor-banner,
+  .fl-main .fl-filters {
+    margin-bottom: 16px;
   }
 }

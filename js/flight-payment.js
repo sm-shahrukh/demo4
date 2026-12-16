@@ -266,7 +266,7 @@
   function getSeatLabel() {
     return state.context.seats.length
       ? state.context.seats.join(" & ")
-      : "—";
+      : "-";
   }
 
   function getExtrasLabel() {

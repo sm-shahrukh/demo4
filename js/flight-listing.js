@@ -669,11 +669,11 @@
 
     if (!flight) {
       if (dom.jdTitle) dom.jdTitle.textContent = "No flights match";
-      if (dom.jdPrice) dom.jdPrice.textContent = "—";
+      if (dom.jdPrice) dom.jdPrice.textContent = "-";
       if (dom.jdBaseLabel) dom.jdBaseLabel.textContent = "Base fare";
-      if (dom.jdBase) dom.jdBase.textContent = "—";
-      if (dom.jdTax) dom.jdTax.textContent = "—";
-      if (dom.jdTotal) dom.jdTotal.textContent = "—";
+      if (dom.jdBase) dom.jdBase.textContent = "-";
+      if (dom.jdTax) dom.jdTax.textContent = "-";
+      if (dom.jdTotal) dom.jdTotal.textContent = "-";
       if (dom.jdItinerary) {
         dom.jdItinerary.replaceChildren(
           createElement(

@@ -19,7 +19,7 @@
   --fc-success-bg: #e6f5ea;
   --fc-font-body: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --fc-font-display: "Bodoni Moda", Georgia, serif;
+  --fc-font-display: "Sora", sans-serif;
   --fc-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --fc-radius-sm: 8px;
   --fc-radius-md: 12px;
@@ -1268,5 +1268,10 @@ span.fc-mobile-only {
   .fc-cross-sell__btn,
   .fc-toast {
     transition: none !important;
+  }
+}
+@media (min-width: 1200px) {
+  .fc-desktop-layout.fc-desktop-only {
+    display: flex !important;
   }
 }

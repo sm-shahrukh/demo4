@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Account | TravelDeals</title>
+  <script>
+    const pages = { profile: 'profile.html', wallet: 'wallet.html', bookings: 'my-bookings.html', rewards: 'rewards.html' };
+    const tab = new URLSearchParams(window.location.search).get('tab') || 'profile';
+    window.location.replace('../' + (pages[tab] || pages.profile));
+  </script>
+</head>
+<body><p>Opening your account… <a href="../profile.html">Open profile</a></p></body>
+</html>

@@ -91,6 +91,16 @@
     )
       return;
     if (reduced) return;
+    const accountPages = {
+      bookings: "my-bookings.html",
+      rewards: "rewards.html",
+      profile: "profile.html",
+      wallet: "wallet.html",
+    };
+    const accountTab = url.pathname.endsWith("/Account") && url.searchParams.get("tab");
+    const destination = accountPages[accountTab]
+      ? new URL(accountPages[accountTab], url).href
+      : url.href;
     event.preventDefault();
     try {
       sessionStorage.setItem("td-navigation", "1");
@@ -112,7 +122,7 @@
     setTimeout(() => {
       route.classList.add("is-opening");
       setTimeout(() => {
-        location.href = url.href;
+        location.href = destination;
       }, 800);
     }, 3000);
   });
