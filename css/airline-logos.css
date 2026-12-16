@@ -1,0 +1,35 @@
+/* Airline marks are shown on a neutral surface without stretching the artwork. */
+:is(.fl-airline-mark, .fa-airline-mark, .fb-airline-mark, .fp-airline-mark, .fc-airline-mark) {
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+:is(.fl-airline-mark, .fa-airline-mark, .fb-airline-mark, .fp-airline-mark, .fc-airline-mark) > img,
+img.airline-logo, img.tu-airline-logo, img.detail-airline-logo {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  object-fit: contain;
+  background: #fff;
+}
+img.airline-logo, img.tu-airline-logo, img.detail-airline-logo {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+.td-flight-page :is(.fl-airline-mark, .fa-airline-mark, .fb-airline-mark, .fp-airline-mark, .fc-airline-mark) {
+  width: 44px;
+  height: 44px;
+}
+.td-umrah-page img.tu-airline-logo {
+  width: 48px;
+  height: 48px;
+}
+@media (max-width: 767.98px) {
+  .td-flight-page :is(.fl-airline-mark, .fa-airline-mark, .fb-airline-mark, .fp-airline-mark, .fc-airline-mark),
+  .td-umrah-page img.tu-airline-logo,
+  img.airline-logo, img.detail-airline-logo { width: 40px; height: 40px; }
+}

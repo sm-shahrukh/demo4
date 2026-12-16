@@ -2,27 +2,9 @@
   "use strict";
 
   const AIRLINE_LOGOS = {
-    XY: `
-      <svg class="tu-airline-logo" viewBox="0 0 40 40" role="img" aria-label="Flynas">
-        <rect width="40" height="40" fill="#00A6CE"></rect>
-        <path d="M9 24 C14 14, 24 11, 32 13 C26 16, 20 20, 16 28 Z" fill="#FFFFFF"></path>
-        <circle cx="28" cy="24" r="3" fill="#0A2147"></circle>
-      </svg>
-    `,
-    "9P": `
-      <svg class="tu-airline-logo" viewBox="0 0 40 40" role="img" aria-label="FlyJinnah">
-        <rect width="40" height="40" fill="#C8102E"></rect>
-        <path d="M10 26 Q 20 10, 31 15 L 24 27 L 18 22 Z" fill="#FFFFFF"></path>
-        <circle cx="27" cy="14" r="2.2" fill="#F5B700"></circle>
-      </svg>
-    `,
-    PK: `
-      <svg class="tu-airline-logo" viewBox="0 0 40 40" role="img" aria-label="PIA">
-        <rect width="40" height="40" fill="#006633"></rect>
-        <path d="M9 22 C15 14, 25 12, 32 15 L23 26 L16 21 Z" fill="#F5B700"></path>
-        <path d="M12 28 H29" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
-      </svg>
-    `,
+    XY: `<img class="tu-airline-logo" src="images/airlines/flynas.svg" alt="flynas">`,
+    "9P": `<img class="tu-airline-logo" src="images/airlines/flyjinnah.png" alt="Fly Jinnah">`,
+    PK: `<img class="tu-airline-logo" src="images/airlines/pia.png" alt="Pakistan International Airlines">`,
   };
 
   const GROUPS = [

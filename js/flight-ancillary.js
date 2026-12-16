@@ -13,10 +13,10 @@
   };
 
   const AIRLINE_LOGOS = {
-    emirates: `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#D71921"></rect><path d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z" fill="#FFFFFF"></path><circle cx="26" cy="10" r="2" fill="#F5B700"></circle></svg>`,
-    flydubai: `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#0073CF"></rect><path d="M7 24 L26 11 L21 24 Z" fill="#F58220"></path><circle cx="13" cy="13" r="3" fill="#FFFFFF"></circle></svg>`,
-    qatar: `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#5C0632"></rect><path d="M12 26 C12 18, 17 13, 25 10 C22 15, 22 20, 26 26 Z" fill="#FFFFFF"></path><path d="M18 11 L26 7" stroke="#F5B700" stroke-width="2" stroke-linecap="round"></path></svg>`,
-    saudia: `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#006C35"></rect><path d="M10 24 L26 12 M18 9 L18 25" stroke="#F5B700" stroke-width="2.2" stroke-linecap="round"></path></svg>`,
+    emirates: `<img src="images/airlines/emirates.png" alt="">`,
+    flydubai: `<img src="images/airlines/flydubai.svg" alt="">`,
+    qatar: `<img src="images/airlines/qatar.svg" alt="">`,
+    saudia: `<img src="images/airlines/saudia.svg" alt="">`,
   };
 
   const FLIGHT_VIEWS = {

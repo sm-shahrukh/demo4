@@ -22,3 +22,10 @@ The search results page stores these SVG marks locally:
 - Qatar Airways: https://cdnlogo.com/logo/qatar-airways_29806.html
 
 The Emirates and flydubai marks are from Wikimedia Commons. The Qatar Airways mark is from the source page above. Airline names and logos remain trademarks of their respective owners and are included here for flight identification.
+
+## Additional airline marks
+
+- Saudia, flynas, and Turkish Airlines: [Soaring Symbols](https://soaringsymbols.org/airlines), distributed via jsDelivr.
+- Airblue, AirSial, Fly Jinnah, and Pakistan International Airlines: [airlines-logos-dataset](https://github.com/imgmongelli/airlines-logos-dataset).
+
+Airline names and marks remain the property of their respective owners.
