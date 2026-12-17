@@ -836,7 +836,9 @@
         },
       });
       if (form.dispatchEvent(completeEvent)) {
-        window.location.assign(url);
+        const loadingUrl = new URL('flight-payment-loading.html', window.location.href);
+        loadingUrl.search = new URL(url, window.location.href).search;
+        window.location.assign(loadingUrl.toString());
         return;
       }
       state.processing = false;
