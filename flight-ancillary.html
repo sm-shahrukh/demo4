@@ -1,386 +1,1007 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flight Add-ons | TravelDeals</title><link rel="icon" href="images/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<script src="js/flight-listing-tailwind.js"></script><script src="js/flight-ancillary-reference-config.js?v=20261217-1"></script>
-<link href="css/flight-shared.css" rel="stylesheet"><link href="components/header.css?v=20261216-auth-1" rel="stylesheet"><link href="components/footer.css" rel="stylesheet"><link href="css/flight-ancillary-reference.css" rel="stylesheet">
-<script defer src="components/include.js?v=20261216-auth-1"></script><script defer src="js/flight-ancillary-reference-integration.js"></script><script defer src="js/flight-ancillary-reference.js?v=20261217-2"></script>
-<link href="css/flight-flow-alignment.css?v=20261217-1" rel="stylesheet">
-</head><body class="bg-light-surface text-light-on-surface font-body antialiased">
-<div data-component="header"></div><div data-component="mobile-navigation"></div>
-<div class="fa-reference-desktop">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <!-- Shared Header -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flight Add-ons | TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <script src="js/flight-listing-tailwind.js"></script>
+    <script src="js/flight-ancillary-reference-config.js?v=20261217-1"></script>
+    <link href="css/flight-shared.css" rel="stylesheet" />
+    <link href="components/header.css?v=20261217-auth-2" rel="stylesheet" />
+    <link href="components/footer.css" rel="stylesheet" />
+    <link href="css/flight-ancillary-reference.css" rel="stylesheet" />
+    <script defer src="components/include.js?v=20261217-auth-2"></script>
+    <script defer src="js/flight-ancillary-reference-integration.js"></script>
+    <script defer src="js/flight-ancillary-reference.js?v=20261217-2"></script>
+    <link href="css/flight-flow-alignment.css?v=20261217-1" rel="stylesheet" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div data-component="header"></div>
+    <div data-component="mobile-navigation"></div>
+    <div class="fa-reference-desktop">
+      <div
+        class="min-h-[1024px] flex flex-col"
+        data-stitch-vh="min-h-[1024px]===min-h-screen"
+      >
+        <!-- Shared Header -->
 
-
-    <!-- Signature Navy-to-Cobalt Hero Banner -->
-    <section class="relative bg-gradient-to-br from-logo-navy via-logo-navy to-logo-cobalt text-light-on-primary overflow-hidden pb-12 pt-8">
-      <svg class="pointer-events-none absolute right-0 top-0 w-96 h-full opacity-45" viewBox="0 0 400 220" fill="none" aria-hidden="true">
-        <path id="fa-hero-arc" d="M20 180 Q 180 20, 380 80" stroke="#F5B700" stroke-width="2" class="anim-arc"></path>
-        <circle cx="380" cy="80" r="10" fill="#F5B700" fill-opacity="0.3" class="anim-beacon"></circle>
-        <g><path d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z" fill="#F5B700"></path><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#fa-hero-arc"></mpath></animateMotion></g>
-      </svg>
-      <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3.5">
-          <svg viewBox="0 0 36 36" class="w-11 h-11 rounded-xl shadow-md shrink-0" aria-label="Emirates"><rect width="36" height="36" rx="8" fill="#D71921"></rect><path d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z" fill="#FFFFFF"></path><circle cx="26" cy="10" r="2" fill="#F5B700"></circle></svg>
-          <div>
-            <a href="flight-booking.html" class="inline-flex items-center gap-1 text-logo-gold font-label text-label-sm mb-1 hover:underline"><span class="material-symbols-outlined text-title-sm">arrow_back</span>Back to passenger manifest</a>
-            <h1 class="font-display text-display-md text-light-on-primary leading-tight">Flight Add-ons &amp; Seat Selection</h1>
-            <p class="font-body text-body-md text-light-on-primary/90">EK 613 · Islamabad (ISB) → Dubai (DXB) · Boeing 777-300ER</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 bg-logo-navy/90 border border-light-on-primary/20 rounded-full p-1.5 font-label text-label-sm">
-          <span class="px-3 py-1 rounded-full text-light-on-primary/80">1. Flight ✓</span>
-          <span class="px-3 py-1 rounded-full text-light-on-primary/80">2. Travellers ✓</span>
-          <span class="px-3 py-1 rounded-full bg-logo-gold text-logo-navy">3. Add-ons</span>
-          <span class="px-3 py-1 rounded-full text-light-on-primary/70">4. Payment</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main 8 / 4 Layout Aligned with Header & Footer -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg -mt-6 pb-section grid grid-cols-12 gap-gutter-lg items-start relative z-20">
-      <!-- Left 8 Cols: 3-Tab Interface + Persistent Passenger Selector + Active Tab Content -->
-      <div class="col-span-12 lg:col-span-8 flex flex-col gap-4">
-        <!-- Top Bar: Three Tabs (Meals | Seats | Baggage) + Active Passenger Switcher -->
-        <div class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-3.5 shadow-md flex flex-col gap-3">
-          <div role="tablist" aria-label="Flight add-on categories" class="grid grid-cols-3 gap-2 bg-ice-mist p-1.5 rounded-xl border border-light-outline-variant">
-            <button type="button" role="tab" id="tab-meals" aria-selected="true" onclick="switchTab(&#39;meals&#39;)" class="anc-tab py-2.5 px-4 rounded-lg bg-logo-navy text-light-on-primary shadow-sm flex items-center justify-center gap-2 font-label text-label-md transition-all">
-              <span class="material-symbols-outlined text-title-sm text-logo-gold">restaurant</span>
-              <span>Meals</span>
-              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-white/15 font-mono text-mono-sm">Optional</span>
-            </button>
-            <button type="button" role="tab" id="tab-seats" aria-selected="false" onclick="switchTab(&#39;seats&#39;)" class="anc-tab py-2.5 px-4 rounded-lg text-logo-navy hover:bg-ice-tint flex items-center justify-center gap-2 font-label text-label-md transition-all">
-              <span class="material-symbols-outlined text-title-sm text-logo-cobalt">airline_seat_recline_extra</span>
-              <span>Seats</span>
-              <span id="seats-tab-badge" class="px-2 py-0.5 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm">Required</span>
-            </button>
-            <button type="button" role="tab" id="tab-baggage" aria-selected="false" onclick="switchTab(&#39;baggage&#39;)" class="anc-tab py-2.5 px-4 rounded-lg text-logo-navy hover:bg-ice-tint flex items-center justify-center gap-2 font-label text-label-md transition-all">
-              <span class="material-symbols-outlined text-title-sm text-logo-cobalt">luggage</span>
-              <span>Baggage</span>
-              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-ice-tint text-logo-cobalt font-mono text-mono-sm">Optional</span>
-            </button>
-          </div>
-
-          <!-- Persistent Two-Passenger Selector (Visible Across All Three Tabs) -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span class="text-body-sm text-light-on-surface-variant font-label">Selecting extras for:</span>
-            <div class="grid grid-cols-2 gap-2.5 flex-1 max-w-xl">
-              <button type="button" id="pax-btn-ali" onclick="setActivePax(&#39;ali&#39;)" class="px-3.5 py-2 rounded-xl bg-logo-navy text-light-on-primary border-2 border-logo-navy flex items-center justify-between gap-2 text-left transition-all">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-7 h-7 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm font-bold flex items-center justify-center shrink-0">AK</span>
-                  <div class="min-w-0">
-                    <strong class="block font-title text-title-sm truncate">Ali Khan</strong>
-                    <span id="pax-pill-ali" class="block font-mono text-mono-sm text-logo-gold truncate">Seat: None · No Meal</span>
-                  </div>
-                </div>
-                <span class="material-symbols-outlined text-title-sm text-logo-gold shrink-0">check_circle</span>
-              </button>
-              <button type="button" id="pax-btn-sara" onclick="setActivePax(&#39;sara&#39;)" class="px-3.5 py-2 rounded-xl bg-ice-mist text-logo-navy border border-light-outline-variant hover:border-logo-cobalt flex items-center justify-between gap-2 text-left transition-all">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-7 h-7 rounded-full bg-logo-cobalt text-white font-mono text-mono-sm font-bold flex items-center justify-center shrink-0">SK</span>
-                  <div class="min-w-0">
-                    <strong class="block font-title text-title-sm truncate">Sara Khan</strong>
-                    <span id="pax-pill-sara" class="block font-mono text-mono-sm text-light-on-surface-variant truncate">Seat: None · No Meal</span>
-                  </div>
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 1: MEALS -->
-        <section id="panel-meals" role="tabpanel" aria-labelledby="tab-meals" class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-gutter-lg shadow-sm anim-enter flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
-            <div>
-              <h2 class="font-title text-title-lg text-logo-navy">In-Flight Meal Selection</h2>
-              <p class="text-body-sm text-light-on-surface-variant">Optional · Choose a meal for <strong id="meals-active-name" class="text-logo-navy">Ali Khan</strong> or keep No Meal (PKR 0).</p>
-            </div>
-            <div class="flex items-center gap-2 text-body-sm">
-              <span id="meal-status-ali" class="px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant font-mono text-mono-sm text-logo-navy">Ali Khan – No Meal</span>
-              <span id="meal-status-sara" class="px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant font-mono text-mono-sm text-logo-navy">Sara Khan – No Meal</span>
-            </div>
-          </div>
-
-          <div id="meals-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </section>
-
-        <!-- TAB 2: SEATS (Mandatory Front-Facing Airplane Cabin) -->
-        <section id="panel-seats" role="tabpanel" aria-labelledby="tab-seats" hidden class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-gutter-lg shadow-sm anim-enter flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
-            <div>
-              <h2 class="font-title text-title-lg text-logo-navy">Cabin Seat Selection (Mandatory)</h2>
-              <p class="text-body-sm text-light-on-surface-variant">Front-facing Boeing 777 cabin · Pick 1 seat each for <strong id="seats-active-name" class="text-logo-navy">Ali Khan</strong> &amp; Sara Khan.</p>
-            </div>
-            <div class="flex items-center gap-2 font-mono text-mono-sm">
-              <span class="px-2.5 py-1 rounded-full bg-ice-tint text-logo-cobalt">Standard: Included (PKR 0)</span>
-              <span class="px-2.5 py-1 rounded-full bg-logo-gold/20 text-logo-navy">Extra Legroom: PKR 4,500</span>
-            </div>
-          </div>
-
-          <!-- Seat Legend -->
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-body-sm bg-ice-mist p-3 rounded-xl border border-light-outline-variant">
-            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-light-surface-container-lowest border border-light-outline-variant shrink-0"></span>Available</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-ice-tint border border-logo-cobalt shrink-0"></span>Extra Legroom</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-logo-navy shrink-0"></span>Ali Khan</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-logo-gold border border-logo-navy/30 shrink-0"></span>Sara Khan</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-light-surface-container-highest border border-light-outline shrink-0"></span>Booked</span>
-          </div>
-
-          <!-- Inline Seat Alert Banner -->
-          <div id="seat-alert" hidden class="p-3 rounded-xl bg-light-error-container text-light-on-error-container text-body-sm flex items-center gap-2 font-medium">
-            <span class="material-symbols-outlined text-title-sm">block</span>
-            <span id="seat-alert-msg">Seat already occupied.</span>
-          </div>
-
-          <!-- Front-Facing Airplane Fuselage Cabin -->
-          <div class="mx-auto w-full max-w-lg">
-            <!-- Cockpit Nosecone -->
-            <div class="mx-auto w-48 h-12 rounded-t-full bg-gradient-to-b from-logo-navy to-logo-cobalt text-light-on-primary flex flex-col items-center justify-center shadow-sm border-x-2 border-t-2 border-logo-navy">
-              <span class="font-mono text-mono-sm text-logo-gold tracking-wider">FRONT · COCKPIT</span>
-            </div>
-
-            <!-- Main Cabin Fuselage -->
-            <div class="bg-ice-mist border-2 border-logo-navy/25 rounded-b-3xl px-4 py-3 shadow-inner">
-              <!-- Forward Galley & Lavatories -->
-              <div class="flex items-center justify-between text-mono-sm font-mono text-light-on-surface-variant pb-2.5 mb-2.5 border-b border-light-outline-variant">
-                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-sm">wc</span>LAV</span>
-                <span>FORWARD GALLEY · VIEW FROM FRONT</span>
-                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-sm">local_cafe</span>GALLEY</span>
-              </div>
-
-              <!-- Column Headers (A B C | Aisle | D E F) -->
-              <div class="grid grid-cols-7 gap-2 text-center font-mono text-mono-sm font-bold text-logo-navy mb-2 px-1">
-                <span>A</span><span>B</span><span>C</span><span class="text-light-on-surface-variant">AISLE</span><span>D</span><span>E</span><span>F</span>
-              </div>
-
-              <!-- Seat Rows Container -->
-              <div id="seat-cabin-grid" class="cabin-scroll max-h-[380px] overflow-y-auto pr-1 flex flex-col gap-1.5"></div>
-
-              <!-- Aft Galley -->
-              <div class="flex items-center justify-between text-mono-sm font-mono text-light-on-surface-variant pt-2.5 mt-2.5 border-t border-light-outline-variant">
-                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-sm">door_front</span>EXIT</span>
-                <span>AFT CABIN · EK 613</span>
-                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-sm">wc</span>LAV</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 3: BAGGAGE -->
-        <section id="panel-baggage" role="tabpanel" aria-labelledby="tab-baggage" hidden class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-gutter-lg shadow-sm anim-enter flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
-            <div>
-              <h2 class="font-title text-title-lg text-logo-navy">Extra Checked Baggage</h2>
-              <p class="text-body-sm text-light-on-surface-variant">Optional · 30 kg checked + 7 kg cabin included. Add extra KG for <strong id="baggage-active-name" class="text-logo-navy">Ali Khan</strong>.</p>
-            </div>
-            <div class="flex items-center gap-2 text-body-sm">
-              <span id="bag-status-ali" class="px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant font-mono text-mono-sm text-logo-navy">Ali Khan – No Baggage</span>
-              <span id="bag-status-sara" class="px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant font-mono text-mono-sm text-logo-navy">Sara Khan – No Baggage</span>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-ice-mist border border-light-outline-variant text-body-sm">
-            <div class="flex items-center gap-2.5">
-              <span class="material-symbols-outlined text-title-md text-logo-cobalt">luggage</span>
+        <!-- Signature Navy-to-Cobalt Hero Banner -->
+        <section
+          class="relative bg-gradient-to-br from-logo-navy via-logo-navy to-logo-cobalt text-light-on-primary overflow-hidden pb-12 pt-8"
+        >
+          <svg
+            class="pointer-events-none absolute right-0 top-0 w-96 h-full opacity-45"
+            viewBox="0 0 400 220"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              id="fa-hero-arc"
+              d="M20 180 Q 180 20, 380 80"
+              stroke="#F5B700"
+              stroke-width="2"
+              class="anim-arc"
+            ></path>
+            <circle
+              cx="380"
+              cy="80"
+              r="10"
+              fill="#F5B700"
+              fill-opacity="0.3"
+              class="anim-beacon"
+            ></circle>
+            <g>
+              <path
+                d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z"
+                fill="#F5B700"
+              ></path>
+              <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#fa-hero-arc"></mpath>
+              </animateMotion>
+            </g>
+          </svg>
+          <div
+            class="relative z-10 max-w-7xl mx-auto px-gutter-lg flex flex-wrap items-center justify-between gap-4"
+          >
+            <div class="flex items-center gap-3.5">
+              <svg
+                viewBox="0 0 36 36"
+                class="w-11 h-11 rounded-xl shadow-md shrink-0"
+                aria-label="Emirates"
+              >
+                <rect width="36" height="36" rx="8" fill="#D71921"></rect>
+                <path
+                  d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                  fill="#FFFFFF"
+                ></path>
+                <circle cx="26" cy="10" r="2" fill="#F5B700"></circle>
+              </svg>
               <div>
-                <strong class="text-logo-navy font-title">Included Allowance:</strong>
-                <span class="text-light-on-surface-variant ml-1">30 kg checked + 7 kg cabin per passenger.</span>
+                <a
+                  href="flight-booking.html"
+                  class="inline-flex items-center gap-1 text-logo-gold font-label text-label-sm mb-1 hover:underline"
+                  ><span class="material-symbols-outlined text-title-sm"
+                    >arrow_back</span
+                  >Back to passenger manifest</a
+                >
+                <h1
+                  class="font-display text-display-md text-light-on-primary leading-tight"
+                >
+                  Flight Add-ons &amp; Seat Selection
+                </h1>
+                <p class="font-body text-body-md text-light-on-primary/90">
+                  EK 613 · Islamabad (ISB) → Dubai (DXB) · Boeing 777-300ER
+                </p>
               </div>
             </div>
-            <span class="font-mono text-mono-sm text-logo-cobalt shrink-0">Add extra KG below</span>
-          </div>
-
-          <div id="baggage-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </section>
-      </div>
-
-      <!-- Right 4 Cols: Sticky Passenger-Wise Summary Card -->
-      <aside class="col-span-12 lg:col-span-4 sticky top-24 rounded-2xl bg-logo-navy text-light-on-primary p-gutter-lg shadow-2xl border border-logo-gold/30 flex flex-col gap-4">
-        <div class="flex items-center justify-between pb-3 border-b border-light-on-primary/15">
-          <div>
-            <span class="font-mono text-mono-sm text-logo-gold block">ADD-ONS SUMMARY</span>
-            <h2 class="font-display text-title-lg text-white">Passenger Extras</h2>
-          </div>
-          <span class="px-2.5 py-1 rounded-full bg-white/10 font-mono text-mono-sm text-logo-gold">2 Pax</span>
-        </div>
-
-        <!-- Ali Khan Summary -->
-        <div class="p-3.5 rounded-xl bg-light-on-primary/10 border border-white/10 flex flex-col gap-1.5 text-body-sm">
-          <div class="flex items-center justify-between pb-1.5 border-b border-white/10">
-            <span class="inline-flex items-center gap-2 font-title text-white"><span class="w-5 h-5 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm font-bold inline-flex items-center justify-center">AK</span>Ali Khan</span>
-            <strong id="sum-ali-total" class="font-mono text-logo-gold tabular-nums">PKR 0</strong>
-          </div>
-          <div class="flex justify-between"><span class="text-light-on-primary/75">Seat:</span><strong id="sum-ali-seat" class="text-logo-gold font-mono">Not selected</strong></div>
-          <div class="flex justify-between"><span class="text-light-on-primary/75">Meal:</span><span id="sum-ali-meal" class="text-white">No Meal</span></div>
-          <div class="flex justify-between"><span class="text-light-on-primary/75">Baggage:</span><span id="sum-ali-bag" class="text-white">No Baggage</span></div>
-        </div>
-
-        <!-- Sara Khan Summary -->
-        <div class="p-3.5 rounded-xl bg-light-on-primary/10 border border-white/10 flex flex-col gap-1.5 text-body-sm">
-          <div class="flex items-center justify-between pb-1.5 border-b border-white/10">
-            <span class="inline-flex items-center gap-2 font-title text-white"><span class="w-5 h-5 rounded-full bg-logo-cobalt text-white font-mono text-mono-sm font-bold inline-flex items-center justify-center">SK</span>Sara Khan</span>
-            <strong id="sum-sara-total" class="font-mono text-logo-gold tabular-nums">PKR 0</strong>
-          </div>
-          <div class="flex justify-between"><span class="text-light-on-primary/75">Seat:</span><strong id="sum-sara-seat" class="text-logo-gold font-mono">Not selected</strong></div>
-          <div class="flex justify-between"><span class="text-light-on-primary/75">Meal:</span><span id="sum-sara-meal" class="text-white">No Meal</span></div>
-          <div class="flex justify-between"><span class="text-light-on-primary/75">Baggage:</span><span id="sum-sara-bag" class="text-white">No Baggage</span></div>
-        </div>
-
-        <!-- Total Additional Charges -->
-        <div class="flex items-baseline justify-between pt-2 border-t border-light-on-primary/15">
-          <span class="font-title text-white">Total Additional Charges</span>
-          <strong id="sum-grand-total" class="font-headline text-headline-sm text-logo-gold tabular-nums">PKR 0</strong>
-        </div>
-
-        <!-- Validation Message -->
-        <div id="continue-validation" hidden class="p-3 rounded-xl bg-light-error-container text-light-on-error-container text-body-sm flex items-start gap-2 font-medium">
-          <span class="material-symbols-outlined text-title-sm shrink-0 mt-0.5">warning</span>
-          <span id="continue-validation-msg">Please select a seat for both passengers.</span>
-        </div>
-
-        <!-- Continue Button -->
-        <button type="button" id="continue-btn" onclick="handleContinue()" class="w-full py-3 rounded-full bg-logo-gold hover:bg-light-tertiary-container text-logo-navy font-label text-label-lg text-center shadow-md transition-colors">
-          Continue to Payment →
-        </button>
-      </aside>
-    </main>
-
-    <!-- Shared Footer -->
-
-  </div>
-
-  </div>
-<div class="fa-reference-mobile">
-  <div class="min-h-[884px] w-full flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- Shared Compact Mobile Header -->
-
-
-    <!-- Signature Navy-to-Cobalt Banner -->
-    <section class="relative bg-gradient-to-br from-logo-navy via-logo-navy to-logo-cobalt text-light-on-primary px-4 pt-4 pb-8 overflow-hidden">
-      <svg class="pointer-events-none absolute right-0 top-0 w-44 h-full opacity-45" viewBox="0 0 200 130" fill="none" aria-hidden="true">
-        <path id="mfa-hero-arc" d="M10 105 Q 100 10, 185 45" stroke="#F5B700" stroke-width="1.8" class="anim-arc"></path>
-        <g><path d="M9 0 L3 -1.6 L-1.5 -7 L-3.2 -7 L-1 -1.2 L-5.5 -1 L-7.8 -3.2 L-9.2 -3.2 L-7.8 0 L-9.2 3.2 L-7.8 3.2 L-5.5 1 L-1 1.2 L-3.2 7 L-1.5 7 L3 1.6 Z" fill="#F5B700"></path><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#mfa-hero-arc"></mpath></animateMotion></g>
-      </svg>
-      <div class="relative z-10 flex items-center gap-3">
-        <svg viewBox="0 0 36 36" class="w-9 h-9 rounded-lg shrink-0" aria-label="Emirates"><rect width="36" height="36" rx="8" fill="#D71921"></rect><path d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z" fill="#FFFFFF"></path><circle cx="26" cy="10" r="2" fill="#F5B700"></circle></svg>
-        <div>
-          <span class="font-mono text-mono-sm text-logo-gold">STEP 3 OF 4 · ADD-ONS</span>
-          <h1 class="font-display text-display-md-mobile text-light-on-primary">Flight Add-ons</h1>
-          <p class="font-body text-body-sm text-light-on-primary/85">Meals &amp; baggage optional · Seats required</p>
-        </div>
-      </div>
-    </section>
-
-    <main class="flex-1 px-4 -mt-4 pb-10 flex flex-col gap-3.5 relative z-20">
-      <!-- 3-Tab Switcher + Two-Passenger Selector -->
-      <div class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-2.5 shadow-md flex flex-col gap-2.5">
-        <div role="tablist" aria-label="Flight add-on tabs" class="grid grid-cols-3 gap-1 bg-ice-mist p-1 rounded-xl border border-light-outline-variant">
-          <button type="button" role="tab" id="mtab-meals" aria-selected="true" onclick="mSwitchTab(&#39;meals&#39;)" class="py-2 px-2 rounded-lg bg-logo-navy text-light-on-primary font-label text-label-sm flex items-center justify-center gap-1 transition-all">
-            <span class="material-symbols-outlined text-title-sm text-logo-gold">restaurant</span><span>Meals</span>
-          </button>
-          <button type="button" role="tab" id="mtab-seats" aria-selected="false" onclick="mSwitchTab(&#39;seats&#39;)" class="py-2 px-2 rounded-lg text-logo-navy font-label text-label-sm flex items-center justify-center gap-1 transition-all">
-            <span class="material-symbols-outlined text-title-sm text-logo-cobalt">airline_seat_recline_extra</span><span>Seats*</span>
-          </button>
-          <button type="button" role="tab" id="mtab-baggage" aria-selected="false" onclick="mSwitchTab(&#39;baggage&#39;)" class="py-2 px-2 rounded-lg text-logo-navy font-label text-label-sm flex items-center justify-center gap-1 transition-all">
-            <span class="material-symbols-outlined text-title-sm text-logo-cobalt">luggage</span><span>Baggage</span>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" id="mpax-btn-ali" onclick="mSetActivePax(&#39;ali&#39;)" class="p-2 rounded-xl bg-logo-navy text-light-on-primary border-2 border-logo-navy text-left transition-all">
-            <strong class="block font-title text-title-sm">Ali Khan</strong>
-            <span id="mpax-pill-ali" class="block font-mono text-mono-sm text-logo-gold truncate">Seat: None</span>
-          </button>
-          <button type="button" id="mpax-btn-sara" onclick="mSetActivePax(&#39;sara&#39;)" class="p-2 rounded-xl bg-ice-mist text-logo-navy border border-light-outline-variant text-left transition-all">
-            <strong class="block font-title text-title-sm">Sara Khan</strong>
-            <span id="mpax-pill-sara" class="block font-mono text-mono-sm text-light-on-surface-variant truncate">Seat: None</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- TAB 1: MEALS -->
-      <section id="mpanel-meals" class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-3.5 shadow-sm anim-enter flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <h2 class="font-title text-title-md text-logo-navy">Meals · <span id="mmeals-active" class="text-logo-cobalt">Ali Khan</span></h2>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">Optional</span>
-        </div>
-        <div id="mmeals-grid" class="grid grid-cols-2 gap-2.5"></div>
-      </section>
-
-      <!-- TAB 2: SEATS (Front-Facing Airplane Cabin) -->
-      <section id="mpanel-seats" hidden class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-3.5 shadow-sm anim-enter flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <h2 class="font-title text-title-md text-logo-navy">Seats · <span id="mseats-active" class="text-logo-cobalt">Ali Khan</span></h2>
-          <span class="font-mono text-mono-sm text-logo-cobalt">Mandatory</span>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5 text-body-sm bg-ice-mist p-2 rounded-xl border border-light-outline-variant">
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-light-surface-container-lowest border border-light-outline-variant"></span>Free</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-ice-tint border border-logo-cobalt"></span>Legroom</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-light-surface-container-highest border border-light-outline"></span>Booked</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-logo-navy"></span>Ali</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-logo-gold"></span>Sara</span>
-        </div>
-        <div id="mseat-alert" hidden class="p-2.5 rounded-xl bg-light-error-container text-light-on-error-container text-body-sm flex items-center gap-2 font-medium">
-          <span class="material-symbols-outlined text-title-sm">block</span>
-          <span id="mseat-alert-msg">Seat taken</span>
-        </div>
-        <!-- Cockpit Nosecone -->
-        <div class="w-full">
-          <div class="mx-auto w-36 h-9 rounded-t-full bg-gradient-to-b from-logo-navy to-logo-cobalt text-light-on-primary flex items-center justify-center font-mono text-mono-sm text-logo-gold">FRONT · COCKPIT</div>
-          <div class="bg-ice-mist border-2 border-logo-navy/25 rounded-b-2xl p-2.5">
-            <div class="grid grid-cols-7 gap-1 text-center font-mono text-mono-sm font-bold text-logo-navy mb-1.5">
-              <span>A</span><span>B</span><span>C</span><span class="text-light-on-surface-variant">·</span><span>D</span><span>E</span><span>F</span>
+            <div
+              class="flex items-center gap-2 bg-logo-navy/90 border border-light-on-primary/20 rounded-full p-1.5 font-label text-label-sm"
+            >
+              <span class="px-3 py-1 rounded-full text-light-on-primary/80"
+                >1. Flight ✓</span
+              >
+              <span class="px-3 py-1 rounded-full text-light-on-primary/80"
+                >2. Travellers ✓</span
+              >
+              <span class="px-3 py-1 rounded-full bg-logo-gold text-logo-navy"
+                >3. Add-ons</span
+              >
+              <span class="px-3 py-1 rounded-full text-light-on-primary/70"
+                >4. Payment</span
+              >
             </div>
-            <div id="mseat-cabin-grid" class="max-h-[300px] overflow-y-auto flex flex-col gap-1"></div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- TAB 3: BAGGAGE -->
-      <section id="mpanel-baggage" hidden class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-3.5 shadow-sm anim-enter flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <h2 class="font-title text-title-md text-logo-navy">Baggage · <span id="mbag-active" class="text-logo-cobalt">Ali Khan</span></h2>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">Optional</span>
-        </div>
-        <div class="px-3 py-2 rounded-xl bg-ice-mist border border-light-outline-variant text-body-sm text-light-on-surface-variant flex items-center gap-2">
-          <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">luggage</span>
-          <span>Included: <strong class="text-logo-navy">30 kg checked + 7 kg cabin</strong></span>
-        </div>
-        <div id="mbag-grid" class="grid grid-cols-2 gap-2.5"></div>
-      </section>
+        <!-- Main 8 / 4 Layout Aligned with Header & Footer -->
+        <main
+          class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg -mt-6 pb-section grid grid-cols-12 gap-gutter-lg items-start relative z-20"
+        >
+          <!-- Left 8 Cols: 3-Tab Interface + Persistent Passenger Selector + Active Tab Content -->
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-4">
+            <!-- Top Bar: Three Tabs (Meals | Seats | Baggage) + Active Passenger Switcher -->
+            <div
+              class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-3.5 shadow-md flex flex-col gap-3"
+            >
+              <div
+                role="tablist"
+                aria-label="Flight add-on categories"
+                class="grid grid-cols-3 gap-2 bg-ice-mist p-1.5 rounded-xl border border-light-outline-variant"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-meals"
+                  aria-selected="true"
+                  onclick="switchTab(&#39;meals&#39;)"
+                  class="anc-tab py-2.5 px-4 rounded-lg bg-logo-navy text-light-on-primary shadow-sm flex items-center justify-center gap-2 font-label text-label-md transition-all"
+                >
+                  <span
+                    class="material-symbols-outlined text-title-sm text-logo-gold"
+                    >restaurant</span
+                  >
+                  <span>Meals</span>
+                  <span
+                    class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-white/15 font-mono text-mono-sm"
+                    >Optional</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-seats"
+                  aria-selected="false"
+                  onclick="switchTab(&#39;seats&#39;)"
+                  class="anc-tab py-2.5 px-4 rounded-lg text-logo-navy hover:bg-ice-tint flex items-center justify-center gap-2 font-label text-label-md transition-all"
+                >
+                  <span
+                    class="material-symbols-outlined text-title-sm text-logo-cobalt"
+                    >airline_seat_recline_extra</span
+                  >
+                  <span>Seats</span>
+                  <span
+                    id="seats-tab-badge"
+                    class="px-2 py-0.5 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm"
+                    >Required</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-baggage"
+                  aria-selected="false"
+                  onclick="switchTab(&#39;baggage&#39;)"
+                  class="anc-tab py-2.5 px-4 rounded-lg text-logo-navy hover:bg-ice-tint flex items-center justify-center gap-2 font-label text-label-md transition-all"
+                >
+                  <span
+                    class="material-symbols-outlined text-title-sm text-logo-cobalt"
+                    >luggage</span
+                  >
+                  <span>Baggage</span>
+                  <span
+                    class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-ice-tint text-logo-cobalt font-mono text-mono-sm"
+                    >Optional</span
+                  >
+                </button>
+              </div>
 
-      <!-- Mobile Summary Card -->
-      <section class="rounded-2xl bg-logo-navy text-light-on-primary p-4 shadow-xl border border-logo-gold/30 flex flex-col gap-3">
-        <div class="flex items-center justify-between pb-2 border-b border-white/15">
-          <strong class="font-display text-title-md text-white">Add-ons Summary</strong>
-          <strong id="msum-grand" class="font-headline text-title-lg text-logo-gold tabular-nums">PKR 0</strong>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-body-sm">
-          <div class="p-2.5 rounded-xl bg-white/10">
-            <div class="flex justify-between font-title text-white mb-1"><span>Ali Khan</span><span id="msum-ali-tot" class="text-logo-gold font-mono">PKR 0</span></div>
-            <span id="msum-ali-seat" class="block text-logo-gold font-mono">Seat: None</span>
-            <span id="msum-ali-meal" class="block text-white/85 truncate">No Meal</span>
-            <span id="msum-ali-bag" class="block text-white/85 truncate">No Baggage</span>
+              <!-- Persistent Two-Passenger Selector (Visible Across All Three Tabs) -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 pt-1"
+              >
+                <span
+                  class="text-body-sm text-light-on-surface-variant font-label"
+                  >Selecting extras for:</span
+                >
+                <div class="grid grid-cols-2 gap-2.5 flex-1 max-w-xl">
+                  <button
+                    type="button"
+                    id="pax-btn-ali"
+                    onclick="setActivePax(&#39;ali&#39;)"
+                    class="px-3.5 py-2 rounded-xl bg-logo-navy text-light-on-primary border-2 border-logo-navy flex items-center justify-between gap-2 text-left transition-all"
+                  >
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span
+                        class="w-7 h-7 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm font-bold flex items-center justify-center shrink-0"
+                        >AK</span
+                      >
+                      <div class="min-w-0">
+                        <strong class="block font-title text-title-sm truncate"
+                          >Ali Khan</strong
+                        >
+                        <span
+                          id="pax-pill-ali"
+                          class="block font-mono text-mono-sm text-logo-gold truncate"
+                          >Seat: None · No Meal</span
+                        >
+                      </div>
+                    </div>
+                    <span
+                      class="material-symbols-outlined text-title-sm text-logo-gold shrink-0"
+                      >check_circle</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    id="pax-btn-sara"
+                    onclick="setActivePax(&#39;sara&#39;)"
+                    class="px-3.5 py-2 rounded-xl bg-ice-mist text-logo-navy border border-light-outline-variant hover:border-logo-cobalt flex items-center justify-between gap-2 text-left transition-all"
+                  >
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span
+                        class="w-7 h-7 rounded-full bg-logo-cobalt text-white font-mono text-mono-sm font-bold flex items-center justify-center shrink-0"
+                        >SK</span
+                      >
+                      <div class="min-w-0">
+                        <strong class="block font-title text-title-sm truncate"
+                          >Sara Khan</strong
+                        >
+                        <span
+                          id="pax-pill-sara"
+                          class="block font-mono text-mono-sm text-light-on-surface-variant truncate"
+                          >Seat: None · No Meal</span
+                        >
+                      </div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 1: MEALS -->
+            <section
+              id="panel-meals"
+              role="tabpanel"
+              aria-labelledby="tab-meals"
+              class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-gutter-lg shadow-sm anim-enter flex flex-col gap-4"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant"
+              >
+                <div>
+                  <h2 class="font-title text-title-lg text-logo-navy">
+                    In-Flight Meal Selection
+                  </h2>
+                  <p class="text-body-sm text-light-on-surface-variant">
+                    Optional · Choose a meal for
+                    <strong id="meals-active-name" class="text-logo-navy"
+                      >Ali Khan</strong
+                    >
+                    or keep No Meal (PKR 0).
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 text-body-sm">
+                  <span
+                    id="meal-status-ali"
+                    class="px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant font-mono text-mono-sm text-logo-navy"
+                    >Ali Khan – No Meal</span
+                  >
+                  <span
+                    id="meal-status-sara"
+                    class="px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant font-mono text-mono-sm text-logo-navy"
+                    >Sara Khan – No Meal</span
+                  >
+                </div>
+              </div>
+
+              <div
+                id="meals-grid"
+                class="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              ></div>
+            </section>
+
+            <!-- TAB 2: SEATS (Mandatory Front-Facing Airplane Cabin) -->
+            <section
+              id="panel-seats"
+              role="tabpanel"
+              aria-labelledby="tab-seats"
+              hidden
+              class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-gutter-lg shadow-sm anim-enter flex flex-col gap-4"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant"
+              >
+                <div>
+                  <h2 class="font-title text-title-lg text-logo-navy">
+                    Cabin Seat Selection (Mandatory)
+                  </h2>
+                  <p class="text-body-sm text-light-on-surface-variant">
+                    Front-facing Boeing 777 cabin · Pick 1 seat each for
+                    <strong id="seats-active-name" class="text-logo-navy"
+                      >Ali Khan</strong
+                    >
+                    &amp; Sara Khan.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 font-mono text-mono-sm">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-ice-tint text-logo-cobalt"
+                    >Standard: Included (PKR 0)</span
+                  >
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-logo-gold/20 text-logo-navy"
+                    >Extra Legroom: PKR 4,500</span
+                  >
+                </div>
+              </div>
+
+              <!-- Seat Legend -->
+              <div
+                class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-body-sm bg-ice-mist p-3 rounded-xl border border-light-outline-variant"
+              >
+                <span class="inline-flex items-center gap-1.5"
+                  ><span
+                    class="w-4 h-4 rounded bg-light-surface-container-lowest border border-light-outline-variant shrink-0"
+                  ></span
+                  >Available</span
+                >
+                <span class="inline-flex items-center gap-1.5"
+                  ><span
+                    class="w-4 h-4 rounded bg-ice-tint border border-logo-cobalt shrink-0"
+                  ></span
+                  >Extra Legroom</span
+                >
+                <span class="inline-flex items-center gap-1.5"
+                  ><span class="w-4 h-4 rounded bg-logo-navy shrink-0"></span
+                  >Ali Khan</span
+                >
+                <span class="inline-flex items-center gap-1.5"
+                  ><span
+                    class="w-4 h-4 rounded bg-logo-gold border border-logo-navy/30 shrink-0"
+                  ></span
+                  >Sara Khan</span
+                >
+                <span class="inline-flex items-center gap-1.5"
+                  ><span
+                    class="w-4 h-4 rounded bg-light-surface-container-highest border border-light-outline shrink-0"
+                  ></span
+                  >Booked</span
+                >
+              </div>
+
+              <!-- Inline Seat Alert Banner -->
+              <div
+                id="seat-alert"
+                hidden
+                class="p-3 rounded-xl bg-light-error-container text-light-on-error-container text-body-sm flex items-center gap-2 font-medium"
+              >
+                <span class="material-symbols-outlined text-title-sm"
+                  >block</span
+                >
+                <span id="seat-alert-msg">Seat already occupied.</span>
+              </div>
+
+              <!-- Front-Facing Airplane Fuselage Cabin -->
+              <div class="mx-auto w-full max-w-lg">
+                <!-- Cockpit Nosecone -->
+                <div
+                  class="mx-auto w-48 h-12 rounded-t-full bg-gradient-to-b from-logo-navy to-logo-cobalt text-light-on-primary flex flex-col items-center justify-center shadow-sm border-x-2 border-t-2 border-logo-navy"
+                >
+                  <span
+                    class="font-mono text-mono-sm text-logo-gold tracking-wider"
+                    >FRONT · COCKPIT</span
+                  >
+                </div>
+
+                <!-- Main Cabin Fuselage -->
+                <div
+                  class="bg-ice-mist border-2 border-logo-navy/25 rounded-b-3xl px-4 py-3 shadow-inner"
+                >
+                  <!-- Forward Galley & Lavatories -->
+                  <div
+                    class="flex items-center justify-between text-mono-sm font-mono text-light-on-surface-variant pb-2.5 mb-2.5 border-b border-light-outline-variant"
+                  >
+                    <span class="inline-flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-title-sm"
+                        >wc</span
+                      >LAV</span
+                    >
+                    <span>FORWARD GALLEY · VIEW FROM FRONT</span>
+                    <span class="inline-flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-title-sm"
+                        >local_cafe</span
+                      >GALLEY</span
+                    >
+                  </div>
+
+                  <!-- Column Headers (A B C | Aisle | D E F) -->
+                  <div
+                    class="grid grid-cols-7 gap-2 text-center font-mono text-mono-sm font-bold text-logo-navy mb-2 px-1"
+                  >
+                    <span>A</span><span>B</span><span>C</span
+                    ><span class="text-light-on-surface-variant">AISLE</span
+                    ><span>D</span><span>E</span><span>F</span>
+                  </div>
+
+                  <!-- Seat Rows Container -->
+                  <div
+                    id="seat-cabin-grid"
+                    class="cabin-scroll max-h-[380px] overflow-y-auto pr-1 flex flex-col gap-1.5"
+                  ></div>
+
+                  <!-- Aft Galley -->
+                  <div
+                    class="flex items-center justify-between text-mono-sm font-mono text-light-on-surface-variant pt-2.5 mt-2.5 border-t border-light-outline-variant"
+                  >
+                    <span class="inline-flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-title-sm"
+                        >door_front</span
+                      >EXIT</span
+                    >
+                    <span>AFT CABIN · EK 613</span>
+                    <span class="inline-flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-title-sm"
+                        >wc</span
+                      >LAV</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 3: BAGGAGE -->
+            <section
+              id="panel-baggage"
+              role="tabpanel"
+              aria-labelledby="tab-baggage"
+              hidden
+              class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-gutter-lg shadow-sm anim-enter flex flex-col gap-4"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant"
+              >
+                <div>
+                  <h2 class="font-title text-title-lg text-logo-navy">
+                    Extra Checked Baggage
+                  </h2>
+                  <p class="text-body-sm text-light-on-surface-variant">
+                    Optional · 30 kg checked + 7 kg cabin included. Add extra KG
+                    for
+                    <strong id="baggage-active-name" class="text-logo-navy"
+                      >Ali Khan</strong
+                    >.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 text-body-sm">
+                  <span
+                    id="bag-status-ali"
+                    class="px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant font-mono text-mono-sm text-logo-navy"
+                    >Ali Khan – No Baggage</span
+                  >
+                  <span
+                    id="bag-status-sara"
+                    class="px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant font-mono text-mono-sm text-logo-navy"
+                    >Sara Khan – No Baggage</span
+                  >
+                </div>
+              </div>
+
+              <div
+                class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-ice-mist border border-light-outline-variant text-body-sm"
+              >
+                <div class="flex items-center gap-2.5">
+                  <span
+                    class="material-symbols-outlined text-title-md text-logo-cobalt"
+                    >luggage</span
+                  >
+                  <div>
+                    <strong class="text-logo-navy font-title"
+                      >Included Allowance:</strong
+                    >
+                    <span class="text-light-on-surface-variant ml-1"
+                      >30 kg checked + 7 kg cabin per passenger.</span
+                    >
+                  </div>
+                </div>
+                <span class="font-mono text-mono-sm text-logo-cobalt shrink-0"
+                  >Add extra KG below</span
+                >
+              </div>
+
+              <div
+                id="baggage-grid"
+                class="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              ></div>
+            </section>
           </div>
-          <div class="p-2.5 rounded-xl bg-white/10">
-            <div class="flex justify-between font-title text-white mb-1"><span>Sara Khan</span><span id="msum-sara-tot" class="text-logo-gold font-mono">PKR 0</span></div>
-            <span id="msum-sara-seat" class="block text-logo-gold font-mono">Seat: None</span>
-            <span id="msum-sara-meal" class="block text-white/85 truncate">No Meal</span>
-            <span id="msum-sara-bag" class="block text-white/85 truncate">No Baggage</span>
+
+          <!-- Right 4 Cols: Sticky Passenger-Wise Summary Card -->
+          <aside
+            class="col-span-12 lg:col-span-4 sticky top-24 rounded-2xl bg-logo-navy text-light-on-primary p-gutter-lg shadow-2xl border border-logo-gold/30 flex flex-col gap-4"
+          >
+            <div
+              class="flex items-center justify-between pb-3 border-b border-light-on-primary/15"
+            >
+              <div>
+                <span class="font-mono text-mono-sm text-logo-gold block"
+                  >ADD-ONS SUMMARY</span
+                >
+                <h2 class="font-display text-title-lg text-white">
+                  Passenger Extras
+                </h2>
+              </div>
+              <span
+                class="px-2.5 py-1 rounded-full bg-white/10 font-mono text-mono-sm text-logo-gold"
+                >2 Pax</span
+              >
+            </div>
+
+            <!-- Ali Khan Summary -->
+            <div
+              class="p-3.5 rounded-xl bg-light-on-primary/10 border border-white/10 flex flex-col gap-1.5 text-body-sm"
+            >
+              <div
+                class="flex items-center justify-between pb-1.5 border-b border-white/10"
+              >
+                <span
+                  class="inline-flex items-center gap-2 font-title text-white"
+                  ><span
+                    class="w-5 h-5 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm font-bold inline-flex items-center justify-center"
+                    >AK</span
+                  >Ali Khan</span
+                >
+                <strong
+                  id="sum-ali-total"
+                  class="font-mono text-logo-gold tabular-nums"
+                  >PKR 0</strong
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-primary/75">Seat:</span
+                ><strong id="sum-ali-seat" class="text-logo-gold font-mono"
+                  >Not selected</strong
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-primary/75">Meal:</span
+                ><span id="sum-ali-meal" class="text-white">No Meal</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-primary/75">Baggage:</span
+                ><span id="sum-ali-bag" class="text-white">No Baggage</span>
+              </div>
+            </div>
+
+            <!-- Sara Khan Summary -->
+            <div
+              class="p-3.5 rounded-xl bg-light-on-primary/10 border border-white/10 flex flex-col gap-1.5 text-body-sm"
+            >
+              <div
+                class="flex items-center justify-between pb-1.5 border-b border-white/10"
+              >
+                <span
+                  class="inline-flex items-center gap-2 font-title text-white"
+                  ><span
+                    class="w-5 h-5 rounded-full bg-logo-cobalt text-white font-mono text-mono-sm font-bold inline-flex items-center justify-center"
+                    >SK</span
+                  >Sara Khan</span
+                >
+                <strong
+                  id="sum-sara-total"
+                  class="font-mono text-logo-gold tabular-nums"
+                  >PKR 0</strong
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-primary/75">Seat:</span
+                ><strong id="sum-sara-seat" class="text-logo-gold font-mono"
+                  >Not selected</strong
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-primary/75">Meal:</span
+                ><span id="sum-sara-meal" class="text-white">No Meal</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-primary/75">Baggage:</span
+                ><span id="sum-sara-bag" class="text-white">No Baggage</span>
+              </div>
+            </div>
+
+            <!-- Total Additional Charges -->
+            <div
+              class="flex items-baseline justify-between pt-2 border-t border-light-on-primary/15"
+            >
+              <span class="font-title text-white"
+                >Total Additional Charges</span
+              >
+              <strong
+                id="sum-grand-total"
+                class="font-headline text-headline-sm text-logo-gold tabular-nums"
+                >PKR 0</strong
+              >
+            </div>
+
+            <!-- Validation Message -->
+            <div
+              id="continue-validation"
+              hidden
+              class="p-3 rounded-xl bg-light-error-container text-light-on-error-container text-body-sm flex items-start gap-2 font-medium"
+            >
+              <span
+                class="material-symbols-outlined text-title-sm shrink-0 mt-0.5"
+                >warning</span
+              >
+              <span id="continue-validation-msg"
+                >Please select a seat for both passengers.</span
+              >
+            </div>
+
+            <!-- Continue Button -->
+            <button
+              type="button"
+              id="continue-btn"
+              onclick="handleContinue()"
+              class="w-full py-3 rounded-full bg-logo-gold hover:bg-light-tertiary-container text-logo-navy font-label text-label-lg text-center shadow-md transition-colors"
+            >
+              Continue to Payment →
+            </button>
+          </aside>
+        </main>
+
+        <!-- Shared Footer -->
+      </div>
+    </div>
+    <div class="fa-reference-mobile">
+      <div
+        class="min-h-[884px] w-full flex flex-col overflow-x-hidden"
+        data-stitch-vh="min-h-[884px]===min-h-screen"
+      >
+        <!-- Shared Compact Mobile Header -->
+
+        <!-- Signature Navy-to-Cobalt Banner -->
+        <section
+          class="relative bg-gradient-to-br from-logo-navy via-logo-navy to-logo-cobalt text-light-on-primary px-4 pt-4 pb-8 overflow-hidden"
+        >
+          <svg
+            class="pointer-events-none absolute right-0 top-0 w-44 h-full opacity-45"
+            viewBox="0 0 200 130"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              id="mfa-hero-arc"
+              d="M10 105 Q 100 10, 185 45"
+              stroke="#F5B700"
+              stroke-width="1.8"
+              class="anim-arc"
+            ></path>
+            <g>
+              <path
+                d="M9 0 L3 -1.6 L-1.5 -7 L-3.2 -7 L-1 -1.2 L-5.5 -1 L-7.8 -3.2 L-9.2 -3.2 L-7.8 0 L-9.2 3.2 L-7.8 3.2 L-5.5 1 L-1 1.2 L-3.2 7 L-1.5 7 L3 1.6 Z"
+                fill="#F5B700"
+              ></path>
+              <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#mfa-hero-arc"></mpath>
+              </animateMotion>
+            </g>
+          </svg>
+          <div class="relative z-10 flex items-center gap-3">
+            <svg
+              viewBox="0 0 36 36"
+              class="w-9 h-9 rounded-lg shrink-0"
+              aria-label="Emirates"
+            >
+              <rect width="36" height="36" rx="8" fill="#D71921"></rect>
+              <path
+                d="M8 22 C11 13, 18 11, 27 12 C22 15, 21 19, 26 22 C20 22, 16 19, 13 22 Z"
+                fill="#FFFFFF"
+              ></path>
+              <circle cx="26" cy="10" r="2" fill="#F5B700"></circle>
+            </svg>
+            <div>
+              <span class="font-mono text-mono-sm text-logo-gold"
+                >STEP 3 OF 4 · ADD-ONS</span
+              >
+              <h1
+                class="font-display text-display-md-mobile text-light-on-primary"
+              >
+                Flight Add-ons
+              </h1>
+              <p class="font-body text-body-sm text-light-on-primary/85">
+                Meals &amp; baggage optional · Seats required
+              </p>
+            </div>
           </div>
-        </div>
-        <div id="mcontinue-err" hidden class="p-2.5 rounded-xl bg-light-error-container text-light-on-error-container text-body-sm font-medium"></div>
-        <button type="button" onclick="mContinue()" class="w-full py-2.5 rounded-full bg-logo-gold text-logo-navy font-label text-label-md text-center">Continue to Payment →</button>
-      </section>
-    </main>
+        </section>
 
-    <!-- Shared Mobile Footer -->
+        <main
+          class="flex-1 px-4 -mt-4 pb-10 flex flex-col gap-3.5 relative z-20"
+        >
+          <!-- 3-Tab Switcher + Two-Passenger Selector -->
+          <div
+            class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-2.5 shadow-md flex flex-col gap-2.5"
+          >
+            <div
+              role="tablist"
+              aria-label="Flight add-on tabs"
+              class="grid grid-cols-3 gap-1 bg-ice-mist p-1 rounded-xl border border-light-outline-variant"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="mtab-meals"
+                aria-selected="true"
+                onclick="mSwitchTab(&#39;meals&#39;)"
+                class="py-2 px-2 rounded-lg bg-logo-navy text-light-on-primary font-label text-label-sm flex items-center justify-center gap-1 transition-all"
+              >
+                <span
+                  class="material-symbols-outlined text-title-sm text-logo-gold"
+                  >restaurant</span
+                ><span>Meals</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="mtab-seats"
+                aria-selected="false"
+                onclick="mSwitchTab(&#39;seats&#39;)"
+                class="py-2 px-2 rounded-lg text-logo-navy font-label text-label-sm flex items-center justify-center gap-1 transition-all"
+              >
+                <span
+                  class="material-symbols-outlined text-title-sm text-logo-cobalt"
+                  >airline_seat_recline_extra</span
+                ><span>Seats*</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="mtab-baggage"
+                aria-selected="false"
+                onclick="mSwitchTab(&#39;baggage&#39;)"
+                class="py-2 px-2 rounded-lg text-logo-navy font-label text-label-sm flex items-center justify-center gap-1 transition-all"
+              >
+                <span
+                  class="material-symbols-outlined text-title-sm text-logo-cobalt"
+                  >luggage</span
+                ><span>Baggage</span>
+              </button>
+            </div>
 
-  </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="mpax-btn-ali"
+                onclick="mSetActivePax(&#39;ali&#39;)"
+                class="p-2 rounded-xl bg-logo-navy text-light-on-primary border-2 border-logo-navy text-left transition-all"
+              >
+                <strong class="block font-title text-title-sm">Ali Khan</strong>
+                <span
+                  id="mpax-pill-ali"
+                  class="block font-mono text-mono-sm text-logo-gold truncate"
+                  >Seat: None</span
+                >
+              </button>
+              <button
+                type="button"
+                id="mpax-btn-sara"
+                onclick="mSetActivePax(&#39;sara&#39;)"
+                class="p-2 rounded-xl bg-ice-mist text-logo-navy border border-light-outline-variant text-left transition-all"
+              >
+                <strong class="block font-title text-title-sm"
+                  >Sara Khan</strong
+                >
+                <span
+                  id="mpax-pill-sara"
+                  class="block font-mono text-mono-sm text-light-on-surface-variant truncate"
+                  >Seat: None</span
+                >
+              </button>
+            </div>
+          </div>
 
-  </div>
-<div data-component="footer"></div></body></html>
+          <!-- TAB 1: MEALS -->
+          <section
+            id="mpanel-meals"
+            class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-3.5 shadow-sm anim-enter flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-logo-navy">
+                Meals ·
+                <span id="mmeals-active" class="text-logo-cobalt"
+                  >Ali Khan</span
+                >
+              </h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant"
+                >Optional</span
+              >
+            </div>
+            <div id="mmeals-grid" class="grid grid-cols-2 gap-2.5"></div>
+          </section>
+
+          <!-- TAB 2: SEATS (Front-Facing Airplane Cabin) -->
+          <section
+            id="mpanel-seats"
+            hidden
+            class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-3.5 shadow-sm anim-enter flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-logo-navy">
+                Seats ·
+                <span id="mseats-active" class="text-logo-cobalt"
+                  >Ali Khan</span
+                >
+              </h2>
+              <span class="font-mono text-mono-sm text-logo-cobalt"
+                >Mandatory</span
+              >
+            </div>
+            <div
+              class="grid grid-cols-3 gap-1.5 text-body-sm bg-ice-mist p-2 rounded-xl border border-light-outline-variant"
+            >
+              <span class="inline-flex items-center gap-1"
+                ><span
+                  class="w-3 h-3 rounded bg-light-surface-container-lowest border border-light-outline-variant"
+                ></span
+                >Free</span
+              >
+              <span class="inline-flex items-center gap-1"
+                ><span
+                  class="w-3 h-3 rounded bg-ice-tint border border-logo-cobalt"
+                ></span
+                >Legroom</span
+              >
+              <span class="inline-flex items-center gap-1"
+                ><span
+                  class="w-3 h-3 rounded bg-light-surface-container-highest border border-light-outline"
+                ></span
+                >Booked</span
+              >
+              <span class="inline-flex items-center gap-1"
+                ><span class="w-3 h-3 rounded bg-logo-navy"></span>Ali</span
+              >
+              <span class="inline-flex items-center gap-1"
+                ><span class="w-3 h-3 rounded bg-logo-gold"></span>Sara</span
+              >
+            </div>
+            <div
+              id="mseat-alert"
+              hidden
+              class="p-2.5 rounded-xl bg-light-error-container text-light-on-error-container text-body-sm flex items-center gap-2 font-medium"
+            >
+              <span class="material-symbols-outlined text-title-sm">block</span>
+              <span id="mseat-alert-msg">Seat taken</span>
+            </div>
+            <!-- Cockpit Nosecone -->
+            <div class="w-full">
+              <div
+                class="mx-auto w-36 h-9 rounded-t-full bg-gradient-to-b from-logo-navy to-logo-cobalt text-light-on-primary flex items-center justify-center font-mono text-mono-sm text-logo-gold"
+              >
+                FRONT · COCKPIT
+              </div>
+              <div
+                class="bg-ice-mist border-2 border-logo-navy/25 rounded-b-2xl p-2.5"
+              >
+                <div
+                  class="grid grid-cols-7 gap-1 text-center font-mono text-mono-sm font-bold text-logo-navy mb-1.5"
+                >
+                  <span>A</span><span>B</span><span>C</span
+                  ><span class="text-light-on-surface-variant">·</span
+                  ><span>D</span><span>E</span><span>F</span>
+                </div>
+                <div
+                  id="mseat-cabin-grid"
+                  class="max-h-[300px] overflow-y-auto flex flex-col gap-1"
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: BAGGAGE -->
+          <section
+            id="mpanel-baggage"
+            hidden
+            class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant p-3.5 shadow-sm anim-enter flex flex-col gap-3"
+          >
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-logo-navy">
+                Baggage ·
+                <span id="mbag-active" class="text-logo-cobalt">Ali Khan</span>
+              </h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant"
+                >Optional</span
+              >
+            </div>
+            <div
+              class="px-3 py-2 rounded-xl bg-ice-mist border border-light-outline-variant text-body-sm text-light-on-surface-variant flex items-center gap-2"
+            >
+              <span
+                class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0"
+                >luggage</span
+              >
+              <span
+                >Included:
+                <strong class="text-logo-navy"
+                  >30 kg checked + 7 kg cabin</strong
+                ></span
+              >
+            </div>
+            <div id="mbag-grid" class="grid grid-cols-2 gap-2.5"></div>
+          </section>
+
+          <!-- Mobile Summary Card -->
+          <section
+            class="rounded-2xl bg-logo-navy text-light-on-primary p-4 shadow-xl border border-logo-gold/30 flex flex-col gap-3"
+          >
+            <div
+              class="flex items-center justify-between pb-2 border-b border-white/15"
+            >
+              <strong class="font-display text-title-md text-white"
+                >Add-ons Summary</strong
+              >
+              <strong
+                id="msum-grand"
+                class="font-headline text-title-lg text-logo-gold tabular-nums"
+                >PKR 0</strong
+              >
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-body-sm">
+              <div class="p-2.5 rounded-xl bg-white/10">
+                <div class="flex justify-between font-title text-white mb-1">
+                  <span>Ali Khan</span
+                  ><span id="msum-ali-tot" class="text-logo-gold font-mono"
+                    >PKR 0</span
+                  >
+                </div>
+                <span id="msum-ali-seat" class="block text-logo-gold font-mono"
+                  >Seat: None</span
+                >
+                <span id="msum-ali-meal" class="block text-white/85 truncate"
+                  >No Meal</span
+                >
+                <span id="msum-ali-bag" class="block text-white/85 truncate"
+                  >No Baggage</span
+                >
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/10">
+                <div class="flex justify-between font-title text-white mb-1">
+                  <span>Sara Khan</span
+                  ><span id="msum-sara-tot" class="text-logo-gold font-mono"
+                    >PKR 0</span
+                  >
+                </div>
+                <span id="msum-sara-seat" class="block text-logo-gold font-mono"
+                  >Seat: None</span
+                >
+                <span id="msum-sara-meal" class="block text-white/85 truncate"
+                  >No Meal</span
+                >
+                <span id="msum-sara-bag" class="block text-white/85 truncate"
+                  >No Baggage</span
+                >
+              </div>
+            </div>
+            <div
+              id="mcontinue-err"
+              hidden
+              class="p-2.5 rounded-xl bg-light-error-container text-light-on-error-container text-body-sm font-medium"
+            ></div>
+            <button
+              type="button"
+              onclick="mContinue()"
+              class="w-full py-2.5 rounded-full bg-logo-gold text-logo-navy font-label text-label-md text-center"
+            >
+              Continue to Payment →
+            </button>
+          </section>
+        </main>
+
+        <!-- Shared Mobile Footer -->
+      </div>
+    </div>
+    <div data-component="footer"></div>
+  </body>
+</html>

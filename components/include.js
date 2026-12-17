@@ -146,15 +146,18 @@
         const feedback = view.querySelector("[data-auth-feedback]");
         if (feedback) feedback.hidden = true;
       });
-      modal.querySelectorAll("[data-auth-visual]").forEach((visual) => {
-        visual.hidden = visual.dataset.authVisual !== name;
-      });
-      modal.querySelector(".td-auth-visual").dataset.state = name;
       const dialog = modal.querySelector(".td-auth-dialog");
       dialog.dataset.state = name;
       dialog.setAttribute("aria-labelledby", `td-auth-${name}-title`);
+      dialog.scrollTop = 0;
+      modal.scrollTop = 0;
       requestAnimationFrame(() => {
-        modal.querySelector(`[data-auth-view="${name}"] input`)?.focus();
+        if (!modal.hidden && dialog.dataset.state === name) {
+          const focusTarget = name === "login"
+            ? modal.querySelector('[data-auth-view="login"] input')
+            : dialog;
+          focusTarget?.focus({ preventScroll: true });
+        }
       });
     };
 
@@ -196,7 +199,7 @@
           "aria-label",
           showing ? "Hide password" : "Show password",
         );
-        toggle.innerHTML = `<i class="bi ${showing ? "bi-eye" : "bi-eye-slash"}" aria-hidden="true"></i>`;
+        toggle.classList.toggle("is-visible", showing);
         return;
       }
 
@@ -249,7 +252,7 @@
             const passwordToggle = form.querySelector("[data-auth-password-toggle]");
             passwordInput.type = "password";
             passwordToggle.setAttribute("aria-label", "Show password");
-            passwordToggle.innerHTML = '<i class="bi bi-eye-slash" aria-hidden="true"></i>';
+            passwordToggle.classList.remove("is-visible");
             closeModal();
           } else {
             feedback.textContent = "Incorrect email or password. Please try again.";
@@ -278,23 +281,6 @@
     createPassword.addEventListener("input", validatePasswordMatch);
     confirmPassword.addEventListener("input", validatePasswordMatch);
 
-    modal
-      .querySelector("[data-auth-strength-input]")
-      .addEventListener("input", (event) => {
-        const value = event.target.value;
-        const score = [
-          value.length >= 6,
-          /[A-Z]/.test(value) && /[a-z]/.test(value),
-          /\d|[^A-Za-z0-9]/.test(value),
-        ].filter(Boolean).length;
-        const strength = modal.querySelector(".td-auth-strength");
-        strength.dataset.level = score ? String(score) : "0";
-        strength.querySelector("[data-auth-strength-label]").textContent = [
-          "Use at least 6 characters",
-          "Weak password",
-          "Fair password",
-          "Strong password",
-        ][score];
-      });
+
   }
 })();

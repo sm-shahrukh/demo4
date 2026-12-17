@@ -1,18 +1,394 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Rewards | TravelDeals</title><link rel="icon" href="images/favicon.ico"/><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/><link href="css/themes.css" rel="stylesheet"/><link href="components/header.css?v=20261216-auth-1" rel="stylesheet"/><link href="components/footer.css?v=20261112-31" rel="stylesheet"/><link href="css/wallet-redesign.css?v=20261216-account-logo-2" rel="stylesheet"/><link href="css/rewards-redesign.css" rel="stylesheet"/></head>
-<body class="wallet-redesign rewards-page"><link href="components/site-loaders.css" rel="stylesheet"/><script defer src="components/site-loaders.js"></script><div data-component="header"></div>
-<section class="wallet-hero rewards-hero"><svg class="wallet-arc" viewBox="0 0 520 220" fill="none" aria-hidden="true"><path id="rewards-arc" d="M20 190 Q 220 18, 420 90" stroke="#f5b700" stroke-width="2" stroke-dasharray="6 6"/><circle cx="420" cy="90" r="10" fill="#f5b700" fill-opacity=".3"/><circle cx="420" cy="90" r="4" fill="#f5b700"/><g><path d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z" fill="#f5b700"/><animateMotion dur="6.2s" repeatCount="indefinite" rotate="auto"><mpath href="#rewards-arc"/></animateMotion></g></svg><div class="wallet-container rewards-hero-inner"><div><span class="wallet-eyebrow"><i class="material-symbols-outlined">workspace_premium</i><span class="wallet-desktop">TRAVELDEALS REWARDS · GOLD TIER</span><span class="wallet-mobile">GOLD TIER REWARDS</span></span><h1>Hi, Ali Ahmed</h1><p>Every flight, stay, and Umrah journey drops a pin on your map and earns instant travel credit.</p></div><div class="rewards-hero-stats"><div><span><span class="wallet-desktop">AVAILABLE </span>POINTS</span><strong class="gold"><span data-points>14,850</span><span class="wallet-desktop"> pts</span></strong></div><div><span><span class="wallet-desktop">WALLET </span>VALUE</span><strong data-value>PKR 7,425</strong></div><div><span>CITIES<span class="wallet-desktop"> FLOWN</span></span><strong>6 <span class="wallet-desktop">Cities</span><span class="wallet-mobile">Pins</span></strong></div></div></div></section>
-<main class="wallet-container wallet-main rewards-main"><nav class="wallet-nav" aria-label="Account sections"><a href="Account?tab=bookings"><i class="material-symbols-outlined">confirmation_number</i><span><span class="wallet-desktop">My </span>Bookings</span></a><a href="Account?tab=rewards" aria-current="page"><i class="material-symbols-outlined">redeem</i>Rewards</a><a href="Account?tab=profile"><i class="material-symbols-outlined">person</i>Profile</a><a href="Account?tab=wallet"><i class="material-symbols-outlined">account_balance_wallet</i>Wallet</a></nav>
-<div class="row g-4 rewards-top"><div class="col-lg-5"><section class="rewards-vault"><div class="vault-top"><span class="member-badge"><i class="material-symbols-outlined">workspace_premium</i> Gold Member</span><i class="material-symbols-outlined vault-star">stars</i></div><div><span class="vault-label wallet-desktop">AVAILABLE TRAVELDEALS POINTS</span><div class="vault-points"><strong data-points>14,850</strong> <span>pts</span></div><p><i class="material-symbols-outlined wallet-desktop">account_balance_wallet</i> Equals <strong data-value>PKR 7,425</strong> <span class="wallet-desktop">in instant </span>wallet credit</p></div><div class="vault-actions"><span class="wallet-desktop"><i class="material-symbols-outlined">trending_up</i> 19,650 lifetime pts</span><button id="redeem-points" type="button"><i class="material-symbols-outlined">swap_horiz</i><span class="wallet-desktop">Convert to Wallet</span><span class="wallet-mobile">Convert 2,000 pts → PKR 1,000</span></button></div><div id="redeem-toast" class="redeem-toast" role="status" hidden>Converted 2,000 pts → PKR 1,000 in demo wallet credit.</div></section></div>
-<div class="col-lg-7"><section class="rewards-card tier-card"><div class="rewards-heading"><div><h2><i class="material-symbols-outlined wallet-desktop">military_tech</i> Tier Progression</h2><p class="wallet-desktop">10,150 points away from Platinum priority lounge access</p></div><span class="tier-status"><span class="wallet-desktop">59% to Platinum</span><span class="wallet-mobile">59% Platinum</span></span></div><div class="tier-progress"><div class="progress-label wallet-desktop"><span>Current tier: <strong>Gold</strong></span><span>14,850 / 25,000 pts</span></div><div class="tier-bar" role="progressbar" aria-label="Progress to Platinum" aria-valuenow="59" aria-valuemin="0" aria-valuemax="100"><span></span></div></div><div class="tier-grid wallet-desktop"><div><i class="material-symbols-outlined">verified</i><strong>Blue</strong><span>0 pts</span></div><div><i class="material-symbols-outlined">military_tech</i><strong>Silver</strong><span>5,000 pts</span></div><div class="tier-active"><i class="material-symbols-outlined">workspace_premium</i><strong>Gold</strong><span>12,500 pts</span></div><div><i class="material-symbols-outlined">diamond</i><strong>Platinum</strong><span>25,000 pts</span></div></div><div class="tier-grid-mobile wallet-mobile"><div><i class="material-symbols-outlined">verified</i><div><strong>Blue &amp; Silver</strong><span>Unlocked</span></div></div><div class="tier-active"><i class="material-symbols-outlined">workspace_premium</i><div><strong>Gold Tier</strong><span>Active</span></div></div></div></section></div></div>
-<section class="rewards-card cities-card"><div class="rewards-heading"><div><h2><i class="material-symbols-outlined wallet-desktop">flight_takeoff</i> Cities You've Flown To</h2><p class="wallet-desktop">6 international &amp; domestic pins unlocked on your TravelDeals flight map</p></div><span class="wallet-mobile tier-status">6 Pins</span><a class="wallet-desktop explore-routes" href="Flight Listing.html">Explore New Routes</a></div><div class="cities-content"><div class="rewards-map wallet-desktop"><span>LIVE TRAVEL PASSPORT MAP</span><svg viewBox="0 0 360 190" aria-label="Flight routes from Islamabad to Dubai, Istanbul and Jeddah" role="img">
-<path id="rewards-map-route" class="rewards-map-route" d="M60 140 Q140 40 220 95" fill="none" stroke="#f5b700" stroke-width="2"/>
-<path class="rewards-map-route" d="M220 95 Q270 50 315 65" fill="none" stroke="#93c5fd" stroke-width="1.5"/>
-<path class="rewards-map-route" d="M60 140 Q150 165 255 150" fill="none" stroke="#93c5fd" stroke-width="1.5"/>
-<circle class="rewards-map-beacon" cx="60" cy="140" r="8" fill="#f5b700" fill-opacity=".3"/><circle cx="60" cy="140" r="4" fill="#f5b700"/>
-<circle class="rewards-map-beacon" cx="220" cy="95" r="8" fill="#f5b700" fill-opacity=".3"/><circle cx="220" cy="95" r="4" fill="#f5b700"/>
-<circle cx="315" cy="65" r="4" fill="#93c5fd"/><circle cx="255" cy="150" r="4" fill="#93c5fd"/>
-<g fill="white" font-size="11" font-family="Space Mono"><text x="48" y="162">ISB</text><text x="208" y="116">DXB</text><text x="303" y="52">IST</text><text x="245" y="170">JED</text></g>
-<g class="rewards-map-plane"><path d="M9 0 L3 -1.6 L-1.4 -7 L-3 -7 L-1 -1.2 L-5.5 -1 L-7.5 -3 L-9 -3 L-7.5 0 L-9 3 L-7.5 3 L-5.5 1 L-1 1.2 L-3 7 L-1.4 7 L3 1.6 Z" fill="#f5b700"/><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#rewards-map-route"/></animateMotion></g></svg></div><div class="cities-grid"><div class="city"><img src="images/dubai.jpg" alt=""/><div><strong>Dubai (DXB)</strong><span>2 flights · Emirates</span><small>+4,200 pts</small></div></div><div class="city"><img src="images/kaaba.jpg" alt=""/><div><strong>Jeddah (JED)</strong><span>1 flight · Saudia</span><small>+3,600 pts</small></div></div><div class="city"><img src="images/istanbul.jpg" alt=""/><div><strong>Istanbul (IST)</strong><span>1 flight · Qatar</span><small>+5,450 pts</small></div></div><div class="city"><img src="images/city.jpg" alt=""/><div><strong>Karachi (KHI)</strong><span>2 flights · Airblue</span><small>+1,600 pts</small></div></div></div></div></section>
-<div class="row g-4 rewards-bottom wallet-desktop"><div class="col-lg-7"><section class="rewards-card"><div class="rewards-heading"><h2><i class="material-symbols-outlined">history</i> Recent Points Ledger</h2><span class="tier-status">Last 30 days</span></div><div class="reward-activity"><div><span>Emirates flight · Islamabad to Dubai</span><strong>+4,200 pts</strong></div><div><span>Saudia flight · Islamabad to Jeddah</span><strong>+3,600 pts</strong></div><div><span>TravelDeals rewards redemption</span><strong>−2,000 pts</strong></div></div></section></div><div class="col-lg-5"><section class="rewards-card rewards-how"><h2><i class="material-symbols-outlined">help</i> How TravelDeals Rewards Work</h2><div><strong>1. Book signed in</strong><span>Flights, hotels, Umrah, and insurance link automatically.</span></div><div><strong>2. Earn 2x points on bundles</strong><span>Gold members earn 50% bonus points after departure.</span></div><div><strong>3. Redeem to Wallet anytime</strong><span>1,000 pts = PKR 500 instant credit with zero expiry.</span></div></section></div></div>
-</main><div data-component="footer"></div><script src="components/include.js?v=20261216-auth-1" defer></script><script src="components/account-routing.js" defer></script><script src="js/rewards-redesign.js" defer></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rewards | TravelDeals</title>
+    <link rel="icon" href="images/favicon.ico" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/themes.css" rel="stylesheet" />
+    <link href="components/header.css?v=20261217-auth-2" rel="stylesheet" />
+    <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
+    <link
+      href="css/wallet-redesign.css?v=20261216-account-logo-2"
+      rel="stylesheet"
+    />
+    <link href="css/rewards-redesign.css" rel="stylesheet" />
+  </head>
+  <body class="wallet-redesign rewards-page">
+    <link href="components/site-loaders.css" rel="stylesheet" />
+    <script defer src="components/site-loaders.js"></script>
+    <div data-component="header"></div>
+    <section class="wallet-hero rewards-hero">
+      <svg
+        class="wallet-arc"
+        viewBox="0 0 520 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          id="rewards-arc"
+          d="M20 190 Q 220 18, 420 90"
+          stroke="#f5b700"
+          stroke-width="2"
+          stroke-dasharray="6 6"
+        />
+        <circle cx="420" cy="90" r="10" fill="#f5b700" fill-opacity=".3" />
+        <circle cx="420" cy="90" r="4" fill="#f5b700" />
+        <g>
+          <path
+            d="M11 0 L3.5 -2 L-1.8 -8.5 L-3.8 -8.5 L-1.2 -1.5 L-6.8 -1.2 L-9.4 -3.8 L-11 -3.8 L-9.4 0 L-11 3.8 L-9.4 3.8 L-6.8 1.2 L-1.2 1.5 L-3.8 8.5 L-1.8 8.5 L3.5 2 Z"
+            fill="#f5b700"
+          />
+          <animateMotion dur="6.2s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#rewards-arc" />
+          </animateMotion>
+        </g>
+      </svg>
+      <div class="wallet-container rewards-hero-inner">
+        <div>
+          <span class="wallet-eyebrow"
+            ><i class="material-symbols-outlined">workspace_premium</i
+            ><span class="wallet-desktop">TRAVELDEALS REWARDS · GOLD TIER</span
+            ><span class="wallet-mobile">GOLD TIER REWARDS</span></span
+          >
+          <h1>Hi, Ali Ahmed</h1>
+          <p>
+            Every flight, stay, and Umrah journey drops a pin on your map and
+            earns instant travel credit.
+          </p>
+        </div>
+        <div class="rewards-hero-stats">
+          <div>
+            <span><span class="wallet-desktop">AVAILABLE </span>POINTS</span
+            ><strong class="gold"
+              ><span data-points>14,850</span
+              ><span class="wallet-desktop"> pts</span></strong
+            >
+          </div>
+          <div>
+            <span><span class="wallet-desktop">WALLET </span>VALUE</span
+            ><strong data-value>PKR 7,425</strong>
+          </div>
+          <div>
+            <span>CITIES<span class="wallet-desktop"> FLOWN</span></span
+            ><strong
+              >6 <span class="wallet-desktop">Cities</span
+              ><span class="wallet-mobile">Pins</span></strong
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+    <main class="wallet-container wallet-main rewards-main">
+      <nav class="wallet-nav" aria-label="Account sections">
+        <a href="Account?tab=bookings"
+          ><i class="material-symbols-outlined">confirmation_number</i
+          ><span><span class="wallet-desktop">My </span>Bookings</span></a
+        ><a href="Account?tab=rewards" aria-current="page"
+          ><i class="material-symbols-outlined">redeem</i>Rewards</a
+        ><a href="Account?tab=profile"
+          ><i class="material-symbols-outlined">person</i>Profile</a
+        ><a href="Account?tab=wallet"
+          ><i class="material-symbols-outlined">account_balance_wallet</i
+          >Wallet</a
+        >
+      </nav>
+      <div class="row g-4 rewards-top">
+        <div class="col-lg-5">
+          <section class="rewards-vault">
+            <div class="vault-top">
+              <span class="member-badge"
+                ><i class="material-symbols-outlined">workspace_premium</i> Gold
+                Member</span
+              ><i class="material-symbols-outlined vault-star">stars</i>
+            </div>
+            <div>
+              <span class="vault-label wallet-desktop"
+                >AVAILABLE TRAVELDEALS POINTS</span
+              >
+              <div class="vault-points">
+                <strong data-points>14,850</strong> <span>pts</span>
+              </div>
+              <p>
+                <i class="material-symbols-outlined wallet-desktop"
+                  >account_balance_wallet</i
+                >
+                Equals <strong data-value>PKR 7,425</strong>
+                <span class="wallet-desktop">in instant </span>wallet credit
+              </p>
+            </div>
+            <div class="vault-actions">
+              <span class="wallet-desktop"
+                ><i class="material-symbols-outlined">trending_up</i> 19,650
+                lifetime pts</span
+              ><button id="redeem-points" type="button">
+                <i class="material-symbols-outlined">swap_horiz</i
+                ><span class="wallet-desktop">Convert to Wallet</span
+                ><span class="wallet-mobile"
+                  >Convert 2,000 pts → PKR 1,000</span
+                >
+              </button>
+            </div>
+            <div id="redeem-toast" class="redeem-toast" role="status" hidden>
+              Converted 2,000 pts → PKR 1,000 in demo wallet credit.
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-7">
+          <section class="rewards-card tier-card">
+            <div class="rewards-heading">
+              <div>
+                <h2>
+                  <i class="material-symbols-outlined wallet-desktop"
+                    >military_tech</i
+                  >
+                  Tier Progression
+                </h2>
+                <p class="wallet-desktop">
+                  10,150 points away from Platinum priority lounge access
+                </p>
+              </div>
+              <span class="tier-status"
+                ><span class="wallet-desktop">59% to Platinum</span
+                ><span class="wallet-mobile">59% Platinum</span></span
+              >
+            </div>
+            <div class="tier-progress">
+              <div class="progress-label wallet-desktop">
+                <span>Current tier: <strong>Gold</strong></span
+                ><span>14,850 / 25,000 pts</span>
+              </div>
+              <div
+                class="tier-bar"
+                role="progressbar"
+                aria-label="Progress to Platinum"
+                aria-valuenow="59"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <span></span>
+              </div>
+            </div>
+            <div class="tier-grid wallet-desktop">
+              <div>
+                <i class="material-symbols-outlined">verified</i
+                ><strong>Blue</strong><span>0 pts</span>
+              </div>
+              <div>
+                <i class="material-symbols-outlined">military_tech</i
+                ><strong>Silver</strong><span>5,000 pts</span>
+              </div>
+              <div class="tier-active">
+                <i class="material-symbols-outlined">workspace_premium</i
+                ><strong>Gold</strong><span>12,500 pts</span>
+              </div>
+              <div>
+                <i class="material-symbols-outlined">diamond</i
+                ><strong>Platinum</strong><span>25,000 pts</span>
+              </div>
+            </div>
+            <div class="tier-grid-mobile wallet-mobile">
+              <div>
+                <i class="material-symbols-outlined">verified</i>
+                <div>
+                  <strong>Blue &amp; Silver</strong><span>Unlocked</span>
+                </div>
+              </div>
+              <div class="tier-active">
+                <i class="material-symbols-outlined">workspace_premium</i>
+                <div><strong>Gold Tier</strong><span>Active</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="rewards-card cities-card">
+        <div class="rewards-heading">
+          <div>
+            <h2>
+              <i class="material-symbols-outlined wallet-desktop"
+                >flight_takeoff</i
+              >
+              Cities You've Flown To
+            </h2>
+            <p class="wallet-desktop">
+              6 international &amp; domestic pins unlocked on your TravelDeals
+              flight map
+            </p>
+          </div>
+          <span class="wallet-mobile tier-status">6 Pins</span
+          ><a class="wallet-desktop explore-routes" href="Flight Listing.html"
+            >Explore New Routes</a
+          >
+        </div>
+        <div class="cities-content">
+          <div class="rewards-map wallet-desktop">
+            <span>LIVE TRAVEL PASSPORT MAP</span
+            ><svg
+              viewBox="0 0 360 190"
+              aria-label="Flight routes from Islamabad to Dubai, Istanbul and Jeddah"
+              role="img"
+            >
+              <path
+                id="rewards-map-route"
+                class="rewards-map-route"
+                d="M60 140 Q140 40 220 95"
+                fill="none"
+                stroke="#f5b700"
+                stroke-width="2"
+              />
+              <path
+                class="rewards-map-route"
+                d="M220 95 Q270 50 315 65"
+                fill="none"
+                stroke="#93c5fd"
+                stroke-width="1.5"
+              />
+              <path
+                class="rewards-map-route"
+                d="M60 140 Q150 165 255 150"
+                fill="none"
+                stroke="#93c5fd"
+                stroke-width="1.5"
+              />
+              <circle
+                class="rewards-map-beacon"
+                cx="60"
+                cy="140"
+                r="8"
+                fill="#f5b700"
+                fill-opacity=".3"
+              />
+              <circle cx="60" cy="140" r="4" fill="#f5b700" />
+              <circle
+                class="rewards-map-beacon"
+                cx="220"
+                cy="95"
+                r="8"
+                fill="#f5b700"
+                fill-opacity=".3"
+              />
+              <circle cx="220" cy="95" r="4" fill="#f5b700" />
+              <circle cx="315" cy="65" r="4" fill="#93c5fd" />
+              <circle cx="255" cy="150" r="4" fill="#93c5fd" />
+              <g fill="white" font-size="11" font-family="Space Mono">
+                <text x="48" y="162">ISB</text>
+                <text x="208" y="116">DXB</text>
+                <text x="303" y="52">IST</text>
+                <text x="245" y="170">JED</text>
+              </g>
+              <g class="rewards-map-plane">
+                <path
+                  d="M9 0 L3 -1.6 L-1.4 -7 L-3 -7 L-1 -1.2 L-5.5 -1 L-7.5 -3 L-9 -3 L-7.5 0 L-9 3 L-7.5 3 L-5.5 1 L-1 1.2 L-3 7 L-1.4 7 L3 1.6 Z"
+                  fill="#f5b700"
+                />
+                <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+                  <mpath href="#rewards-map-route" />
+                </animateMotion>
+              </g>
+            </svg>
+          </div>
+          <div class="cities-grid">
+            <div class="city">
+              <img src="images/dubai.jpg" alt="" />
+              <div>
+                <strong>Dubai (DXB)</strong><span>2 flights · Emirates</span
+                ><small>+4,200 pts</small>
+              </div>
+            </div>
+            <div class="city">
+              <img src="images/kaaba.jpg" alt="" />
+              <div>
+                <strong>Jeddah (JED)</strong><span>1 flight · Saudia</span
+                ><small>+3,600 pts</small>
+              </div>
+            </div>
+            <div class="city">
+              <img src="images/istanbul.jpg" alt="" />
+              <div>
+                <strong>Istanbul (IST)</strong><span>1 flight · Qatar</span
+                ><small>+5,450 pts</small>
+              </div>
+            </div>
+            <div class="city">
+              <img src="images/city.jpg" alt="" />
+              <div>
+                <strong>Karachi (KHI)</strong><span>2 flights · Airblue</span
+                ><small>+1,600 pts</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="row g-4 rewards-bottom wallet-desktop">
+        <div class="col-lg-7">
+          <section class="rewards-card">
+            <div class="rewards-heading">
+              <h2>
+                <i class="material-symbols-outlined">history</i> Recent Points
+                Ledger
+              </h2>
+              <span class="tier-status">Last 30 days</span>
+            </div>
+            <div class="reward-activity">
+              <div>
+                <span>Emirates flight · Islamabad to Dubai</span
+                ><strong>+4,200 pts</strong>
+              </div>
+              <div>
+                <span>Saudia flight · Islamabad to Jeddah</span
+                ><strong>+3,600 pts</strong>
+              </div>
+              <div>
+                <span>TravelDeals rewards redemption</span
+                ><strong>−2,000 pts</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-5">
+          <section class="rewards-card rewards-how">
+            <h2>
+              <i class="material-symbols-outlined">help</i> How TravelDeals
+              Rewards Work
+            </h2>
+            <div>
+              <strong>1. Book signed in</strong
+              ><span
+                >Flights, hotels, Umrah, and insurance link automatically.</span
+              >
+            </div>
+            <div>
+              <strong>2. Earn 2x points on bundles</strong
+              ><span>Gold members earn 50% bonus points after departure.</span>
+            </div>
+            <div>
+              <strong>3. Redeem to Wallet anytime</strong
+              ><span>1,000 pts = PKR 500 instant credit with zero expiry.</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div data-component="footer"></div>
+    <script src="components/include.js?v=20261217-auth-2" defer></script>
+    <script src="components/account-routing.js" defer></script>
+    <script src="js/rewards-redesign.js" defer></script>
+  </body>
+</html>

@@ -28,10 +28,10 @@
       rel="stylesheet"
     />
     <link href="css/hotel-shared.css?v=20261215-3" rel="stylesheet" />
-    <link href="components/header.css?v=20261216-auth-1" rel="stylesheet" />
+    <link href="components/header.css?v=20261217-auth-2" rel="stylesheet" />
     <link href="css/hotel-book.css?v=20261215-1" rel="stylesheet" />
     <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
-    <script src="components/include.js?v=20261216-auth-1" defer></script>
+    <script src="components/include.js?v=20261217-auth-2" defer></script>
     <script defer src="js/hotel-book.js?v=20261215-1"></script>
   </head>
   <body class="td-book-page">
@@ -49,7 +49,9 @@
           href="hotel-options.html"
           aria-label="Back to room options"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >arrow_back</span
+          >
           <span>Hotel Booking</span>
         </a>
         <span class="td-book-timer" data-book-timer>07:52</span>
@@ -57,7 +59,10 @@
     </div>
 
     <!-- Desktop page bar -->
-    <section class="td-book-subbar td-book-desktop" aria-labelledby="bookDesktopTitle">
+    <section
+      class="td-book-subbar td-book-desktop"
+      aria-labelledby="bookDesktopTitle"
+    >
       <svg
         class="td-book-subbar__art"
         viewBox="0 0 1280 90"
@@ -85,10 +90,14 @@
           href="hotel-options.html"
           aria-label="Back to room options"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >arrow_back</span
+          >
           <span>Back</span>
         </a>
-        <h1 id="bookDesktopTitle" class="td-book-subbar__title">Hotel Booking</h1>
+        <h1 id="bookDesktopTitle" class="td-book-subbar__title">
+          Hotel Booking
+        </h1>
         <div class="td-book-rate-timer">
           <i class="td-book-beacon" aria-hidden="true"></i>
           <span>Rate held for</span>
@@ -166,7 +175,9 @@
               >
                 <div class="td-book-card__header">
                   <h2 id="bookContactTitle" class="td-book-card__title">
-                    <span class="material-symbols-outlined" aria-hidden="true">contact_mail</span>
+                    <span class="material-symbols-outlined" aria-hidden="true"
+                      >contact_mail</span
+                    >
                     Contact Details
                   </h2>
                 </div>
@@ -234,21 +245,37 @@
                 </div>
               </section>
 
-              <p class="td-book-form-error" data-book-form-error role="alert" hidden></p>
+              <p
+                class="td-book-form-error"
+                data-book-form-error
+                role="alert"
+                hidden
+              ></p>
 
               <div class="td-book-actions">
-                <button class="td-book-continue" type="submit" data-book-continue>
+                <button
+                  class="td-book-continue"
+                  type="submit"
+                  data-book-continue
+                >
                   <span>Continue to Payment</span>
-                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >arrow_forward</span
+                  >
                 </button>
               </div>
             </form>
 
             <!-- Desktop booking and price summary -->
-            <aside class="td-book-sidebar td-book-desktop" aria-label="Booking and price summary">
+            <aside
+              class="td-book-sidebar td-book-desktop"
+              aria-label="Booking and price summary"
+            >
               <section class="td-book-summary-card td-book-anim-stage">
                 <h2 class="td-book-card__title">
-                  <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >receipt_long</span
+                  >
                   Booking Summary
                 </h2>
 
@@ -261,7 +288,9 @@
                   />
                   <div>
                     <h3 data-book-hotel-name>Mövenpick Hotel Karachi</h3>
-                    <p data-book-address>Box 3918 Club Road 0 Karachi, Pakistan</p>
+                    <p data-book-address>
+                      Box 3918 Club Road 0 Karachi, Pakistan
+                    </p>
                   </div>
                 </div>
 
@@ -278,25 +307,36 @@
 
                 <div class="td-book-facts">
                   <div class="td-book-fact">
-                    <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                    <span class="material-symbols-outlined" aria-hidden="true"
+                      >person</span
+                    >
                     <span>Adults: <strong data-book-adults>1</strong></span>
                   </div>
                   <div class="td-book-fact" data-book-children-row hidden>
-                    <span class="material-symbols-outlined" aria-hidden="true">child_care</span>
+                    <span class="material-symbols-outlined" aria-hidden="true"
+                      >child_care</span
+                    >
                     <span>Children: <strong data-book-children>0</strong></span>
                   </div>
                   <div class="td-book-fact">
-                    <span class="material-symbols-outlined" aria-hidden="true">bed</span>
+                    <span class="material-symbols-outlined" aria-hidden="true"
+                      >bed</span
+                    >
                     <span data-book-room-label>Deluxe King × 1</span>
                   </div>
                   <div class="td-book-fact td-book-fact--error">
-                    <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                    <span class="material-symbols-outlined" aria-hidden="true"
+                      >cancel</span
+                    >
                     <span>Non-Refundable</span>
                   </div>
                 </div>
               </section>
 
-              <section class="td-book-price-card td-book-anim-stage" style="animation-delay: 80ms">
+              <section
+                class="td-book-price-card td-book-anim-stage"
+                style="animation-delay: 80ms"
+              >
                 <svg
                   class="td-book-price-card__art"
                   viewBox="0 0 360 150"
@@ -329,7 +369,9 @@
                   <strong data-book-total>PKR 59,296</strong>
                 </div>
                 <p class="td-book-price-card__trust">
-                  <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >verified_user</span
+                  >
                   <span>Best rate guaranteed · Taxes included</span>
                 </p>
               </section>

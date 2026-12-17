@@ -28,25 +28,32 @@
       rel="stylesheet"
     />
     <link href="css/hotel-shared.css?v=20261215-3" rel="stylesheet" />
-    <link href="components/header.css?v=20261216-auth-1" rel="stylesheet" />
+    <link href="components/header.css?v=20261217-auth-2" rel="stylesheet" />
     <link href="css/hotel-booking-details.css?v=20261215-1" rel="stylesheet" />
     <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
-    <script src="components/include.js?v=20261216-auth-1" defer></script>
+    <script src="components/include.js?v=20261217-auth-2" defer></script>
     <script defer src="js/hotel-booking-details.js?v=20261215-1"></script>
   </head>
   <body class="td-confirm-page">
-    <a class="td-confirm-skip" href="#bookingDetailsMain">Skip to booking details</a>
+    <a class="td-confirm-skip" href="#bookingDetailsMain"
+      >Skip to booking details</a
+    >
 
     <div data-component="header"></div>
     <div data-component="mobile-navigation"></div>
 
     <!-- Mobile status bar -->
     <div class="td-confirm-mobile-bar td-confirm-mobile">
-      <span class="td-confirm-status-pill" data-booking-status-pill>Unpaid</span>
+      <span class="td-confirm-status-pill" data-booking-status-pill
+        >Unpaid</span
+      >
     </div>
 
     <!-- Desktop hero -->
-    <section class="td-confirm-hero td-confirm-desktop" aria-labelledby="confirmDesktopTitle">
+    <section
+      class="td-confirm-hero td-confirm-desktop"
+      aria-labelledby="confirmDesktopTitle"
+    >
       <svg
         class="td-confirm-hero__art"
         viewBox="0 0 1280 200"
@@ -105,15 +112,21 @@
             <i class="td-confirm-beacon" aria-hidden="true"></i>
             BOOKING ID · <span data-booking-id>74804E</span>
           </span>
-          <h1 id="confirmDesktopTitle" class="td-confirm-hero__title">Hotel Confirmation</h1>
+          <h1 id="confirmDesktopTitle" class="td-confirm-hero__title">
+            Hotel Confirmation
+          </h1>
           <p class="td-confirm-hero__meta" data-booking-hero-meta>
             Mövenpick Hotel Karachi · 15/12/2026 – 16/12/2026 · 1 Night
           </p>
         </div>
         <div class="td-confirm-hero__actions">
-          <span class="td-confirm-status-pill" data-booking-status-pill>Unpaid</span>
+          <span class="td-confirm-status-pill" data-booking-status-pill
+            >Unpaid</span
+          >
           <button class="td-confirm-pdf" type="button" data-booking-pdf>
-            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >picture_as_pdf</span
+            >
             <span>Download PDF</span>
           </button>
         </div>
@@ -124,7 +137,10 @@
       <main class="td-confirm-main" id="bookingDetailsMain">
         <!-- Mobile hero -->
         <div class="td-confirm-mobile-hero-wrap td-confirm-mobile">
-          <section class="td-confirm-mobile-hero" aria-labelledby="confirmMobileTitle">
+          <section
+            class="td-confirm-mobile-hero"
+            aria-labelledby="confirmMobileTitle"
+          >
             <svg
               class="td-confirm-mobile-hero__art"
               viewBox="0 0 360 80"
@@ -158,27 +174,42 @@
               data-booking-pdf
               aria-label="Download booking voucher PDF"
             >
-              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >picture_as_pdf</span
+              >
               <span>PDF</span>
             </button>
           </section>
         </div>
 
         <div class="td-confirm-container">
-          <div class="td-confirm-toast" data-booking-toast role="status" aria-live="polite" hidden>
+          <div
+            class="td-confirm-toast"
+            data-booking-toast
+            role="status"
+            aria-live="polite"
+            hidden
+          >
             Voucher PDF prepared for Booking ID 74804E.
           </div>
 
           <!-- Mobile content -->
           <div class="td-confirm-mobile-content td-confirm-mobile">
-            <section class="td-confirm-card td-confirm-payment-mobile" aria-labelledby="mobilePaymentTitle">
+            <section
+              class="td-confirm-card td-confirm-payment-mobile"
+              aria-labelledby="mobilePaymentTitle"
+            >
               <h2
                 id="mobilePaymentTitle"
                 class="td-confirm-card__title td-confirm-card__title--plain"
               >
                 Payment Information
               </h2>
-              <div class="td-confirm-mobile-methods" role="radiogroup" aria-label="Payment method">
+              <div
+                class="td-confirm-mobile-methods"
+                role="radiogroup"
+                aria-label="Payment method"
+              >
                 <label
                   class="td-confirm-mobile-method is-active"
                   data-confirm-method-card="debit"
@@ -205,41 +236,61 @@
                   />
                 </label>
               </div>
-              <button class="td-confirm-pay td-confirm-mobile-pay" type="button" data-confirm-pay>
+              <button
+                class="td-confirm-pay td-confirm-mobile-pay"
+                type="button"
+                data-confirm-pay
+              >
                 Pay Now
               </button>
             </section>
 
-            <section class="td-confirm-card" aria-labelledby="mobileHotelDetailsTitle">
+            <section
+              class="td-confirm-card"
+              aria-labelledby="mobileHotelDetailsTitle"
+            >
               <h2
                 id="mobileHotelDetailsTitle"
                 class="td-confirm-card__title td-confirm-card__title--bordered"
               >
-                <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >apartment</span
+                >
                 Hotel Details
               </h2>
               <div class="td-confirm-hotel-grid">
                 <div>
                   <span>Hotel Name</span>
-                  <strong data-booking-hotel-name>Mövenpick Hotel Karachi</strong>
+                  <strong data-booking-hotel-name
+                    >Mövenpick Hotel Karachi</strong
+                  >
                 </div>
                 <div>
                   <span>Hotel Status</span>
-                  <strong class="td-confirm-error-text" data-booking-status-label>
+                  <strong
+                    class="td-confirm-error-text"
+                    data-booking-status-label
+                  >
                     Not Booked
                   </strong>
                 </div>
                 <div>
                   <span>Check In</span>
-                  <strong class="td-confirm-mono" data-booking-checkin>15/12/2026</strong>
+                  <strong class="td-confirm-mono" data-booking-checkin
+                    >15/12/2026</strong
+                  >
                 </div>
                 <div>
                   <span>Check Out</span>
-                  <strong class="td-confirm-mono" data-booking-checkout>16/12/2026</strong>
+                  <strong class="td-confirm-mono" data-booking-checkout
+                    >16/12/2026</strong
+                  >
                 </div>
                 <div>
                   <span>Total Nights</span>
-                  <strong class="td-confirm-mono" data-booking-nights-count>1</strong>
+                  <strong class="td-confirm-mono" data-booking-nights-count
+                    >1</strong
+                  >
                 </div>
                 <div>
                   <span>Total Price</span>
@@ -250,12 +301,17 @@
               </div>
             </section>
 
-            <section class="td-confirm-card" aria-labelledby="mobileRoomDetailsTitle">
+            <section
+              class="td-confirm-card"
+              aria-labelledby="mobileRoomDetailsTitle"
+            >
               <h2
                 id="mobileRoomDetailsTitle"
                 class="td-confirm-card__title td-confirm-card__title--bordered"
               >
-                <span class="material-symbols-outlined" aria-hidden="true">king_bed</span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >king_bed</span
+                >
                 Room &amp; Guest Details
               </h2>
               <p class="td-confirm-room-summary" data-booking-room-summary>
@@ -269,7 +325,9 @@
               </p>
             </section>
 
-            <section class="td-confirm-contact-card td-confirm-contact-card--mobile">
+            <section
+              class="td-confirm-contact-card td-confirm-contact-card--mobile"
+            >
               <svg
                 class="td-confirm-contact-card__art"
                 viewBox="0 0 360 80"
@@ -291,29 +349,43 @@
                 </circle>
               </svg>
               <h2>
-                <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >support_agent</span
+                >
                 Booking Office Contact Number
               </h2>
               <p>
-                In case of emergency, call B2C on <strong>111 123 456</strong>. Tourism Dirham
-                Fee: Rs 11500 payable at property.
+                In case of emergency, call B2C on <strong>111 123 456</strong>.
+                Tourism Dirham Fee: Rs 11500 payable at property.
               </p>
             </section>
           </div>
 
           <!-- Desktop content -->
           <div class="td-confirm-desktop-content td-confirm-desktop">
-            <section class="td-confirm-payment-row" aria-label="Payment information and total price">
+            <section
+              class="td-confirm-payment-row"
+              aria-label="Payment information and total price"
+            >
               <div class="td-confirm-card td-confirm-payment-card">
                 <div class="td-confirm-payment-card__head">
                   <h2 class="td-confirm-card__title">Payment Information</h2>
                   <span>Select Payment Method</span>
                 </div>
-                <div class="td-confirm-methods" role="radiogroup" aria-label="Payment method">
-                  <label class="td-confirm-method is-active" data-confirm-method-card="debit">
+                <div
+                  class="td-confirm-methods"
+                  role="radiogroup"
+                  aria-label="Payment method"
+                >
+                  <label
+                    class="td-confirm-method is-active"
+                    data-confirm-method-card="debit"
+                  >
                     <span class="td-confirm-method__main">
                       <span class="td-confirm-method__icon" aria-hidden="true">
-                        <span class="material-symbols-outlined">credit_card</span>
+                        <span class="material-symbols-outlined"
+                          >credit_card</span
+                        >
                       </span>
                       <span class="td-confirm-method__copy">
                         <strong>Cash / Debit</strong>
@@ -328,10 +400,15 @@
                       checked
                     />
                   </label>
-                  <label class="td-confirm-method" data-confirm-method-card="branch">
+                  <label
+                    class="td-confirm-method"
+                    data-confirm-method-card="branch"
+                  >
                     <span class="td-confirm-method__main">
                       <span class="td-confirm-method__icon" aria-hidden="true">
-                        <span class="material-symbols-outlined">storefront</span>
+                        <span class="material-symbols-outlined"
+                          >storefront</span
+                        >
                       </span>
                       <span class="td-confirm-method__copy">
                         <strong>Pay at Branch</strong>
@@ -347,7 +424,9 @@
                   </label>
                 </div>
                 <div class="td-confirm-payment-card__actions">
-                  <button class="td-confirm-pay" type="button" data-confirm-pay>Pay Now</button>
+                  <button class="td-confirm-pay" type="button" data-confirm-pay>
+                    Pay Now
+                  </button>
                 </div>
               </div>
 
@@ -377,10 +456,16 @@
                     <i class="td-confirm-beacon" aria-hidden="true"></i>
                     TOTAL PRICE
                   </span>
-                  <strong class="td-confirm-price-card__value" data-booking-total>
+                  <strong
+                    class="td-confirm-price-card__value"
+                    data-booking-total
+                  >
                     PKR 59,296.00
                   </strong>
-                  <span class="td-confirm-price-card__meta" data-booking-price-meta>
+                  <span
+                    class="td-confirm-price-card__meta"
+                    data-booking-price-meta
+                  >
                     1 Night · Deluxe King Non Refundable
                   </span>
                 </div>
@@ -393,13 +478,20 @@
 
             <section class="td-confirm-bento" aria-label="Stay details">
               <article class="td-confirm-card td-confirm-bento-card">
-                <h2 class="td-confirm-card__title td-confirm-card__title--bordered">
-                  <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+                <h2
+                  class="td-confirm-card__title td-confirm-card__title--bordered"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >apartment</span
+                  >
                   Hotel Details
                 </h2>
                 <div>
                   <span class="td-confirm-field-label">Hotel Name</span>
-                  <strong class="td-confirm-field-title" data-booking-hotel-name>
+                  <strong
+                    class="td-confirm-field-title"
+                    data-booking-hotel-name
+                  >
                     Mövenpick Hotel Karachi
                   </strong>
                 </div>
@@ -412,17 +504,23 @@
                 <div class="td-confirm-date-grid">
                   <div>
                     <span class="td-confirm-field-label">Check In</span>
-                    <strong class="td-confirm-mono" data-booking-checkin>15/12/2026</strong>
+                    <strong class="td-confirm-mono" data-booking-checkin
+                      >15/12/2026</strong
+                    >
                   </div>
                   <div>
                     <span class="td-confirm-field-label">Check Out</span>
-                    <strong class="td-confirm-mono" data-booking-checkout>16/12/2026</strong>
+                    <strong class="td-confirm-mono" data-booking-checkout
+                      >16/12/2026</strong
+                    >
                   </div>
                 </div>
               </article>
 
               <article class="td-confirm-card td-confirm-bento-card">
-                <h2 class="td-confirm-card__title td-confirm-card__title--bordered">
+                <h2
+                  class="td-confirm-card__title td-confirm-card__title--bordered"
+                >
                   <span class="material-symbols-outlined" aria-hidden="true">
                     confirmation_number
                   </span>
@@ -430,11 +528,16 @@
                 </h2>
                 <div>
                   <span class="td-confirm-field-label">Booking ID</span>
-                  <strong class="td-confirm-booking-id" data-booking-id>74804E</strong>
+                  <strong class="td-confirm-booking-id" data-booking-id
+                    >74804E</strong
+                  >
                 </div>
                 <div>
                   <span class="td-confirm-field-label">Booking Time</span>
-                  <span class="td-confirm-copy td-confirm-tabular" data-booking-time>
+                  <span
+                    class="td-confirm-copy td-confirm-tabular"
+                    data-booking-time
+                  >
                     Friday, 30 October 2026 19:58:07
                   </span>
                 </div>
@@ -446,13 +549,19 @@
                 </div>
                 <div>
                   <span class="td-confirm-field-label">Contact Phone</span>
-                  <span class="td-confirm-mono" data-booking-phone>92412341234</span>
+                  <span class="td-confirm-mono" data-booking-phone
+                    >92412341234</span
+                  >
                 </div>
               </article>
 
               <article class="td-confirm-card td-confirm-bento-card">
-                <h2 class="td-confirm-card__title td-confirm-card__title--bordered">
-                  <span class="material-symbols-outlined" aria-hidden="true">king_bed</span>
+                <h2
+                  class="td-confirm-card__title td-confirm-card__title--bordered"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >king_bed</span
+                  >
                   Room Details
                 </h2>
                 <div>
@@ -463,7 +572,9 @@
                 </div>
                 <div>
                   <span class="td-confirm-field-label">Board Type</span>
-                  <span class="td-confirm-board-pill" data-booking-board>Room Only</span>
+                  <span class="td-confirm-board-pill" data-booking-board
+                    >Room Only</span
+                  >
                 </div>
                 <div>
                   <span class="td-confirm-field-label">Guests</span>
@@ -473,19 +584,27 @@
                 </div>
                 <div>
                   <span class="td-confirm-field-label">Occupancy</span>
-                  <span class="td-confirm-mono" data-booking-occupancy>1 Adult · 0 Childs</span>
+                  <span class="td-confirm-mono" data-booking-occupancy
+                    >1 Adult · 0 Childs</span
+                  >
                 </div>
               </article>
             </section>
 
-            <section class="td-confirm-info-grid" aria-label="Payment policies and additional information">
+            <section
+              class="td-confirm-info-grid"
+              aria-label="Payment policies and additional information"
+            >
               <article class="td-confirm-card td-confirm-info-card">
                 <h2>Payment &amp; Important Information</h2>
                 <div class="td-confirm-info-box">
-                  <p class="td-confirm-info-box__title">PAYMENT BY BOOKING OFFICE</p>
+                  <p class="td-confirm-info-box__title">
+                    PAYMENT BY BOOKING OFFICE
+                  </p>
                   <p>
-                    This voucher is valid as payment only for the above mentioned services. Any
-                    extra cost will be paid directly by the client.
+                    This voucher is valid as payment only for the above
+                    mentioned services. Any extra cost will be paid directly by
+                    the client.
                   </p>
                 </div>
                 <div class="td-confirm-info-box td-confirm-info-box--stack">
@@ -494,27 +613,30 @@
                     <strong>Tourism Dirham Fee - Rs 11500</strong>
                   </p>
                   <p>
-                    Infants 0-2 year(s) stay for free if using existing bedding. Children 3-6
-                    year(s) stay for free if using existing bedding. Guests 7 years and older are
-                    considered adults.
+                    Infants 0-2 year(s) stay for free if using existing bedding.
+                    Children 3-6 year(s) stay for free if using existing
+                    bedding. Guests 7 years and older are considered adults.
                   </p>
                 </div>
               </article>
 
-              <article class="td-confirm-card td-confirm-info-card td-confirm-info-card--spread">
+              <article
+                class="td-confirm-card td-confirm-info-card td-confirm-info-card--spread"
+              >
                 <div class="td-confirm-info-list">
                   <h2>Additional Information</h2>
                   <p>
-                    <strong>Late Check-in:</strong> Inform the booking office if arriving after
-                    21:00 hours.
+                    <strong>Late Check-in:</strong> Inform the booking office if
+                    arriving after 21:00 hours.
                   </p>
                   <p>
-                    <strong>Requests &amp; Charges:</strong> Bedding/smoking requests subject to
-                    availability. Resort fees and city taxes payable directly.
+                    <strong>Requests &amp; Charges:</strong> Bedding/smoking
+                    requests subject to availability. Resort fees and city taxes
+                    payable directly.
                   </p>
                   <p>
-                    <strong>Early Check-out:</strong> Liable to full charges; obtain an early
-                    check-out slip from the hotel.
+                    <strong>Early Check-out:</strong> Liable to full charges;
+                    obtain an early check-out slip from the hotel.
                   </p>
                 </div>
                 <div class="td-confirm-support-box">

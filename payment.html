@@ -28,14 +28,14 @@
       rel="stylesheet"
     />
     <link href="css/flight-shared.css?v=20261216-2" rel="stylesheet" />
-    <link href="components/header.css?v=20261216-auth-1" rel="stylesheet" />
+    <link href="components/header.css?v=20261217-auth-2" rel="stylesheet" />
     <link href="css/flight-payment.css?v=20261217-2" rel="stylesheet" />
     <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
-    <script src="components/include.js?v=20261216-auth-1" defer></script>
+    <script src="components/include.js?v=20261217-auth-2" defer></script>
     <script defer src="js/flight-payment.js?v=20261217-2"></script>
     <link href="css/airline-logos.css" rel="stylesheet" />
-<link href="css/flight-flow-alignment.css?v=20261217-1" rel="stylesheet">
-</head>
+    <link href="css/flight-flow-alignment.css?v=20261217-1" rel="stylesheet" />
+  </head>
   <body class="td-flight-page fp-page">
     <a class="fp-skip" href="#fpPaymentMain">Skip to payment</a>
 
@@ -175,26 +175,117 @@
 
         <!-- Desktop 7 / 5 split -->
         <div class="fp-layout fp-desktop-only">
-          <form class="fp-card fp-pay-card fp-anim-enter fp-insurance-card" id="fpDesktopForm" data-fp-form="desktop" novalidate>
-  <header class="fp-insurance-head">
-    <div class="fp-insurance-heading"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span><div><h2>02 · Payment method</h2><p>256-bit SSL encrypted checkout. Select Card or Pay at Branch.</p></div></div>
-    <span class="fp-insurance-secure"><span class="material-symbols-outlined" aria-hidden="true">lock</span> SSL Secured</span>
-  </header>
-  <div class="fp-insurance-body">
-    <div class="fp-insurance-methods" role="group" aria-label="Payment method">
-      <button type="button" class="fp-insurance-method is-active" data-fp-method="card" aria-pressed="true"><span class="fp-insurance-method-main"><span class="fp-insurance-icon"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span></span><span class="fp-insurance-copy"><strong>Card</strong><small>Debit / Credit card</small></span></span><span class="fp-insurance-radio" aria-hidden="true"></span></button>
-      <button type="button" class="fp-insurance-method" data-fp-method="branch" aria-pressed="false"><span class="fp-insurance-method-main"><span class="fp-insurance-icon fp-insurance-icon--branch"><span class="material-symbols-outlined" aria-hidden="true">storefront</span></span><span class="fp-insurance-copy"><strong>Paid Branch</strong><small>Select your branch</small></span></span><span class="fp-insurance-radio" aria-hidden="true"></span></button>
-    </div>
-    <div class="fp-insurance-panel fp-insurance-branch" data-fp-method-panel="branch" hidden>
-      <label><span>Select TravelDeals branch</span><select data-fp-branch><option>Clifton Block 5, Karachi</option><option>Gulberg III, Lahore</option><option>Blue Area, Islamabad</option></select></label>
-      <p>Payment is completed at your selected TravelDeals branch.</p>
-    </div>
-    <div class="fp-error" data-fp-error role="alert" hidden></div>
-    <div class="fp-payment-notice"><span class="material-symbols-outlined" aria-hidden="true">info</span><span>Please review your booking details and total before continuing.</span></div>
-    <label class="fp-insurance-terms"><input type="checkbox" checked data-fp-terms><span>I agree to the <span data-fp-airline-terms>Emirates</span> Fare Conditions, Refund Policy, and TravelDeals Privacy Policy.</span></label>
-    <button class="fp-pay-btn fp-insurance-submit" type="submit" data-fp-pay>Pay securely →</button>
-  </div>
-</form>
+          <form
+            class="fp-card fp-pay-card fp-anim-enter fp-insurance-card"
+            id="fpDesktopForm"
+            data-fp-form="desktop"
+            novalidate
+          >
+            <header class="fp-insurance-head">
+              <div class="fp-insurance-heading">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >credit_card</span
+                >
+                <div>
+                  <h2>02 · Payment method</h2>
+                  <p>
+                    256-bit SSL encrypted checkout. Select Card or Pay at
+                    Branch.
+                  </p>
+                </div>
+              </div>
+              <span class="fp-insurance-secure"
+                ><span class="material-symbols-outlined" aria-hidden="true"
+                  >lock</span
+                >
+                SSL Secured</span
+              >
+            </header>
+            <div class="fp-insurance-body">
+              <div
+                class="fp-insurance-methods"
+                role="group"
+                aria-label="Payment method"
+              >
+                <button
+                  type="button"
+                  class="fp-insurance-method is-active"
+                  data-fp-method="card"
+                  aria-pressed="true"
+                >
+                  <span class="fp-insurance-method-main"
+                    ><span class="fp-insurance-icon"
+                      ><span
+                        class="material-symbols-outlined"
+                        aria-hidden="true"
+                        >credit_card</span
+                      ></span
+                    ><span class="fp-insurance-copy"
+                      ><strong>Card</strong
+                      ><small>Debit / Credit card</small></span
+                    ></span
+                  ><span class="fp-insurance-radio" aria-hidden="true"></span>
+                </button>
+                <button
+                  type="button"
+                  class="fp-insurance-method"
+                  data-fp-method="branch"
+                  aria-pressed="false"
+                >
+                  <span class="fp-insurance-method-main"
+                    ><span class="fp-insurance-icon fp-insurance-icon--branch"
+                      ><span
+                        class="material-symbols-outlined"
+                        aria-hidden="true"
+                        >storefront</span
+                      ></span
+                    ><span class="fp-insurance-copy"
+                      ><strong>Paid Branch</strong
+                      ><small>Select your branch</small></span
+                    ></span
+                  ><span class="fp-insurance-radio" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div
+                class="fp-insurance-panel fp-insurance-branch"
+                data-fp-method-panel="branch"
+                hidden
+              >
+                <label
+                  ><span>Select TravelDeals branch</span
+                  ><select data-fp-branch>
+                    <option>Clifton Block 5, Karachi</option>
+                    <option>Gulberg III, Lahore</option>
+                    <option>Blue Area, Islamabad</option>
+                  </select></label
+                >
+                <p>Payment is completed at your selected TravelDeals branch.</p>
+              </div>
+              <div class="fp-error" data-fp-error role="alert" hidden></div>
+              <div class="fp-payment-notice">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >info</span
+                ><span
+                  >Please review your booking details and total before
+                  continuing.</span
+                >
+              </div>
+              <label class="fp-insurance-terms"
+                ><input type="checkbox" checked data-fp-terms /><span
+                  >I agree to the
+                  <span data-fp-airline-terms>Emirates</span> Fare Conditions,
+                  Refund Policy, and TravelDeals Privacy Policy.</span
+                ></label
+              >
+              <button
+                class="fp-pay-btn fp-insurance-submit"
+                type="submit"
+                data-fp-pay
+              >
+                Pay securely →
+              </button>
+            </div>
+          </form>
 
           <aside class="fp-summary" aria-label="Booking summary">
             <div class="fp-summary__head">
@@ -204,7 +295,8 @@
                   data-fp-airline-mark
                   role="img"
                   aria-label="Emirates"
-                ><img src="images/airlines/emirates.png" alt="" /></span>
+                  ><img src="images/airlines/emirates.png" alt=""
+                /></span>
                 <div>
                   <span class="fp-summary__eyebrow">BOOKING SUMMARY</span>
                   <h3 class="fp-summary__title" data-fp-flight-title>
@@ -278,9 +370,7 @@
               </div>
               <div class="fp-detail-row">
                 <span>Baggage</span>
-                <span data-fp-baggage-line
-                  >7 kg Cabin + 30 kg Checked</span
-                >
+                <span data-fp-baggage-line>7 kg Cabin + 30 kg Checked</span>
               </div>
               <div class="fp-detail-row">
                 <span>Selected seats</span>
@@ -334,12 +424,16 @@
                   data-fp-airline-mark
                   role="img"
                   aria-label="Emirates"
-                ><img src="images/airlines/emirates.png" alt="" /></span>
+                  ><img src="images/airlines/emirates.png" alt=""
+                /></span>
                 <strong class="fp-summary__title" data-fp-flight-title
                   >Emirates EK 613</strong
                 >
               </div>
-              <a class="fp-summary__edit" data-fp-edit href="flight-booking.html"
+              <a
+                class="fp-summary__edit"
+                data-fp-edit
+                href="flight-booking.html"
                 >Edit</a
               >
             </div>
@@ -408,26 +502,117 @@
             </div>
           </section>
 
-          <form class="fp-card fp-mobile-form fp-anim-enter fp-insurance-card" id="fpMobileForm" data-fp-form="mobile" novalidate>
-  <header class="fp-insurance-head">
-    <div class="fp-insurance-heading"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span><div><h2>02 · Payment method</h2><p>256-bit SSL encrypted checkout. Select Card or Pay at Branch.</p></div></div>
-    <span class="fp-insurance-secure"><span class="material-symbols-outlined" aria-hidden="true">lock</span> SSL Secured</span>
-  </header>
-  <div class="fp-insurance-body">
-    <div class="fp-insurance-methods" role="group" aria-label="Payment method">
-      <button type="button" class="fp-insurance-method is-active" data-fp-method="card" aria-pressed="true"><span class="fp-insurance-method-main"><span class="fp-insurance-icon"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span></span><span class="fp-insurance-copy"><strong>Card</strong><small>Debit / Credit card</small></span></span><span class="fp-insurance-radio" aria-hidden="true"></span></button>
-      <button type="button" class="fp-insurance-method" data-fp-method="branch" aria-pressed="false"><span class="fp-insurance-method-main"><span class="fp-insurance-icon fp-insurance-icon--branch"><span class="material-symbols-outlined" aria-hidden="true">storefront</span></span><span class="fp-insurance-copy"><strong>Paid Branch</strong><small>Select your branch</small></span></span><span class="fp-insurance-radio" aria-hidden="true"></span></button>
-    </div>
-    <div class="fp-insurance-panel fp-insurance-branch" data-fp-method-panel="branch" hidden>
-      <label><span>Select TravelDeals branch</span><select data-fp-branch><option>Clifton Block 5, Karachi</option><option>Gulberg III, Lahore</option><option>Blue Area, Islamabad</option></select></label>
-      <p>Payment is completed at your selected TravelDeals branch.</p>
-    </div>
-    <div class="fp-error" data-fp-error role="alert" hidden></div>
-    <div class="fp-payment-notice"><span class="material-symbols-outlined" aria-hidden="true">info</span><span>Please review your booking details and total before continuing.</span></div>
-    <label class="fp-insurance-terms"><input type="checkbox" checked data-fp-terms><span>I agree to the <span data-fp-airline-terms>Emirates</span> Fare Conditions, Refund Policy, and TravelDeals Privacy Policy.</span></label>
-    <button class="fp-pay-btn fp-insurance-submit" type="submit" data-fp-pay>Pay securely →</button>
-  </div>
-</form>
+          <form
+            class="fp-card fp-mobile-form fp-anim-enter fp-insurance-card"
+            id="fpMobileForm"
+            data-fp-form="mobile"
+            novalidate
+          >
+            <header class="fp-insurance-head">
+              <div class="fp-insurance-heading">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >credit_card</span
+                >
+                <div>
+                  <h2>02 · Payment method</h2>
+                  <p>
+                    256-bit SSL encrypted checkout. Select Card or Pay at
+                    Branch.
+                  </p>
+                </div>
+              </div>
+              <span class="fp-insurance-secure"
+                ><span class="material-symbols-outlined" aria-hidden="true"
+                  >lock</span
+                >
+                SSL Secured</span
+              >
+            </header>
+            <div class="fp-insurance-body">
+              <div
+                class="fp-insurance-methods"
+                role="group"
+                aria-label="Payment method"
+              >
+                <button
+                  type="button"
+                  class="fp-insurance-method is-active"
+                  data-fp-method="card"
+                  aria-pressed="true"
+                >
+                  <span class="fp-insurance-method-main"
+                    ><span class="fp-insurance-icon"
+                      ><span
+                        class="material-symbols-outlined"
+                        aria-hidden="true"
+                        >credit_card</span
+                      ></span
+                    ><span class="fp-insurance-copy"
+                      ><strong>Card</strong
+                      ><small>Debit / Credit card</small></span
+                    ></span
+                  ><span class="fp-insurance-radio" aria-hidden="true"></span>
+                </button>
+                <button
+                  type="button"
+                  class="fp-insurance-method"
+                  data-fp-method="branch"
+                  aria-pressed="false"
+                >
+                  <span class="fp-insurance-method-main"
+                    ><span class="fp-insurance-icon fp-insurance-icon--branch"
+                      ><span
+                        class="material-symbols-outlined"
+                        aria-hidden="true"
+                        >storefront</span
+                      ></span
+                    ><span class="fp-insurance-copy"
+                      ><strong>Paid Branch</strong
+                      ><small>Select your branch</small></span
+                    ></span
+                  ><span class="fp-insurance-radio" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div
+                class="fp-insurance-panel fp-insurance-branch"
+                data-fp-method-panel="branch"
+                hidden
+              >
+                <label
+                  ><span>Select TravelDeals branch</span
+                  ><select data-fp-branch>
+                    <option>Clifton Block 5, Karachi</option>
+                    <option>Gulberg III, Lahore</option>
+                    <option>Blue Area, Islamabad</option>
+                  </select></label
+                >
+                <p>Payment is completed at your selected TravelDeals branch.</p>
+              </div>
+              <div class="fp-error" data-fp-error role="alert" hidden></div>
+              <div class="fp-payment-notice">
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >info</span
+                ><span
+                  >Please review your booking details and total before
+                  continuing.</span
+                >
+              </div>
+              <label class="fp-insurance-terms"
+                ><input type="checkbox" checked data-fp-terms /><span
+                  >I agree to the
+                  <span data-fp-airline-terms>Emirates</span> Fare Conditions,
+                  Refund Policy, and TravelDeals Privacy Policy.</span
+                ></label
+              >
+              <button
+                class="fp-pay-btn fp-insurance-submit"
+                type="submit"
+                data-fp-pay
+              >
+                Pay securely →
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </main>
