@@ -763,7 +763,7 @@
     return true;
   }
 
-  function buildConfirmationUrl(method) {
+  function buildConfirmationUrl(method, branch) {
     const context = state.context;
     const params = new URLSearchParams();
     if (context.hasContext) {
@@ -791,6 +791,7 @@
     }
     const finalTotal = getFinalPrice();
     params.set("paymentMethod", method);
+    if (method === "branch" && branch) params.set("branch", branch);
     params.set("promoCode", state.promoApplied ? state.promoCode : "");
     params.set("discount", String(state.discount));
     params.set("amountPaid", String(finalTotal));
@@ -821,7 +822,7 @@
     }
 
     window.setTimeout(() => {
-      const url = buildConfirmationUrl(method);
+      const url = buildConfirmationUrl(method, form.querySelector("[data-fp-branch]")?.value);
       const finalTotal = getFinalPrice();
       sessionStorage.setItem("travelDealsPaymentAttempt", "complete");
       const completeEvent = new CustomEvent("flight-payment-complete", {

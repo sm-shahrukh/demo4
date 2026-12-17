@@ -1,41 +1,1204 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare flights, fares and packages with TravelDeals.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare flights and fares with TravelDeals.">
   <title>Flight Listing | TravelDeals</title>
   <link rel="icon" href="images/favicon.ico">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/flight-shared.css" rel="stylesheet"><link href="components/header.css?v=20261216-auth-1" rel="stylesheet"><link href="components/footer.css" rel="stylesheet"><link href="css/flight-listing-new.css" rel="stylesheet">
-  <script src="components/include.js?v=20261216-auth-1" defer></script><script src="js/flight-listing-new.js" defer></script><script src="js/flight-listing-design.js" defer></script><script src="js/flight-listing-drawer.js" defer></script><script src="js/flight-listing-search.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="js/flight-listing-tailwind.js"></script>
+  <script src="js/flight-listing-reference-config.js?v=20261217-1"></script>
+  <link href="css/flight-shared.css" rel="stylesheet">
+  <link href="components/header.css?v=20261216-auth-1" rel="stylesheet">
+  <link href="components/footer.css" rel="stylesheet">
+  <link href="css/flight-listing-reference.css?v=20261217-3" rel="stylesheet">
+  <script src="components/include.js?v=20261216-auth-1" defer></script>
+  <script src="js/flight-listing-reference.js" defer></script>
+  <script src="js/flight-listing-reference-integration.js" defer></script>
+<link href="css/flight-flow-alignment.css?v=20261217-1" rel="stylesheet">
 </head>
-<body class="td-flight-page">
-  <a class="visually-hidden-focusable" href="#flightResults">Skip to flight results</a>
-  <div data-component="header"></div><div data-component="mobile-navigation"></div>
-  <section class="listing-hero">
-    <svg class="hero-route" viewBox="0 0 500 180" aria-hidden="true"><path id="heroRoute" d="M10 160 Q250 -30 485 65"/><circle cx="485" cy="65" r="5"/><text><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#heroRoute"/></animateMotion>✈</text></svg>
-    <div class="listing-container">
-      <div class="hero-heading"><div><span class="eyebrow" id="route-label">● LIVE FARES · ISLAMABAD (ISB) TO DUBAI (DXB)</span><h1>Available Flights</h1></div><div class="hero-meta"><span id="date-label">24 NOV – 01 DEC 2026</span><small>Round-trip · One-way · Multi-city · All Taxes Included</small></div></div>
-      <form id="listing-search" class="search-box"><div class="search-inner">
-        <div class="search-toolbar"><div class="pill-group trip-options" role="group" aria-label="Trip type"><button type="button" class="active" data-trip="all">All Trips (4)</button><button type="button" data-trip="roundtrip">Round-trip</button><button type="button" data-trip="oneway">One-way</button><button type="button" data-trip="multicity">Multi-city</button></div><div class="toolbar-end"><div class="pill-group" role="group" aria-label="Sort flights"><button type="button" class="active" data-sort="best">Best</button><button type="button" data-sort="cheapest">Cheapest</button><button type="button" data-sort="fastest">Fastest</button></div><button type="button" class="mobile-search-toggle" aria-expanded="false" aria-controls="search-fields"><i class="bi bi-search"></i> Search</button><button type="button" class="filter-toggle" aria-expanded="false" aria-controls="filter-fields"><i class="bi bi-sliders"></i> Filters <i class="bi bi-chevron-down"></i></button></div></div>
-        <div id="search-fields" class="search-fields"><div class="city-field"><i class="bi bi-airplane-engines"></i><input name="from" aria-label="From" value="Islamabad (ISB)" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" required><button type="button" class="city-toggle" aria-label="Choose origin city"><i class="bi bi-chevron-down"></i></button><div class="city-dropdown" role="listbox" hidden></div></div><button class="swap" type="button" aria-label="Swap airports"><i class="bi bi-arrow-left-right"></i></button><div class="city-field"><i class="bi bi-geo-alt"></i><input name="to" aria-label="To" value="Dubai (DXB)" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" required><button type="button" class="city-toggle" aria-label="Choose destination city"><i class="bi bi-chevron-down"></i></button><div class="city-dropdown" role="listbox" hidden></div></div><label><i class="bi bi-calendar3"></i><input name="depart" aria-label="Departure date" type="date" value="2026-11-24" required></label><label class="return-field"><i class="bi bi-calendar3"></i><input name="return" aria-label="Return date" type="date" value="2026-12-01"></label><label><i class="bi bi-person"></i><input name="travelers" aria-label="Travelers" type="number" min="1" max="9" value="1"></label><button class="search-submit" type="submit"><i class="bi bi-search"></i> Search</button></div>
-        <div class="multicity-fields" hidden>
-          <div class="multicity-row"><span>LEG 1</span><div class="city-field"><i class="bi bi-airplane-engines"></i><input aria-label="Leg 1 origin" value="Islamabad (ISB)" autocomplete="off" role="combobox" aria-expanded="false"><button class="city-toggle" type="button" aria-label="Choose leg 1 origin"><i class="bi bi-chevron-down"></i></button><div class="city-dropdown" role="listbox" hidden></div></div><i class="bi bi-arrow-right"></i><div class="city-field"><i class="bi bi-geo-alt"></i><input aria-label="Leg 1 destination" value="Dubai (DXB)" autocomplete="off" role="combobox" aria-expanded="false"><button class="city-toggle" type="button" aria-label="Choose leg 1 destination"><i class="bi bi-chevron-down"></i></button><div class="city-dropdown" role="listbox" hidden></div></div><label><i class="bi bi-calendar3"></i><input aria-label="Leg 1 date" type="date" value="2026-11-24"></label></div>
-          <div class="multicity-row"><span>LEG 2</span><div class="city-field"><i class="bi bi-airplane-engines"></i><input aria-label="Leg 2 origin" value="Dubai (DXB)" autocomplete="off" role="combobox" aria-expanded="false"><button class="city-toggle" type="button" aria-label="Choose leg 2 origin"><i class="bi bi-chevron-down"></i></button><div class="city-dropdown" role="listbox" hidden></div></div><i class="bi bi-arrow-right"></i><div class="city-field"><i class="bi bi-geo-alt"></i><input aria-label="Leg 2 destination" value="Doha (DOH)" autocomplete="off" role="combobox" aria-expanded="false"><button class="city-toggle" type="button" aria-label="Choose leg 2 destination"><i class="bi bi-chevron-down"></i></button><div class="city-dropdown" role="listbox" hidden></div></div><label><i class="bi bi-calendar3"></i><input aria-label="Leg 2 date" type="date" value="2026-11-27"></label></div>
-          <div class="multicity-row"><span>LEG 3</span><div class="city-field"><i class="bi bi-airplane-engines"></i><input aria-label="Leg 3 origin" value="Doha (DOH)" autocomplete="off" role="combobox" aria-expanded="false"><button class="city-toggle" type="button" aria-label="Choose leg 3 origin"><i class="bi bi-chevron-down"></i></button><div class="city-dropdown" role="listbox" hidden></div></div><i class="bi bi-arrow-right"></i><div class="city-field"><i class="bi bi-geo-alt"></i><input aria-label="Leg 3 destination" value="Istanbul (IST)" autocomplete="off" role="combobox" aria-expanded="false"><button class="city-toggle" type="button" aria-label="Choose leg 3 destination"><i class="bi bi-chevron-down"></i></button><div class="city-dropdown" role="listbox" hidden></div></div><label><i class="bi bi-calendar3"></i><input aria-label="Leg 3 date" type="date" value="2026-11-30"></label><button class="search-submit" type="submit"><i class="bi bi-search"></i> Search Multi-city</button></div>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div data-component="header"></div>
+  <div data-component="mobile-navigation"></div>
+  <div class="flight-reference-desktop">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+
+    <!-- Signature Navy-to-Cobalt Search Banner with Title Above 3-Mode Search Form -->
+    <section class="bg-gradient-to-br from-logo-navy via-logo-navy to-logo-cobalt border-b border-light-outline-variant pt-5 pb-10 relative z-30">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <svg class="w-full h-full opacity-40" viewBox="0 0 1280 200" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g class="anim-radar-sweep" opacity="0.35">
+            <circle cx="1160" cy="54" r="62" stroke="#93C5FD" stroke-width="1" stroke-dasharray="5 7"></circle>
+            <circle cx="1160" cy="54" r="38" stroke="#F5B700" stroke-width="1" stroke-dasharray="3 8"></circle>
+          </g>
+          <path id="hdr-arc" d="M-30 160 Q 460 10, 960 95 T 1310 38" stroke="#F5B700" stroke-width="1.6" class="anim-arc"></path>
+          <circle cx="960" cy="95" r="8" fill="#F5B700" fill-opacity="0.3" class="anim-dot"></circle>
+          <circle cx="960" cy="95" r="3.5" fill="#F5B700"></circle>
+          <g><path d="M9 0 L3 -1.6 L-1.4 -6.8 L-3 -6.8 L-0.9 -1.2 L-5.2 -1 L-7.4 -3 L-8.8 -3 L-7.4 0 L-8.8 3 L-7.4 3 L-5.2 1 L-0.9 1.2 L-3 6.8 L-1.4 6.8 L3 1.6 Z" fill="#F5B700"></path><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#hdr-arc"></mpath></animateMotion></g>
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-3.5 relative z-10">
+        <!-- Title Row Above Form (Matches Other TravelDeals Pages) -->
+        <div class="flex flex-wrap items-end justify-between gap-3 anim-enter">
+          <div>
+            <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-logo-gold">
+              <span class="w-2 h-2 rounded-full bg-logo-gold anim-beacon"></span>
+              <span id="banner-eyebrow">LIVE FARES · ISLAMABAD (ISB) TO DUBAI (DXB)</span>
+            </span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-white mt-0.5 leading-tight">Available Flights</h1>
+          </div>
+          <div class="text-right hidden sm:block">
+            <span id="banner-dates" class="block font-mono text-mono-sm text-logo-gold">24 NOV – 01 DEC 2026</span>
+            <span id="banner-meta" class="font-body text-body-sm text-white/80">Round-trip · One-way · Multi-city · All Taxes Included</span>
+          </div>
         </div>
-        </div><div id="filter-fields" class="filter-fields" hidden>
-          <div class="desktop-filters"><fieldset><legend>Stops</legend><div class="filter-choices"><label><input type="checkbox" data-stop="direct" checked> Non-stop</label><label><input type="checkbox" data-stop="one-stop" checked> 1 Stop</label><label><input type="checkbox" data-stop="multi-leg" checked> Multi-leg</label></div></fieldset><fieldset><legend>Airlines</legend><div class="filter-choices"><label><input type="checkbox" data-airline="emirates" checked> Emirates</label><label><input type="checkbox" data-airline="flydubai" checked> flydubai</label><label><input type="checkbox" data-airline="qatar" checked> Qatar</label><label><input type="checkbox" data-airline="saudia" checked> Saudia</label></div></fieldset><fieldset><legend>Departure Window</legend><div class="filter-choices"><button type="button" class="window-button active" data-window="morning" aria-pressed="true"><i class="bi bi-sun"></i> Morning</button><button type="button" class="window-button" data-window="afternoon" aria-pressed="false"><i class="bi bi-cloud-sun"></i> Afternoon</button></div></fieldset><fieldset><legend>Baggage &amp; Max Budget</legend><div class="budget-info"><span><i class="bi bi-suitcase-lg"></i> 20–35 kg</span><span>Max PKR 250k</span></div><button type="button" class="collapse-filters">Done &amp; Collapse</button></fieldset></div>
-          <div class="mobile-filters"><div><strong>Quick Filters</strong><button type="button" class="collapse-filters">Close</button></div><div class="filter-choices"><label><input type="checkbox" data-quick="direct" checked> Non-stop</label><label><input type="checkbox" data-quick="bag" checked> 30 kg+ Bag</label></div></div>
-          <select name="stops" hidden><option value="all">Any stops</option></select><select name="airline" hidden><option value="all">All airlines</option></select><select name="price" hidden><option value="0">Any price</option></select>
+
+        <!-- Unified 3-Mode Single-Line Search Form -->
+        <form onsubmit="event.preventDefault(); runInlineSearch();" class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant shadow-lg px-4 py-3 flex flex-col gap-2.5 anim-enter" style="animation-delay: 80ms">
+          <!-- Trip Mode Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1 bg-ice-mist p-1 rounded-full border border-light-outline-variant" role="group" aria-label="Trip type">
+              <button type="button" onclick="setTripMode(&#39;all&#39;,this)" class="tfilter px-3.5 py-1 rounded-full bg-logo-navy text-light-on-primary font-label text-label-sm whitespace-nowrap text-center transition-colors">All Trips (4)</button>
+              <button type="button" onclick="setTripMode(&#39;roundtrip&#39;,this)" class="tfilter px-3.5 py-1 rounded-full text-logo-navy hover:bg-ice-tint font-label text-label-sm whitespace-nowrap text-center transition-colors">Round-trip</button>
+              <button type="button" onclick="setTripMode(&#39;oneway&#39;,this)" class="tfilter px-3.5 py-1 rounded-full text-logo-navy hover:bg-ice-tint font-label text-label-sm whitespace-nowrap text-center transition-colors">One-way</button>
+              <button type="button" onclick="setTripMode(&#39;multicity&#39;,this)" class="tfilter px-3.5 py-1 rounded-full text-logo-navy hover:bg-ice-tint font-label text-label-sm whitespace-nowrap text-center transition-colors">Multi-city</button>
+            </div>
+            <span class="hidden md:inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-sm text-logo-cobalt">verified</span>
+              <span>Instant PKR fares · All taxes included</span>
+            </span>
+          </div>
+
+          <!-- Row 2A: Round-trip / One-way / All Trips Single-Line Search Bar -->
+          <div id="inline-standard-search" class="pt-2.5 border-t border-light-outline-variant flex items-center gap-2 anim-tab">
+            <div class="relative flex-1 min-w-0" data-city-wrap="sf-from">
+              <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-2 focus-within:border-logo-cobalt transition-colors">
+                <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_takeoff</span>
+                <input id="sf-from" type="text" value="Islamabad (ISB)" autocomplete="off" onfocus="openCityDropdown(&#39;sf-from&#39;)" oninput="filterCityDropdown(&#39;sf-from&#39;, this.value)" aria-label="Origin city" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                <button type="button" onclick="toggleCityDropdown(&#39;sf-from&#39;)" aria-label="Choose origin city" class="text-light-on-surface-variant hover:text-logo-cobalt shrink-0"><span class="material-symbols-outlined text-title-sm">expand_more</span></button>
+              </div>
+              <div id="dd-sf-from" hidden class="city-dd absolute left-0 top-full mt-1.5 w-72 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1.5 z-50 anim-tab"></div>
+            </div>
+            <button type="button" onclick="swapAirports()" aria-label="Swap airports" class="w-8 h-8 rounded-full bg-ice-tint hover:bg-logo-navy hover:text-light-on-primary text-logo-cobalt flex items-center justify-center shrink-0 transition-colors"><span class="material-symbols-outlined text-title-sm">swap_horiz</span></button>
+            <div class="relative flex-1 min-w-0" data-city-wrap="sf-to">
+              <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-2 focus-within:border-logo-cobalt transition-colors">
+                <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_land</span>
+                <input id="sf-to" type="text" value="Dubai (DXB)" autocomplete="off" onfocus="openCityDropdown(&#39;sf-to&#39;)" oninput="filterCityDropdown(&#39;sf-to&#39;, this.value)" aria-label="Destination city" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                <button type="button" onclick="toggleCityDropdown(&#39;sf-to&#39;)" aria-label="Choose destination city" class="text-light-on-surface-variant hover:text-logo-cobalt shrink-0"><span class="material-symbols-outlined text-title-sm">expand_more</span></button>
+              </div>
+              <div id="dd-sf-to" hidden class="city-dd absolute left-0 top-full mt-1.5 w-72 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1.5 z-50 anim-tab"></div>
+            </div>
+            <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-2 w-32 shrink-0">
+              <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">calendar_today</span>
+              <input id="sf-depart" type="text" value="24 Nov" aria-label="Departure date" class="w-full bg-transparent border-0 p-0 text-body-sm font-mono text-logo-navy focus:ring-0">
+            </div>
+            <div id="sf-return-wrap" class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-2 w-32 shrink-0">
+              <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">event</span>
+              <input id="sf-return" type="text" value="01 Dec" aria-label="Return date" class="w-full bg-transparent border-0 p-0 text-body-sm font-mono text-logo-navy focus:ring-0">
+            </div>
+            <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-2 w-36 shrink-0">
+              <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">person</span>
+              <input id="sf-pax" type="text" value="1 Adult · Eco" aria-label="Travellers and cabin" class="w-full bg-transparent border-0 p-0 text-body-sm font-body text-logo-navy focus:ring-0">
+            </div>
+            <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-logo-gold hover:bg-light-tertiary-container text-logo-navy font-label text-label-md shrink-0 shadow-sm hover:-translate-y-0.5 transition-all">
+              <span class="material-symbols-outlined text-title-sm">search</span><span>Search</span>
+            </button>
+          </div>
+
+          <!-- Row 2B: Multi-City 3-Leg Search Form with City Dropdowns (Shown when Multi-city is selected) -->
+          <div id="inline-multicity-search" hidden class="pt-2.5 border-t border-light-outline-variant flex flex-col gap-2 anim-tab">
+            <!-- Leg 1 -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-1 rounded-lg bg-logo-navy text-logo-gold font-mono text-mono-sm font-bold shrink-0">FLIGHT 1</span>
+              <div class="relative flex-1 min-w-[160px]" data-city-wrap="mc-1-from">
+                <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 focus-within:border-logo-cobalt">
+                  <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_takeoff</span>
+                  <input id="mc-1-from" type="text" value="Islamabad (ISB)" autocomplete="off" onfocus="openCityDropdown(&#39;mc-1-from&#39;)" oninput="filterCityDropdown(&#39;mc-1-from&#39;, this.value)" aria-label="Flight 1 origin" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                  <button type="button" onclick="toggleCityDropdown(&#39;mc-1-from&#39;)" aria-label="Choose Flight 1 origin" class="text-light-on-surface-variant hover:text-logo-cobalt shrink-0"><span class="material-symbols-outlined text-title-sm">expand_more</span></button>
+                </div>
+                <div id="dd-mc-1-from" hidden class="city-dd absolute left-0 top-full mt-1.5 w-72 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1.5 z-50 anim-tab"></div>
+              </div>
+              <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">arrow_forward</span>
+              <div class="relative flex-1 min-w-[160px]" data-city-wrap="mc-1-to">
+                <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 focus-within:border-logo-cobalt">
+                  <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_land</span>
+                  <input id="mc-1-to" type="text" value="Dubai (DXB)" autocomplete="off" onfocus="openCityDropdown(&#39;mc-1-to&#39;)" oninput="filterCityDropdown(&#39;mc-1-to&#39;, this.value)" aria-label="Flight 1 destination" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                  <button type="button" onclick="toggleCityDropdown(&#39;mc-1-to&#39;)" aria-label="Choose Flight 1 destination" class="text-light-on-surface-variant hover:text-logo-cobalt shrink-0"><span class="material-symbols-outlined text-title-sm">expand_more</span></button>
+                </div>
+                <div id="dd-mc-1-to" hidden class="city-dd absolute left-0 top-full mt-1.5 w-72 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1.5 z-50 anim-tab"></div>
+              </div>
+              <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 w-32 shrink-0">
+                <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">calendar_today</span>
+                <input id="mc-1-date" type="text" value="24 Nov" aria-label="Flight 1 date" class="w-full bg-transparent border-0 p-0 text-body-sm font-mono text-logo-navy focus:ring-0">
+              </div>
+            </div>
+
+            <!-- Leg 2 -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-1 rounded-lg bg-logo-navy text-logo-gold font-mono text-mono-sm font-bold shrink-0">FLIGHT 2</span>
+              <div class="relative flex-1 min-w-[160px]" data-city-wrap="mc-2-from">
+                <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 focus-within:border-logo-cobalt">
+                  <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_takeoff</span>
+                  <input id="mc-2-from" type="text" value="Dubai (DXB)" autocomplete="off" onfocus="openCityDropdown(&#39;mc-2-from&#39;)" oninput="filterCityDropdown(&#39;mc-2-from&#39;, this.value)" aria-label="Flight 2 origin" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                  <button type="button" onclick="toggleCityDropdown(&#39;mc-2-from&#39;)" aria-label="Choose Flight 2 origin" class="text-light-on-surface-variant hover:text-logo-cobalt shrink-0"><span class="material-symbols-outlined text-title-sm">expand_more</span></button>
+                </div>
+                <div id="dd-mc-2-from" hidden class="city-dd absolute left-0 top-full mt-1.5 w-72 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1.5 z-50 anim-tab"></div>
+              </div>
+              <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">arrow_forward</span>
+              <div class="relative flex-1 min-w-[160px]" data-city-wrap="mc-2-to">
+                <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 focus-within:border-logo-cobalt">
+                  <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_land</span>
+                  <input id="mc-2-to" type="text" value="Doha (DOH)" autocomplete="off" onfocus="openCityDropdown(&#39;mc-2-to&#39;)" oninput="filterCityDropdown(&#39;mc-2-to&#39;, this.value)" aria-label="Flight 2 destination" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                  <button type="button" onclick="toggleCityDropdown(&#39;mc-2-to&#39;)" aria-label="Choose Flight 2 destination" class="text-light-on-surface-variant hover:text-logo-cobalt shrink-0"><span class="material-symbols-outlined text-title-sm">expand_more</span></button>
+                </div>
+                <div id="dd-mc-2-to" hidden class="city-dd absolute left-0 top-full mt-1.5 w-72 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1.5 z-50 anim-tab"></div>
+              </div>
+              <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 w-32 shrink-0">
+                <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">calendar_today</span>
+                <input id="mc-2-date" type="text" value="27 Nov" aria-label="Flight 2 date" class="w-full bg-transparent border-0 p-0 text-body-sm font-mono text-logo-navy focus:ring-0">
+              </div>
+            </div>
+
+            <!-- Leg 3 + Search Button -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-1 rounded-lg bg-logo-navy text-logo-gold font-mono text-mono-sm font-bold shrink-0">FLIGHT 3</span>
+              <div class="relative flex-1 min-w-[160px]" data-city-wrap="mc-3-from">
+                <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 focus-within:border-logo-cobalt">
+                  <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_takeoff</span>
+                  <input id="mc-3-from" type="text" value="Doha (DOH)" autocomplete="off" onfocus="openCityDropdown(&#39;mc-3-from&#39;)" oninput="filterCityDropdown(&#39;mc-3-from&#39;, this.value)" aria-label="Flight 3 origin" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                  <button type="button" onclick="toggleCityDropdown(&#39;mc-3-from&#39;)" aria-label="Choose Flight 3 origin" class="text-light-on-surface-variant hover:text-logo-cobalt shrink-0"><span class="material-symbols-outlined text-title-sm">expand_more</span></button>
+                </div>
+                <div id="dd-mc-3-from" hidden class="city-dd absolute left-0 top-full mt-1.5 w-72 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1.5 z-50 anim-tab"></div>
+              </div>
+              <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">arrow_forward</span>
+              <div class="relative flex-1 min-w-[160px]" data-city-wrap="mc-3-to">
+                <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 focus-within:border-logo-cobalt">
+                  <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_land</span>
+                  <input id="mc-3-to" type="text" value="Istanbul (IST)" autocomplete="off" onfocus="openCityDropdown(&#39;mc-3-to&#39;)" oninput="filterCityDropdown(&#39;mc-3-to&#39;, this.value)" aria-label="Flight 3 destination" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                  <button type="button" onclick="toggleCityDropdown(&#39;mc-3-to&#39;)" aria-label="Choose Flight 3 destination" class="text-light-on-surface-variant hover:text-logo-cobalt shrink-0"><span class="material-symbols-outlined text-title-sm">expand_more</span></button>
+                </div>
+                <div id="dd-mc-3-to" hidden class="city-dd absolute left-0 top-full mt-1.5 w-72 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1.5 z-50 anim-tab"></div>
+              </div>
+              <div class="flex items-center gap-2 bg-ice-mist border border-light-outline-variant rounded-xl px-3 py-1.5 w-32 shrink-0">
+                <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">calendar_today</span>
+                <input id="mc-3-date" type="text" value="30 Nov" aria-label="Flight 3 date" class="w-full bg-transparent border-0 p-0 text-body-sm font-mono text-logo-navy focus:ring-0">
+              </div>
+              <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-1.5 rounded-xl bg-logo-gold hover:bg-light-tertiary-container text-logo-navy font-label text-label-md shrink-0 shadow-sm hover:-translate-y-0.5 transition-all">
+                <span class="material-symbols-outlined text-title-sm">search</span><span>Search Multi-city</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Single-Row Filter & Sorting Toolbar Straddling Half-Blue / Half-White Seam -->
+    <div class="max-w-7xl w-full mx-auto px-gutter-lg -mt-6 relative z-30">
+      <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-md px-4 py-2.5 flex items-center justify-between gap-3 anim-enter" style="animation-delay: 120ms">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="filter-toggle-btn" onclick="toggleFilters()" aria-expanded="false" aria-controls="filter-panel" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-logo-cobalt bg-ice-tint hover:bg-logo-navy hover:text-light-on-primary text-logo-navy font-label text-label-sm transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-sm">tune</span>
+            <span>Filters</span>
+            <span id="filter-count-badge" class="px-1.5 py-0.5 rounded-full bg-logo-navy text-logo-gold font-mono text-mono-sm leading-none">4</span>
+            <span id="filter-chevron" class="material-symbols-outlined text-title-sm transition-transform duration-200">expand_more</span>
+          </button>
+
+          <!-- Applied Filters in Row -->
+          <div id="applied-filters-row" class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="removeAppliedFilter(this)" class="applied-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant hover:border-logo-cobalt text-logo-navy font-label text-label-sm transition-colors"><span>Non-stop</span><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant">close</span></button>
+            <button type="button" onclick="removeAppliedFilter(this)" class="applied-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant hover:border-logo-cobalt text-logo-navy font-label text-label-sm transition-colors"><span>Morning</span><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant">close</span></button>
+            <button type="button" onclick="removeAppliedFilter(this)" class="applied-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant hover:border-logo-cobalt text-logo-navy font-label text-label-sm transition-colors"><span>20–35 kg</span><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant">close</span></button>
+            <button type="button" onclick="removeAppliedFilter(this)" class="applied-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ice-mist border border-light-outline-variant hover:border-logo-cobalt text-logo-navy font-label text-label-sm transition-colors"><span>Max PKR 250k</span><span class="material-symbols-outlined text-title-sm text-light-on-surface-variant">close</span></button>
+            <button type="button" id="reset-filters-btn" onclick="resetAppliedFilters()" hidden class="text-label-sm font-label text-logo-cobalt hover:underline px-1.5">Reset</button>
+          </div>
         </div>
-      </form>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-body-sm text-light-on-surface-variant hidden sm:inline">Sort by:</span>
+          <div class="flex items-center gap-1 bg-ice-mist p-1 rounded-full border border-light-outline-variant">
+            <button type="button" onclick="sortFlights(&#39;recommended&#39;,this)" class="sbtn px-3.5 py-1 rounded-full bg-logo-navy text-light-on-primary font-label text-label-sm transition-colors">Best</button>
+            <button type="button" onclick="sortFlights(&#39;cheapest&#39;,this)" class="sbtn px-3.5 py-1 rounded-full text-logo-navy hover:bg-ice-tint font-label text-label-sm transition-colors">Cheapest</button>
+            <button type="button" onclick="sortFlights(&#39;fastest&#39;,this)" class="sbtn px-3.5 py-1 rounded-full text-logo-navy hover:bg-ice-tint font-label text-label-sm transition-colors">Fastest</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expandable Filter Panel (Collapsed by Default) -->
+      <div id="filter-panel" class="filter-collapse mt-2">
+        <div>
+          <div class="bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant shadow-lg p-4 grid grid-cols-4 gap-4 text-body-sm">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block mb-2">Stops</span>
+              <div class="flex flex-wrap gap-1.5">
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant cursor-pointer"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>Non-stop</span></label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant cursor-pointer"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>1 Stop</span></label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant cursor-pointer"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>Multi-leg</span></label>
+              </div>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block mb-2">Airlines</span>
+              <div class="flex flex-wrap gap-1.5">
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant cursor-pointer"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>Emirates</span></label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant cursor-pointer"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>flydubai</span></label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant cursor-pointer"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>Qatar</span></label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant cursor-pointer"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>Saudia</span></label>
+              </div>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block mb-2">Departure Window</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-logo-navy text-light-on-primary font-label text-label-sm"><span class="material-symbols-outlined text-title-sm">wb_sunny</span>Morning</button>
+                <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant text-logo-navy font-label text-label-sm"><span class="material-symbols-outlined text-title-sm">partly_cloudy_day</span>Afternoon</button>
+              </div>
+            </div>
+            <div class="flex flex-col justify-between">
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant block mb-1.5">Baggage &amp; Max Budget</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ice-mist border border-light-outline-variant text-logo-navy"><span class="material-symbols-outlined text-title-sm text-logo-cobalt">luggage</span>20–35 kg</span>
+                  <span class="font-mono text-mono-sm text-logo-cobalt">Max PKR 250k</span>
+                </div>
+              </div>
+              <div class="flex justify-end mt-2">
+                <button type="button" onclick="toggleFilters()" class="text-label-sm font-label text-logo-cobalt hover:underline">Done &amp; Collapse</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
-  <main class="listing-container listing-main" id="flightResults"><div class="row g-4"><section class="col-lg-8"><div class="results-heading"><span><strong id="results-count">4 itineraries</strong> found · Click any flight to inspect itinerary, fare rules &amp; packages <span id="results-dates" hidden></span></span><span class="mono"><i class="bi bi-shield-check"></i> All taxes included</span></div><div id="flight-list" class="flight-list"></div><div id="empty-results" class="empty-results" hidden>No flights match these filters. Try changing your filters.</div></section>
-    <aside class="col-lg-4 listing-aside"><div class="offer offer-khaadi"><span class="mono">PARTNER OFFER · KHAADI</span><h2>Khaadi Resort &amp; Travel Edit</h2><p>Breathable lawn, stoles &amp; Pret essentials for your Dubai getaway. Enjoy <strong>20% off</strong> with your TravelDeals e-ticket.</p><div class="offer-bottom"><span class="mono">CODE: TD20KHAADI</span><span class="brand-tile">K</span></div></div><div class="offer offer-j"><span class="mono">DUTY-FREE · J.</span><h2>J. Fragrances &amp; Signature Kurtas</h2><p>Complimentary 15ml Oud travel atomizer on airport lounge &amp; online gift set orders above PKR 12,000.</p><div class="offer-bottom"><span class="mono">LOUNGE EXCLUSIVE</span><span class="brand-tile">J.</span></div></div><div class="offer fare-pulse"><div class="pulse-title"><h2><i class="bi bi-graph-up-arrow"></i> ISB → DXB Fare Pulse</h2><span class="mono">LIVE</span></div><p>23–24 Nov shows the lowest 7-day average at <strong>PKR 79,900</strong>. Morning departures fill 28% faster.</p><div class="pulse-days"><span>22 Nov<strong>81.2k</strong></span><span class="selected">24 Nov<strong>79.9k</strong></span><span>25 Nov<strong>82.3k</strong></span><span>26 Nov<strong>85.4k</strong></span></div><div class="offer-bottom">♧ Standard Cabin: 7 kg <span class="mono">1-Click Inspect</span></div></div></aside></div></main>
+
+    <!-- Main Listing Grid: Flight Results (8 Cols) + Slim Ads & Travel Widget (4 Cols) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-6 grid grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left 8 Cols: Larger, Scannable Flight Cards -->
+      <section class="col-span-12 lg:col-span-8 flex flex-col gap-4" aria-label="Available flights">
+        <div class="flex items-center justify-between px-1">
+          <p class="font-body text-body-md text-light-on-surface-variant"><strong id="results-count" class="text-logo-navy font-title">4 itineraries</strong> found · Click any flight to inspect itinerary, fare rules &amp; packages</p>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-logo-cobalt"><span class="material-symbols-outlined text-title-sm">verified_user</span>All taxes included</span>
+        </div>
+
+        <div id="flight-cards-list" class="flex flex-col gap-4">
+          <!-- Card 1: ONE WAY — Emirates EK 613 -->
+          <article id="card-ek" data-trip="oneway" data-price="84500" data-duration="220" data-rank="1" onclick="openDrawer(&#39;ek&#39;)" class="flight-card cursor-pointer bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant overflow-hidden shadow-sm hover:shadow-lg hover:border-logo-cobalt hover:-translate-y-0.5 transition-all duration-200 anim-enter">
+            <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-5 py-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <svg viewBox="0 0 40 40" class="w-10 h-10 rounded-xl bg-white p-0.5 shadow-sm shrink-0" aria-label="Emirates">
+                  <rect width="40" height="40" rx="9" fill="#D71921"></rect>
+                  <path d="M5 10 H35 V15 H5 Z" fill="#00732F" opacity="0.9"></path>
+                  <path d="M5 25 H35 V30 H5 Z" fill="#111827" opacity="0.9"></path>
+                  <path d="M10 21 C13 15, 19 14, 29 15 C24 17, 23 20, 28 22 C22 22, 18 19, 15 22 C13 23, 11 22, 10 21 Z" fill="#FFFFFF"></path>
+                  <text x="20" y="36" text-anchor="middle" font-family="Sora,sans-serif" font-size="7" font-weight="700" fill="#F5B700">EK</text>
+                </svg>
+                <div>
+                  <strong class="font-title text-title-md text-white block leading-tight">Emirates · EK 613</strong>
+                  <span class="text-body-sm text-white/80">Boeing 777-300ER · Economy Saver</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-white font-label text-label-sm">One-way · Non-stop</span>
+                <span class="px-2.5 py-1 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm font-bold">Best Value</span>
+                <strong class="font-headline text-title-lg text-white pl-3 border-l border-white/25">24 Nov 2026</strong>
+              </div>
+            </div>
+            <div class="p-5 flex items-stretch justify-between gap-6">
+              <div class="flex-1 flex flex-col justify-center">
+                <div class="flex items-center justify-between gap-6">
+                  <div class="min-w-[110px]">
+                    <strong class="block font-headline text-headline-lg text-logo-navy tabular-nums leading-none">08:30</strong>
+                    <span class="block font-title text-title-sm text-logo-navy mt-1">ISB</span>
+                    <span class="text-body-sm text-light-on-surface-variant">Islamabad · T1</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center">
+                    <span class="font-mono text-mono-sm text-logo-cobalt font-bold">3h 40m</span>
+                    <svg viewBox="0 0 200 22" class="w-full max-w-[220px] h-5 my-0.5" fill="none" aria-hidden="true">
+                      <path id="ek-arc" d="M8 11 Q 100 3, 192 11" stroke="#1D4ED8" stroke-width="1.8" class="anim-arc"></path>
+                      <circle cx="8" cy="11" r="3.5" fill="#0A2147"></circle><circle cx="192" cy="11" r="3.5" fill="#F5B700"></circle>
+                      <g><path d="M10 0 L4 -1.6 L-1.5 -7 L-3.2 -7 L-0.8 -1.4 L-5.5 -1.1 L-7.5 -3.4 L-9 -3.4 L-7.4 0 L-9 3.4 L-7.5 3.4 L-5.5 1.1 L-0.8 1.4 L-3.2 7 L-1.5 7 L4 1.6 Z" fill="#0A2147"></path><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#ek-arc"></mpath></animateMotion></g>
+                    </svg>
+                    <div class="flex items-center gap-3 text-body-sm text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-sm text-logo-cobalt">luggage</span>30 kg</span>
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-sm text-logo-cobalt">restaurant</span>Hot Meal</span>
+                    </div>
+                  </div>
+                  <div class="min-w-[110px] text-right">
+                    <strong class="block font-headline text-headline-lg text-logo-navy tabular-nums leading-none">11:10</strong>
+                    <span class="block font-title text-title-sm text-logo-navy mt-1">DXB</span>
+                    <span class="text-body-sm text-light-on-surface-variant">Dubai · Terminal 3</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pl-5 border-l border-light-outline-variant flex flex-col justify-center items-end text-right shrink-0">
+                <span class="text-body-sm text-light-on-surface-variant block">Total fare</span>
+                <strong class="block font-headline text-headline-md text-logo-navy tabular-nums">PKR 84,500</strong>
+                <button type="button" onclick="event.stopPropagation(); openDrawer(&#39;ek&#39;)" class="mt-2 inline-flex items-center gap-1 px-4 py-2 rounded-full bg-logo-navy hover:bg-logo-cobalt text-light-on-primary font-label text-label-sm transition-colors"><span>View Details</span><span class="material-symbols-outlined text-title-sm">arrow_forward</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: ROUND TRIP — flydubai FZ 338 + Qatar Airways QR 632 (Standardized Card Structure) -->
+          <article id="card-rt" data-trip="roundtrip" data-price="147800" data-duration="380" data-rank="2" onclick="openDrawer(&#39;rt&#39;)" class="flight-card cursor-pointer bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant overflow-hidden shadow-sm hover:shadow-lg hover:border-logo-cobalt hover:-translate-y-0.5 transition-all duration-200 anim-enter">
+            <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-5 py-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="flex -space-x-2 shrink-0">
+                  <svg viewBox="0 0 36 36" class="w-9 h-9 rounded-xl bg-white p-0.5 shadow-sm ring-1 ring-white/40" aria-label="flydubai">
+                    <rect width="36" height="36" rx="8" fill="#0073CF"></rect>
+                    <path d="M6 25 C12 19, 20 12, 30 9 C24 16, 20 22, 16 26 Z" fill="#F58220"></path>
+                    <text x="18" y="33" text-anchor="middle" font-family="Sora,sans-serif" font-size="7" font-weight="700" fill="#FFFFFF">FZ</text>
+                  </svg>
+                  <svg viewBox="0 0 36 36" class="w-9 h-9 rounded-xl bg-white p-0.5 shadow-sm ring-1 ring-white/40" aria-label="Qatar Airways">
+                    <rect width="36" height="36" rx="8" fill="#5C0632"></rect>
+                    <path d="M12 24 C12 16, 17 10, 23 8 C20 13, 21 17, 25 21 C20 20, 17 22, 16 25 Z" fill="#FFFFFF"></path>
+                    <text x="18" y="33" text-anchor="middle" font-family="Sora,sans-serif" font-size="7" font-weight="700" fill="#F5B700">QR</text>
+                  </svg>
+                </div>
+                <div>
+                  <strong class="font-title text-title-md text-white block leading-tight">flydubai · FZ 338 + Qatar Airways · QR 632</strong>
+                  <span class="text-body-sm text-white/80">Economy Saver · 7 kg cabin + 20 kg checked</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-white font-label text-label-sm whitespace-nowrap">Round-trip · 2 Legs</span>
+                <span class="px-2.5 py-1 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm font-bold whitespace-nowrap">Popular Choice</span>
+                <strong class="font-headline text-title-lg text-white pl-3 border-l border-white/25 whitespace-nowrap">24 Nov – 01 Dec</strong>
+              </div>
+            </div>
+            <div class="p-5 flex items-stretch justify-between gap-6">
+              <div class="flex-1 flex flex-col gap-4 justify-center">
+                <!-- Leg 1 -->
+                <div class="flex items-center justify-between gap-6">
+                  <div class="min-w-[110px]">
+                    <strong class="block font-headline text-headline-lg text-logo-navy tabular-nums leading-none">12:00</strong>
+                    <span class="block font-title text-title-sm text-logo-navy mt-1">ISB · T1</span>
+                    <span class="text-body-sm text-light-on-surface-variant">flydubai · 24 Nov</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center">
+                    <span class="font-mono text-mono-sm text-logo-cobalt font-bold">3h 40m · Non-stop</span>
+                    <svg viewBox="0 0 200 22" class="w-full max-w-[200px] h-5 my-0.5" fill="none" aria-hidden="true">
+                      <path id="fz-arc" d="M8 11 Q 100 3, 192 11" stroke="#1D4ED8" stroke-width="1.8" class="anim-arc"></path>
+                      <circle cx="8" cy="11" r="3.5" fill="#0A2147"></circle><circle cx="192" cy="11" r="3.5" fill="#F5B700"></circle>
+                      <g><path d="M10 0 L4 -1.6 L-1.5 -7 L-3.2 -7 L-0.8 -1.4 L-5.5 -1.1 L-7.5 -3.4 L-9 -3.4 L-7.4 0 L-9 3.4 L-7.5 3.4 L-5.5 1.1 L-0.8 1.4 L-3.2 7 L-1.5 7 L4 1.6 Z" fill="#0A2147"></path><animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto"><mpath href="#fz-arc"></mpath></animateMotion></g>
+                    </svg>
+                    <span class="text-body-sm text-light-on-surface-variant">Outbound · FZ 338</span>
+                  </div>
+                  <div class="min-w-[110px] text-right">
+                    <strong class="block font-headline text-headline-lg text-logo-navy tabular-nums leading-none">14:40</strong>
+                    <span class="block font-title text-title-sm text-logo-navy mt-1">DXB · T2</span>
+                    <span class="text-body-sm text-light-on-surface-variant">Dubai</span>
+                  </div>
+                </div>
+
+                <!-- Leg 2 -->
+                <div class="flex items-center justify-between gap-6 pt-4 border-t border-light-outline-variant">
+                  <div class="min-w-[110px]">
+                    <strong class="block font-headline text-headline-lg text-logo-navy tabular-nums leading-none">09:00</strong>
+                    <span class="block font-title text-title-sm text-logo-navy mt-1">DXB · T1</span>
+                    <span class="text-body-sm text-light-on-surface-variant">Qatar · 01 Dec</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center">
+                    <span class="font-mono text-mono-sm text-logo-cobalt font-bold">2h 40m · Non-stop</span>
+                    <svg viewBox="0 0 200 22" class="w-full max-w-[200px] h-5 my-0.5" fill="none" aria-hidden="true">
+                      <path id="qr-arc" d="M8 11 Q 100 3, 192 11" stroke="#1D4ED8" stroke-width="1.8" class="anim-arc"></path>
+                      <circle cx="8" cy="11" r="3.5" fill="#0A2147"></circle><circle cx="192" cy="11" r="3.5" fill="#F5B700"></circle>
+                      <g><path d="M10 0 L4 -1.6 L-1.5 -7 L-3.2 -7 L-0.8 -1.4 L-5.5 -1.1 L-7.5 -3.4 L-9 -3.4 L-7.4 0 L-9 3.4 L-7.5 3.4 L-5.5 1.1 L-0.8 1.4 L-3.2 7 L-1.5 7 L4 1.6 Z" fill="#0A2147"></path><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto"><mpath href="#qr-arc"></mpath></animateMotion></g>
+                    </svg>
+                    <span class="text-body-sm text-light-on-surface-variant">Return · QR 632</span>
+                  </div>
+                  <div class="min-w-[110px] text-right">
+                    <strong class="block font-headline text-headline-lg text-logo-navy tabular-nums leading-none">12:40</strong>
+                    <span class="block font-title text-title-sm text-logo-navy mt-1">ISB · T1</span>
+                    <span class="text-body-sm text-light-on-surface-variant">Islamabad</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pl-5 border-l border-light-outline-variant flex flex-col justify-center items-end text-right shrink-0">
+                <span class="text-body-sm text-light-on-surface-variant block">Total fare</span>
+                <strong class="block font-headline text-headline-md text-logo-navy tabular-nums">PKR 147,800</strong>
+                <button type="button" onclick="event.stopPropagation(); openDrawer(&#39;rt&#39;)" class="mt-2 inline-flex items-center gap-1 px-4 py-2 rounded-full bg-logo-navy hover:bg-logo-cobalt text-light-on-primary font-label text-label-sm transition-colors"><span>View Details</span><span class="material-symbols-outlined text-title-sm">arrow_forward</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: MULTI-CITY — Emirates + Qatar + Turkish (Standardized Card Structure, No Segment 1/2/3 Labels) -->
+          <article id="card-mc" data-trip="multicity" data-price="218400" data-duration="540" data-rank="3" onclick="openDrawer(&#39;mc&#39;)" class="flight-card cursor-pointer bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant overflow-hidden shadow-sm hover:shadow-lg hover:border-logo-cobalt hover:-translate-y-0.5 transition-all duration-200 anim-enter">
+            <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-5 py-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="flex -space-x-2 shrink-0">
+                  <svg viewBox="0 0 32 32" class="w-8 h-8 rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-white/40" aria-label="Emirates"><rect width="32" height="32" rx="6" fill="#D71921"></rect><text x="16" y="20" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">EK</text></svg>
+                  <svg viewBox="0 0 32 32" class="w-8 h-8 rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-white/40" aria-label="Qatar"><rect width="32" height="32" rx="6" fill="#5C0632"></rect><text x="16" y="20" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="700" fill="#F5B700">QR</text></svg>
+                  <svg viewBox="0 0 32 32" class="w-8 h-8 rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-white/40" aria-label="Turkish"><rect width="32" height="32" rx="6" fill="#E30A17"></rect><text x="16" y="20" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">TK</text></svg>
+                </div>
+                <div>
+                  <strong id="mc-route-title" class="font-title text-title-md text-white block leading-tight">ISB → DXB → DOH → IST</strong>
+                  <span class="text-body-sm text-white/80">Emirates · Qatar Airways · Turkish Airlines · 30 kg checked</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-white font-label text-label-sm whitespace-nowrap">Multi-city · 3 Flights</span>
+                <strong class="font-headline text-title-lg text-white pl-3 border-l border-white/25 whitespace-nowrap">24 – 30 Nov 2026</strong>
+              </div>
+            </div>
+            <div class="p-5 flex items-stretch justify-between gap-6">
+              <div class="flex-1 flex flex-col gap-3.5 justify-center">
+                <!-- Emirates EK 613 -->
+                <div class="flex items-center justify-between gap-4">
+                  <div class="min-w-[100px]">
+                    <strong id="mc-seg1-dep" class="block font-headline text-headline-sm text-logo-navy tabular-nums leading-none">08:30 ISB</strong>
+                    <span class="text-body-sm text-light-on-surface-variant">Emirates · EK 613</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center">
+                    <span id="mc-seg1-meta" class="font-mono text-mono-sm text-logo-cobalt">24 Nov · 3h 40m</span>
+                    <svg viewBox="0 0 180 18" class="w-full max-w-[180px] h-4" fill="none" aria-hidden="true"><path id="mc-1" d="M6 9 Q 90 2, 174 9" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="9" r="3" fill="#0A2147"></circle><circle cx="174" cy="9" r="3" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mc-1"></mpath></animateMotion></g></svg>
+                  </div>
+                  <div class="min-w-[100px] text-right">
+                    <strong id="mc-seg1-arr" class="block font-headline text-headline-sm text-logo-navy tabular-nums leading-none">11:10 DXB</strong>
+                    <span class="text-body-sm text-light-on-surface-variant">Non-stop</span>
+                  </div>
+                </div>
+
+                <!-- Qatar Airways QR 1009 -->
+                <div class="flex items-center justify-between gap-4 pt-3 border-t border-light-outline-variant">
+                  <div class="min-w-[100px]">
+                    <strong id="mc-seg2-dep" class="block font-headline text-headline-sm text-logo-navy tabular-nums leading-none">15:20 DXB</strong>
+                    <span class="text-body-sm text-light-on-surface-variant">Qatar Airways · QR 1009</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center">
+                    <span id="mc-seg2-meta" class="font-mono text-mono-sm text-logo-cobalt">27 Nov · 1h 15m</span>
+                    <svg viewBox="0 0 180 18" class="w-full max-w-[180px] h-4" fill="none" aria-hidden="true"><path id="mc-2" d="M6 9 Q 90 2, 174 9" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="9" r="3" fill="#0A2147"></circle><circle cx="174" cy="9" r="3" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mc-2"></mpath></animateMotion></g></svg>
+                  </div>
+                  <div class="min-w-[100px] text-right">
+                    <strong id="mc-seg2-arr" class="block font-headline text-headline-sm text-logo-navy tabular-nums leading-none">15:35 DOH</strong>
+                    <span class="text-body-sm text-light-on-surface-variant">Non-stop</span>
+                  </div>
+                </div>
+
+                <!-- Turkish Airlines TK 781 -->
+                <div class="flex items-center justify-between gap-4 pt-3 border-t border-light-outline-variant">
+                  <div class="min-w-[100px]">
+                    <strong id="mc-seg3-dep" class="block font-headline text-headline-sm text-logo-navy tabular-nums leading-none">19:10 DOH</strong>
+                    <span class="text-body-sm text-light-on-surface-variant">Turkish Airlines · TK 781</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center">
+                    <span id="mc-seg3-meta" class="font-mono text-mono-sm text-logo-cobalt">30 Nov · 4h 35m</span>
+                    <svg viewBox="0 0 180 18" class="w-full max-w-[180px] h-4" fill="none" aria-hidden="true"><path id="mc-3" d="M6 9 Q 90 2, 174 9" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="9" r="3" fill="#0A2147"></circle><circle cx="174" cy="9" r="3" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mc-3"></mpath></animateMotion></g></svg>
+                  </div>
+                  <div class="min-w-[100px] text-right">
+                    <strong id="mc-seg3-arr" class="block font-headline text-headline-sm text-logo-navy tabular-nums leading-none">23:45 IST</strong>
+                    <span class="text-body-sm text-light-on-surface-variant">Non-stop</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pl-5 border-l border-light-outline-variant flex flex-col justify-center items-end text-right shrink-0">
+                <span class="text-body-sm text-light-on-surface-variant block">Total fare</span>
+                <strong class="block font-headline text-headline-md text-logo-navy tabular-nums">PKR 218,400</strong>
+                <button type="button" onclick="event.stopPropagation(); openDrawer(&#39;mc&#39;)" class="mt-2 inline-flex items-center gap-1 px-4 py-2 rounded-full bg-logo-navy hover:bg-logo-cobalt text-light-on-primary font-label text-label-sm transition-colors"><span>View Details</span><span class="material-symbols-outlined text-title-sm">arrow_forward</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: ONE WAY — Saudia SV 723 -->
+          <article id="card-sv" data-trip="oneway" data-price="112400" data-duration="295" data-rank="4" onclick="openDrawer(&#39;sv&#39;)" class="flight-card cursor-pointer bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant overflow-hidden shadow-sm hover:shadow-lg hover:border-logo-cobalt hover:-translate-y-0.5 transition-all duration-200 anim-enter">
+            <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-5 py-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <svg viewBox="0 0 40 40" class="w-10 h-10 rounded-xl bg-white p-0.5 shadow-sm shrink-0" aria-label="Saudia">
+                  <rect width="40" height="40" rx="9" fill="#006C35"></rect>
+                  <path d="M12 24 L28 14 M12 14 L28 24" stroke="#F5B700" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M20 9 V23 M16 13 C18 11, 22 11, 24 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"></path>
+                  <text x="20" y="36" text-anchor="middle" font-family="Sora,sans-serif" font-size="7" font-weight="700" fill="#F5B700">SV</text>
+                </svg>
+                <div>
+                  <strong class="font-title text-title-md text-white block leading-tight">Saudia · SV 723</strong>
+                  <span class="text-body-sm text-white/80">Boeing 787-9 Dreamliner · Economy Guest</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-white font-label text-label-sm">One-way · Direct</span>
+                <strong class="font-headline text-title-lg text-white pl-3 border-l border-white/25">24 Nov 2026</strong>
+              </div>
+            </div>
+            <div class="p-5 flex items-stretch justify-between gap-6">
+              <div class="flex-1 flex flex-col justify-center">
+                <div class="flex items-center justify-between gap-6">
+                  <div class="min-w-[110px]">
+                    <strong class="block font-headline text-headline-lg text-logo-navy tabular-nums leading-none">14:15</strong>
+                    <span class="block font-title text-title-sm text-logo-navy mt-1">ISB</span>
+                    <span class="text-body-sm text-light-on-surface-variant">Islamabad · T1</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center">
+                    <span class="font-mono text-mono-sm text-logo-cobalt font-bold">4h 55m</span>
+                    <svg viewBox="0 0 200 22" class="w-full max-w-[220px] h-5 my-0.5" fill="none" aria-hidden="true">
+                      <path id="sv-arc" d="M8 11 Q 100 3, 192 11" stroke="#1D4ED8" stroke-width="1.8" class="anim-arc"></path>
+                      <circle cx="8" cy="11" r="3.5" fill="#0A2147"></circle><circle cx="192" cy="11" r="3.5" fill="#F5B700"></circle>
+                      <g><path d="M10 0 L4 -1.6 L-1.5 -7 L-3.2 -7 L-0.8 -1.4 L-5.5 -1.1 L-7.5 -3.4 L-9 -3.4 L-7.4 0 L-9 3.4 L-7.5 3.4 L-5.5 1.1 L-0.8 1.4 L-3.2 7 L-1.5 7 L4 1.6 Z" fill="#0A2147"></path><animateMotion dur="4.6s" repeatCount="indefinite" rotate="auto"><mpath href="#sv-arc"></mpath></animateMotion></g>
+                    </svg>
+                    <div class="flex items-center gap-3 text-body-sm text-light-on-surface-variant">
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-sm text-logo-cobalt">luggage</span>46 kg (2x23)</span>
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-sm text-logo-cobalt">mosque</span>Zamzam incl.</span>
+                    </div>
+                  </div>
+                  <div class="min-w-[110px] text-right">
+                    <strong class="block font-headline text-headline-lg text-logo-navy tabular-nums leading-none">18:10</strong>
+                    <span class="block font-title text-title-sm text-logo-navy mt-1">JED</span>
+                    <span class="text-body-sm text-light-on-surface-variant">Jeddah · Terminal 1</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pl-5 border-l border-light-outline-variant flex flex-col justify-center items-end text-right shrink-0">
+                <span class="text-body-sm text-light-on-surface-variant block">Total fare</span>
+                <strong class="block font-headline text-headline-md text-logo-navy tabular-nums">PKR 112,400</strong>
+                <button type="button" onclick="event.stopPropagation(); openDrawer(&#39;sv&#39;)" class="mt-2 inline-flex items-center gap-1 px-4 py-2 rounded-full bg-logo-navy hover:bg-logo-cobalt text-light-on-primary font-label text-label-sm transition-colors"><span>View Details</span><span class="material-symbols-outlined text-title-sm">arrow_forward</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right 4 Cols: Fashion Model Promotional Banners & Live Fare Watch Widget -->
+      <aside class="col-span-12 lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-20">
+        <!-- Ad 1: Womenswear Fashion Campaign (Khaadi Resort & Pret Edit) -->
+        <div class="rounded-2xl overflow-hidden border border-logo-gold/50 shadow-sm bg-light-surface-container-lowest anim-enter group">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLdvLh0ynswaCjLNUW6-bDWzPXMaZBzNxJGPHdaZu3eplalQbGMwRcDHDuWHA08XD3w2bG8zUNNRyOmVioa-zi-RCKhonLOWO8hN2zyrx2jFGCxer7ANr5M3tk2iBOdbGz6acRL_aE9xfw0Ha3LOKaEVbZ9JnCrt3WVn8_mxXuW91cFwgxiUfzAA-CAAjpc6wdIg-pBwEp1v3wzFml4WcAIV2ua7pqtOF7d7CemuYsTXy2hwzR9gb1cpcfSMWa" alt="Khaadi Resort &amp; Travel Collection" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-logo-navy/85 via-logo-navy/25 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm font-bold shadow-sm">FASHION EDIT · KHAADI</span>
+            <div class="absolute bottom-3 left-4 right-4 text-white">
+              <h2 class="font-display text-title-lg leading-snug">Khaadi Resort &amp; Travel Collection</h2>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-3 bg-gradient-to-b from-ice-tint/50 to-light-surface-container-lowest">
+            <p class="font-body text-body-sm text-light-on-surface-variant leading-relaxed">Effortless silk, breathable linen &amp; ready-to-wear looks curated for your getaway. Enjoy <strong class="text-logo-navy">20% off</strong> with your e-ticket.</p>
+            <div class="pt-2.5 border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-logo-navy font-bold">CODE: TD20KHAADI</span>
+              <a href="index.html" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-logo-navy text-light-on-primary font-label text-label-sm hover:bg-logo-cobalt transition-colors">Shop Collection →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ad 2: Menswear Fashion Campaign (J. Tailored Menswear & Oud) -->
+        <div class="rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm bg-logo-navy text-light-on-primary anim-enter group">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGaydk-i19xqF67U31xeoYXq1wYrNLW5XhDuH4njPs7G2Cq8meMll16KS_GZcOHWcJo6TKbBS_KaxOkbl0aEp-UvkoDE3uYOELb_d1suHlclwbBfzjp1HOf2o_S6AOTSFYTDotgXFM_PuRrEKkBDB324pqcpmMFocxmdCqj6Wj3B7B09X0Ho2E6WHmpNfKAFliZ-JexTlVfbo9YZPrrcICabwCuJXaYsVgXK1IIn1PQB5-QjW2xGI-oY4ZA4s" alt="J. Tailored Menswear &amp; Travel Blazers" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-logo-navy via-logo-navy/30 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-logo-navy/90 border border-logo-gold/60 text-logo-gold font-mono text-mono-sm font-bold">MENSWEAR · J. STUDIO</span>
+            <div class="absolute bottom-3 left-4 right-4">
+              <h2 class="font-display text-title-lg text-white leading-snug">J. Tailored Travel &amp; Blazer Edit</h2>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-3">
+            <p class="font-body text-body-sm text-light-on-primary/85 leading-relaxed">Wrinkle-resistant linen blazers, signature kurtas &amp; a complimentary <strong class="text-logo-gold">15ml Oud atomizer</strong> on orders above PKR 12,000.</p>
+            <div class="pt-2.5 border-t border-light-on-primary/15 flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-logo-gold">LOUNGE EXCLUSIVE</span>
+              <a href="index.html" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-logo-gold text-logo-navy font-label text-label-sm hover:bg-light-tertiary-container transition-colors">Explore J. →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Useful Widget 3: Live Fare Watch & Baggage Quick-Check -->
+        <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest shadow-sm p-4 flex flex-col gap-3 anim-enter">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-md text-logo-cobalt">monitoring</span>
+              <h2 class="font-title text-title-md text-logo-navy">ISB → DXB Fare Pulse</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ice-tint text-logo-cobalt font-mono text-mono-sm">LIVE</span>
+          </div>
+          <p class="text-body-sm text-light-on-surface-variant">23–24 Nov shows the lowest 7-day average at <strong class="text-logo-navy">PKR 79,900</strong>. Morning departures fill 28% faster.</p>
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="p-1.5 rounded-lg bg-ice-mist"><span class="block text-body-sm text-light-on-surface-variant">22 Nov</span><strong class="font-mono text-mono-sm text-logo-navy">81.2k</strong></div>
+            <div class="p-1.5 rounded-lg bg-logo-navy text-light-on-primary"><span class="block text-body-sm text-light-on-primary/80">24 Nov</span><strong class="font-mono text-mono-sm text-logo-gold">79.9k</strong></div>
+            <div class="p-1.5 rounded-lg bg-ice-mist"><span class="block text-body-sm text-light-on-surface-variant">25 Nov</span><strong class="font-mono text-mono-sm text-logo-navy">82.3k</strong></div>
+            <div class="p-1.5 rounded-lg bg-ice-mist"><span class="block text-body-sm text-light-on-surface-variant">26 Nov</span><strong class="font-mono text-mono-sm text-logo-navy">85.4k</strong></div>
+          </div>
+          <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between text-body-sm">
+            <span class="inline-flex items-center gap-1 text-light-on-surface-variant"><span class="material-symbols-outlined text-title-sm text-logo-cobalt">luggage</span>Standard Cabin: 7 kg</span>
+            <span class="font-mono text-mono-sm text-logo-cobalt">1-Click Inspect</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+  </div>
+
+  <!-- Right-Side Slide-In Flight Details Drawer (Backdrop + Panel) -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-logo-navy/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+
+  <aside id="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed inset-y-0 right-0 z-50 w-full max-w-4xl bg-light-surface-container-lowest shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-gradient-to-r from-logo-navy via-logo-navy to-logo-cobalt text-light-on-primary px-6 py-4 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <div id="drawer-airline-logo" class="shrink-0"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="drawer-trip-badge" class="px-2.5 py-0.5 rounded-full bg-logo-gold text-logo-navy font-label text-label-sm">Round-trip</span>
+            <span id="drawer-flight-code" class="font-mono text-mono-sm text-white/90">FZ 338 + QR 632</span>
+          </div>
+          <h2 id="drawer-title" class="font-display text-headline-sm text-light-on-primary mt-0.5">Islamabad (ISB) → Dubai (DXB)</h2>
+        </div>
+      </div>
+      <button type="button" onclick="closeDrawer()" aria-label="Close flight details" class="w-10 h-10 rounded-full bg-light-on-primary/15 hover:bg-light-on-primary/25 flex items-center justify-center transition-colors">
+        <span class="material-symbols-outlined text-title-lg">close</span>
+      </button>
+    </div>
+
+    <!-- Drawer Body: Sleek Full-Width Horizontal 3-Step Bar + Content -->
+    <div class="bg-ice-mist border-b border-light-outline-variant px-6 py-3 flex items-center justify-between gap-4 shrink-0">
+      <nav aria-label="Flight details sections" class="flex items-center gap-2">
+        <button type="button" onclick="switchDrawerTab(&#39;itinerary&#39;,this)" class="dtab px-4 py-2 rounded-full bg-logo-navy text-light-on-primary shadow-sm inline-flex items-center gap-2 font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-sm text-logo-gold">flight_takeoff</span>
+          <span>01 · Flight Itinerary</span>
+        </button>
+        <button type="button" onclick="switchDrawerTab(&#39;summary&#39;,this)" class="dtab px-4 py-2 rounded-full bg-light-surface-container-lowest text-logo-navy border border-light-outline-variant hover:border-logo-cobalt inline-flex items-center gap-2 font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-sm text-logo-cobalt">receipt_long</span>
+          <span>02 · Fare Summary</span>
+        </button>
+        <button type="button" onclick="switchDrawerTab(&#39;packages&#39;,this)" class="dtab px-4 py-2 rounded-full bg-light-surface-container-lowest text-logo-navy border border-light-outline-variant hover:border-logo-cobalt inline-flex items-center gap-2 font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-sm text-logo-cobalt">workspace_premium</span>
+          <span>03 · Fare Packages</span>
+        </button>
+      </nav>
+      <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-body-sm">
+        <span class="material-symbols-outlined text-title-sm text-logo-cobalt">verified</span>
+        <span class="text-light-on-surface-variant">Tier:</span>
+        <strong id="drawer-rail-pkg" class="font-title text-title-sm text-logo-navy">Economy Saver</strong>
+      </div>
+    </div>
+
+    <!-- Scrollable Drawer Content -->
+    <div class="flex-1 overflow-y-auto p-6 bg-light-surface">
+      <!-- TAB 1: Flight Itinerary (Vertical Timeline + Amenity Chips) -->
+      <div id="dpanel-itinerary" class="anim-tab flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-headline text-title-lg text-logo-navy">Route &amp; Segment Timeline</h3>
+            <p class="text-body-sm text-light-on-surface-variant">Live terminal details, aircraft specs, and onboard amenities per leg</p>
+          </div>
+          <span id="itin-total-dur" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-logo-navy text-logo-gold font-mono text-mono-sm"><span class="material-symbols-outlined text-title-sm">schedule</span>Total: 6h 20m</span>
+        </div>
+        <div id="itin-segments" class="relative pl-6 flex flex-col gap-4 before:content-[&#39;&#39;] before:absolute before:left-2.5 before:top-4 before:bottom-4 before:w-0.5 before:bg-logo-cobalt/25"></div>
+      </div>
+
+      <!-- TAB 2: Fare Summary (Proportional Bar + Itemized Receipt + Perforated Boarding Quote) -->
+      <div id="dpanel-summary" hidden class="anim-tab grid grid-cols-12 gap-6 items-start">
+        <div class="col-span-12 md:col-span-7 flex flex-col gap-4">
+          <!-- 4-Tile Snapshot -->
+          <div class="grid grid-cols-2 gap-3 text-body-sm">
+            <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-ice-tint text-logo-cobalt flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md">alt_route</span></div>
+              <div><span class="text-light-on-surface-variant block">Route</span><strong id="sum-route" class="text-logo-navy font-title">ISB → DXB → ISB</strong></div>
+            </div>
+            <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-ice-tint text-logo-cobalt flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md">schedule</span></div>
+              <div><span class="text-light-on-surface-variant block">Total Flying Time</span><strong id="sum-dur" class="text-logo-navy font-title">6h 20m</strong></div>
+            </div>
+            <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-ice-tint text-logo-cobalt flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md">luggage</span></div>
+              <div><span class="text-light-on-surface-variant block">Baggage Allowance</span><strong id="sum-bag" class="text-logo-navy font-title">7 kg + 20 kg</strong></div>
+            </div>
+            <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-ice-tint text-logo-cobalt flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md">connecting_airports</span></div>
+              <div><span class="text-light-on-surface-variant block">Stops &amp; Transfers</span><strong id="sum-stops" class="text-logo-navy font-title">Non-stop each leg</strong></div>
+            </div>
+          </div>
+
+          <!-- Itemized Fare Breakdown + Proportional Bar -->
+          <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3 text-body-sm">
+            <div class="flex items-center justify-between">
+              <strong class="font-title text-title-md text-logo-navy">Fare Breakdown (1 Adult)</strong>
+              <span class="font-mono text-mono-sm text-logo-cobalt">PKR · TAXES INCL.</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-ice-mist">
+              <div class="h-full bg-logo-navy anim-bar" style="width: 82%" title="Base airfare (82%)"></div>
+              <div class="h-full bg-logo-cobalt anim-bar" style="width: 13%; animation-delay: 120ms" title="Airport taxes (13%)"></div>
+              <div class="h-full bg-logo-gold anim-bar" style="width: 5%; animation-delay: 220ms" title="Carrier surcharge (5%)"></div>
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+              <div class="flex justify-between py-1 border-b border-light-outline-variant"><span class="inline-flex items-center gap-2 text-light-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-logo-navy"></span>Base airfare</span><strong id="sum-base" class="font-mono text-logo-navy">PKR 122,100</strong></div>
+              <div class="flex justify-between py-1 border-b border-light-outline-variant"><span class="inline-flex items-center gap-2 text-light-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-logo-cobalt"></span>Airport taxes &amp; CAA fees</span><strong id="sum-tax" class="font-mono text-logo-navy">PKR 19,200</strong></div>
+              <div class="flex justify-between py-1 border-b border-light-outline-variant"><span class="inline-flex items-center gap-2 text-light-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-logo-gold"></span>Carrier surcharge &amp; fuel</span><strong id="sum-surcharge" class="font-mono text-logo-navy">PKR 6,500</strong></div>
+              <div class="flex justify-between pt-1.5"><strong class="font-title text-title-md text-logo-navy">Total Payable</strong><strong id="sum-total" class="font-headline text-title-lg text-logo-cobalt">PKR 147,800</strong></div>
+            </div>
+          </div>
+
+          <!-- 3-Card Rule Summary -->
+          <div class="grid grid-cols-3 gap-2.5 text-body-sm">
+            <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3 anim-enter">
+              <span class="material-symbols-outlined text-title-md text-logo-cobalt block mb-1">sync</span>
+              <strong class="block text-logo-navy font-title text-title-sm">Date Change</strong>
+              <span class="text-light-on-surface-variant">Up to 24h prior</span>
+            </div>
+            <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3 anim-enter" style="animation-delay: 80ms">
+              <span class="material-symbols-outlined text-title-md text-logo-cobalt block mb-1">event_busy</span>
+              <strong class="block text-logo-navy font-title text-title-sm">Cancellation</strong>
+              <span class="text-light-on-surface-variant">Per tier policy</span>
+            </div>
+            <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3 anim-enter" style="animation-delay: 160ms">
+              <span class="material-symbols-outlined text-title-md text-logo-cobalt block mb-1">info</span>
+              <strong class="block text-logo-navy font-title text-title-sm">No-Show</strong>
+              <span class="text-light-on-surface-variant">Base fare forfeited</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perforated Boarding-Pass Quote Card -->
+        <div class="col-span-12 md:col-span-5 rounded-2xl bg-gradient-to-br from-logo-navy via-logo-navy to-logo-cobalt text-light-on-primary shadow-xl overflow-hidden relative anim-enter">
+          <div class="pointer-events-none absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-white/10 to-transparent anim-shine"></div>
+          <div class="p-5 flex flex-col gap-3 relative z-10">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm">BOARDING QUOTE</span>
+              <span class="material-symbols-outlined text-title-lg text-logo-gold">qr_code_2</span>
+            </div>
+            <div>
+              <span class="text-body-sm text-light-on-primary/80 block">Selected Fare Tier</span>
+              <strong id="quote-pkg-name" class="font-display text-headline-sm text-white block">Economy Saver</strong>
+              <strong id="quote-pkg-price" class="font-headline text-headline-md text-logo-gold tabular-nums block mt-1">PKR 147,800</strong>
+            </div>
+          </div>
+          <!-- Perforation Divider -->
+          <div class="relative flex items-center my-1 z-10">
+            <span class="w-4 h-4 rounded-full bg-light-surface -ml-2 shrink-0"></span>
+            <div class="flex-1 border-t-2 border-dashed border-light-on-primary/25 mx-2"></div>
+            <span class="w-4 h-4 rounded-full bg-light-surface -mr-2 shrink-0"></span>
+          </div>
+          <div class="p-5 pt-3 flex flex-col gap-3 relative z-10">
+            <div class="flex flex-col gap-1.5 text-body-sm text-light-on-primary/90">
+              <span class="inline-flex items-center gap-2"><span class="material-symbols-outlined text-title-sm text-logo-gold">check_circle</span>Instant e-ticket &amp; PNR confirmation</span>
+              <span class="inline-flex items-center gap-2"><span class="material-symbols-outlined text-title-sm text-logo-gold">check_circle</span>Zero hidden gateway fees</span>
+              <span class="inline-flex items-center gap-2"><span class="material-symbols-outlined text-title-sm text-logo-gold">check_circle</span>24/7 WhatsApp &amp; travel desk</span>
+            </div>
+            <button type="button" onclick="switchDrawerTab(&#39;packages&#39;, document.querySelectorAll(&#39;.dtab&#39;)[2])" class="w-full py-2.5 px-4 rounded-full bg-logo-gold hover:bg-light-tertiary-container text-logo-navy font-label text-label-md transition-colors">Compare 5 Fare Packages →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Fare Packages (Full-Width 5-Card Carousel) -->
+      <div id="dpanel-packages" hidden class="anim-tab flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <h3 class="font-headline text-title-lg text-logo-navy">Compare &amp; Select Your Fare Package</h3>
+            <p class="text-body-sm text-light-on-surface-variant">5 transparent tiers from Essential to Priority Business — click any card to update your fare.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="scrollPackages(-1)" aria-label="Previous fare packages" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-logo-navy hover:text-light-on-primary text-logo-navy flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-title-md">chevron_left</span></button>
+            <button type="button" onclick="scrollPackages(1)" aria-label="Next fare packages" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-logo-navy hover:text-light-on-primary text-logo-navy flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-title-md">chevron_right</span></button>
+          </div>
+        </div>
+
+        <div id="pkg-carousel" class="pkg-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3"></div>
+      </div>
+    </div>
+
+    <!-- Drawer Sticky Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-6 py-3.5 flex items-center justify-between gap-4 shrink-0">
+      <div>
+        <span id="drawer-footer-meta" class="text-body-sm text-light-on-surface-variant block">1 Adult · Round-trip · Economy Saver</span>
+        <strong id="drawer-footer-total" class="font-headline text-headline-sm text-logo-navy tabular-nums">PKR 147,800</strong>
+        <span class="text-body-sm text-logo-cobalt ml-1.5">All taxes included</span>
+      </div>
+      <a href="flight-booking.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-logo-gold hover:bg-light-tertiary-container text-logo-navy font-label text-label-lg shadow-sm transition-colors">
+        <span>Next: Travellers</span>
+        <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+      </a>
+    </footer>
+  </aside></div>
+  <div class="flight-reference-mobile">
+  <div class="min-h-[884px] w-full flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Compact Mobile Header -->
+
+    <!-- Signature Navy-to-Cobalt Banner with Title Above 3-Mode Search & Filter Bar -->
+    <section class="bg-gradient-to-br from-logo-navy via-logo-navy to-logo-cobalt px-4 py-3.5 flex flex-col gap-2.5 relative z-30">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <svg class="w-full h-full opacity-40" viewBox="0 0 390 140" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g class="anim-radar-sweep" opacity="0.35">
+            <circle cx="345" cy="38" r="36" stroke="#93C5FD" stroke-width="1" stroke-dasharray="4 6"></circle>
+            <circle cx="345" cy="38" r="22" stroke="#F5B700" stroke-width="1" stroke-dasharray="3 6"></circle>
+          </g>
+          <path id="mhdr-arc" d="M-10 110 Q 195 10, 395 75" stroke="#F5B700" stroke-width="1.4" class="anim-arc"></path>
+          <g><path d="M7.5 0 L2.5 -1.3 L-1.2 -5.5 L-2.6 -5.5 L-0.8 -1 L-4.5 -0.8 L-6.2 -2.5 L-7.4 -2.5 L-6.2 0 L-7.4 2.5 L-6.2 2.5 L-4.5 0.8 L-0.8 1 L-2.6 5.5 L-1.2 5.5 L2.5 1.3 Z" fill="#F5B700"></path><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#mhdr-arc"></mpath></animateMotion></g>
+        </svg>
+      </div>
+
+      <!-- Title Row Above Controls -->
+      <div class="flex items-end justify-between gap-2 relative z-10 anim-enter">
+        <div>
+          <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-logo-gold">
+            <span class="w-1.5 h-1.5 rounded-full bg-logo-gold anim-beacon"></span>
+            <span id="mbanner-eyebrow">LIVE FARES · ISB → DXB</span>
+          </span>
+          <h1 class="font-display text-headline-md text-white leading-tight mt-0.5">Available Flights</h1>
+        </div>
+        <span id="mbanner-dates" class="font-mono text-mono-sm text-logo-gold shrink-0">24 NOV – 01 DEC</span>
+      </div>
+
+      <!-- Clean Full-Width Trip Mode Segmented Pill Bar -->
+      <div class="bg-light-surface-container-lowest rounded-full p-1 flex items-center gap-1 shadow-md relative z-10 anim-enter" style="animation-delay: 60ms">
+        <button type="button" onclick="mSetTripMode(&#39;all&#39;,this)" class="mtf flex-1 py-1.5 px-2 rounded-full bg-logo-navy text-light-on-primary font-label text-label-sm text-center whitespace-nowrap transition-colors">All (4)</button>
+        <button type="button" onclick="mSetTripMode(&#39;roundtrip&#39;,this)" class="mtf flex-1 py-1.5 px-2 rounded-full text-logo-navy hover:bg-ice-mist font-label text-label-sm text-center whitespace-nowrap transition-colors">Round Trip</button>
+        <button type="button" onclick="mSetTripMode(&#39;oneway&#39;,this)" class="mtf flex-1 py-1.5 px-2 rounded-full text-logo-navy hover:bg-ice-mist font-label text-label-sm text-center whitespace-nowrap transition-colors">One-way</button>
+        <button type="button" onclick="mSetTripMode(&#39;multicity&#39;,this)" class="mtf flex-1 py-1.5 px-2 rounded-full text-logo-navy hover:bg-ice-mist font-label text-label-sm text-center whitespace-nowrap transition-colors">Multi-city</button>
+      </div>
+
+      <!-- Always-Visible Mobile Search Form (One-Way Default) with City Dropdowns -->
+      <div id="msearch-panel" class="mfilter-collapse is-open relative z-20">
+        <div>
+          <form onsubmit="event.preventDefault(); mRunSearch();" class="bg-light-surface-container-lowest rounded-xl p-3 border border-light-outline-variant shadow-lg flex flex-col gap-2.5 text-body-sm">
+            <!-- Standard One-way / Round-trip -->
+            <div id="m-std-search" class="flex flex-col gap-2">
+              <div class="flex items-center gap-1.5">
+                <div class="relative flex-1 min-w-0" data-mcity-wrap="msf-from">
+                  <div class="flex items-center gap-1.5 rounded-lg bg-ice-mist border border-light-outline-variant px-2 py-1.5">
+                    <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_takeoff</span>
+                    <input id="msf-from" type="text" value="Islamabad (ISB)" autocomplete="off" onfocus="mOpenCityDd(&#39;msf-from&#39;)" oninput="mFilterCityDd(&#39;msf-from&#39;, this.value)" aria-label="Origin" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                  </div>
+                  <div id="mdd-msf-from" hidden class="mcity-dd absolute left-0 top-full mt-1 w-64 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1 z-50"></div>
+                </div>
+                <button type="button" onclick="mSwapAirports()" aria-label="Swap airports" class="w-7 h-7 rounded-full bg-ice-tint text-logo-cobalt flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-sm">swap_horiz</span></button>
+                <div class="relative flex-1 min-w-0" data-mcity-wrap="msf-to">
+                  <div class="flex items-center gap-1.5 rounded-lg bg-ice-mist border border-light-outline-variant px-2 py-1.5">
+                    <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">flight_land</span>
+                    <input id="msf-to" type="text" value="Dubai (DXB)" autocomplete="off" onfocus="mOpenCityDd(&#39;msf-to&#39;)" oninput="mFilterCityDd(&#39;msf-to&#39;, this.value)" aria-label="Destination" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                  </div>
+                  <div id="mdd-msf-to" hidden class="mcity-dd absolute right-0 top-full mt-1 w-64 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1 z-50"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="msf-depart" type="text" value="24 Nov 2026" aria-label="Departure" class="col-span-2 rounded-lg bg-ice-mist border border-light-outline-variant px-2.5 py-1.5 text-body-sm font-mono text-logo-navy">
+                <input id="m-return-input" type="text" value="01 Dec 2026" aria-label="Return" hidden class="rounded-lg bg-ice-mist border border-light-outline-variant px-2.5 py-1.5 text-body-sm font-mono text-logo-navy">
+              </div>
+            </div>
+
+            <!-- Multi-City 3 Legs with City Dropdowns -->
+            <div id="m-mc-search" hidden class="flex flex-col gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-logo-navy text-logo-gold font-mono text-mono-sm shrink-0">L1</span>
+                <div class="relative flex-1 min-w-0" data-mcity-wrap="mmc-1-from"><input id="mmc-1-from" type="text" value="Islamabad (ISB)" autocomplete="off" onfocus="mOpenCityDd(&#39;mmc-1-from&#39;)" oninput="mFilterCityDd(&#39;mmc-1-from&#39;, this.value)" aria-label="Leg 1 origin" class="w-full rounded-lg bg-ice-mist border border-light-outline-variant px-2 py-1 text-body-sm font-title text-logo-navy"><div id="mdd-mmc-1-from" hidden class="mcity-dd absolute left-0 top-full mt-1 w-60 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1 z-50"></div></div>
+                <div class="relative flex-1 min-w-0" data-mcity-wrap="mmc-1-to"><input id="mmc-1-to" type="text" value="Dubai (DXB)" autocomplete="off" onfocus="mOpenCityDd(&#39;mmc-1-to&#39;)" oninput="mFilterCityDd(&#39;mmc-1-to&#39;, this.value)" aria-label="Leg 1 destination" class="w-full rounded-lg bg-ice-mist border border-light-outline-variant px-2 py-1 text-body-sm font-title text-logo-navy"><div id="mdd-mmc-1-to" hidden class="mcity-dd absolute right-0 top-full mt-1 w-60 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1 z-50"></div></div>
+                <input id="mmc-1-date" type="text" value="24 Nov" aria-label="Leg 1 date" class="w-16 rounded-lg bg-ice-mist border border-light-outline-variant px-1.5 py-1 text-body-sm font-mono text-logo-navy">
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-logo-navy text-logo-gold font-mono text-mono-sm shrink-0">L2</span>
+                <div class="relative flex-1 min-w-0" data-mcity-wrap="mmc-2-from"><input id="mmc-2-from" type="text" value="Dubai (DXB)" autocomplete="off" onfocus="mOpenCityDd(&#39;mmc-2-from&#39;)" oninput="mFilterCityDd(&#39;mmc-2-from&#39;, this.value)" aria-label="Leg 2 origin" class="w-full rounded-lg bg-ice-mist border border-light-outline-variant px-2 py-1 text-body-sm font-title text-logo-navy"><div id="mdd-mmc-2-from" hidden class="mcity-dd absolute left-0 top-full mt-1 w-60 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1 z-50"></div></div>
+                <div class="relative flex-1 min-w-0" data-mcity-wrap="mmc-2-to"><input id="mmc-2-to" type="text" value="Doha (DOH)" autocomplete="off" onfocus="mOpenCityDd(&#39;mmc-2-to&#39;)" oninput="mFilterCityDd(&#39;mmc-2-to&#39;, this.value)" aria-label="Leg 2 destination" class="w-full rounded-lg bg-ice-mist border border-light-outline-variant px-2 py-1 text-body-sm font-title text-logo-navy"><div id="mdd-mmc-2-to" hidden class="mcity-dd absolute right-0 top-full mt-1 w-60 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1 z-50"></div></div>
+                <input id="mmc-2-date" type="text" value="27 Nov" aria-label="Leg 2 date" class="w-16 rounded-lg bg-ice-mist border border-light-outline-variant px-1.5 py-1 text-body-sm font-mono text-logo-navy">
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-logo-navy text-logo-gold font-mono text-mono-sm shrink-0">L3</span>
+                <div class="relative flex-1 min-w-0" data-mcity-wrap="mmc-3-from"><input id="mmc-3-from" type="text" value="Doha (DOH)" autocomplete="off" onfocus="mOpenCityDd(&#39;mmc-3-from&#39;)" oninput="mFilterCityDd(&#39;mmc-3-from&#39;, this.value)" aria-label="Leg 3 origin" class="w-full rounded-lg bg-ice-mist border border-light-outline-variant px-2 py-1 text-body-sm font-title text-logo-navy"><div id="mdd-mmc-3-from" hidden class="mcity-dd absolute left-0 top-full mt-1 w-60 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1 z-50"></div></div>
+                <div class="relative flex-1 min-w-0" data-mcity-wrap="mmc-3-to"><input id="mmc-3-to" type="text" value="Istanbul (IST)" autocomplete="off" onfocus="mOpenCityDd(&#39;mmc-3-to&#39;)" oninput="mFilterCityDd(&#39;mmc-3-to&#39;, this.value)" aria-label="Leg 3 destination" class="w-full rounded-lg bg-ice-mist border border-light-outline-variant px-2 py-1 text-body-sm font-title text-logo-navy"><div id="mdd-mmc-3-to" hidden class="mcity-dd absolute right-0 top-full mt-1 w-60 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-xl py-1 z-50"></div></div>
+                <input id="mmc-3-date" type="text" value="30 Nov" aria-label="Leg 3 date" class="w-16 rounded-lg bg-ice-mist border border-light-outline-variant px-1.5 py-1 text-body-sm font-mono text-logo-navy">
+              </div>
+            </div>
+            <!-- Passengers & Cabin Class Dropdown -->
+            <div class="flex items-center gap-1.5 rounded-lg bg-ice-mist border border-light-outline-variant px-2.5 py-1.5">
+              <span class="material-symbols-outlined text-title-sm text-logo-cobalt shrink-0">person</span>
+              <select id="msf-pax" aria-label="Passengers and cabin class" class="w-full bg-transparent border-0 p-0 text-body-sm font-title text-logo-navy focus:ring-0">
+                <option value="1 Adult · Economy" selected>1 Adult · Economy</option>
+                <option value="2 Adults · Economy">2 Adults · Economy</option>
+                <option value="2 Adults, 1 Child · Economy">2 Adults, 1 Child · Economy</option>
+                <option value="1 Adult · Business">1 Adult · Business</option>
+                <option value="2 Adults · Business">2 Adults · Business</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-2 rounded-full bg-logo-gold text-logo-navy font-label text-label-sm">Update Flights</button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Filter & Sort Bar Straddling the Half-Blue / Half-White Seam -->
+    <div class="relative z-30">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-r from-logo-navy to-logo-cobalt"></div>
+      <div class="relative z-10 px-4">
+        <div class="bg-light-surface-container-lowest rounded-xl px-2.5 py-1.5 border border-light-outline-variant flex items-center justify-between gap-2 shadow-md anim-enter" style="animation-delay: 90ms">
+          <button type="button" id="mfilter-toggle-btn" onclick="mToggleFilters()" aria-expanded="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-logo-cobalt bg-ice-tint text-logo-navy font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-title-sm">tune</span><span>Filters</span>
+          </button>
+          <div class="flex items-center gap-1 bg-ice-mist p-0.5 rounded-full border border-light-outline-variant">
+            <button type="button" onclick="mSortFlights(&#39;recommended&#39;,this)" class="msbtn px-2.5 py-0.5 rounded-full bg-logo-navy text-light-on-primary font-label text-label-sm">Best</button>
+            <button type="button" onclick="mSortFlights(&#39;cheapest&#39;,this)" class="msbtn px-2.5 py-0.5 rounded-full text-logo-navy font-label text-label-sm">Cheapest</button>
+            <button type="button" onclick="mSortFlights(&#39;fastest&#39;,this)" class="msbtn px-2.5 py-0.5 rounded-full text-logo-navy font-label text-label-sm">Fastest</button>
+          </div>
+        </div>
+
+        <!-- Collapsed-by-Default Mobile Filter Panel -->
+        <div id="mfilter-panel" class="mfilter-collapse mt-2">
+          <div>
+            <div class="bg-light-surface-container-lowest rounded-xl p-3 border border-light-outline-variant shadow-md flex flex-col gap-2.5 text-body-sm">
+              <div class="flex items-center justify-between">
+                <strong class="font-title text-title-sm text-logo-navy">Quick Filters</strong>
+                <button type="button" onclick="mToggleFilters()" class="text-label-sm font-label text-logo-cobalt">Close</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="inline-flex items-center gap-1.5 p-2 rounded-lg bg-ice-mist border border-light-outline-variant"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>Non-stop</span></label>
+                <label class="inline-flex items-center gap-1.5 p-2 rounded-lg bg-ice-mist border border-light-outline-variant"><input type="checkbox" checked class="rounded text-logo-cobalt"><span>30 kg+ Bag</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flight Results Immediately Visible Above the Fold -->
+    <main class="flex-1 px-4 py-4 flex flex-col gap-3.5">
+      <div class="flex items-center justify-between text-body-sm">
+        <span class="text-light-on-surface-variant"><strong id="m-count" class="text-logo-navy">4 flights</strong> · 24 Nov – 01 Dec</span>
+        <span class="font-mono text-mono-sm text-logo-cobalt">Tap card to inspect</span>
+      </div>
+
+      <div id="mflight-list" class="flex flex-col gap-3.5">
+        <!-- Card 1: Emirates EK 613 -->
+        <article data-trip="oneway" data-price="84500" data-duration="220" data-rank="1" onclick="mOpenDrawer(&#39;ek&#39;)" class="mflight-card cursor-pointer bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant overflow-hidden shadow-sm anim-enter">
+          <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <svg viewBox="0 0 40 40" class="w-9 h-9 rounded-xl bg-white p-0.5 shadow-sm shrink-0" aria-label="Emirates">
+                <rect width="40" height="40" rx="8" fill="#D71921"></rect>
+                <path d="M5 10 H35 V15 H5 Z" fill="#00732F" opacity="0.9"></path>
+                <path d="M5 25 H35 V30 H5 Z" fill="#111827" opacity="0.9"></path>
+                <path d="M10 21 C13 15, 19 14, 29 15 C24 17, 23 20, 28 22 C22 22, 18 19, 15 22 C13 23, 11 22, 10 21 Z" fill="#FFFFFF"></path>
+                <text x="20" y="36" text-anchor="middle" font-family="Sora,sans-serif" font-size="7" font-weight="700" fill="#F5B700">EK</text>
+              </svg>
+              <div><strong class="font-title text-title-sm text-white block">Emirates · EK 613</strong><span class="font-headline text-title-sm text-logo-gold block">24 Nov 2026 · One-way</span></div>
+            </div>
+            <strong class="font-headline text-title-lg text-white tabular-nums">PKR 84,500</strong>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <div><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">08:30</strong><span class="text-body-sm text-light-on-surface-variant">ISB · T1</span></div>
+            <div class="flex-1 flex flex-col items-center px-2">
+              <span class="font-mono text-mono-sm text-logo-cobalt">3h 40m</span>
+              <svg viewBox="0 0 120 20" class="w-24 h-5" fill="none" aria-hidden="true"><path id="mek-arc" d="M6 13 Q 60 2, 114 13" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="13" r="2.8" fill="#0A2147"></circle><circle cx="114" cy="13" r="2.8" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mek-arc"></mpath></animateMotion></g></svg>
+              <span class="text-body-sm text-light-on-surface-variant">30 kg · Meal</span>
+            </div>
+            <div class="text-right"><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">11:10</strong><span class="text-body-sm text-light-on-surface-variant">DXB · T3</span></div>
+          </div>
+          <div class="px-3.5 py-2.5 bg-ice-mist/60 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span class="text-body-sm text-light-on-surface-variant">Economy Saver · All taxes incl.</span>
+            <button type="button" onclick="event.stopPropagation(); mOpenDrawer(&#39;ek&#39;)" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-logo-navy hover:bg-logo-cobalt text-light-on-primary font-label text-label-sm shrink-0 transition-colors"><span>View Details</span><span class="material-symbols-outlined text-title-sm">arrow_forward</span></button>
+          </div>
+        </article>
+
+        <!-- Card 2: Round-trip (Identical Leg Layout to One-way) -->
+        <article data-trip="roundtrip" data-price="147800" data-duration="380" data-rank="2" onclick="mOpenDrawer(&#39;rt&#39;)" class="mflight-card cursor-pointer bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant overflow-hidden shadow-sm anim-enter">
+          <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="flex -space-x-2 shrink-0">
+                <svg viewBox="0 0 36 36" class="w-8 h-8 rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-white/40" aria-label="flydubai">
+                  <rect width="36" height="36" rx="7" fill="#0073CF"></rect>
+                  <path d="M6 25 C12 19, 20 12, 30 9 C24 16, 20 22, 16 26 Z" fill="#F58220"></path>
+                  <text x="18" y="33" text-anchor="middle" font-family="Sora,sans-serif" font-size="7" font-weight="700" fill="#FFFFFF">FZ</text>
+                </svg>
+                <svg viewBox="0 0 36 36" class="w-8 h-8 rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-white/40" aria-label="Qatar Airways">
+                  <rect width="36" height="36" rx="7" fill="#5C0632"></rect>
+                  <path d="M12 24 C12 16, 17 10, 23 8 C20 13, 21 17, 25 21 C20 20, 17 22, 16 25 Z" fill="#FFFFFF"></path>
+                  <text x="18" y="33" text-anchor="middle" font-family="Sora,sans-serif" font-size="7" font-weight="700" fill="#F5B700">QR</text>
+                </svg>
+              </div>
+              <div><strong class="font-title text-title-sm text-white block">flydubai + Qatar</strong><span class="font-headline text-title-sm text-logo-gold block">24 Nov – 01 Dec · Round-trip</span></div>
+            </div>
+            <strong class="font-headline text-title-lg text-white tabular-nums">PKR 147,800</strong>
+          </div>
+          <div class="p-3.5 flex flex-col gap-3">
+            <!-- Leg 1 -->
+            <div class="flex items-center justify-between gap-2">
+              <div><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">12:00</strong><span class="text-body-sm text-light-on-surface-variant">ISB · T1</span></div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="font-mono text-mono-sm text-logo-cobalt">3h 40m</span>
+                <svg viewBox="0 0 120 20" class="w-24 h-5" fill="none" aria-hidden="true"><path id="mfz-arc" d="M6 13 Q 60 2, 114 13" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="13" r="2.8" fill="#0A2147"></circle><circle cx="114" cy="13" r="2.8" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="4.1s" repeatCount="indefinite" rotate="auto"><mpath href="#mfz-arc"></mpath></animateMotion></g></svg>
+                <span class="text-body-sm text-light-on-surface-variant">flydubai · 24 Nov</span>
+              </div>
+              <div class="text-right"><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">14:40</strong><span class="text-body-sm text-light-on-surface-variant">DXB · T2</span></div>
+            </div>
+            <!-- Leg 2 -->
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <div><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">09:00</strong><span class="text-body-sm text-light-on-surface-variant">DXB · T1</span></div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="font-mono text-mono-sm text-logo-cobalt">2h 40m</span>
+                <svg viewBox="0 0 120 20" class="w-24 h-5" fill="none" aria-hidden="true"><path id="mqr-arc" d="M6 13 Q 60 2, 114 13" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="13" r="2.8" fill="#0A2147"></circle><circle cx="114" cy="13" r="2.8" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mqr-arc"></mpath></animateMotion></g></svg>
+                <span class="text-body-sm text-light-on-surface-variant">Qatar · 01 Dec</span>
+              </div>
+              <div class="text-right"><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">12:40</strong><span class="text-body-sm text-light-on-surface-variant">ISB · T1</span></div>
+            </div>
+          </div>
+          <div class="px-3.5 py-2.5 bg-ice-mist/60 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span class="text-body-sm text-light-on-surface-variant">Popular Choice · 20 kg bag</span>
+            <button type="button" onclick="event.stopPropagation(); mOpenDrawer(&#39;rt&#39;)" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-logo-navy hover:bg-logo-cobalt text-light-on-primary font-label text-label-sm shrink-0 transition-colors"><span>View Details</span><span class="material-symbols-outlined text-title-sm">arrow_forward</span></button>
+          </div>
+        </article>
+
+        <!-- Card 3: Multi-city (Identical Leg Layout to One-way) -->
+        <article data-trip="multicity" data-price="218400" data-duration="540" data-rank="3" onclick="mOpenDrawer(&#39;mc&#39;)" class="mflight-card cursor-pointer bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant overflow-hidden shadow-sm anim-enter">
+          <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="flex -space-x-2 shrink-0">
+                <svg viewBox="0 0 32 32" class="w-7 h-7 rounded-lg bg-white p-0.5 shadow-sm" aria-label="Emirates"><rect width="32" height="32" rx="6" fill="#D71921"></rect><text x="16" y="20" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">EK</text></svg>
+                <svg viewBox="0 0 32 32" class="w-7 h-7 rounded-lg bg-white p-0.5 shadow-sm" aria-label="Qatar"><rect width="32" height="32" rx="6" fill="#5C0632"></rect><text x="16" y="20" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="700" fill="#F5B700">QR</text></svg>
+                <svg viewBox="0 0 32 32" class="w-7 h-7 rounded-lg bg-white p-0.5 shadow-sm" aria-label="Turkish"><rect width="32" height="32" rx="6" fill="#E30A17"></rect><text x="16" y="20" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">TK</text></svg>
+              </div>
+              <div><strong class="font-title text-title-sm text-white block">ISB → DXB → DOH → IST</strong><span class="font-headline text-title-sm text-logo-gold block">24 – 30 Nov · Multi-city</span></div>
+            </div>
+            <strong class="font-headline text-title-lg text-white tabular-nums">PKR 218,400</strong>
+          </div>
+          <div class="p-3.5 flex flex-col gap-3">
+            <!-- Leg 1 -->
+            <div class="flex items-center justify-between gap-2">
+              <div><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">08:30</strong><span class="text-body-sm text-light-on-surface-variant">ISB · EK 613</span></div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="font-mono text-mono-sm text-logo-cobalt">3h 40m</span>
+                <svg viewBox="0 0 120 20" class="w-24 h-5" fill="none" aria-hidden="true"><path id="mmc1-arc" d="M6 13 Q 60 2, 114 13" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="13" r="2.8" fill="#0A2147"></circle><circle cx="114" cy="13" r="2.8" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="3.9s" repeatCount="indefinite" rotate="auto"><mpath href="#mmc1-arc"></mpath></animateMotion></g></svg>
+                <span id="mmc-leg1-meta" class="text-body-sm text-light-on-surface-variant">Emirates · 24 Nov</span>
+              </div>
+              <div class="text-right"><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">11:10</strong><span class="text-body-sm text-light-on-surface-variant">DXB · Non-stop</span></div>
+            </div>
+            <!-- Leg 2 -->
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <div><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">15:20</strong><span class="text-body-sm text-light-on-surface-variant">DXB · QR 1009</span></div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="font-mono text-mono-sm text-logo-cobalt">1h 15m</span>
+                <svg viewBox="0 0 120 20" class="w-24 h-5" fill="none" aria-hidden="true"><path id="mmc2-arc" d="M6 13 Q 60 2, 114 13" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="13" r="2.8" fill="#0A2147"></circle><circle cx="114" cy="13" r="2.8" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mmc2-arc"></mpath></animateMotion></g></svg>
+                <span id="mmc-leg2-meta" class="text-body-sm text-light-on-surface-variant">Qatar · 27 Nov</span>
+              </div>
+              <div class="text-right"><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">15:35</strong><span class="text-body-sm text-light-on-surface-variant">DOH · Non-stop</span></div>
+            </div>
+            <!-- Leg 3 -->
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <div><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">19:10</strong><span class="text-body-sm text-light-on-surface-variant">DOH · TK 781</span></div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="font-mono text-mono-sm text-logo-cobalt">4h 35m</span>
+                <svg viewBox="0 0 120 20" class="w-24 h-5" fill="none" aria-hidden="true"><path id="mmc3-arc" d="M6 13 Q 60 2, 114 13" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="13" r="2.8" fill="#0A2147"></circle><circle cx="114" cy="13" r="2.8" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto"><mpath href="#mmc3-arc"></mpath></animateMotion></g></svg>
+                <span id="mmc-leg3-meta" class="text-body-sm text-light-on-surface-variant">Turkish · 30 Nov</span>
+              </div>
+              <div class="text-right"><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">23:45</strong><span class="text-body-sm text-light-on-surface-variant">IST · Non-stop</span></div>
+            </div>
+          </div>
+          <div class="px-3.5 py-2.5 bg-ice-mist/60 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span class="text-body-sm text-light-on-surface-variant">3 Flights · 30 kg checked</span>
+            <button type="button" onclick="event.stopPropagation(); mOpenDrawer(&#39;mc&#39;)" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-logo-navy hover:bg-logo-cobalt text-light-on-primary font-label text-label-sm shrink-0 transition-colors"><span>View Details</span><span class="material-symbols-outlined text-title-sm">arrow_forward</span></button>
+          </div>
+        </article>
+
+        <!-- Card 4: Saudia SV 723 (Identical Leg Layout to One-way) -->
+        <article data-trip="oneway" data-price="112400" data-duration="295" data-rank="4" onclick="mOpenDrawer(&#39;sv&#39;)" class="mflight-card cursor-pointer bg-light-surface-container-lowest rounded-2xl border border-light-outline-variant overflow-hidden shadow-sm anim-enter">
+          <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <svg viewBox="0 0 40 40" class="w-9 h-9 rounded-xl bg-white p-0.5 shadow-sm shrink-0" aria-label="Saudia">
+                <rect width="40" height="40" rx="8" fill="#006C35"></rect>
+                <path d="M12 24 L28 14 M12 14 L28 24" stroke="#F5B700" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M20 9 V23 M16 13 C18 11, 22 11, 24 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"></path>
+                <text x="20" y="36" text-anchor="middle" font-family="Sora,sans-serif" font-size="7" font-weight="700" fill="#F5B700">SV</text>
+              </svg>
+              <div><strong class="font-title text-title-sm text-white block">Saudia · SV 723</strong><span class="font-headline text-title-sm text-logo-gold block">24 Nov 2026 · Direct</span></div>
+            </div>
+            <strong class="font-headline text-title-lg text-white tabular-nums">PKR 112,400</strong>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <div><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">14:15</strong><span class="text-body-sm text-light-on-surface-variant">ISB · T1</span></div>
+            <div class="flex-1 flex flex-col items-center px-2">
+              <span class="font-mono text-mono-sm text-logo-cobalt">4h 55m</span>
+              <svg viewBox="0 0 120 20" class="w-24 h-5" fill="none" aria-hidden="true"><path id="msv-arc" d="M6 13 Q 60 2, 114 13" stroke="#1D4ED8" stroke-width="1.6" class="anim-arc"></path><circle cx="6" cy="13" r="2.8" fill="#0A2147"></circle><circle cx="114" cy="13" r="2.8" fill="#F5B700"></circle><g><path d="M9 0 L3.5 -1.4 L-1.2 -6 L-2.8 -6 L-0.7 -1.2 L-4.8 -0.9 L-6.6 -2.8 L-7.8 -2.8 L-6.5 0 L-7.8 2.8 L-6.6 2.8 L-4.8 0.9 L-0.7 1.2 L-2.8 6 L-1.2 6 L3.5 1.4 Z" fill="#0A2147"></path><animateMotion dur="4.6s" repeatCount="indefinite" rotate="auto"><mpath href="#msv-arc"></mpath></animateMotion></g></svg>
+              <span class="text-body-sm text-light-on-surface-variant">46 kg + Zamzam</span>
+            </div>
+            <div class="text-right"><strong class="block font-headline text-title-lg text-logo-navy tabular-nums">18:10</strong><span class="text-body-sm text-light-on-surface-variant">JED · T1</span></div>
+          </div>
+          <div class="px-3.5 py-2.5 bg-ice-mist/60 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span class="text-body-sm text-light-on-surface-variant">Economy Guest · 46 kg + Zamzam</span>
+            <button type="button" onclick="event.stopPropagation(); mOpenDrawer(&#39;sv&#39;)" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-logo-navy hover:bg-logo-cobalt text-light-on-primary font-label text-label-sm shrink-0 transition-colors"><span>View Details</span><span class="material-symbols-outlined text-title-sm">arrow_forward</span></button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Mobile Fashion Model Ads & Fare Pulse -->
+      <section class="flex flex-col gap-3 pt-2">
+        <div class="rounded-2xl border border-logo-gold/50 bg-light-surface-container-lowest overflow-hidden shadow-sm">
+          <div class="relative h-36 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLdvLh0ynswaCjLNUW6-bDWzPXMaZBzNxJGPHdaZu3eplalQbGMwRcDHDuWHA08XD3w2bG8zUNNRyOmVioa-zi-RCKhonLOWO8hN2zyrx2jFGCxer7ANr5M3tk2iBOdbGz6acRL_aE9xfw0Ha3LOKaEVbZ9JnCrt3WVn8_mxXuW91cFwgxiUfzAA-CAAjpc6wdIg-pBwEp1v3wzFml4WcAIV2ua7pqtOF7d7CemuYsTXy2hwzR9gb1cpcfSMWa" alt="Khaadi Resort &amp; Travel Edit" class="w-full h-full object-cover object-top">
+            <div class="absolute inset-0 bg-gradient-to-t from-logo-navy/85 via-logo-navy/25 to-transparent"></div>
+            <span class="absolute top-2.5 left-3 px-2 py-0.5 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm font-bold">KHAADI · RESORT EDIT</span>
+            <strong class="absolute bottom-2.5 left-3 font-display text-title-md text-white">20% off with your e-ticket</strong>
+          </div>
+          <div class="p-3 flex items-center justify-between text-body-sm">
+            <span class="font-mono text-mono-sm text-logo-navy font-bold">CODE: TD20KHAADI</span>
+            <a href="index.html" class="px-3 py-1 rounded-full bg-logo-navy text-light-on-primary font-label text-label-sm">Shop Edit →</a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-light-outline-variant bg-logo-navy text-light-on-primary overflow-hidden shadow-sm">
+          <div class="relative h-36 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGaydk-i19xqF67U31xeoYXq1wYrNLW5XhDuH4njPs7G2Cq8meMll16KS_GZcOHWcJo6TKbBS_KaxOkbl0aEp-UvkoDE3uYOELb_d1suHlclwbBfzjp1HOf2o_S6AOTSFYTDotgXFM_PuRrEKkBDB324pqcpmMFocxmdCqj6Wj3B7B09X0Ho2E6WHmpNfKAFliZ-JexTlVfbo9YZPrrcICabwCuJXaYsVgXK1IIn1PQB5-QjW2xGI-oY4ZA4s" alt="J. Tailored Menswear Edit" class="w-full h-full object-cover object-top">
+            <div class="absolute inset-0 bg-gradient-to-t from-logo-navy via-logo-navy/30 to-transparent"></div>
+            <span class="absolute top-2.5 left-3 px-2 py-0.5 rounded-full bg-logo-navy/90 border border-logo-gold/50 text-logo-gold font-mono text-mono-sm font-bold">MENSWEAR · J. STUDIO</span>
+            <strong class="absolute bottom-2.5 left-3 font-display text-title-md text-white">J. Blazers &amp; Free 15ml Oud</strong>
+          </div>
+          <div class="p-3 flex items-center justify-between text-body-sm">
+            <span class="font-mono text-mono-sm text-logo-gold">LOUNGE EXCLUSIVE</span>
+            <a href="index.html" class="px-3 py-1 rounded-full bg-logo-gold text-logo-navy font-label text-label-sm">Explore J. →</a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex items-center justify-between text-body-sm">
+          <div class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-logo-cobalt">monitoring</span><div><strong class="text-logo-navy block">ISB → DXB Fare Pulse</strong><span class="text-light-on-surface-variant">Lowest 7-day: PKR 79,900</span></div></div>
+          <span class="px-2 py-0.5 rounded-full bg-ice-tint text-logo-cobalt font-mono text-mono-sm">LIVE</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Slide-In Flight Details Drawer -->
+  <div id="mdrawer-backdrop" onclick="mCloseDrawer()" class="fixed inset-0 z-50 bg-logo-navy/60 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="mdrawer-panel" role="dialog" aria-modal="true" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-light-surface-container-lowest shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="bg-gradient-to-r from-logo-navy to-logo-cobalt text-light-on-primary px-4 py-3.5 flex items-center justify-between shrink-0">
+      <div>
+        <span id="mdrawer-badge" class="font-mono text-mono-sm text-white/90 block">ROUND-TRIP · FZ 338 + QR 632</span>
+        <h2 id="mdrawer-title" class="font-display text-title-lg text-white">Islamabad ⇄ Dubai</h2>
+      </div>
+      <button type="button" onclick="mCloseDrawer()" aria-label="Close" class="w-9 h-9 rounded-full bg-light-on-primary/15 flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+    </div>
+
+    <div role="tablist" class="grid grid-cols-3 gap-1.5 p-2.5 bg-ice-mist border-b border-light-outline-variant shrink-0">
+      <button type="button" onclick="mSwitchTab(&#39;itinerary&#39;,this)" class="mdtab py-2 rounded-xl bg-logo-navy text-light-on-primary font-label text-label-sm">01 Itinerary</button>
+      <button type="button" onclick="mSwitchTab(&#39;summary&#39;,this)" class="mdtab py-2 rounded-xl bg-light-surface-container-lowest text-logo-navy font-label text-label-sm">02 Summary</button>
+      <button type="button" onclick="mSwitchTab(&#39;packages&#39;,this)" class="mdtab py-2 rounded-xl bg-light-surface-container-lowest text-logo-navy font-label text-label-sm">03 Packages</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 bg-light-surface">
+      <div id="mdpanel-itinerary" class="anim-tab relative pl-5 flex flex-col gap-3 before:content-[&#39;&#39;] before:absolute before:left-2 before:top-3 before:bottom-3 before:w-0.5 before:bg-logo-cobalt/25"></div>
+      <div id="mdpanel-summary" hidden class="anim-tab flex flex-col gap-3 text-body-sm">
+        <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex flex-col gap-2">
+          <strong class="font-title text-title-sm text-logo-navy">Fare Breakdown (1 Adult)</strong>
+          <div class="h-2 w-full rounded-full overflow-hidden flex bg-ice-mist">
+            <div class="h-full bg-logo-navy anim-bar" style="width: 82%"></div>
+            <div class="h-full bg-logo-cobalt anim-bar" style="width: 13%; animation-delay: 120ms"></div>
+            <div class="h-full bg-logo-gold anim-bar" style="width: 5%; animation-delay: 220ms"></div>
+          </div>
+          <div class="flex justify-between"><span>Base airfare</span><strong id="msum-base" class="font-mono">PKR 122,100</strong></div>
+          <div class="flex justify-between"><span>Taxes &amp; carrier fees</span><strong id="msum-tax" class="font-mono">PKR 25,700</strong></div>
+          <div class="flex justify-between pt-1.5 border-t border-light-outline-variant"><strong>Total Payable</strong><strong id="msum-total" class="text-logo-cobalt">PKR 147,800</strong></div>
+        </div>
+        <div class="rounded-xl bg-gradient-to-br from-logo-navy to-logo-cobalt text-light-on-primary p-4 flex flex-col gap-2.5 shadow-md relative overflow-hidden">
+          <div class="pointer-events-none absolute inset-y-0 w-20 bg-gradient-to-r from-transparent via-white/10 to-transparent anim-shine"></div>
+          <div class="flex items-center justify-between relative z-10"><span class="px-2 py-0.5 rounded-full bg-logo-gold text-logo-navy font-mono text-mono-sm">BOARDING QUOTE</span><span class="material-symbols-outlined text-logo-gold">qr_code_2</span></div>
+          <strong id="mquote-name" class="font-display text-title-lg text-white relative z-10">Economy Saver</strong>
+          <button type="button" onclick="mSwitchTab(&#39;packages&#39;, document.querySelectorAll(&#39;.mdtab&#39;)[2])" class="mt-1 py-2 rounded-full bg-logo-gold text-logo-navy font-label text-label-sm relative z-10">Compare 5 Fare Packages →</button>
+        </div>
+      </div>
+      <div id="mdpanel-packages" hidden class="anim-tab flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2"></div>
+    </div>
+
+    <footer class="bg-ice-mist border-t border-light-outline-variant px-4 py-3 flex items-center justify-between shrink-0">
+      <div>
+        <span id="mdrawer-pkg-label" class="text-body-sm text-light-on-surface-variant block">Economy Saver</span>
+        <strong id="mdrawer-total" class="font-headline text-title-lg text-logo-navy tabular-nums">PKR 147,800</strong>
+      </div>
+      <a href="flight-booking.html" class="px-5 py-2.5 rounded-full bg-logo-gold text-logo-navy font-label text-label-md">Next: Travellers →</a>
+    </footer>
+  </aside></div>
   <div data-component="footer"></div>
-  <div class="drawer-backdrop" hidden></div><aside class="flight-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true"><header><div class="drawer-heading"><img id="drawer-logo" src="images/airlines/emirates.png" alt=""><div><span class="eyebrow" id="drawer-code"></span><h2 id="drawer-title"></h2></div></div><button type="button" class="drawer-close" aria-label="Close flight details"><i class="bi bi-x-lg"></i></button></header><div class="drawer-rail"><div class="drawer-tabs" role="tablist"><button type="button" class="active" data-panel="itinerary" role="tab" aria-selected="true"><i class="bi bi-airplane-engines"></i> <span class="desktop-tab">01 · Flight Itinerary</span><span class="mobile-tab">01 Itinerary</span></button><button type="button" data-panel="summary" role="tab" aria-selected="false"><i class="bi bi-receipt"></i> <span class="desktop-tab">02 · Fare Summary</span><span class="mobile-tab">02 Summary</span></button><button type="button" data-panel="packages" role="tab" aria-selected="false"><i class="bi bi-award"></i> <span class="desktop-tab">03 · Fare Packages</span><span class="mobile-tab">03 Packages</span></button></div><div class="drawer-tier"><i class="bi bi-patch-check"></i> Tier: <strong id="drawer-tier-name">Economy Saver</strong></div></div><div class="drawer-content" id="drawer-content"></div><footer><div><span id="drawer-package">Economy Saver</span><strong id="drawer-price"></strong><small>All taxes included</small></div><a id="book-flight" href="flight-booking.html">Next: Travellers <i class="bi bi-arrow-right"></i></a></footer></aside>
-</body></html>
+</body>
+</html>

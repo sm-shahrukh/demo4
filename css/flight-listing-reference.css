@@ -1,0 +1,79 @@
+
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes arcFlow { 0% { stroke-dashoffset: 240; } 100% { stroke-dashoffset: 0; } }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.65); opacity: 0.3; } }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes ticketShine { 0% { transform: translateX(-120%) skewX(-18deg); } 100% { transform: translateX(220%) skewX(-18deg); } }
+    @keyframes headerShimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes navPlaneGlide { 0%, 100% { transform: translateX(0px) translateY(0px); } 50% { transform: translateX(4px) translateY(-1.5px); } }
+    @keyframes liveBeacon { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.7); opacity: 0.25; } }
+    @keyframes radarSweep { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .anim-enter { animation: fadeSlideUp 420ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-tab { animation: fadeSlideIn 280ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-arc { stroke-dasharray: 5 5; animation: arcFlow 9s linear infinite; }
+    .anim-dot { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.4s ease-in-out infinite; }
+    .anim-bar { transform-origin: left center; animation: barGrow 700ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-shine { animation: ticketShine 4.5s ease-in-out infinite; }
+    .anim-hdr-shimmer { background-size: 200% 200%; animation: headerShimmer 7s ease infinite; }
+    .anim-plane-glide { animation: navPlaneGlide 3.2s ease-in-out infinite; }
+    .anim-beacon { animation: liveBeacon 2.2s ease-in-out infinite; }
+    .anim-radar-sweep { transform-box: fill-box; transform-origin: center; animation: radarSweep 18s linear infinite; }
+    .filter-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms cubic-bezier(0.2, 0, 0, 1), opacity 220ms ease; opacity: 0; }
+    .filter-collapse.is-open { grid-template-rows: 1fr; opacity: 1; }
+    .filter-collapse > div { overflow: hidden; }
+    .pkg-scroll::-webkit-scrollbar { height: 6px; }
+    .pkg-scroll::-webkit-scrollbar-track { background: #F1F5FD; border-radius: 9999px; }
+    .pkg-scroll::-webkit-scrollbar-thumb { background: #C2D4EE; border-radius: 9999px; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .anim-tab, .anim-arc, .anim-dot, .anim-bar, .anim-shine, .anim-hdr-shimmer, .anim-plane-glide, .anim-beacon, .anim-radar-sweep { animation: none !important; }
+      .filter-collapse, #drawer-panel, #drawer-backdrop { transition: none !important; }
+    }
+  
+
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes arcFlow { 0% { stroke-dashoffset: 240; } 100% { stroke-dashoffset: 0; } }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes ticketShine { 0% { transform: translateX(-120%) skewX(-18deg); } 100% { transform: translateX(220%) skewX(-18deg); } }
+    @keyframes headerShimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes navPlaneGlide { 0%, 100% { transform: translateX(0px) translateY(0px); } 50% { transform: translateX(3px) translateY(-1px); } }
+    @keyframes liveBeacon { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.7); opacity: 0.25; } }
+    @keyframes radarSweep { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .anim-enter { animation: fadeSlideUp 400ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-tab { animation: fadeSlideIn 260ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-arc { stroke-dasharray: 5 5; animation: arcFlow 9s linear infinite; }
+    .anim-bar { transform-origin: left center; animation: barGrow 650ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-shine { animation: ticketShine 4.5s ease-in-out infinite; }
+    .anim-hdr-shimmer { background-size: 200% 200%; animation: headerShimmer 7s ease infinite; }
+    .anim-plane-glide { animation: navPlaneGlide 3.2s ease-in-out infinite; }
+    .anim-beacon { animation: liveBeacon 2.2s ease-in-out infinite; }
+    .anim-radar-sweep { transform-box: fill-box; transform-origin: center; animation: radarSweep 18s linear infinite; }
+    .mfilter-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms ease; opacity: 0; }
+    .mfilter-collapse.is-open { grid-template-rows: 1fr; opacity: 1; }
+    .mfilter-collapse > div { overflow: hidden; }
+    .mfilter-collapse.is-open > div { overflow: visible; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .anim-tab, .anim-arc, .anim-bar, .anim-shine, .anim-hdr-shimmer, .anim-plane-glide, .anim-beacon, .anim-radar-sweep { animation: none !important; }
+      .mfilter-collapse, #mdrawer-panel, #mdrawer-backdrop { transition: none !important; }
+    }
+  
+.flight-reference-mobile { display: none; }
+@media (max-width: 767px) {
+  .flight-reference-desktop { display: none; }
+  .flight-reference-mobile { display: block; }
+}
+
+/* Lift the search controls without covering the overlapping filter bar. */
+.flight-reference-desktop > div > section:has(.city-dd:not([hidden])),
+.flight-reference-mobile > div > section:has(.mcity-dd:not([hidden])) {
+  z-index: auto;
+}
+.flight-reference-desktop > div > section:has(.city-dd:not([hidden])) > .max-w-7xl,
+.flight-reference-mobile > div > section:has(.mcity-dd:not([hidden])) #msearch-panel {
+  z-index: 35;
+}

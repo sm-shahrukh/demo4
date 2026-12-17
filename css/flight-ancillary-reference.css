@@ -1,0 +1,25 @@
+
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp { from { opacity: 0.94; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes arcFlow { 0% { stroke-dashoffset: 240; } 100% { stroke-dashoffset: 0; } }
+    @keyframes radarBeacon { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(1.75); opacity: 0.25; } }
+    .anim-enter { animation: fadeSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-arc { stroke-dasharray: 6 6; animation: arcFlow 10s linear infinite; }
+    .anim-beacon { transform-box: fill-box; transform-origin: center; animation: radarBeacon 2.6s ease-in-out infinite; }
+    .cabin-scroll::-webkit-scrollbar { width: 6px; }
+    .cabin-scroll::-webkit-scrollbar-track { background: #F1F5FD; border-radius: 9999px; }
+    .cabin-scroll::-webkit-scrollbar-thumb { background: #C2D4EE; border-radius: 9999px; }
+    @media (prefers-reduced-motion: reduce) { .anim-enter, .anim-arc, .anim-beacon { animation: none !important; } }
+  
+
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp { from { opacity: 0.94; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes arcFlow { 0% { stroke-dashoffset: 240; } 100% { stroke-dashoffset: 0; } }
+    .anim-enter { animation: fadeSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .anim-arc { stroke-dasharray: 6 6; animation: arcFlow 10s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .anim-enter, .anim-arc { animation: none !important; } }
+  
+.fa-reference-mobile{display:none}
+@media(max-width:767px){.fa-reference-desktop{display:none}.fa-reference-mobile{display:block}}

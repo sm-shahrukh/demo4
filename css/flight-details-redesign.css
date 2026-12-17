@@ -1,2 +1,57 @@
 .detail-mobile{display:none}.flight-detail-hero{padding-bottom:48px}.detail-hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px}.detail-back{display:inline-flex;align-items:center;gap:4px;color:#f5b700;text-decoration:none;font-size:12px;font-weight:500}.detail-back i{font-size:14px!important}.detail-hero-inner h1{margin:2px 0 0}.detail-hero-inner p{margin:0;color:#ffffffd9}.detail-hero-badges{display:flex;gap:8px}.detail-hero-badges span{padding:4px 12px;border:1px solid #f5b70066;border-radius:999px;background:#0a2147;color:#f5b700;font-size:12px}.detail-hero-badges span+span{background:#f5b700;color:#0a2147}.detail-main{position:relative;margin-top:-24px;padding-bottom:48px}.detail-aside,.detail-sections{display:flex;flex-direction:column;gap:16px}.detail-side-nav,.detail-card{background:white;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 2px 5px #0a21470a}.detail-side-nav{padding:8px}.detail-side-nav a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:24px;color:#334155;text-decoration:none;font-size:12px;font-weight:500}.detail-side-nav a i{font-size:14px!important}.detail-side-nav a[aria-current]{background:#0a2147;color:white}.detail-side-nav a:hover:not([aria-current]){background:#eff4fc}.detail-pay-card{display:flex;flex-direction:column;gap:12px;background:#0a2147;color:white;border-radius:16px;padding:16px}.detail-pay-card>span{color:#f5b700;font:12px/16px 'Space Mono',monospace}.detail-pay-card>strong{color:#f5b700;font-size:24px;line-height:32px}.detail-pay-button{display:block;padding:10px;border-radius:999px;background:#f5b700;color:#0a2147;text-align:center;text-decoration:none;font-size:12px;font-weight:500}.detail-pay-card>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:8px;border-top:1px solid #ffffff26}.detail-pay-card button{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px;border:0;border-radius:16px;background:#ffffff1a;color:white;font-size:12px}.detail-pay-card button i{font-size:14px!important}.detail-pay-card small{font-size:11px}.detail-warning{display:flex;align-items:center;gap:8px;padding:14px;border-radius:24px;background:#ffdad6;color:#93000a;font-size:12px;line-height:18px;font-weight:500}.detail-warning i{font-size:14px!important;flex:none}.detail-card{padding:24px}.detail-card h2{display:flex;align-items:center;gap:8px;margin:0;color:#0a2147;font:600 16px/24px Sora,sans-serif}.detail-card h2 i,.detail-amenities i,.detail-support i{color:#1d4ed8}.detail-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px}.timeline-step{display:flex;align-items:center;gap:8px;font-size:12px;line-height:18px}.timeline-step>i{display:grid!important;place-items:center;width:28px!important;height:28px!important;flex:none;border-radius:50%;font-size:14px!important}.timeline-step .done{background:#0a2147;color:#f5b700}.timeline-step .due{background:#f5b700;color:#0a2147}.timeline-step .pending{background:#f7faff;color:#334155;border:1px solid #cbd5e1}.timeline-step strong,.timeline-step span{display:block}.timeline-step span{color:#334155}.detail-mono{font:12px/16px 'Space Mono',monospace}.detail-blue{color:#1d4ed8!important}.detail-flight,.detail-fare{display:flex;flex-direction:column;gap:16px}.detail-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.detail-flight-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border:1px solid #cbd5e1;border-radius:24px;background:#f7faff}.detail-airline{display:flex;align-items:center;gap:10px;flex:none}.detail-airline svg{width:36px;height:36px;flex:none}.detail-airline strong,.detail-airline span{display:block}.detail-airline span{color:#334155}.detail-route-box{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:1}.detail-route-box strong,.detail-route-box span{display:block}.detail-route-box strong{font-size:18px;line-height:26px}.detail-route-box span{font-size:12px;color:#334155}.detail-route-middle{flex:1;text-align:center}.detail-route-middle span{color:#1d4ed8;font:12px/16px 'Space Mono',monospace}.detail-route-middle svg{display:block;width:100%;height:18px}.detail-route-middle svg>path{animation:wallet-flow 10s linear infinite}.detail-arrival{text-align:right}.detail-amenities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.detail-amenities>span{display:flex;align-items:center;gap:8px;padding:10px;border-radius:16px;background:#f7faff;font-size:12px}.detail-amenities i{font-size:14px!important}.detail-fare{gap:12px;font-size:12px}.detail-passenger{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px;border-radius:24px;background:#f7faff;align-items:center}.detail-fare-row,.detail-fare-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #cbd5e1}.detail-fare-total{padding-top:4px;border:0}.detail-fare-total strong{font-size:20px;line-height:28px}.detail-support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.detail-support .detail-card{display:flex;align-items:flex-start;gap:12px;padding:16px;font-size:12px;line-height:18px}.detail-support strong,.detail-support span{display:block}.detail-support span{color:#334155}@media(max-width:767.98px){.detail-desktop{display:none!important}.detail-mobile{display:inline}.detail-hero-inner{display:block}.flight-detail-hero{padding:20px 0 36px}.detail-hero-inner h1{font-size:28px;line-height:34px}.detail-hero-inner p{font-size:12px;line-height:18px}.detail-main{margin-top:-20px;padding-bottom:40px}.detail-main>.row{--bs-gutter-y:0}.detail-aside{display:none}.detail-sections{gap:16px}.detail-warning{padding:12px;align-items:flex-start;font-weight:400}.detail-card{padding:16px}.detail-timeline{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px;text-align:center}.timeline-step{display:block}.timeline-step>i{width:24px!important;height:24px!important;display:inline-grid!important;margin-bottom:4px}.detail-section-heading{display:none}.detail-flight{gap:12px}.detail-flight-row{display:block;padding:0;border:0;background:none}.detail-airline{margin-bottom:12px}.detail-airline svg{width:32px;height:32px}.detail-airline>div{flex:1}.detail-nonstop{display:block!important}.detail-route-box{padding:12px;border:1px solid #cbd5e1;border-radius:24px;background:#f7faff}.detail-route-box strong{font-size:18px;line-height:26px}.detail-route-middle svg g path{stroke:none}.detail-amenities{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.detail-amenities>span{padding:8px;gap:6px}.detail-fare{gap:8px}.detail-passenger{display:flex;justify-content:space-between;gap:8px;padding:10px}.detail-passenger .detail-mono{color:#1d4ed8}.detail-fare-row{padding:4px 0}.detail-fare-total{padding:12px;border-radius:24px;background:#0a2147;color:white}.detail-fare-total strong{color:#f5b700;font-size:18px;line-height:26px}.detail-support{display:block}.detail-support .detail-card{gap:10px;padding:12px}.detail-sections>.detail-pay-button{display:block;padding:14px;font-size:14px}.detail-back-mobile{display:block;color:#1d4ed8;text-align:center;text-decoration:none;font-size:12px}}@media(prefers-reduced-motion:reduce){.detail-route-middle svg>path{animation:none}.detail-route-middle svg g{display:none}}@media print{.td-site-header,.td-site-footer,.detail-aside,.detail-pay-button,.detail-back-mobile{display:none!important}.detail-main{margin:0}.detail-sections{width:100%}}
 @media(min-width:768px){.flight-detail-page .detail-mobile{display:none!important}}
+
+/* Match the Wallet page's blue header and content overlap. */
+.flight-detail-page .flight-detail-hero { padding-bottom: 56px; }
+.flight-detail-page .detail-main { margin-top: -28px; }
+@media (max-width: 767.98px) {
+  .flight-detail-page .flight-detail-hero { padding: 20px 0 36px; }
+  .flight-detail-page .detail-main { margin-top: -16px; }
+}
+
+/* Flight booking details: keep the desktop account sidebar on the right. */
+@media (min-width: 992px) {
+  .flight-detail-page .detail-main { margin-top: -54px; }
+  .flight-detail-page .detail-sections { order: 1; }
+  .flight-detail-page .detail-aside { order: 2; }
+}
+
+.flight-detail-page .detail-side-nav,
+.flight-detail-page .detail-pay-card {
+  border: 1px solid rgba(147, 197, 253, .22);
+  background: linear-gradient(145deg, #0a2147 0%, #12376e 58%, #194b91 100%);
+  box-shadow: 0 12px 24px -16px rgba(10, 33, 71, .7);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.flight-detail-page { background: #fff; }
+.flight-detail-page .detail-side-nav {
+  background: #fff;
+  border-color: #cbd5e1;
+}
+.flight-detail-page .detail-side-nav:hover,
+.flight-detail-page .detail-pay-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(147, 197, 253, .42);
+  box-shadow: 0 16px 28px -16px rgba(10, 33, 71, .8);
+}
+.flight-detail-page .detail-side-nav a {
+  color: #334155;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.flight-detail-page .detail-side-nav a[aria-current] {
+  color: #fff;
+  background: linear-gradient(110deg, #071a3a, #1d4ed8);
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, .32), 0 4px 12px rgba(4, 15, 37, .28);
+}
+.flight-detail-page .detail-side-nav a:hover:not([aria-current]),
+.flight-detail-page .detail-side-nav a:focus-visible:not([aria-current]) {
+  color: #0a2147;
+  background: #eff4fc;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-detail-page .detail-side-nav,
+  .flight-detail-page .detail-pay-card,
+  .flight-detail-page .detail-side-nav a { transition: none; }
+  .flight-detail-page .detail-side-nav:hover,
+  .flight-detail-page .detail-pay-card:hover { transform: none; }
+}

@@ -1362,3 +1362,48 @@ select.fp-input {
     transition: none !important;
   }
 }
+/* Payment method card, matching the shared insurance checkout presentation. */
+.fp-insurance-card.fp-card { display:block; overflow:hidden; padding:0; gap:0; border:1px solid #cbd5e1; border-radius:24px; background:#fff; }
+.fp-insurance-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; background:#0a2147; color:#fff; }
+.fp-insurance-heading { display:flex; align-items:center; gap:12px; }
+.fp-insurance-heading > .material-symbols-outlined, .fp-insurance-secure { color:#f5b700; }
+.fp-insurance-heading h2 { margin:0; color:#fff; font-size:18px; font-weight:700; line-height:24px; }
+.fp-insurance-heading p { margin:0; color:#cbd5e1; font-size:14px; line-height:20px; }
+.fp-insurance-secure { display:flex; align-items:center; gap:5px; white-space:nowrap; font:12px 'Space Mono',monospace; }
+.fp-insurance-body { display:flex; flex-direction:column; gap:16px; padding:20px; }
+.fp-insurance-methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.fp-insurance-method { display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0; padding:16px; border:1px solid #cbd5e1; border-radius:16px; background:#fff; text-align:left; cursor:pointer; }
+.fp-insurance-method.is-active { border-color:#1d4ed8; background:#f7faff; box-shadow:0 0 0 1px #1d4ed8; }
+.fp-insurance-method-main { display:flex; align-items:center; gap:12px; min-width:0; }
+.fp-insurance-icon { display:flex; flex:none; align-items:center; justify-content:center; width:50px; height:50px; border-radius:14px; background:#0a2147; color:#fff; }
+.fp-insurance-icon--branch { background:#eff4fc; color:#0a2147; }
+.fp-insurance-copy { display:flex; flex-direction:column; gap:2px; }
+.fp-insurance-copy strong { color:#0a2147; font-size:16px; font-weight:600; line-height:22px; }
+.fp-insurance-copy small { color:#475569; font-size:14px; line-height:20px; }
+.fp-insurance-radio { flex:none; width:20px; height:20px; border:1px solid #64748b; border-radius:50%; background:#fff; }
+.fp-insurance-method.is-active .fp-insurance-radio { border:5px solid #1d4ed8; }
+.fp-insurance-panel { padding:16px; border:1px solid #cbd5e1; border-radius:16px; background:#f7faff; }
+.fp-insurance-panel[hidden] { display:none; }
+.fp-insurance-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.fp-insurance-wide { grid-column:1/-1; }
+.fp-insurance-branch label { display:flex; flex-direction:column; gap:6px; }
+.fp-insurance-branch label>span { color:#475569; font-size:12px; font-weight:500; }
+.fp-insurance-branch select { width:100%; min-height:50px; padding:10px 14px; border:1px solid #cbd5e1; border-radius:12px; background:#fff; color:#0a2147; font-size:14px; }
+.fp-insurance-branch p { margin:8px 0 0; color:#475569; font-size:12px; }
+.fp-insurance-terms { display:flex; align-items:flex-start; gap:8px; color:#475569; font-size:12px; line-height:18px; }
+.fp-insurance-terms input { width:16px; height:16px; flex:none; margin:1px 0 0; accent-color:#1d4ed8; }
+.fp-insurance-submit.fp-pay-btn { width:100%; min-height:56px; border-radius:999px; background:linear-gradient(110deg,#0a2147,#1d4ed8); color:#fff; font-size:16px; }
+@media(max-width:767px) {
+  .fp-insurance-head { padding:14px; }
+  .fp-insurance-heading h2 { font-size:16px; }
+  .fp-insurance-heading p { font-size:11px; line-height:16px; }
+  .fp-insurance-secure { font-size:10px; }
+  .fp-insurance-body { padding:14px; gap:12px; }
+  .fp-insurance-methods { gap:8px; }
+  .fp-insurance-method { padding:10px; }
+  .fp-insurance-icon { width:36px; height:36px; border-radius:10px; }
+  .fp-insurance-copy strong { font-size:12px; line-height:17px; }
+  .fp-insurance-copy small { font-size:10px; line-height:15px; }
+  .fp-insurance-radio { width:16px; height:16px; }
+  .fp-insurance-method.is-active .fp-insurance-radio { border-width:4px; }
+}

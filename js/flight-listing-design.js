@@ -15,12 +15,24 @@
     mc: `<div class="demo-multi-head"><div><span>Multi-city · 3 Segments</span><strong>ISB → DXB → DOH → IST</strong></div><b>✈ Emirates · Qatar · Turkish</b></div><div class="demo-segments">${seg('mc1','emirates.png','Emirates','Seg 1 · EK 613','24 Nov · 3h 40m','08:30 ISB','11:10 DXB')}${seg('mc2','qatar.svg','Qatar Airways','Seg 2 · QR 1009','27 Nov · 1h 15m','15:20 DXB','15:35 DOH')}${seg('mc3','turkish.svg','Turkish Airlines','Seg 3 · TK 781','30 Nov · 4h 35m','19:10 DOH','23:45 IST')}</div>${fareFooter('30 kg checked all 3 segments · Hot meals','PKR 218,400')}`,
     sv: oneWay('sv','Saudia','saudia.svg','SV 723','Boeing 787-9 Dreamliner · Economy Guest','14:15','ISB','Islamabad · T1','18:10','JED','Jeddah · Terminal 1','4h 55m','PKR 112,400','One-way · Direct',false)
   };
+  const mobileCards = {
+    ek: { name: 'Emirates · EK 613', date: '24 Nov 2026 · One-way', logo: 'emirates.png', price: 'PKR 84,500', legs: [['08:30','ISB · T1','11:10','DXB · T3','3h 40m','30 kg · Meal']] },
+    rt: { name: 'flydubai + Qatar Airways', date: 'Round-trip · 2 legs', logo: 'flydubai.svg', price: 'PKR 147,800', legs: [['12:00','ISB · T1','14:40','DXB · T2','3h 40m','Outbound · 24 Nov'],['09:00','DXB · T1','12:40','ISB · T1','2h 40m','Return · 01 Dec']] },
+    mc: { name: 'Emirates + Qatar + Turkish', date: 'Multi-city · 3 segments', logo: 'emirates.png', price: 'PKR 218,400', legs: [['08:30','ISB','11:10','DXB','3h 40m','24 Nov · Emirates'],['15:20','DXB','15:35','DOH','1h 15m','27 Nov · Qatar'],['19:10','DOH','23:45','IST','4h 35m','30 Nov · Turkish']] },
+    sv: { name: 'Saudia · SV 723', date: '24 Nov 2026 · One-way', logo: 'saudia.svg', price: 'PKR 112,400', legs: [['14:15','ISB · T1','18:10','JED · T1','4h 55m','30 kg · Meal']] }
+  };
+  function mobileCard(id) {
+    const flight = mobileCards[id];
+    if (!flight) return '';
+    return `<div class="mobile-card-head">${mark(flight.logo, flight.name)}<div><strong>${flight.name}</strong><span>${flight.date}</span></div><b>${flight.price}</b></div><div class="mobile-card-legs">${flight.legs.map((leg, index) => `<div class="mobile-card-leg"><div><strong>${leg[0]}</strong><span>${leg[1]}</span></div><div class="mobile-card-route"><span>${leg[4]}</span>${plane('mobile-'+id+'-'+index)}<small>${leg[5]}</small></div><div><strong>${leg[2]}</strong><span>${leg[3]}</span></div></div>`).join('')}</div><div class="mobile-card-footer"><span>Economy Saver · All taxes incl.</span>${action}</div>`;
+  }
   function updateCards() {
     observer.disconnect();
     list.querySelectorAll('.flight-card').forEach(card => {
       if (card.querySelector('.demo-desktop-card')) return;
       const mobile = document.createElement('div'); mobile.className = 'demo-mobile-card';
-      while (card.firstChild) mobile.appendChild(card.firstChild);
+      mobile.innerHTML = mobileCard(card.dataset.id);
+      card.replaceChildren();
       const desktop = document.createElement('div'); desktop.className = 'demo-desktop-card'; desktop.innerHTML = cards[card.dataset.id] || '';
       card.append(mobile, desktop);
     });

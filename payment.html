@@ -29,11 +29,12 @@
     />
     <link href="css/flight-shared.css?v=20261216-2" rel="stylesheet" />
     <link href="components/header.css?v=20261216-auth-1" rel="stylesheet" />
-    <link href="css/flight-payment.css?v=20261216-1" rel="stylesheet" />
+    <link href="css/flight-payment.css?v=20261217-1" rel="stylesheet" />
     <link href="components/footer.css?v=20261112-31" rel="stylesheet" />
     <script src="components/include.js?v=20261216-auth-1" defer></script>
-    <script defer src="js/flight-payment.js?v=20261216-1"></script>
+    <script defer src="js/flight-payment.js?v=20261217-1"></script>
     <link href="css/airline-logos.css" rel="stylesheet" />
+<link href="css/flight-flow-alignment.css?v=20261217-1" rel="stylesheet">
 </head>
   <body class="td-flight-page fp-page">
     <a class="fp-skip" href="#fpPaymentMain">Skip to payment</a>
@@ -174,321 +175,25 @@
 
         <!-- Desktop 7 / 5 split -->
         <div class="fp-layout fp-desktop-only">
-          <form
-            class="fp-card fp-pay-card fp-anim-enter"
-            id="fpDesktopForm"
-            data-fp-form="desktop"
-            novalidate
-          >
-            <div
-              class="fp-method-tabs"
-              role="group"
-              aria-label="Payment method"
-            >
-              <button
-                class="fp-method-btn is-active"
-                type="button"
-                data-fp-method="card"
-                aria-pressed="true"
-              >
-                <span class="material-symbols-outlined" aria-hidden="true"
-                  >credit_card</span
-                >
-                <span>Card</span>
-              </button>
-              <button
-                class="fp-method-btn"
-                type="button"
-                data-fp-method="bank"
-                aria-pressed="false"
-              >
-                <span class="material-symbols-outlined" aria-hidden="true"
-                  >account_balance</span
-                >
-                <span>IBFT / Raast</span>
-              </button>
-              <button
-                class="fp-method-btn"
-                type="button"
-                data-fp-method="wallet"
-                aria-pressed="false"
-              >
-                <span class="material-symbols-outlined" aria-hidden="true"
-                  >smartphone</span
-                >
-                <span>Mobile Pay</span>
-              </button>
-              <button
-                class="fp-method-btn"
-                type="button"
-                data-fp-method="branch"
-                aria-pressed="false"
-              >
-                <span class="material-symbols-outlined" aria-hidden="true"
-                  >storefront</span
-                >
-                <span>Branch</span>
-              </button>
-            </div>
-
-            <div class="fp-payment-intro">
-              <div class="fp-card-preview" aria-label="Payment card preview">
-                <div class="fp-card-preview__top">
-                  <span class="fp-card-preview__brand">TRAVELDEALS PAY</span>
-                  <span class="material-symbols-outlined" aria-hidden="true"
-                    >contactless</span
-                  >
-                </div>
-                <div class="fp-card-preview__number" data-fp-card-number>
-                  4532 •••• •••• 4242
-                </div>
-                <div class="fp-card-preview__bottom">
-                  <span data-fp-card-name>ALI KHAN</span>
-                  <span class="fp-card-preview__expiry" data-fp-card-expiry
-                    >12/29</span
-                  >
-                </div>
-              </div>
-
-              <div class="fp-method-info">
-                <h2 data-fp-method-title="desktop">
-                  Pay with credit or debit card
-                </h2>
-                <p data-fp-method-desc="desktop">
-                  Visa, Mastercard, UnionPay, and American Express supported
-                  with 3D Secure OTP verification.
-                </p>
-                <div class="fp-trust-grid">
-                  <span class="fp-trust-pill">
-                    <span
-                      class="material-symbols-outlined"
-                      aria-hidden="true"
-                      >lock</span
-                    >
-                    PCI-DSS Level 1
-                  </span>
-                  <span class="fp-trust-pill">
-                    <span
-                      class="material-symbols-outlined"
-                      aria-hidden="true"
-                      >verified</span
-                    >
-                    Instant E-Ticket
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card method -->
-            <div class="fp-method-panel" data-fp-method-panel="card">
-              <div class="fp-field-grid fp-desktop-card-grid">
-                <label class="fp-field fp-field--full" for="fp-d-card-number">
-                  <span class="fp-field__label">
-                    <span
-                      class="material-symbols-outlined fp-label-icon"
-                      aria-hidden="true"
-                      >credit_card</span
-                    >
-                    Card number
-                  </span>
-                  <input
-                    class="fp-input fp-mono"
-                    id="fp-d-card-number"
-                    type="text"
-                    inputmode="numeric"
-                    autocomplete="cc-number"
-                    value="4532 8810 2944 4242"
-                    data-fp-field="cardNumber"
-                  />
-                </label>
-                <label class="fp-field fp-field--six" for="fp-d-card-name">
-                  <span class="fp-field__label">Cardholder name</span>
-                  <input
-                    class="fp-input"
-                    id="fp-d-card-name"
-                    type="text"
-                    autocomplete="cc-name"
-                    value="ALI KHAN"
-                    data-fp-field="cardName"
-                  />
-                </label>
-                <label class="fp-field fp-field--third" for="fp-d-expiry">
-                  <span class="fp-field__label">Expiry (MM/YY)</span>
-                  <input
-                    class="fp-input fp-mono"
-                    id="fp-d-expiry"
-                    type="text"
-                    inputmode="numeric"
-                    autocomplete="cc-exp"
-                    value="12/29"
-                    data-fp-field="expiry"
-                  />
-                </label>
-                <label class="fp-field fp-field--third" for="fp-d-cvv">
-                  <span class="fp-field__label">CVV / CVC</span>
-                  <input
-                    class="fp-input fp-mono"
-                    id="fp-d-cvv"
-                    type="password"
-                    inputmode="numeric"
-                    autocomplete="cc-csc"
-                    value="842"
-                    data-fp-field="cvv"
-                  />
-                </label>
-              </div>
-            </div>
-
-            <!-- Bank method -->
-            <div class="fp-method-panel" data-fp-method-panel="bank" hidden>
-              <div class="fp-info-box">
-                <strong>IBFT / Raast Transfer Details</strong>
-                <div class="fp-info-row">
-                  <span>Bank</span><span>Meezan Bank</span>
-                </div>
-                <div class="fp-info-row">
-                  <span>Account title</span><span>TravelDeals (Pvt) Ltd</span>
-                </div>
-                <div class="fp-info-row">
-                  <span>IBAN</span>
-                  <span class="fp-mono">PK36MEZN0001234567890123</span>
-                </div>
-                <div class="fp-info-row">
-                  <span>Reference</span><span>Use your booking e-mail</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mobile wallet method -->
-            <div class="fp-method-panel" data-fp-method-panel="wallet" hidden>
-              <div class="fp-info-box">
-                <strong>JazzCash / Easypaisa</strong>
-                <label class="fp-field" for="fp-d-wallet-number">
-                  <span class="fp-field__label">Mobile wallet number</span>
-                  <input
-                    class="fp-input fp-mono"
-                    id="fp-d-wallet-number"
-                    type="tel"
-                    inputmode="tel"
-                    value="0300 1234567"
-                    data-fp-field="walletNumber"
-                  />
-                </label>
-                <span
-                  >Approve the payment request on your mobile wallet to issue
-                  your e-ticket instantly.</span
-                >
-              </div>
-            </div>
-
-            <!-- Branch method -->
-            <div class="fp-method-panel" data-fp-method-panel="branch" hidden>
-              <div class="fp-info-box">
-                <strong>TravelDeals Islamabad Flagship Branch</strong>
-                <div class="fp-info-row">
-                  <span>Address</span>
-                  <span>House 14, F-7/2, Islamabad</span>
-                </div>
-                <div class="fp-info-row">
-                  <span>Hours</span><span>Mon–Sat · 9:00 AM – 8:00 PM</span>
-                </div>
-                <div class="fp-info-row">
-                  <span>Reserve now</span><span>Pay within 24 hours</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Billing address -->
-            <div class="fp-method-panel">
-              <h3 class="fp-billing-title">
-                <span class="material-symbols-outlined" aria-hidden="true"
-                  >home_pin</span
-                >
-                Billing Address
-              </h3>
-              <div class="fp-field-grid fp-billing-grid">
-                <label class="fp-field fp-field--six" for="fp-d-address">
-                  <span class="fp-field__label">Street address</span>
-                  <input
-                    class="fp-input"
-                    id="fp-d-address"
-                    type="text"
-                    autocomplete="street-address"
-                    value="House 14, F-7/2"
-                    data-fp-field="billingStreet"
-                  />
-                </label>
-                <label class="fp-field fp-field--third" for="fp-d-city">
-                  <span class="fp-field__label">City</span>
-                  <input
-                    class="fp-input"
-                    id="fp-d-city"
-                    type="text"
-                    autocomplete="address-level2"
-                    value="Islamabad"
-                    data-fp-field="billingCity"
-                  />
-                </label>
-                <label class="fp-field fp-field--third" for="fp-d-country">
-                  <span class="fp-field__label">Country</span>
-                  <select class="fp-input" id="fp-d-country">
-                    <option selected>Pakistan</option>
-                    <option>UAE</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-
-            <!-- Promo -->
-            <div class="fp-promo">
-              <div class="fp-promo__copy">
-                <span class="material-symbols-outlined" aria-hidden="true"
-                  >sell</span
-                >
-                <div>
-                  <strong class="fp-promo__desktop-label"
-                    >Promo &amp; TravelDeals Wallet</strong
-                  >
-                  <span class="fp-promo__balance"
-                    >Available wallet balance: PKR 2,500</span
-                  >
-                </div>
-              </div>
-              <div class="fp-promo__form">
-                <input
-                  class="fp-promo__input"
-                  type="text"
-                  placeholder="FLY2026"
-                  aria-label="Promo code"
-                  data-fp-promo-input
-                />
-                <button
-                  class="fp-promo__apply"
-                  type="button"
-                  data-fp-promo-apply
-                >
-                  Apply
-                </button>
-              </div>
-              <p class="fp-promo__status" data-fp-promo-status hidden></p>
-            </div>
-
-            <div class="fp-error" data-fp-error role="alert" hidden></div>
-
-            <label class="fp-terms">
-              <input type="checkbox" checked data-fp-terms />
-              <span
-                >I agree to the
-                <span data-fp-airline-terms>Emirates</span> Fare Conditions,
-                Refund Policy, and TravelDeals Privacy Policy and authorize
-                this charge.</span
-              >
-            </label>
-
-            <button class="fp-pay-btn" type="submit" data-fp-pay>
-              Pay PKR 154,000 Securely →
-            </button>
-          </form>
+          <form class="fp-card fp-pay-card fp-anim-enter fp-insurance-card" id="fpDesktopForm" data-fp-form="desktop" novalidate>
+  <header class="fp-insurance-head">
+    <div class="fp-insurance-heading"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span><div><h2>02 · Payment method</h2><p>256-bit SSL encrypted checkout. Select Card or Pay at Branch.</p></div></div>
+    <span class="fp-insurance-secure"><span class="material-symbols-outlined" aria-hidden="true">lock</span> SSL Secured</span>
+  </header>
+  <div class="fp-insurance-body">
+    <div class="fp-insurance-methods" role="group" aria-label="Payment method">
+      <button type="button" class="fp-insurance-method is-active" data-fp-method="card" aria-pressed="true"><span class="fp-insurance-method-main"><span class="fp-insurance-icon"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span></span><span class="fp-insurance-copy"><strong>Card</strong><small>Debit / Credit card</small></span></span><span class="fp-insurance-radio" aria-hidden="true"></span></button>
+      <button type="button" class="fp-insurance-method" data-fp-method="branch" aria-pressed="false"><span class="fp-insurance-method-main"><span class="fp-insurance-icon fp-insurance-icon--branch"><span class="material-symbols-outlined" aria-hidden="true">storefront</span></span><span class="fp-insurance-copy"><strong>Paid Branch</strong><small>Select your branch</small></span></span><span class="fp-insurance-radio" aria-hidden="true"></span></button>
+    </div>
+    <div class="fp-insurance-panel fp-insurance-branch" data-fp-method-panel="branch" hidden>
+      <label><span>Select TravelDeals branch</span><select data-fp-branch><option>Clifton Block 5, Karachi</option><option>Gulberg III, Lahore</option><option>Blue Area, Islamabad</option></select></label>
+      <p>Payment is completed at your selected TravelDeals branch.</p>
+    </div>
+    <div class="fp-error" data-fp-error role="alert" hidden></div>
+    <label class="fp-insurance-terms"><input type="checkbox" checked data-fp-terms><span>I agree to the <span data-fp-airline-terms>Emirates</span> Fare Conditions, Refund Policy, and TravelDeals Privacy Policy.</span></label>
+    <button class="fp-pay-btn fp-insurance-submit" type="submit" data-fp-pay>Pay securely →</button>
+  </div>
+</form>
 
           <aside class="fp-summary" aria-label="Booking summary">
             <div class="fp-summary__head">
@@ -702,194 +407,25 @@
             </div>
           </section>
 
-          <form
-            class="fp-card fp-mobile-form fp-anim-enter"
-            id="fpMobileForm"
-            data-fp-form="mobile"
-            novalidate
-          >
-            <div
-              class="fp-method-tabs"
-              role="group"
-              aria-label="Payment method"
-            >
-              <button
-                class="fp-method-btn is-active"
-                type="button"
-                data-fp-method="card"
-                aria-pressed="true"
-              >
-                Card
-              </button>
-              <button
-                class="fp-method-btn"
-                type="button"
-                data-fp-method="bank"
-                aria-pressed="false"
-              >
-                IBFT / Raast
-              </button>
-              <button
-                class="fp-method-btn"
-                type="button"
-                data-fp-method="branch"
-                aria-pressed="false"
-              >
-                Branch
-              </button>
-            </div>
-
-            <div class="fp-card-preview" aria-label="Payment card preview">
-              <div class="fp-card-preview__top">
-                <span class="fp-card-preview__brand">TRAVELDEALS PAY</span>
-                <span class="material-symbols-outlined" aria-hidden="true"
-                  >contactless</span
-                >
-              </div>
-              <div class="fp-card-preview__number" data-fp-card-number>
-                4532 •••• •••• 4242
-              </div>
-              <div class="fp-card-preview__bottom">
-                <span data-fp-card-name>ALI KHAN</span>
-                <span class="fp-card-preview__expiry" data-fp-card-expiry
-                  >12/29</span
-                >
-              </div>
-            </div>
-
-            <div class="fp-mobile-method-head">
-              <h3 data-fp-method-title="mobile">
-                Pay with credit or debit card
-              </h3>
-              <span>256-bit SSL</span>
-            </div>
-
-            <div class="fp-method-panel" data-fp-method-panel="card">
-              <div class="fp-field-grid">
-                <label class="fp-field fp-field--full" for="fp-m-card-number">
-                  <span class="fp-field__label">Card number</span>
-                  <input
-                    class="fp-input fp-mono"
-                    id="fp-m-card-number"
-                    type="text"
-                    inputmode="numeric"
-                    autocomplete="cc-number"
-                    value="4532 8810 2944 4242"
-                    data-fp-field="cardNumber"
-                  />
-                </label>
-                <label class="fp-field" for="fp-m-expiry">
-                  <span class="fp-field__label">Expiry</span>
-                  <input
-                    class="fp-input fp-mono"
-                    id="fp-m-expiry"
-                    type="text"
-                    inputmode="numeric"
-                    autocomplete="cc-exp"
-                    value="12/29"
-                    data-fp-field="expiry"
-                  />
-                </label>
-                <label class="fp-field" for="fp-m-cvv">
-                  <span class="fp-field__label">CVV</span>
-                  <input
-                    class="fp-input fp-mono"
-                    id="fp-m-cvv"
-                    type="password"
-                    inputmode="numeric"
-                    autocomplete="cc-csc"
-                    value="842"
-                    data-fp-field="cvv"
-                  />
-                </label>
-                <label class="fp-field fp-field--full" for="fp-m-address">
-                  <span class="fp-field__label"
-                    >Billing city &amp; address</span
-                  >
-                  <input
-                    class="fp-input"
-                    id="fp-m-address"
-                    type="text"
-                    autocomplete="street-address"
-                    value="House 14, F-7/2, Islamabad"
-                    data-fp-field="billingAddress"
-                  />
-                </label>
-              </div>
-            </div>
-
-            <div class="fp-method-panel" data-fp-method-panel="bank" hidden>
-              <div class="fp-info-box">
-                <strong>IBFT / Raast Transfer Details</strong>
-                <div class="fp-info-row">
-                  <span>Bank</span><span>Meezan Bank</span>
-                </div>
-                <div class="fp-info-row">
-                  <span>Account title</span><span>TravelDeals (Pvt) Ltd</span>
-                </div>
-                <div class="fp-info-row">
-                  <span>IBAN</span>
-                  <span class="fp-mono">PK36MEZN0001234567890123</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="fp-method-panel" data-fp-method-panel="branch" hidden>
-              <div class="fp-info-box">
-                <strong>TravelDeals Islamabad Flagship Branch</strong>
-                <div class="fp-info-row">
-                  <span>Address</span>
-                  <span>House 14, F-7/2, Islamabad</span>
-                </div>
-                <div class="fp-info-row">
-                  <span>Hours</span><span>Mon–Sat · 9:00 AM – 8:00 PM</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="fp-promo">
-              <div class="fp-promo__copy">
-                <span class="material-symbols-outlined" aria-hidden="true"
-                  >sell</span
-                >
-                <div>
-                  <strong class="fp-promo__mobile-label">Promo code</strong>
-                </div>
-              </div>
-              <div class="fp-promo__form">
-                <input
-                  class="fp-promo__input"
-                  type="text"
-                  placeholder="FLY2026"
-                  aria-label="Promo code"
-                  data-fp-promo-input
-                />
-                <button
-                  class="fp-promo__apply"
-                  type="button"
-                  data-fp-promo-apply
-                >
-                  Apply
-                </button>
-              </div>
-              <p class="fp-promo__status" data-fp-promo-status hidden></p>
-            </div>
-
-            <div class="fp-error" data-fp-error role="alert" hidden></div>
-
-            <label class="fp-terms">
-              <input type="checkbox" checked data-fp-terms />
-              <span
-                >I agree to the
-                <span data-fp-airline-terms>Emirates</span> Fare Conditions and
-                Privacy Policy.</span
-              >
-            </label>
-
-            <button class="fp-pay-btn" type="submit" data-fp-pay>
-              Pay PKR 154,000 →
-            </button>
-          </form>
+          <form class="fp-card fp-mobile-form fp-anim-enter fp-insurance-card" id="fpMobileForm" data-fp-form="mobile" novalidate>
+  <header class="fp-insurance-head">
+    <div class="fp-insurance-heading"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span><div><h2>02 · Payment method</h2><p>256-bit SSL encrypted checkout. Select Card or Pay at Branch.</p></div></div>
+    <span class="fp-insurance-secure"><span class="material-symbols-outlined" aria-hidden="true">lock</span> SSL Secured</span>
+  </header>
+  <div class="fp-insurance-body">
+    <div class="fp-insurance-methods" role="group" aria-label="Payment method">
+      <button type="button" class="fp-insurance-method is-active" data-fp-method="card" aria-pressed="true"><span class="fp-insurance-method-main"><span class="fp-insurance-icon"><span class="material-symbols-outlined" aria-hidden="true">credit_card</span></span><span class="fp-insurance-copy"><strong>Card</strong><small>Debit / Credit card</small></span></span><span class="fp-insurance-radio" aria-hidden="true"></span></button>
+      <button type="button" class="fp-insurance-method" data-fp-method="branch" aria-pressed="false"><span class="fp-insurance-method-main"><span class="fp-insurance-icon fp-insurance-icon--branch"><span class="material-symbols-outlined" aria-hidden="true">storefront</span></span><span class="fp-insurance-copy"><strong>Paid Branch</strong><small>Select your branch</small></span></span><span class="fp-insurance-radio" aria-hidden="true"></span></button>
+    </div>
+    <div class="fp-insurance-panel fp-insurance-branch" data-fp-method-panel="branch" hidden>
+      <label><span>Select TravelDeals branch</span><select data-fp-branch><option>Clifton Block 5, Karachi</option><option>Gulberg III, Lahore</option><option>Blue Area, Islamabad</option></select></label>
+      <p>Payment is completed at your selected TravelDeals branch.</p>
+    </div>
+    <div class="fp-error" data-fp-error role="alert" hidden></div>
+    <label class="fp-insurance-terms"><input type="checkbox" checked data-fp-terms><span>I agree to the <span data-fp-airline-terms>Emirates</span> Fare Conditions, Refund Policy, and TravelDeals Privacy Policy.</span></label>
+    <button class="fp-pay-btn fp-insurance-submit" type="submit" data-fp-pay>Pay securely →</button>
+  </div>
+</form>
         </div>
       </div>
     </main>

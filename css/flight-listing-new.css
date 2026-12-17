@@ -17,3 +17,49 @@
 /* Searchable airport menus and multi-city search. */
 .listing-hero{overflow:visible;z-index:2}.listing-hero .hero-route{overflow:hidden;pointer-events:none}.search-inner{position:relative}.search-fields .city-field,.multicity-row .city-field{position:relative;display:flex;align-items:center;gap:7px;min-width:0;flex:1.3;background:#f7faff;border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--blue)}.city-field:focus-within{border-color:var(--blue)}.city-field input,.multicity-row label input{border:0;outline:0;background:transparent;color:var(--navy);width:100%;min-width:0;font:12px Sora,sans-serif}.city-toggle{flex:none;border:0;background:transparent;color:#61718b;padding:0;font-size:12px}.city-dropdown{position:absolute;top:calc(100% + 6px);left:0;z-index:60;width:288px;max-width:calc(100vw - 40px);max-height:280px;overflow:auto;border:1px solid var(--border);border-radius:12px;background:white;box-shadow:0 12px 25px #0a214733;padding:6px}.city-dropdown[hidden],.multicity-fields[hidden],.return-field[hidden],.standard-hidden{display:none!important}.city-dropdown button{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;border:0;background:#fff;text-align:left;border-radius:6px;padding:8px 10px;color:var(--navy)}.city-dropdown button:hover,.city-dropdown button:focus-visible{background:#eff4fc;outline:0}.city-dropdown strong,.city-dropdown small{display:block}.city-dropdown strong{font-size:12px}.city-dropdown small{font-size:11px;color:#61718b}.city-dropdown b{border-radius:5px;padding:3px 7px;background:#eff4fc;color:var(--blue);font:700 11px 'Space Mono',monospace}.city-empty{display:block;padding:10px;color:#61718b;font-size:12px}.multicity-fields{padding-top:10px;margin-top:10px;border-top:1px solid var(--border)}.multicity-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}.multicity-row:last-child{margin-bottom:0}.multicity-row>span{padding:5px 8px;background:var(--navy);color:var(--gold);border-radius:8px;white-space:nowrap;font:700 11px 'Space Mono',monospace}.multicity-row>i{color:var(--blue)}.multicity-row label{display:flex;align-items:center;gap:7px;width:145px;flex:none;margin:0;background:#f7faff;border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--blue)}.multicity-row .search-submit{background:var(--gold);color:var(--navy)}
 @media(max-width:767px){.search-fields .city-field{flex:1 1 38%;padding:8px}.search-fields .city-field:nth-of-type(2) .city-dropdown{left:auto;right:0}.multicity-fields{display:none}.search-fields.open~.multicity-fields:not([hidden]){display:block}.multicity-row{gap:5px}.multicity-row>span{font-size:9px;padding:4px}.multicity-row .city-field{padding:7px 5px}.multicity-row .city-field>i,.multicity-row>i,.multicity-row .city-toggle{display:none}.multicity-row label{width:105px;padding:7px 5px}.multicity-row label>i{display:none}.multicity-row input,.multicity-row label input{font-size:10px}.multicity-row:last-child{flex-wrap:wrap}.multicity-row:last-child .search-submit{flex:1 1 100%;border-radius:30px}.multicity-row .city-field:nth-of-type(2) .city-dropdown{left:auto;right:0}}
+
+/* Flight listing reference: the compact card is a separate mobile layout. */
+.hero-heading h1{font-family:'Bodoni Moda',serif}
+.offer-khaadi,.offer-j{overflow:hidden;padding-top:0}
+.offer-khaadi:before,.offer-j:before{content:'';display:block;height:192px;margin:0 -16px 16px;background-position:center top;background-size:cover}
+.offer-khaadi:before{background-image:linear-gradient(to top,#0a2147aa,transparent),url('https://lh3.googleusercontent.com/aida/ALJJyrBLdvLh0ynswaCjLNUW6-bDWzPXMaZBzNxJGPHdaZu3eplalQbGMwRcDHDuWHA08XD3w2bG8zUNNRyOmVioa-zi-RCKhonLOWO8hN2zyrx2jFGCxer7ANr5M3tk2iBOdbGz6acRL_aE9xfw0Ha3LOKaEVbZ9JnCrt3WVn8_mxXuW91cFwgxiUfzAA-CAAjpc6wdIg-pBwEp1v3wzFml4WcAIV2ua7pqtOF7d7CemuYsTXy2hwzR9gb1cpcfSMWa')}
+.offer-j:before{background-image:linear-gradient(to top,#0a2147cc,transparent),url('https://lh3.googleusercontent.com/aida/ALJJyrCGaydk-i19xqF67U31xeoYXq1wYrNLW5XhDuH4njPs7G2Cq8meMll16KS_GZcOHWcJo6TKbBS_KaxOkbl0aEp-UvkoDE3uYOELb_d1suHlclwbBfzjp1HOf2o_S6AOTSFYTDotgXFM_PuRrEKkBDB324pqcpmMFocxmdCqj6Wj3B7B09X0Ho2E6WHmpNfKAFliZ-JexTlVfbo9YZPrrcICabwCuJXaYsVgXK1IIn1PQB5-QjW2xGI-oY4ZA4s')}
+.mobile-card-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,#0a2147,#1d4ed8);color:#fff}
+.mobile-card-head .demo-logo{width:36px;height:36px}
+.mobile-card-head>div{flex:1;min-width:0}
+.mobile-card-head strong,.mobile-card-head span{display:block;font-size:12px;line-height:1.5}
+.mobile-card-head span{color:#f5b700}
+.mobile-card-head>b{font-size:16px;white-space:nowrap}
+.mobile-card-legs{padding:0 14px}
+.mobile-card-leg{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0}
+.mobile-card-leg+.mobile-card-leg{border-top:1px solid var(--border)}
+.mobile-card-leg>div:first-child,.mobile-card-leg>div:last-child{min-width:64px}
+.mobile-card-leg>div:last-child{text-align:right}
+.mobile-card-leg strong,.mobile-card-leg span{display:block}
+.mobile-card-leg strong{font-size:18px;line-height:1.35}
+.mobile-card-leg span,.mobile-card-route small{font-size:12px;color:#53647e}
+.mobile-card-route{flex:1;display:flex;align-items:center;flex-direction:column;text-align:center}
+.mobile-card-route>span{font:12px 'Space Mono',monospace;color:var(--blue)}
+.mobile-card-route .demo-arc{width:96px;max-width:100%}
+.mobile-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#f7faff;border-top:1px solid var(--border)}
+.mobile-card-footer>span{font-size:12px;color:#53647e}
+@media(max-width:767px){
+ .listing-hero{padding:20px 0 24px}
+ .search-box{background:transparent;border:0;box-shadow:none;padding:0}
+ .search-inner{background:transparent;padding:0}
+ .search-inner{display:flex;flex-direction:column}
+ .search-toolbar{display:contents}
+ .trip-options{order:0}
+ .search-fields,.multicity-fields{order:1}
+ .toolbar-end{order:2}
+ .trip-options{background:white;padding:4px;box-shadow:0 3px 8px #071b3e30}
+ .search-fields,.search-fields.open{display:flex;flex-wrap:wrap;background:white;border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0 0}
+ .search-fields .city-field{flex:1 1 38%}
+ .search-fields label{flex:1 1 100%}
+ .search-fields .search-submit{flex:1 1 100%;background:var(--gold);color:var(--navy);border-radius:30px}
+ .multicity-fields:not([hidden]){display:block;background:white;border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0 0}
+ .mobile-search-toggle{display:none}
+ .toolbar-end{background:white;border:1px solid var(--border);border-radius:12px;padding:6px 10px;box-shadow:0 4px 10px #071b3e20}
+ .toolbar-end .filter-toggle{order:-1}
+ .flight-card.featured{border:1px solid var(--border)}
+}

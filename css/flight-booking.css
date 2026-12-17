@@ -827,8 +827,9 @@ select.fb-input {
    Desktop layout
    ========================================================================== */
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   .fb-container {
+    max-width: 1280px;
     padding-inline: 24px;
   }
 
@@ -945,19 +946,23 @@ select.fb-input {
     color: var(--fb-navy);
   }
 
-  /* Main 4 / 8 layout */
+  /* The reference places the passenger manifest before the fare summary. */
   .fb-layout {
     display: grid !important;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: start;
     gap: 24px;
   }
 
   .fb-form-column {
+    grid-column: 1 / span 8;
+    grid-row: 1;
     gap: 16px;
   }
 
   .fb-summary {
+    grid-column: 9 / span 4;
+    grid-row: 1;
     position: sticky;
     top: 82px;
     display: flex;
@@ -1178,7 +1183,10 @@ select.fb-input {
   }
 
   .fb-input {
-    height: 38px;
+    height: 42px;
+    border-radius: 16px;
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .fb-contact-grid {
