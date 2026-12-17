@@ -2145,3 +2145,215 @@ animation: none !important;
     padding-inline: var(--td-content-gutter);
   }
 }
+
+/* Keep the Umrah choices consistent with the Flights search controls. */
+#panel-umrah .td-us-form,
+#m-panel-umrah .td-us-form {
+  display: flex;
+  flex-direction: column;
+}
+#panel-umrah .td-us-nights-block,
+#m-panel-umrah .td-us-nights-block { order: -1; }
+#panel-umrah .td-us-night-grid,
+#m-panel-umrah .td-us-night-grid {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#panel-umrah .td-us-night-grid .td-us-night-btn,
+#m-panel-umrah .td-us-night-grid .td-us-night-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#panel-umrah .td-us-night-grid .td-us-night-btn::before,
+#m-panel-umrah .td-us-night-grid .td-us-night-btn::before {
+  content: '';
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border: 1px solid #94a3b8;
+  border-radius: 50%;
+  background: #fff;
+}
+#panel-umrah .td-us-night-grid .td-us-night-btn.is-active::before,
+#m-panel-umrah .td-us-night-grid .td-us-night-btn.is-active::before {
+  border: 4px solid #1d4ed8;
+}
+#panel-umrah .td-us-night-grid .td-us-night-btn:focus-visible,
+#m-panel-umrah .td-us-night-grid .td-us-night-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+#panel-umrah .td-us-transfers,
+#m-panel-umrah .td-us-transfers {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#panel-umrah .td-us-transfers__copy small,
+#m-panel-umrah .td-us-transfers__copy small { display: none; }
+#panel-umrah .td-us-transfers__copy strong,
+#m-panel-umrah .td-us-transfers__copy strong {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Use the same desktop search-row arrangement as the Hotels tab. */
+@media (min-width: 1200px) {
+  #panel-umrah .td-us-form {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #panel-umrah .td-us-form > .grid.grid-cols-12,
+  #panel-umrah .td-us-actions { display: contents; }
+  #panel-umrah .td-us-nights-block {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #panel-umrah .td-us-night-grid { order: -1; }
+  #panel-umrah .td-us-nights-heading > span:first-child { display: none; }
+  #panel-umrah .td-us-nights-heading > span:last-child {
+    padding: 5px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #eff4fc;
+    color: #0a2147;
+    font-family: 'Sora', sans-serif;
+    font-size: 12px;
+  }
+  #panel-umrah .td-us-form > .grid.grid-cols-12 > :nth-child(1) { grid-column: 1 / span 6; grid-row: 2; }
+  #panel-umrah .td-us-form > .grid.grid-cols-12 > :nth-child(2) { grid-column: 7 / span 6; grid-row: 2; }
+  #panel-umrah .td-us-form > .grid.grid-cols-12 > :nth-child(3) { grid-column: 1 / span 8; grid-row: 3; }
+  #panel-umrah .td-us-submit { grid-column: 9 / span 4; grid-row: 3; width: 100%; margin: 0; }
+  #panel-umrah .td-us-transfers { grid-column: 1 / span 8; grid-row: 4; }
+  #panel-umrah .td-us-assurance { grid-column: 9 / span 4; grid-row: 4; }
+  #panel-umrah .td-hf-error { grid-column: 1 / -1; grid-row: 5; }
+}
+.td-us-assurance {
+  display: block;
+  color: #1d4ed8;
+  font: 12px/16px 'Space Mono', monospace;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Airport picker follows the same popover treatment as the hotel search. */
+.td-flight-airport-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+.td-flight-airport-toggle svg { width: 16px; height: 16px; }
+.td-flight-airport-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.td-flight-airport-menu {
+  position: fixed;
+  z-index: 150;
+  max-height: min(300px, 50vh);
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .18), 0 8px 10px -6px rgba(0, 0, 0, .1);
+}
+.td-flight-airport-menu[hidden] { display: none; }
+.td-flight-airport-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #0a2147;
+  font: 500 13px/18px Sora, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.td-flight-airport-option:hover,
+.td-flight-airport-option:focus-visible { background: #eff4fc; outline: none; }
+.td-flight-airport-code { padding: 3px 7px; border-radius: 8px; background: #eff4fc; color: #1d4ed8; font: 700 11px/16px 'Space Mono', monospace; }
+.td-flight-airport-empty { margin: 0; padding: 10px; color: #64748b; font: 12px/18px Sora, sans-serif; }
+.td-flight-traveler-wrap { position: relative; }
+.td-flight-traveler-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.td-flight-traveler-trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0a2147;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.td-flight-traveler-trigger svg { flex: none; width: 16px; height: 16px; color: #64748b; }
+.td-flight-traveler-trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
+.td-flight-traveler-drawer {
+  position: fixed;
+  z-index: 150;
+  width: min(286px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .18), 0 8px 10px -6px rgba(0, 0, 0, .1);
+}
+.td-flight-traveler-drawer[hidden] { display: none; }
+.td-flight-traveler-done { display:block; width:100%; padding:8px; border:0; border-radius:999px; background:#0a2147; color:#fff; font:600 12px/18px Sora,sans-serif; }
+.td-clickable-search-field { position: relative; cursor: pointer; }
+.td-search-field-chevron { padding-right: 32px !important; }
+.td-search-field-chevron::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7.5 5 5 5-5' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  pointer-events: none;
+}
+.td-search-field-chevron input[type='date']::-webkit-calendar-picker-indicator,
+.td-search-field-chevron input[type='month']::-webkit-calendar-picker-indicator { opacity: 0; width: 0; padding: 0; }
